@@ -226,7 +226,7 @@ function renderSeasonCenter(){
 }
 function drawSocial(){
  const c=$('socialCanvas'),ctx=c.getContext('2d'),wide=$('socialFormat').value==='wide',type=$('socialType').value,v=vas(latest);const W=wide?1920:1080,H=wide?1080:1350;c.width=W;c.height=H;
- const img=socialPhoto;ctx.fillStyle='#111317';ctx.fillRect(0,0,W,H);if(img?.complete&&img.naturalWidth){const scale=Math.max(W/img.naturalWidth,H*.46/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H*.46);ctx.clip();ctx.filter=img.src.startsWith("data:")?"brightness(2.5)":"none";ctx.drawImage(img,(W-w)/2,(H*.46-h)/2,w,h);ctx.filter="none";ctx.restore();}
+ const img=socialPhoto;ctx.fillStyle='#111317';ctx.fillRect(0,0,W,H);if(img?.complete&&img.naturalWidth){const scale=Math.max(W/img.naturalWidth,H*.46/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H*.46);ctx.clip();ctx.filter="none";ctx.drawImage(img,(W-w)/2,(H*.46-h)*.78,w,h);ctx.filter="none";ctx.restore();}
  const gradient=ctx.createLinearGradient(0,0,0,H*.55);gradient.addColorStop(0,'rgba(8,9,11,.12)');gradient.addColorStop(.7,'rgba(8,9,11,.64)');gradient.addColorStop(1,'#111317');ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H*.55);
  const pad=wide?110:65;const txt=(s,x,y,size,color='#fff',weight=700)=>{ctx.font=weight+' '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(String(s),x,y);};
  txt('✠  VASCAÍNO 1898',pad,92,wide?44:37,'#fff',800);ctx.fillStyle='#e13245';ctx.fillRect(pad,118,130,7);
@@ -240,6 +240,6 @@ let socialPhoto=null;
 function initNewFeatures(){
  $('projectionRun').onclick=renderProjection;renderProjection();renderRecords();
  $('archiveYear').innerHTML=Object.keys(seasonRecords()).concat('2027').sort((a,b)=>+b-+a).map(y=>'<option value="'+y+'">'+y+(y==='2027'?' (aguardando)':'')+'</option>').join('');$('archiveYear').value='2026';$('archiveYear').onchange=renderSeasonCenter;renderSeasonCenter();
- const url=getComputedStyle(document.documentElement).getPropertyValue('--stadium-photo').match(/data:image\/webp;base64,[A-Za-z0-9+/=]+/)?.[0];socialPhoto=new Image();socialPhoto.onload=drawSocial;socialPhoto.onerror=()=>{socialPhoto.onerror=null;if(url)socialPhoto.src=url;};socialPhoto.src="./1500x500.jpg";
+ socialPhoto=new Image();socialPhoto.onload=drawSocial;socialPhoto.src="./sao-januario-aerea.jpg";
  $('socialType').onchange=drawSocial;$('socialFormat').onchange=drawSocial;$('socialDownload').onclick=()=>{drawSocial();dl($('socialCanvas').toDataURL('image/png'),'vascaino1898-r'+latest+'-'+$('socialType').value+'.png');};drawSocial();
 }

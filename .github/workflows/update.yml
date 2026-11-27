@@ -60,7 +60,7 @@ jobs:
         run: |
           mkdir -p public
           cp index.html data.json extras.js manifest.webmanifest icon.svg sw.js public/
-          if [ -f 1500x500.jpg ]; then cp 1500x500.jpg public/; fi
+          cp sao-januario-aerea.jpg public/
       - uses: actions/configure-pages@v5
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v3
