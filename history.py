@@ -1,47 +1,68 @@
-"""Import older championships from an open match dataset. Keep only fully checked seasons."""
+"""Expand historical series from a public match dataset, without fabricating missing rounds."""
 import csv, datetime, io, json, re, unicodedata, urllib.request
 from pathlib import Path
-path=Path("data.json");data=json.loads(path.read_text())
-years={2023:(45,15),2024:(50,10),2025:(45,14)}
-if all(y in data.get("historyFullSeasons",[]) for y in years):raise SystemExit(0)
+path=Path("data.json");data=json.loads(path.read_text());records=data.get("seasonRecords",{})
+if not records:raise SystemExit(0)
+checked=set(data.get("historyFullSeasons",[]))
+if all(int(y) in checked for y in records):raise SystemExit(0)
+today=datetime.date.today().isoformat()
+if data.get("historyImportDate")==today:raise SystemExit(0)
+data["historyImportDate"]=today
 url="https://raw.githubusercontent.com/adaoduque/Brasileirao_Dataset/master/campeonato-brasileiro-full.csv"
-def norm(s):return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode().lower())
+def norm(s):return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(s)).encode("ascii","ignore").decode().lower())
 def year(s):
     m=re.search(r"\b(20\d{2})\b",s)
     return int(m.group()) if m else None
-try:
-    with urllib.request.urlopen(url,timeout=25) as res: raw=res.read(12_000_001)
+def read():
+    with urllib.request.urlopen(url,timeout=30) as response: raw=response.read(12_000_001)
     if len(raw)>12_000_000:raise ValueError("Arquivo excede limite")
-    rows=list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
-    for y,(expected_points,expected_pos) in years.items():
-        if y in data.get("historyFullSeasons",[]):continue
-        matches=[]
-        for m in rows:
-            if year(m.get("data",""))!=y:continue
-            r=int(m["rodada"]);h=m["mandante"].strip();a=m["visitante"].strip()
-            f=int(m["mandante_Placar"]);g=int(m["visitante_Placar"])
-            matches.append((r,h,a,f,g))
-        clubs={n for _,h,a,_,_ in matches for n in (h,a)}
-        vasco=next((n for n in clubs if norm(n) in ("vasco","vascodagama")),None)
-        if len(matches)!=380 or len(clubs)!=20 or not vasco:
-            print(y,"temporada incompleta no dataset");continue
-        table={n:[0,0,0,0] for n in clubs};out={}
-        for r in range(1,39):
-            games=[m for m in matches if m[0]==r]
-            if len(games)!=10 or len({n for _,h,a,_,_ in games for n in (h,a)})!=20:raise ValueError(f"{y} R{r} incompleta")
-            for _,h,a,f,g in games:
-                for n,gf,ga in ((h,f,g),(a,g,f)):
-                    t=table[n];t[0]+=3 if gf>ga else 1 if gf==ga else 0;t[1]+=int(gf>ga);t[2]+=gf-ga;t[3]+=gf
-            ordered=sorted(clubs,key=lambda n:tuple(-v for v in table[n]))
-            v=table[vasco];i=ordered.index(vasco)
-            # no invented tie-break when fully tied
-            tied=sum(table[n]==v for n in clubs)>1
-            out[str(r)]=[None if tied else i+1,v[0]]
-        if out["38"]!=[expected_pos,expected_points]:
-            print(y,"diverge do fechamento publicado pelo ge");continue
-        data.setdefault("historical",{})[str(y)]=out
-        data["historicalSource"]="https://github.com/adaoduque/Brasileirao_Dataset"
-        data.setdefault("historyFullSeasons",[]).append(y)
-        print(y,"38 rodadas completas; fechamento conferido")
-    path.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
-except Exception as e:print("Importação histórica pendente; preservados os marcos existentes:",e)
+    return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+notes=[]
+try:
+    rows=read()
+    for sy,record in records.items():
+        y=int(sy)
+        if y in checked:continue
+        try:
+            matches=[]
+            for m in rows:
+                if year(m.get("data",""))!=y:continue
+                r=int(m["rodada"]);h=m["mandante"].strip();a=m["visitante"].strip()
+                f=int(m["mandante_Placar"]);g=int(m["visitante_Placar"])
+                matches.append((r,h,a,f,g))
+            n,T=record["clubs"],record["total"]
+            clubs={n for _,h,a,_,_ in matches for n in (h,a)}
+            vasco=next((n for n in clubs if norm(n) in ("vasco","vascodagama")),None)
+            if len(matches)!=n*T//2 or len(clubs)!=n or not vasco:raise ValueError("edição incompleta na base")
+            if len({(h,a) for _,h,a,_,_ in matches})!=len(matches):raise ValueError("confrontos duplicados")
+            table={n:[0,0,0,0,0,0,0] for n in clubs};out={}
+            # Points, wins, goal difference, goals for, draws, defeats and goals against.
+            for r in range(1,T+1):
+                games=[m for m in matches if m[0]==r]
+                if len(games)!=n//2 or len({n for _,h,a,_,_ in games for n in (h,a)})!=n:raise ValueError(f"R{r} incompleta")
+                for _,h,a,f,g in games:
+                    for name,gf,ga in ((h,f,g),(a,g,f)):
+                        t=table[name];t[0]+=3 if gf>ga else 1 if gf==ga else 0;t[1]+=int(gf>ga);t[2]+=gf-ga;t[3]+=gf;t[4]+=int(gf==ga);t[5]+=int(gf<ga);t[6]+=ga
+                v=table[vasco]
+                better=sum(tuple(t[:4])>tuple(v[:4]) for t in table.values())
+                tied=sum(t[:4]==v[:4] for t in table.values())>1
+                out[str(r)]=[None if tied else better+1,v[0]]
+            if table[vasco]!=[record[k] for k in ("points","w","gd","gf","d","l","ga")]:raise ValueError("retrospecto final diverge da campanha publicada")
+            # Known final official positions prevail over purely sporting recalculations.
+            out[str(T)]=[record["position"],record["points"]]
+            old=data.get("historical",{}).get(sy,{})
+            # Existing historical points must agree to prevent silent overwrites.
+            for r,t in old.items():
+                if t[1] is not None and r in out and t[1]!=out[r][1]:raise ValueError("pontos divergentes na R"+r)
+            # Retain published positions whenever already available; other positions are recalculated.
+            for r,t in old.items():
+                if t[0] is not None and r in out:out[r][0]=t[0]
+            data.setdefault("historical",{})[sy]=out
+            checked.add(y);notes.append(sy+": "+str(T)+" rodadas importadas; retrospecto final conferido")
+        except Exception as e:notes.append(sy+": "+str(e))
+    data["historyFullSeasons"]=sorted(checked)
+    data["historicalSource"]="https://github.com/adaoduque/Brasileirao_Dataset"
+except Exception as e:notes.append("Importação pendente: "+str(e))
+data["historyImportStatus"]=" | ".join(notes)
+path.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
+print(data["historyImportStatus"])
