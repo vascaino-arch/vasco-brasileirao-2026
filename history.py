@@ -3,7 +3,7 @@ import csv, datetime, io, json, re, unicodedata, urllib.request
 from pathlib import Path
 path=Path("data.json");data=json.loads(path.read_text())
 years={2023:(45,15),2024:(50,10),2025:(45,14)}
-if all(len(data.get("historical",{}).get(str(y),{}))==38 for y in years):raise SystemExit(0)
+if all(y in data.get("historyFullSeasons",[]) for y in years):raise SystemExit(0)
 url="https://raw.githubusercontent.com/adaoduque/Brasileirao_Dataset/master/campeonato-brasileiro-full.csv"
 def norm(s):return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode().lower())
 def year(s):
@@ -14,7 +14,7 @@ try:
     if len(raw)>12_000_000:raise ValueError("Arquivo excede limite")
     rows=list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
     for y,(expected_points,expected_pos) in years.items():
-        if len(data.get("historical",{}).get(str(y),{}))==38:continue
+        if y in data.get("historyFullSeasons",[]):continue
         matches=[]
         for m in rows:
             if year(m.get("data",""))!=y:continue
@@ -41,6 +41,7 @@ try:
             print(y,"diverge do fechamento publicado pelo ge");continue
         data.setdefault("historical",{})[str(y)]=out
         data["historicalSource"]="https://github.com/adaoduque/Brasileirao_Dataset"
+        data.setdefault("historyFullSeasons",[]).append(y)
         print(y,"38 rodadas completas; fechamento conferido")
     path.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
 except Exception as e:print("Importação histórica pendente; preservados os marcos existentes:",e)
