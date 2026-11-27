@@ -180,18 +180,20 @@ function calculateProjection(model,n=20000,seed=1898){
  for(let i=0;i<n;i++){
  const rows=table.map(t=>({points:t.points,w:t.w,gd:t.gd}));
  for(const m of fixtures){const h=poisson(m.lh,rng),a=poisson(m.la,rng),x=rows[m.hi],y=rows[m.ai];x.points+=h>a?3:h===a?1:0;y.points+=a>h?3:a===h?1:0;x.w+=+(h>a);y.w+=+(a>h);x.gd+=h-a;y.gd+=a-h;}
- const [lo,hi]=rankBounds(rows,vi),pts=rows[vi].points,gain=pts-table[vi].points;avg+=pts;rankCounts[lo-1]++;const g=groups[gain]??={n:0,counts:projectionTargets.map(()=>[0,0])};g.n++;
+ const [lo,hi]=fixtures.length===0?[table[vi].position,table[vi].position]:rankBounds(rows,vi),pts=rows[vi].points,gain=pts-table[vi].points;avg+=pts;rankCounts[lo-1]++;const g=groups[gain]??={n:0,counts:projectionTargets.map(()=>[0,0])};g.n++;
  projectionTargets.forEach(([label,k],j)=>{const certain=label==='Z4'?lo>=k:hi<=k,possible=label==='Z4'?hi>=k:lo<=k;counts[j][0]+=+certain;counts[j][1]+=+possible;g.counts[j][0]+=+certain;g.counts[j][1]+=+possible;});
  }
  return {n,counts,groups,avg:avg/n,rankCounts};
 }
-function estimateText(c,n){if(!n)return '—';const p=x=>x===0?'0%':x===n?'100%':x/n<.001?'<0,1%':(100*x/n).toFixed(1).replace('.',',')+'%';return c[0]===c[1]?p(c[0]):p(c[0])+' – '+p(c[1]);}
+function estimateText(c,n){if(!n)return '—';const p=x=>x===0?'0% (na amostra)':x===n?'100% (na amostra)':x/n<.001?'<0,1%':(100*x/n).toFixed(1).replace('.',',')+'%';return c[0]===c[1]?p(c[0]):p(c[0])+' – '+p(c[1]);}
 function renderProjection(){
  const model=pendingModel();
- if(!model){$('probStatus').textContent='Agenda ou classificação incompleta. Estimativas suspensas até a validação.';$('probCards').innerHTML='';$('probCases').innerHTML='<tr><td colspan="7">Dados insuficientes.</td></tr>';return;}
+ if(!model){$('probStatus').textContent='Agenda ou classificação incompleta. Estimativas suspensas até a validação.';$('probCards').innerHTML='';$('probMinimum').innerHTML='';$('probCases').innerHTML='<tr><td colspan="7">Dados insuficientes.</td></tr>';return;}
  const b=pointBounds(model),cases=ownPointCases(model),r=calculateProjection(model);
+ if(latest===38){b.best=b.worst=vas(latest).position;for(const c of cases)c.best=c.worst=b.best;}
  $('probStatus').textContent=latest===38?'Temporada encerrada: resultado observado.':'Base R'+latest+' · '+model.fixtures.length+' jogos a simular · '+r.n.toLocaleString('pt-BR')+' cenários independentes. Placares confirmados preservados.';
  $('probCards').innerHTML=projectionTargets.map(([label,k],i)=>{const impossible=label==='Z4'?b.worst<k:b.best>k,guaranteed=label==='Z4'?b.best>=k:b.worst<=k;return stat(label==='Z4'?'Risco de Z4':'Chance de '+label,impossible?'0%':guaranteed?'100%':estimateText(r.counts[i],r.n),impossible?'Impossível pelos pontos':guaranteed?'Garantido pelos pontos':latest===38?'Resultado observado':'Estimativa do modelo',label==='Z4'?(impossible?'up':'warning'):impossible?'':'up')}).join('')+stat('Pontos finais possíveis',b.min+'–'+b.max,'Mínimo e máximo pelos jogos restantes')+stat('Pontos finais médios',fmt(r.avg),'Média dos cenários simulados');
+ $('probMinimum').innerHTML=projectionTargets.map(([label,k],i)=>{const possible=cases.find(c=>label==='Z4'?c.best<k:c.best<=k),guaranteed=cases.find(c=>label==='Z4'?c.worst<k:c.worst<=k),sample=cases.find(c=>r.groups[c.gain]&&(label==='Z4'?r.groups[c.gain].counts[i][0]<r.groups[c.gain].n:r.groups[c.gain].counts[i][1]>0));return '<div class="stat"><span>'+esc(label==='Z4'?'Evitar Z4':'Buscar '+label)+'</span><strong>'+(!cases.length?'—':!possible?'Impossível':sample?sample.gain+' pts':'Sem cenário na amostra')+'</strong><small>'+(!cases.length?'Detalhamento indisponível':!possible?'Nem o limite otimista permite':('Menor ganho observado na amostra. '+(guaranteed?'Garantia por pontos: '+guaranteed.gain+' pts.':'Sem garantia demonstrada pelos limites de pontos.')) )+'</small></div>'}).join('');
  $('probCases').innerHTML=cases.map(c=>{const sample=r.groups[c.gain];return '<tr><td>'+c.gain+'</td><td><b>'+c.final+'</b></td><td>'+c.best+'º–'+c.worst+'º</td>'+projectionTargets.map(([label,k],j)=>{const impossible=label==='Z4'?c.worst<k:c.best>k,guaranteed=label==='Z4'?c.best>=k:c.worst<=k;return '<td class="'+(impossible?'':'up')+'">'+(impossible?'0%':guaranteed?'100%':sample?estimateText(sample.counts[j],sample.n):'—')+'</td>'}).join('')+'</tr>';}).join('')||'<tr><td colspan="7">Detalhamento por pontos disponível quando faltarem até seis jogos do Vasco.</td></tr>';
 }
 function seasonGames(year){
