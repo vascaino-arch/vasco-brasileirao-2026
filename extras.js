@@ -58,7 +58,7 @@ function renderSupport(full){
  const pending=simGames.filter(m=>!m.final);
  $('supportList').innerHTML=pending.map(m=>{const scenarios=[[1,0],[0,0],[0,1]].map((s,i)=>{const x=simulate({[m.key]:s},true);return {s,x,label:i===0?'Vitória de '+m.home:i===1?'Empate':'Vitória de '+m.away,k:metric(x)}}).sort((a,b)=>cmp(a.k,b.k));const best=scenarios[0],same=scenarios.filter(s=>cmp(best.k,s.k)===0);
  const tone=same.length===3?'neutral':same.length===2?'multiple':same[0].s[0]===same[0].s[1]?'draw':'win';
- return '<div class="supportItem support-'+tone+'"><div><span class="sub">R'+m.r+' · '+esc(m.home)+' × '+esc(m.away)+'</span><strong class="supportRecommendation">'+esc(same.length===3?'Indiferente neste cenário':same.map(s=>s.label).join(' ou '))+'</strong></div><span class="sub">Vasco: '+best.x.v.display+'º, '+best.x.v.points+' pts · '+esc('dif. '+label)+' '+delta(margin(best.x))+'</span></div>'}).join('')||'<p>Não há mais jogos pendentes.</p>';
+ return '<div class="supportItem support-'+tone+'"><div><span class="sub">R'+m.r+' · '+esc(m.home)+' × '+esc(m.away)+'</span><strong class="supportRecommendation support-'+tone+'"><span class="supportSymbol" aria-hidden="true">'+({win:'✓',draw:'=',multiple:'↔',neutral:'–'})[tone]+'</span> '+esc(same.length===3?'Indiferente neste cenário':same.map(s=>s.label).join(' ou '))+'</strong></div><span class="sub">Vasco: '+best.x.v.display+'º, '+best.x.v.points+' pts · '+esc('dif. '+label)+' '+delta(margin(best.x))+'</span></div>'}).join('')||'<p>Não há mais jogos pendentes.</p>';
 }
 function renderSplits(){
  const mode=$('splitMode').value;
