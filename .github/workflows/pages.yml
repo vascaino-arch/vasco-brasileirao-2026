@@ -26,6 +26,7 @@ jobs:
         run: |
           mkdir -p public
           cp index.html data.json extras.js manifest.webmanifest icon.svg sw.js public/
+          if [ -f 1500x500.jpg ]; then cp 1500x500.jpg public/; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
