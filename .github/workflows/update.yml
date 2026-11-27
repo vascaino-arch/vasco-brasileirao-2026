@@ -38,8 +38,8 @@ jobs:
           else
             pip install beautifulsoup4
             python sync.py
-            python history.py
           fi
+          python history.py
       - name: Salvar histórico
         id: save
         run: |
