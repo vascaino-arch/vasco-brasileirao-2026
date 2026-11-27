@@ -7,6 +7,14 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/update.yml'
+      - 'index.html'
+      - 'extras.js'
+      - 'sw.js'
+      - 'data.json'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
+      - 'sync.py'
+      - 'history.py'
 permissions:
   contents: write
   pages: write
