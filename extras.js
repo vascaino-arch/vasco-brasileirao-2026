@@ -75,8 +75,8 @@ function renderSplits(){
  $('splitTable').innerHTML=rows.map((t,i)=>'<tr class="'+(t.team==='Vasco'?'vasco':'')+'"><td>'+(matchMode&&!allScores?'—':i+1)+'</td><td class="team">'+esc(t.team)+'</td><td>'+t.j+'</td><td>'+t.points+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+delta(t.gd)+'</td><td>'+pct(t)+'</td></tr>').join('');
 }
 function seasonRecords(){
- const v=vas(latest);
- return {...(data.seasonRecords||{}),2026:{...v,clubs:20,relegated:4,total:38,status:latest===38?(v.position>=17?'relegated':'complete'):'partial'}};
+ const v=vas(latest),ms=seasonGames(2026),goals=ms.length===v.j?{gf:ms.reduce((s,m)=>s+m.gf,0),ga:ms.reduce((s,m)=>s+m.ga,0)}:{};
+ return {...(data.seasonRecords||{}),2026:{...v,...goals,clubs:20,relegated:4,total:38,status:latest===38?(v.position>=17?'relegated':'complete'):'partial'}};
 }
 function historicalSeries(records){
  const hist=Object.fromEntries(Object.entries(data.historical||{}).map(([y,rows])=>[y,{...rows}]));
@@ -202,7 +202,7 @@ function seasonGames(year){
 }
 function matchPoints(m){return m.gf>m.ga?3:m.gf===m.ga?1:0;}
 function calculateRecords(records){
- const valid=Object.entries(records).filter(([y,t])=>t.status!=='partial'), best=(score,min=false)=>[...valid].sort((a,b)=>(min?1:-1)*(score(a[1])-score(b[1])))[0];
+ const valid=Object.entries(records).filter(([y,t])=>t.status!=='partial'), best=(score,min=false)=>valid.filter(([y,t])=>Number.isFinite(score(t))).sort((a,b)=>(min?1:-1)*(score(a[1])-score(b[1])))[0];
  const metrics=[['Melhor aproveitamento',best(t=>t.points/t.j),t=>historyPercent(t.points,t.j)],['Mais pontos',best(t=>t.points),t=>t.points+' pts'],['Melhor ataque (média)',best(t=>t.gf/t.j),t=>fmt(t.gf/t.j)+' gols/jogo'],['Melhor defesa (média)',best(t=>t.ga/t.j,true),t=>fmt(t.ga/t.j)+' gols sofridos/jogo'],['Mais vitórias',best(t=>t.w),t=>t.w+' vitórias']];
  const streaks={invicta:{n:0},vitórias:{n:0},semVencer:{n:0}},turns={first:{rate:-1},second:{rate:-1}};
  for(const [y,t] of Object.entries(records)){
