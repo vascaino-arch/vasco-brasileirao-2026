@@ -15,7 +15,7 @@ function initExtras(){
  $('crestToggle').onchange=()=>draw($('chart'),1920,1080);
  for(const [name,src] of Object.entries(data.crests||{})){if(!/^data:image\/(png|webp|jpeg);base64,/.test(src))continue; const img=new Image(); img.onload=()=>{crestImages[name]=img;if($('crestToggle').checked)draw($('chart'),1920,1080)};img.src=src;}
  initSimulation();renderSplits();renderHistorical();
- $('health').innerHTML=stat('Última tentativa',localDate(data.checked),'Checagem agendada a cada 10 min')+stat('Último dado validado',localDate(data.lastVerified||data.updated),'Fonte e consistência')+stat('Rodada encerrada',latest+'/38','Histórico preservado')+stat('Validação cruzada',data.crossVerifiedThrough?'Até R'+data.crossVerifiedThrough:'Pendente',data.crossVerifiedThrough?'Arquivo + segunda fonte':'Não confirmada');
+ $('health').innerHTML=stat('Última tentativa',localDate(data.checked),'Checagem agendada a cada 10 min')+stat('Último dado validado',localDate(data.lastVerified),'Fonte e consistência')+stat('Rodada encerrada',latest+'/38','Histórico preservado')+stat('Validação cruzada',data.crossVerifiedThrough?'R'+data.crossVerifiedThrough:'Pendente',data.crossVerifiedThrough?'Rodada com 10 placares cruzados':'Não confirmada');
  $('healthDetail').textContent=data.sync||'Sem tentativa registrada.';
  $('install').onclick=()=>{if(installPrompt){installPrompt.prompt();}else $('installHint').hidden=false;};
 }
@@ -29,8 +29,8 @@ function outcome(t,h,a){t.j++;t.w+=+(h>a);t.d+=+(h===a);t.l+=+(h<a);t.points+=h>
 function simulate(overrides={},assume=false,until=38){
  const table=simBase.map(t=>({...t})), lookup=Object.fromEntries(table.map(t=>[t.team,t]));let missing=0,done=0;
  for(const m of simGames.filter(m=>m.r<=until)){const s=m.final?[m.h,m.a]:overrides[m.key]||simInputs[m.key]||(assume?[0,0]:null);if(!s||!s.every(Number.isInteger)){missing++;continue;}if(!lookup[m.home]||!lookup[m.away])continue;outcome(lookup[m.home],s[0],s[1]);outcome(lookup[m.away],s[1],s[0]);done++;}
- table.sort((a,b)=>b.points-a.points||b.w-a.w||(b.gd??0)-(a.gd??0)||(a.gf!=null&&b.gf!=null?b.gf-a.gf:0)||a.team.localeCompare(b.team,'pt-BR'));
- const tie=(a,b)=>a.points===b.points&&a.w===b.w&&(a.gd==null||b.gd==null||a.gd===b.gd)&&(a.gf==null||b.gf==null||a.gf===b.gf);
+ table.sort((a,b)=>b.points-a.points||b.w-a.w||(b.gd??0)-(a.gd??0)||a.team.localeCompare(b.team,'pt-BR'));
+ const tie=(a,b)=>a.points===b.points&&a.w===b.w&&(a.gd==null||b.gd==null||a.gd===b.gd);
  table.forEach((t,i)=>{let lo=i,hi=i;while(lo>0&&tie(t,table[lo-1]))lo--;while(hi<table.length-1&&tie(t,table[hi+1]))hi++;t.low=lo+1;t.high=hi+1;t.display=lo===hi?String(lo+1):String(lo+1)+'–'+String(hi+1);});
  return {table,v:lookup.Vasco,missing,done,eight:table[7],z:table[16]};
 }
@@ -90,7 +90,7 @@ function renderHistorical(){
  for(let v of metric==='position'?Array.from({length:20},(_,i)=>i+1):[0,15,30,45,60,75]){ctx.strokeStyle='#343740';ctx.beginPath();ctx.moveTo(85,y(v));ctx.lineTo(1530,y(v));ctx.stroke();txt(String(v),30,y(v)+6,18);}
  for(const r of [1,5,10,15,19,25,28,30,35,38])txt('R'+r,x(r)-15,715,18);
  ctx.strokeStyle='#e13245';ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(x(rs),130);ctx.lineTo(x(rs),680);ctx.stroke();ctx.setLineDash([]);
- years.forEach((yr,i)=>{const color=palette[yr]||'#f0a749',arr=Object.entries(hist[yr]||{}).map(([r,t])=>[+r,t[metric==='position'?0:1]]).filter(t=>t[1]!=null).sort((a,b)=>a[0]-b[0]);ctx.strokeStyle=color;ctx.lineWidth=yr===2026?5:2.5;ctx.beginPath();let prev=null;for(const [r,v] of arr){if(prev===r-1)ctx.lineTo(x(r),y(v));else ctx.moveTo(x(r),y(v));prev=r;}ctx.stroke();for(const [r,v] of arr){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x(r),y(v),5,0,Math.PI*2);ctx.fill();}txt(String(yr),90+i*160,760,24,color);});txt('Pontos isolados = dados disponíveis; sem interpolação. Fontes: ge/Gato Mestre, Extra e base 2026.',90,800,18);
+ years.forEach((yr,i)=>{const color=palette[yr]||'#f0a749',arr=Object.entries(hist[yr]||{}).map(([r,t])=>[+r,t[metric==='position'?0:1]]).filter(t=>t[1]!=null).sort((a,b)=>a[0]-b[0]);ctx.strokeStyle=color;ctx.lineWidth=yr===2026?5:2.5;ctx.beginPath();let prev=null;for(const [r,v] of arr){if(prev===r-1)ctx.lineTo(x(r),y(v));else ctx.moveTo(x(r),y(v));prev=r;}ctx.stroke();for(const [r,v] of arr){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x(r),y(v),5,0,Math.PI*2);ctx.fill();}txt(String(yr),90+i*160,760,24,color);});txt('Pontos isolados = dados disponíveis; sem interpolação. Fontes: ge/Gato Mestre, Extra, dataset aberto (se importado) e base 2026.',90,800,18);
 }
 let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
