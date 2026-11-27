@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: vascaino1898-pages
+  cancel-in-progress: false
 permissions:
   contents: read
   pages: write
@@ -15,9 +18,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Verificar JavaScript
+        run: |
+          node --check extras.js
+          node --check sw.js
+      - name: Preparar arquivos públicos
+        run: |
+          mkdir -p public
+          cp index.html data.json extras.js manifest.webmanifest icon.svg sw.js public/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
       - uses: actions/deploy-pages@v4
         id: deployment
