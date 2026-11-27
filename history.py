@@ -4,7 +4,7 @@ from pathlib import Path
 path=Path("data.json");data=json.loads(path.read_text());records=data.get("seasonRecords",{})
 if not records:raise SystemExit(0)
 checked=set(data.get("historyFullSeasons",[]))
-if all(int(y) in checked for y in records):raise SystemExit(0)
+if all(len(data.get("historicalMatches",{}).get(y,[]))==rec["total"] for y,rec in records.items()):raise SystemExit(0)
 today=datetime.date.today().isoformat()
 if data.get("historyImportDate")==today:raise SystemExit(0)
 data["historyImportDate"]=today
@@ -22,12 +22,12 @@ try:
     rows=read()
     for sy,record in records.items():
         y=int(sy)
-        if y in checked:continue
+        if y in checked or len(data.get("historicalMatches",{}).get(sy,[]))==record["total"]:continue
         try:
             matches=[]
             for m in rows:
                 if year(m.get("data",""))!=y:continue
-                r=int(m["rodada"]);h=m["mandante"].strip();a=m["visitante"].strip()
+                r=int(m.get("rodada") or m["rodata"]);h=m["mandante"].strip();a=m["visitante"].strip()
                 f=int(m["mandante_Placar"]);g=int(m["visitante_Placar"])
                 matches.append((r,h,a,f,g))
             n,T=record["clubs"],record["total"]
