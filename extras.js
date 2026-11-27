@@ -11,6 +11,7 @@ function initExtras(){
  $('histYear').onchange=renderHistorical;
  $('histRound').onchange=renderHistorical;
  $('histMetric').onchange=renderHistorical;
+ $('histView').onchange=renderHistorical;
  $('seasonFilter').onchange=()=>{const r=seasonRecords();renderSeasonSummary(r,historicalSeries(r));};
  $('histPng').onclick=()=>dl($('historicalChart').toDataURL('image/png'),'vascaino1898-historico.png');
  $('crestToggle').onchange=()=>draw($('chart'),1920,1080);
@@ -102,15 +103,31 @@ function renderSeasonSummary(records,hist){
  const items=filter==='relegated'?seasons.filter(([y,t])=>t.status==='relegated'):filter==='top10'?seasons.filter(([y,t])=>t.position<=10&&t.status!=='partial'):seasons;
  $('seasonTable').innerHTML=items.map(([y,t])=>'<tr class="'+(y==='2026'?'vasco':t.status==='relegated'?'historicalRelegated':'')+'"><td><b>'+y+'</b></td><td>'+t.clubs+'</td><td>'+t.j+'/'+t.total+'</td><td>'+t.relegated+' (Z-'+t.relegated+')</td><td>'+t.position+'º</td><td><b>'+t.points+'</b></td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+fmt(t.gf)+'</td><td>'+fmt(t.ga)+'</td><td>'+delta(t.gd)+'</td><td>'+historyPercent(t.points,t.j)+'</td><td class="'+(t.status==='relegated'?'down':t.status==='partial'?'warning':'up')+'">'+(t.status==='relegated'?'Rebaixado':t.status==='partial'?'Em andamento':t.position===2?'Vice-campeão':t.position===1?'Campeão':'Permaneceu')+'</td><td>'+Object.keys(hist[y]||{}).filter(r=>hist[y][r]?.[1]!=null).length+'/'+t.j+'</td></tr>').join('');
 }
+function drawHistoricalAnnual(records,years,metric){
+ const c=$('historicalChart'),ctx=c.getContext('2d');c.width=1600;c.height=850;ctx.fillStyle='#111317';ctx.fillRect(0,0,1600,850);
+ const values=years.map(yr=>{const t=records[yr];return metric==='position'?t.position:metric==='aprov'?100*t.points/(3*t.j):t.points;});
+ const limit=metric==='position'?Math.max(...years.map(y=>records[y].clubs)):metric==='aprov'?100:Math.max(80,Math.ceil(Math.max(...values)/10)*10);
+ const step=1440/years.length,x=i=>90+step*(i+.5),y=v=>metric==='position'?135+(v-1)/(limit-1)*525:660-v/limit*525;
+ const txt=(s,a,b,size=20,color='#b9c0ca',align='left')=>{ctx.fillStyle=color;ctx.font=size+'px system-ui';ctx.textAlign=align;ctx.fillText(s,a,b);};
+ txt('VASCAÍNO 1898 / HISTÓRICO',90,45,22,'#f05a68');txt(metric==='position'?'Classificação de cada temporada':metric==='aprov'?'Aproveitamento por temporada':'Pontuação por temporada',90,95,37,'#fff');
+ const ticks=metric==='position'?Array.from({length:limit},(_,i)=>i+1):[0,1,2,3,4,5].map(i=>i*limit/5);
+ for(const t of ticks){ctx.strokeStyle='#343740';ctx.beginPath();ctx.moveTo(85,y(t));ctx.lineTo(1530,y(t));ctx.stroke();txt(String(Math.round(t))+(metric==='aprov'?'%':''),30,y(t)+6,18);}
+ years.forEach((yr,i)=>{const t=records[yr],v=values[i],xx=x(i),yy=y(v),color=t.status==='partial'?'#ffc876':t.status==='relegated'?'#f07887':yr===2026?'#fff':'#77c6a4';
+ ctx.fillStyle=color;if(metric==='position'){ctx.beginPath();ctx.arc(xx,yy,10,0,Math.PI*2);ctx.fill();}else{const w=Math.min(95,step*.66);ctx.fillRect(xx-w/2,yy,w,660-yy);}
+ txt(metric==='position'?v+'º':metric==='aprov'?v.toFixed(1).replace('.',',')+'%':String(v),xx,yy-13,years.length>12?15:21,color,'center');txt(String(yr),xx,702,years.length>12?17:21,'#ddd','center');txt(t.j+'/'+t.total,xx,729,15,'#aeb7c5','center');});
+ txt('Verde: permaneceu · Vermelho: rebaixado · Amarelo: em andamento',90,778,21,'#d2d7e0');
+ txt('J / total abaixo de cada ano. Pontos e posição finais; 2026 conforme a última rodada encerrada.',90,820,18);
+}
 function renderHistorical(){
  const records=seasonRecords(),hist=historicalSeries(records),years=historicalYears(records);
  if(!years.length)return;
  const maxRound=Math.max(...years.map(y=>records[y].total)),maxClubs=Math.max(...years.map(y=>records[y].clubs));
  const roundSelect=$('histRound'),old=roundSelect.value||'30';
  roundSelect.innerHTML='<option value="final">Última disponível</option>'+Array.from({length:maxRound},(_,i)=>'<option value="'+(i+1)+'">R'+(i+1)+'</option>').join('');
- roundSelect.value=old==='final'?'final':String(Math.min(maxRound,Number(old)||30));const finalMode=roundSelect.value==='final',rs=Number(roundSelect.value);
+ roundSelect.value=old==='final'?'final':String(Math.min(maxRound,Number(old)||30));const annualMode=$('histView').value==='annual',finalMode=annualMode||roundSelect.value==='final',rs=Number(roundSelect.value);roundSelect.disabled=annualMode;
  const metric=$('histMetric').value;
  $('histTable').innerHTML=years.map(y=>{const a=records[y],r=finalMode?a.j:rs,t=hist[y]?.[r];return '<tr class="'+(y===2026?'vasco':a.status==='relegated'?'historicalRelegated':'')+'"><td>'+y+'</td><td>'+a.clubs+'</td><td>'+r+'/'+a.total+'</td><td>'+a.relegated+'</td><td>'+(t?.[0]==null?'—':t[0]+'º')+'</td><td>'+fmt(t?.[1])+'</td><td>'+historyPercent(t?.[1],r)+'</td><td>'+(!t||t[1]==null?'Sem registro':t[0]==null?'Pontos disponíveis':'Pontos e posição')+'</td></tr>'}).join('');
+ if(annualMode){drawHistoricalAnnual(records,years,metric);$('histCoverage').textContent='Resumo de todas as campanhas selecionadas, sem depender da cobertura por rodada.';renderSeasonSummary(records,hist);return;}
  const value=(t,r)=>metric==='position'?t?.[0]:metric==='aprov'?(t?.[1]==null?null:t[1]*100/(3*r)):t?.[1];
  const series=years.map((yr,i)=>({yr,rows:Object.entries(hist[yr]||{}).map(([r,t])=>[+r,value(t,+r)]).filter(([r,v])=>v!=null&&Number.isFinite(v)).sort((a,b)=>a[0]-b[0]),color:yr===2026?'#ffffff':({2023:'#e2ae5e',2024:'#69bde5',2025:'#70dca4'}[yr]||'hsl('+((i*137.508+25)%360)+' 72% 70%)')}));
  const maxValue=metric==='position'?maxClubs:metric==='aprov'?100:Math.max(75,Math.ceil(Math.max(0,...series.flatMap(s=>s.rows.map(t=>t[1])))/10)*10);
