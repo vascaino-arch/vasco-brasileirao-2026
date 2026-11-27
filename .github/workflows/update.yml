@@ -3,16 +3,21 @@ on:
   schedule:
     - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update.yml'
 permissions:
   contents: write
   pages: write
   id-token: write
 concurrency:
-  group: vasco-update
+  group: vascaino1898-pages
   cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 9
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -21,6 +26,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verificar código
+        run: |
+          node --check extras.js
+          node --check sw.js
+          python -m py_compile sync.py history.py
       - name: Consultar resultados
         run: |
           if python -c 'import json,sys;sys.exit(not (json.load(open("data.json"))["latestComplete"]==38))'; then
@@ -28,8 +38,10 @@ jobs:
           else
             pip install beautifulsoup4
             python sync.py
+            python history.py
           fi
       - name: Salvar histórico
+        id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -37,10 +49,21 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Atualizar resultados verificados"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Preparar arquivos públicos
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: |
+          mkdir -p public
+          cp index.html data.json extras.js manifest.webmanifest icon.svg sw.js public/
       - uses: actions/configure-pages@v5
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
-          path: .
+          path: public
       - uses: actions/deploy-pages@v4
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
         id: deployment
