@@ -16,7 +16,7 @@ function initExtras(){
  $('histPng').onclick=()=>dl($('historicalChart').toDataURL('image/png'),'vascaino1898-historico.png');
  $('crestToggle').onchange=()=>draw($('chart'),1920,1080);
  for(const [name,src] of Object.entries(data.crests||{})){if(!/^data:image\/(png|webp|jpeg);base64,/.test(src))continue; const img=new Image(); img.onload=()=>{crestImages[name]=img;if($('crestToggle').checked)draw($('chart'),1920,1080)};img.src=src;}
- initSimulation();renderSplits();renderHistorical();
+ initSimulation();renderSplits();renderHistorical();initNewFeatures();
  $('health').innerHTML=stat('Última tentativa',localDate(data.checked),'Checagem agendada a cada 10 min')+stat('Último dado validado',localDate(data.lastVerified),'Fonte e consistência')+stat('Rodada encerrada',latest+'/38','Histórico preservado')+stat('Validação cruzada',data.crossVerifiedThrough?'R'+data.crossVerifiedThrough:'Pendente',data.crossVerifiedThrough?'Rodada com 10 placares cruzados':'Não confirmada');
  $('healthDetail').textContent=data.sync||'Sem tentativa registrada.';
  $('install').onclick=()=>{if(installPrompt){installPrompt.prompt();}else $('installHint').hidden=false;};
@@ -147,3 +147,97 @@ function renderHistorical(){
 }
 let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+
+/* Projeções independentes do simulador manual. */
+const projectionTargets=[['G4',4],['G6',6],['G8',8],['Z4',17]];
+function pendingModel(){
+ const base=rnd(latest).table, remaining=simGames.filter(m=>!m.final), names=new Set(base.map(t=>t.team));
+ const valid=names.size===20&&base.every(t=>t.j===latest&&Number.isFinite(t.points)&&Number.isFinite(t.w)&&Number.isFinite(t.gd))&&simGames.length===(38-latest)*10&&Array.from({length:38-latest},(_,i)=>latest+i+1).every(r=>{const g=simGames.filter(m=>m.r===r);return g.length===10&&new Set(g.flatMap(m=>[m.home,m.away])).size===20&&g.every(m=>names.has(m.home)&&names.has(m.away)&&m.home!==m.away);});
+ if(!valid)return null;
+ const table=base.map(t=>({...t})), lookup=Object.fromEntries(table.map((t,i)=>[t.team,i]));
+ for(const m of simGames.filter(m=>m.final)){outcome(table[lookup[m.home]],m.h,m.a);outcome(table[lookup[m.away]],m.a,m.h);}
+ const fixtures=remaining.map(m=>{const h=lookup[m.home],a=lookup[m.away],diff=base[h].points/base[h].j-base[a].points/base[a].j;return {...m,hi:h,ai:a,lh:1.35*Math.exp(.30*diff),la:1.05*Math.exp(-.30*diff)}});
+ return {table,fixtures,vi:lookup.Vasco};
+}
+function seededRandom(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+function poisson(lambda,random){const lim=Math.exp(-lambda);let p=1,k=0;do{k++;p*=random();}while(p>lim);return k-1;}
+function rankBounds(table,vi){const v=table[vi];let better=0,tied=0;for(let i=0;i<table.length;i++){if(i===vi)continue;const t=table[i],c=t.points-v.points||t.w-v.w||t.gd-v.gd;if(c>0)better++;else if(c===0)tied++;}return [better+1,better+tied+1];}
+function pointBounds(model,ownChoices){
+ const {table,fixtures,vi}=model,lo=table.map(t=>t.points),hi=[...lo];let ix=0;
+ for(const m of fixtures){const own=m.hi===vi||m.ai===vi;if(own&&ownChoices){const n=ownChoices[ix++],hr=m.hi===vi?n:n===3?0:n===0?3:1;const ar=hr===3?0:hr===0?3:1;lo[m.hi]+=hr;hi[m.hi]+=hr;lo[m.ai]+=ar;hi[m.ai]+=ar;}else{hi[m.hi]+=3;hi[m.ai]+=3;}}
+ let best=1,worst=1;for(let i=0;i<lo.length;i++)if(i!==vi){if(lo[i]>hi[vi])best++;if(hi[i]>=lo[vi])worst++;}
+ return {best,worst,min:lo[vi],max:hi[vi]};
+}
+function ownPointCases(model){
+ const n=model.fixtures.filter(m=>m.hi===model.vi||m.ai===model.vi).length;
+ if(n>6)return [];const all={};
+ function rec(a){if(a.length<n){for(const v of [0,1,3])rec([...a,v]);return}const p=a.reduce((x,y)=>x+y,0),b=pointBounds(model,a);if(!all[p])all[p]={gain:p,final:b.min,best:b.best,worst:b.worst};else{all[p].best=Math.min(all[p].best,b.best);all[p].worst=Math.max(all[p].worst,b.worst);}}
+ rec([]);return Object.values(all).sort((a,b)=>a.gain-b.gain);
+}
+function calculateProjection(model,n=20000,seed=1898){
+ const rng=seededRandom(seed),{table,fixtures,vi}=model,counts=projectionTargets.map(()=>[0,0]),groups={},rankCounts=Array(20).fill(0);let avg=0;
+ for(let i=0;i<n;i++){
+ const rows=table.map(t=>({points:t.points,w:t.w,gd:t.gd}));
+ for(const m of fixtures){const h=poisson(m.lh,rng),a=poisson(m.la,rng),x=rows[m.hi],y=rows[m.ai];x.points+=h>a?3:h===a?1:0;y.points+=a>h?3:a===h?1:0;x.w+=+(h>a);y.w+=+(a>h);x.gd+=h-a;y.gd+=a-h;}
+ const [lo,hi]=rankBounds(rows,vi),pts=rows[vi].points,gain=pts-table[vi].points;avg+=pts;rankCounts[lo-1]++;const g=groups[gain]??={n:0,counts:projectionTargets.map(()=>[0,0])};g.n++;
+ projectionTargets.forEach(([label,k],j)=>{const certain=label==='Z4'?lo>=k:hi<=k,possible=label==='Z4'?hi>=k:lo<=k;counts[j][0]+=+certain;counts[j][1]+=+possible;g.counts[j][0]+=+certain;g.counts[j][1]+=+possible;});
+ }
+ return {n,counts,groups,avg:avg/n,rankCounts};
+}
+function estimateText(c,n){if(!n)return '—';const p=x=>x===0?'0%':x===n?'100%':x/n<.001?'<0,1%':(100*x/n).toFixed(1).replace('.',',')+'%';return c[0]===c[1]?p(c[0]):p(c[0])+' – '+p(c[1]);}
+function renderProjection(){
+ const model=pendingModel();
+ if(!model){$('probStatus').textContent='Agenda ou classificação incompleta. Estimativas suspensas até a validação.';$('probCards').innerHTML='';$('probCases').innerHTML='<tr><td colspan="7">Dados insuficientes.</td></tr>';return;}
+ const b=pointBounds(model),cases=ownPointCases(model),r=calculateProjection(model);
+ $('probStatus').textContent=latest===38?'Temporada encerrada: resultado observado.':'Base R'+latest+' · '+model.fixtures.length+' jogos a simular · '+r.n.toLocaleString('pt-BR')+' cenários independentes. Placares confirmados preservados.';
+ $('probCards').innerHTML=projectionTargets.map(([label,k],i)=>{const impossible=label==='Z4'?b.worst<k:b.best>k,guaranteed=label==='Z4'?b.best>=k:b.worst<=k;return stat(label==='Z4'?'Risco de Z4':'Chance de '+label,impossible?'0%':guaranteed?'100%':estimateText(r.counts[i],r.n),impossible?'Impossível pelos pontos':guaranteed?'Garantido pelos pontos':latest===38?'Resultado observado':'Estimativa do modelo',label==='Z4'?(impossible?'up':'warning'):impossible?'':'up')}).join('')+stat('Pontos finais possíveis',b.min+'–'+b.max,'Mínimo e máximo pelos jogos restantes')+stat('Pontos finais médios',fmt(r.avg),'Média dos cenários simulados');
+ $('probCases').innerHTML=cases.map(c=>{const sample=r.groups[c.gain];return '<tr><td>'+c.gain+'</td><td><b>'+c.final+'</b></td><td>'+c.best+'º–'+c.worst+'º</td>'+projectionTargets.map(([label,k],j)=>{const impossible=label==='Z4'?c.worst<k:c.best>k,guaranteed=label==='Z4'?c.best>=k:c.worst<=k;return '<td class="'+(impossible?'':'up')+'">'+(impossible?'0%':guaranteed?'100%':sample?estimateText(sample.counts[j],sample.n):'—')+'</td>'}).join('')+'</tr>';}).join('')||'<tr><td colspan="7">Detalhamento por pontos disponível quando faltarem até seis jogos do Vasco.</td></tr>';
+}
+function seasonGames(year){
+ if(+year!==2026)return data.historicalMatches?.[year]||[];
+ return complete.flatMap(r=>{const m=rnd(r).matches.find(m=>m.home==='Vasco'||m.away==='Vasco');if(!m||!Number.isInteger(m.h)||!Number.isInteger(m.a))return [];const home=m.home==='Vasco';return [{r,opponent:home?m.away:m.home,home,gf:home?m.h:m.a,ga:home?m.a:m.h,date:m.date}];});
+}
+function matchPoints(m){return m.gf>m.ga?3:m.gf===m.ga?1:0;}
+function calculateRecords(records){
+ const valid=Object.entries(records).filter(([y,t])=>t.status!=='partial'), best=(score,min=false)=>[...valid].sort((a,b)=>(min?1:-1)*(score(a[1])-score(b[1])))[0];
+ const metrics=[['Melhor aproveitamento',best(t=>t.points/t.j),t=>historyPercent(t.points,t.j)],['Mais pontos',best(t=>t.points),t=>t.points+' pts'],['Melhor ataque (média)',best(t=>t.gf/t.j),t=>fmt(t.gf/t.j)+' gols/jogo'],['Melhor defesa (média)',best(t=>t.ga/t.j,true),t=>fmt(t.ga/t.j)+' gols sofridos/jogo'],['Mais vitórias',best(t=>t.w),t=>t.w+' vitórias']];
+ const streaks={invicta:{n:0},vitórias:{n:0},semVencer:{n:0}},turns={first:{rate:-1},second:{rate:-1}};
+ for(const [y,t] of Object.entries(records)){
+ const ms=seasonGames(y);if(ms.length!==t.j)continue;let cur={invicta:0,vitórias:0,semVencer:0};
+ for(const m of ms){const p=matchPoints(m);for(const [k,cond] of Object.entries({invicta:p>0,vitórias:p===3,semVencer:p<3})){cur[k]=cond?cur[k]+1:0;if(cur[k]>streaks[k].n)streaks[k]={n:cur[k],year:y,from:m.r-cur[k]+1,to:m.r};}}
+ const half=t.total/2;
+ for(const [key,a,b] of [['first',1,half],['second',half+1,t.total]]){const games=ms.filter(m=>m.r>=a&&m.r<=b);if(games.length!==half)continue;const pts=games.reduce((s,m)=>s+matchPoints(m),0),rate=pts/(3*half);if(rate>turns[key].rate)turns[key]={year:y,pts,j:half,rate};}
+ }
+ return {metrics,streaks,turns};
+}
+function renderRecords(){
+ const r=calculateRecords(seasonRecords());
+ $('recordCards').innerHTML=r.metrics.map(([label,[y,t],format])=>stat(label,format(t),'Temporada '+y)).join('')+Object.entries(r.streaks).map(([k,t])=>stat(({invicta:'Maior invencibilidade',vitórias:'Maior série de vitórias',semVencer:'Maior série sem vencer'})[k],t.n+' jogos',t.year+' · R'+t.from+' a R'+t.to,k==='semVencer'?'down':'up')).join('')+Object.entries(r.turns).filter(([k,t])=>t.year).map(([k,t])=>stat(k==='first'?'Melhor primeiro turno':'Melhor segundo turno',historyPercent(t.pts,t.j),t.year+' · '+t.pts+' pontos')).join('');
+}
+function renderSeasonCenter(){
+ const y=+$('archiveYear').value,records=seasonRecords(),t=records[y],games=seasonGames(y);
+ if(!t){$('archiveCards').innerHTML=stat('Temporada '+y,'Aguardando','Calendário e resultados oficiais');$('archiveMatches').innerHTML='<tr><td colspan="7">Temporada ainda não iniciada nesta base. Nenhum resultado fictício.</td></tr>';$('archiveStatus').textContent='2027 reservado. A atualização automática desta edição será configurada quando houver fonte e calendário confirmados.';return;}
+ $('archiveCards').innerHTML=stat('Posição',t.position+'º',t.status==='partial'?'Parcial':'Classificação final')+stat('Pontos',t.points,t.j+'/'+t.total+' jogos')+stat('Aproveitamento',historyPercent(t.points,t.j),t.clubs+' clubes · '+t.relegated+' rebaixados')+stat('V / E / D',t.w+' / '+t.d+' / '+t.l,'Campanha')+stat('Gols',fmt(t.gf)+' / '+fmt(t.ga),'Marcados / sofridos');
+ let pts=0;$('archiveMatches').innerHTML=games.map(m=>{const p=matchPoints(m);pts+=p;return '<tr><td>'+m.r+'</td><td class="team">'+esc(m.opponent)+'</td><td>'+esc(m.date||'—')+'</td><td>'+(m.home?'Casa':'Fora')+'</td><td>'+m.gf+' × '+m.ga+'</td><td class="'+(p===3?'up':p===0?'down':'')+'">'+(p===3?'V':p===1?'E':'D')+'</td><td>'+pts+'</td></tr>';}).join('')||'<tr><td colspan="7">Placares não disponíveis.</td></tr>';
+ $('archiveStatus').textContent=games.length+'/'+t.j+' placares carregados. '+(y===2026?'Base de rodadas encerradas.':y===2025?'Fonte: NETVASCO; rodadas nominais.':'Fonte: Brasileirão Dataset; rodadas nominais, não ordem cronológica.')+(games.length!==t.j?' Pontos acumulados da tabela podem estar incompletos.':'');
+}
+function drawSocial(){
+ const c=$('socialCanvas'),ctx=c.getContext('2d'),wide=$('socialFormat').value==='wide',type=$('socialType').value,v=vas(latest);const W=wide?1920:1080,H=wide?1080:1350;c.width=W;c.height=H;
+ const img=socialPhoto;ctx.fillStyle='#111317';ctx.fillRect(0,0,W,H);if(img?.complete&&img.naturalWidth){const scale=Math.max(W/img.naturalWidth,H*.46/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H*.46);ctx.clip();ctx.drawImage(img,(W-w)/2,(H*.46-h)/2,w,h);ctx.restore();}
+ const gradient=ctx.createLinearGradient(0,0,0,H*.55);gradient.addColorStop(0,'rgba(8,9,11,.40)');gradient.addColorStop(.7,'rgba(8,9,11,.82)');gradient.addColorStop(1,'#111317');ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H*.55);
+ const pad=wide?110:65;const txt=(s,x,y,size,color='#fff',weight=700)=>{ctx.font=weight+' '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(String(s),x,y);};
+ txt('✠  VASCAÍNO 1898',pad,92,wide?44:37,'#fff',800);ctx.fillStyle='#e13245';ctx.fillRect(pad,118,130,7);
+ txt('BRASILEIRÃO 2026  /  R'+latest,pad,185,wide?42:29,'#ff929e');
+ if(type==='summary'){txt(v.position+'º LUGAR',pad,H*.36,wide?112:90);txt(v.points+' PONTOS',pad,H*.47,wide?100:82);const vals=[['VITÓRIAS',v.w],['EMPATES',v.d],['DERROTAS',v.l],['APROVEITAMENTO',pct(v)]];vals.forEach(([a,b],i)=>{const x=pad+(i%2)*(W-2*pad)/2,y=H*.59+Math.floor(i/2)*H*.125;txt(a,x,y,wide?30:24,'#b9c0ca',600);txt(b,x,y+H*.06,wide?62:55);});}
+ else if(type==='distance'){txt('A DISTÂNCIA DOS GRUPOS',pad,H*.32,wide?82:45);[[4,'G4'],[6,'G6'],[8,'G8'],[17,'Z4']].forEach(([p,label],i)=>{const x=pos(latest,p),d=v.points-x.points,px=pad+(i%2)*(W-pad*2)/2,py=H*.48+Math.floor(i/2)*H*.20;txt(label,px,py,wide?42:36,'#b9c0ca');txt(delta(d)+' pts',px,py+H*.075,wide?75:62,d>=0?'#70dca4':'#ffc876');txt(x.team+' · '+x.points+' pts',px,py+H*.11,wide?27:22,'#b9c0ca',500);});}
+ else{txt('ÚLTIMOS 5 RESULTADOS',pad,H*.32,wide?80:54);seasonGames(2026).slice(-5).forEach((m,i)=>{const y=H*.43+i*H*.09;txt('R'+m.r+' · '+m.opponent,pad,y,wide?38:27,'#e2e5ea',600);txt(m.gf+' × '+m.ga,wide?W*.68:W*.70,y,wide?50:38,m.gf>m.ga?'#70dca4':m.gf<m.ga?'#ff7888':'#ffc876');});}
+ txt('Rodadas encerradas · Base '+(data.updated||'—'),pad,H-72,wide?29:22,'#afb6c2',500);txt('vascaino1898.github.io/vasco-brasileirao-2026',pad,H-32,wide?24:19,'#afb6c2',500);
+}
+let socialPhoto=null;
+function initNewFeatures(){
+ $('projectionRun').onclick=renderProjection;renderProjection();renderRecords();
+ $('archiveYear').innerHTML=Object.keys(seasonRecords()).concat('2027').sort((a,b)=>+b-+a).map(y=>'<option value="'+y+'">'+y+(y==='2027'?' (aguardando)':'')+'</option>').join('');$('archiveYear').value='2026';$('archiveYear').onchange=renderSeasonCenter;renderSeasonCenter();
+ const url=getComputedStyle(document.documentElement).getPropertyValue('--stadium-photo').match(/data:image\/webp;base64,[A-Za-z0-9+/=]+/)?.[0];if(url){socialPhoto=new Image();socialPhoto.onload=drawSocial;socialPhoto.src=url;}
+ $('socialType').onchange=drawSocial;$('socialFormat').onchange=drawSocial;$('socialDownload').onclick=()=>{drawSocial();dl($('socialCanvas').toDataURL('image/png'),'vascaino1898-r'+latest+'-'+$('socialType').value+'.png');};drawSocial();
+}
