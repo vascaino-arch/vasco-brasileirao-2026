@@ -51,11 +51,13 @@ function renderSimResults(full){
 }
 function renderSupport(full){
  if(!full){$('supportList').innerHTML='<p>Agenda incompleta; recomendações suspensas.</p>';return;}
- const goal=$('simGoal').value, metric=x=>goal==='g8'?[x.v.high<=8?1:0,-x.v.high,x.v.points-x.eight.points]:[x.v.high<=16?1:0,-x.v.high,x.v.points-x.z.points];
+ const goal=$('simGoal').value, target=({g4:4,g6:6,g8:8,z4:17})[goal]||8, cutoff=goal==='z4'?16:target, label=goal==='z4'?'Z-4':'G-'+target;
+ const margin=x=>x.v.points-x.table[target-1].points;
+ const metric=x=>[x.v.high<=cutoff?1:0,margin(x),-x.v.high];
  const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return b[i]-a[i];return 0;};
  const pending=simGames.filter(m=>!m.final);
  $('supportList').innerHTML=pending.map(m=>{const scenarios=[[1,0],[0,0],[0,1]].map((s,i)=>{const x=simulate({[m.key]:s},true);return {s,x,label:i===0?'Vitória de '+m.home:i===1?'Empate':'Vitória de '+m.away,k:metric(x)}}).sort((a,b)=>cmp(a.k,b.k));const best=scenarios[0],same=scenarios.filter(s=>cmp(best.k,s.k)===0);
- return '<div class="supportItem"><div><span class="sub">R'+m.r+' · '+esc(m.home)+' × '+esc(m.away)+'</span><strong class="up">'+esc(same.length===3?'Indiferente neste cenário':same.map(s=>s.label).join(' ou '))+'</strong></div><span class="sub">Vasco: '+best.x.v.display+'º, '+best.x.v.points+' pts · '+esc(goal==='g8'?'dif. G-8':'dif. Z-4')+' '+delta(best.x.v.points-(goal==='g8'?best.x.eight.points:best.x.z.points))+'</span></div>'}).join('')||'<p>Não há mais jogos pendentes.</p>';
+ return '<div class="supportItem"><div><span class="sub">R'+m.r+' · '+esc(m.home)+' × '+esc(m.away)+'</span><strong class="up">'+esc(same.length===3?'Indiferente neste cenário':same.map(s=>s.label).join(' ou '))+'</strong></div><span class="sub">Vasco: '+best.x.v.display+'º, '+best.x.v.points+' pts · '+esc('dif. '+label)+' '+delta(margin(best.x))+'</span></div>'}).join('')||'<p>Não há mais jogos pendentes.</p>';
 }
 function renderSplits(){
  const mode=$('splitMode').value;
