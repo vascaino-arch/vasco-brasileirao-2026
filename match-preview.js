@@ -1,6 +1,5 @@
 (function(root){
 'use strict';
-const WORKER='https://vascaino1898-live.juanpatrickmagalhaesazevedo.workers.dev';
 const ALIASES={
  vascodagama:'vasco',crvascodagama:'vasco',vascodagamasaf:'vasco',
  atleticomineiro:'atleticomg',clubeatleticomineiro:'atleticomg',
@@ -32,7 +31,7 @@ function flatSeason(data,year){return Object.entries(data?.rounds||{}).flatMap((
 function resultFor(team,m){const k=teamKey(team),home=teamKey(m.home)===k,away=teamKey(m.away)===k;if(!home&&!away)return null;const gf=home?m.h:m.a,ga=home?m.a:m.h;if(!Number.isInteger(gf)||!Number.isInteger(ga))return null;return {code:gf>ga?'V':gf===ga?'E':'D',gf,ga,opponent:home?m.away:m.home,home};}
 function chooseFixture(matches,year,activeYear,now=new Date()){
  const vasco=matches.filter(m=>teamKey(m.home)==='vasco'||teamKey(m.away)==='vasco');
- const today=now.toISOString().slice(0,10);
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
  const live=vasco.filter(m=>['live','paused','suspended','interrupted'].includes(m.status));
  if(live.length)return live.sort((a,b)=>timeValue(a)-timeValue(b))[0];
  const future=vasco.filter(m=>!isFinal(m)&&(!dateKey(m)||dateKey(m)>=today)).sort((a,b)=>timeValue(a)-timeValue(b));
