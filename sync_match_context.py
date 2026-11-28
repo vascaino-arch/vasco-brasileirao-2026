@@ -114,16 +114,24 @@ def main():
         try:old=json.loads(OUT.read_text(encoding="utf-8"))
         except Exception:old={}
     same_fixture=old.get("season")==year and norm((old.get("fixture") or {}).get("home"))==norm(match.get("home")) and norm((old.get("fixture") or {}).get("away"))==norm(match.get("away")) and (old.get("fixture") or {}).get("date")==day
+    if same_fixture and old.get("available") is False and fresh(old,now,24*3600):
+        print("Contexto externo indisponível em cache; nova tentativa após 24 horas:",old.get("reason",""));return
     context=old if same_fixture else {"season":year,"fixture":None,"predictions":None,"injuries":None,"coaches":None}
     if not same_fixture or not context.get("fixture",{}).get("id"):
         query=urllib.parse.urlencode({"league":LEAGUE,"season":year,"date":day,"timezone":"America/Sao_Paulo"})
-        payload,_=get(BASE+"/fixtures?"+query,token)
+        try:
+            payload,_=get(BASE+"/fixtures?"+query,token)
+        except Exception as exc:
+            message=str(exc)
+            reason=("O plano gratuito da API-Football não libera a temporada "+str(year)+". Previsão externa, técnico e desfalques não podem ser confirmados por essa fonte; o portal mantém a estimativa estatística própria." if "Free plans do not have access to this season" in message else "API-Football indisponível nesta consulta: "+message[:180])
+            context={"ok":True,"available":False,"season":year,"fixture":{"home":match["home"],"away":match["away"],"date":day,"round":round_no},"reason":reason,"source":"API-Football","sourceUrl":"https://www.api-football.com/documentation-v3","updatedAt":now.isoformat()}
+            write(context);print(reason);return
         fixture=next((x for x in payload.get("response",[]) if same(x.get("teams",{}).get("home",{}).get("name"),match["home"]) and same(x.get("teams",{}).get("away",{}).get("name"),match["away"])),None)
         if not fixture:
             print("API-Football ainda não localizou o jogo; arquivo anterior preservado.");return
         context["fixture"]={"id":fixture["fixture"]["id"],"home":match["home"],"away":match["away"],"date":day,"kickoff":fixture["fixture"].get("date"),"homeId":fixture["teams"]["home"]["id"],"awayId":fixture["teams"]["away"]["id"],"round":round_no}
         context["predictions"]=None;context["injuries"]=None;context["coaches"]=None
-    fixture=context["fixture"];fid=fixture["id"];headers={};updated=False
+    fixture=context["fixture"];fid=fixture["id"];updated=False
     if not fresh(context.get("predictions"),now,3600):
         try:
             p,_=get(BASE+"/predictions?fixture="+str(fid),token);row=(p.get("response") or [{}])[0]
@@ -146,7 +154,7 @@ def main():
             updated=True
         except Exception as exc:
             context["coaches"]={"updatedAt":now.isoformat(),"home":None,"away":None,"error":str(exc)[:140]};updated=True
-    context.update(ok=True,available=True,source="API-Football",sourceUrl="https://www.api-football.com/documentation-v3",updatedAt=now.isoformat())
+    context.update(ok=True,available=True,reason=None,source="API-Football",sourceUrl="https://www.api-football.com/documentation-v3",updatedAt=now.isoformat())
     if updated or not same_fixture:write(context)
     print("Contexto pré-jogo:",fixture["home"],"x",fixture["away"],"· previsão/lesões/técnicos consultados conforme validade do cache")
 if __name__=="__main__":main()
