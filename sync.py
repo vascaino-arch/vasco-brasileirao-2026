@@ -21,7 +21,9 @@ def get(url, limit=8_000_000):
         if len(body)>limit: raise ValueError("Resposta excede limite")
         return body
 def final(m):
-    return isinstance(m.get("h"),int) and isinstance(m.get("a"),int)
+    return m.get("status") not in ("live","in","in_progress") and isinstance(m.get("h"),int) and isinstance(m.get("a"),int)
+def live(m):
+    return m.get("status") in ("live","in","in_progress")
 def same(a,b):
     return a["h"]==b["h"] and a["a"]==b["a"]
 def fixtures_valid(ms):
@@ -67,27 +69,42 @@ def read_schedule():
         r=int(rm.group(1))
         if not 1<=r<=38:continue
         s=re.fullmatch(r"(\d+)\s*[x×]\s*(\d+)",c[4])
-        rows.setdefault(r,{})[(h,a)]=dict(home=h,away=a,h=int(s[1]) if s else None,a=int(s[2]) if s else None,date=c[1]+" "+c[2],source=url)
+        rows.setdefault(r,{})[(h,a)]=dict(home=h,away=a,h=int(s[1]) if s else None,a=int(s[2]) if s else None,status="complete" if s else "scheduled",date=c[1]+" "+c[2],source=url)
     if not rows: raise ValueError("Calendário não reconhecido")
     return rows
 
 def read_espn():
-    url="https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=20261124-20261203&limit=100"
-    feed=json.loads(get(url))
-    found={}
-    for event in feed.get("events",[]):
-        for comp in event.get("competitions",[]):
-            status=comp.get("status",{}).get("type",{})
-            if status.get("completed") is not True or status.get("state")!="post":continue
-            sides={}
-            for c in comp.get("competitors",[]):
-                obj=c.get("team",{})
-                n=next((team(obj.get(k,"")) for k in ("displayName","shortDisplayName","name","location") if team(obj.get(k,""))),None)
-                if n is not None and str(c.get("score","")).isdigit():sides[c.get("homeAway")]=(n,int(c["score"]))
-            if "home" in sides and "away" in sides:
-                h,hg=sides["home"]; a,ag=sides["away"]
-                found[(h,a)]=dict(home=h,away=a,h=hg,a=ag)
-    return found
+    # Consulta datas individuais: a faixa longa anterior retornava HTTP 400.
+    today=dt.datetime.now(dt.timezone.utc).date()
+    found={};issues=[]
+    for offset in range(-1,6):
+        day=today+dt.timedelta(days=offset)
+        url=f"https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates={day:%Y%m%d}"
+        try:
+            feed=json.loads(get(url))
+        except Exception as e:
+            issues.append(f"{day:%Y%m%d} {str(e)[:90]}")
+            continue
+        for event in feed.get("events",[]):
+            for comp in event.get("competitions",[]):
+                status=comp.get("status") or event.get("status") or {}
+                typ=status.get("type",{})
+                state=typ.get("state")
+                completed=typ.get("completed") is True or state=="post"
+                in_progress=state=="in" and not completed
+                if not completed and not in_progress:continue
+                sides={}
+                for c in comp.get("competitors",[]):
+                    obj=c.get("team",{})
+                    n=next((team(obj.get(k,"")) for k in ("displayName","shortDisplayName","name","location") if team(obj.get(k,""))),None)
+                    if n is not None and str(c.get("score","")).isdigit():
+                        sides[c.get("homeAway")]=(n,int(c["score"]))
+                if "home" in sides and "away" in sides:
+                    h,hg=sides["home"];a,ag=sides["away"]
+                    clock=status.get("displayClock") or typ.get("shortDetail") or typ.get("detail") or ""
+                    found[(h,a)]=dict(home=h,away=a,h=hg,a=ag,status="complete" if completed else "live",minute=str(clock)[:40],source="ESPN")
+    return found,issues
+
 def validate_complete(r,table,ms,prev):
     if not fixtures_valid(ms) or not all(final(m) for m in ms):raise ValueError("10 placares finais exigidos")
     if any(t["j"]!=r or t["w"]+t["d"]+t["l"]!=r or t["points"]!=3*t["w"]+t["d"] for t in table):raise ValueError("Contagem de jogos divergente")
@@ -103,9 +120,11 @@ def validate_complete(r,table,ms,prev):
 errors=[]; changed=False; successes=0; cross=data.get("crossVerifiedThrough",0); last=data["latestComplete"]
 try:schedule=read_schedule()
 except Exception as e:schedule={};errors.append("Agenda: "+str(e)[:140])
-try:espn=read_espn() if last<38 else {}
+try:
+    espn,espn_issues=read_espn() if last<38 else ({},[])
+    errors.extend("ESPN: "+x for x in espn_issues[:3])
 except Exception as e:espn={};errors.append("ESPN: "+str(e)[:140])
-if last<38 and not espn:errors.append("ESPN: sem placares finais reconhecidos; validação independente pendente")
+if last<38 and not espn:errors.append("ESPN: nenhum placar ao vivo ou final reconhecido nesta janela")
 
 # Preenche lacunas de jogos antigos apenas se a rodada, pontos e placares existentes concordarem.
 for r in range(1,last+1):
@@ -125,10 +144,19 @@ for r in range(1,last+1):
         existing["matches"]=candidate;changed=True;successes+=1
     except Exception as e:errors.append(f"R{r}: histórico divergente ({e})")
 
-for r in range(max(1,last),39):
+for r in range(max(1,last+1),39):
     existing=data["rounds"].get(str(r),{"status":"future","table":[],"matches":[]})
     try:
-        table,games,crests,url=read_archive(r)
+        archive_ok=True
+        try:
+            table,games,crests,url=read_archive(r)
+        except Exception as e:
+            archive_ok=False
+            table=existing.get("table",[])
+            games={}
+            crests={}
+            url=existing.get("source") or base
+            errors.append(f"R{r}: tabela histórica indisponível; mantendo jogos e classificação já conhecidos ({str(e)[:90]})")
         if crests:
             icons=data.setdefault("crests",{})
             for n,src in crests.items():
@@ -138,34 +166,58 @@ for r in range(max(1,last),39):
                     typ="png" if raw.startswith(b"\x89PNG\r\n\x1a\n") else "webp" if raw.startswith(b"RIFF") and raw[8:12]==b"WEBP" else "jpeg" if raw.startswith(b"\xff\xd8") else None
                     if typ:icons[n]="data:image/"+typ+";base64,"+base64.b64encode(raw).decode();changed=True
                 except Exception:pass
-        if r<=last:continue
-        if data["rounds"].get(str(r-1),{}).get("status")!="complete":continue
         schedule_r=schedule.get(r,{})
-        merged={(m["home"],m["away"]):m.copy() for m in existing["matches"]}
+        merged={(m["home"],m["away"]):m.copy() for m in existing.get("matches",[])}
         for key,m in schedule_r.items():
-            if key not in merged or not final(merged[key]):merged[key]={**m,"h":None,"a":None}
+            current=merged.get(key)
+            if current and final(current) and final(m) and not same(current,m):
+                raise ValueError("Agenda diverge de placar já confirmado: "+" x ".join(key))
+            if current is None or not final(current):
+                merged[key]={**m,"date":m.get("date") or (current or {}).get("date")}
         for key,m in games.items():
-            if key in merged and final(merged[key]) and not same(merged[key],m):raise ValueError("Fonte diverge de placar salvo")
+            current=merged.get(key,{})
+            if final(current) and final(m) and not same(current,m):
+                raise ValueError("Fonte diverge de placar salvo")
             for alt in (schedule_r.get(key),espn.get(key)):
-                if alt and final(alt) and not same(m,alt):raise ValueError("Fontes divergem: "+" x ".join(key))
-            merged[key]={**merged.get(key,{}),**m,"date":merged.get(key,{}).get("date")}
+                if alt and final(alt) and not same(m,alt):
+                    raise ValueError("Fontes divergem: "+" x ".join(key))
+            merged[key]={**current,**m,"status":"complete","date":current.get("date") or m.get("date")}
+        for key,m in espn.items():
+            if key not in merged:continue
+            current=merged[key]
+            if final(current) and final(m):
+                if not same(current,m):raise ValueError("ESPN diverge de placar já confirmado: "+" x ".join(key))
+                continue
+            if final(m) and not final(current):
+                merged[key]={**current,**m,"status":"complete","date":current.get("date") or m.get("date")}
+            elif live(m) and not final(current):
+                merged[key]={**current,**m,"status":"live","date":current.get("date") or m.get("date")}
         ms=list(merged.values())
-        prev=data["rounds"][str(r-1)]["table"]
-        # Compara pontos, vitórias, jogos e saldo da classificação parcial aos resultados confirmados.
         if not fixtures_valid(ms):raise ValueError("Agenda incompleta")
-        old={t["team"]:t for t in prev}
-        new={t["team"]:t for t in table}
-        for m in ms:
-            for n,gf,ga in [(m["home"],m["h"],m["a"]),(m["away"],m["a"],m["h"])]:
-                p=old[n];t=new[n];played=final(m);gain=(3 if gf>ga else 1 if gf==ga else 0) if played else 0
-                if t["j"]!=p["j"]+int(played) or t["points"]!=p["points"]+gain:raise ValueError("Tabela parcial diverge dos placares: "+n)
-        all_final=all(final(m) for m in ms)
-        dual=sum(1 for m in ms if final(m) and (m["home"],m["away"]) in espn and same(m,espn[(m["home"],m["away"])]))
-        if all_final:validate_complete(r,table,ms,prev)
-        state="complete" if all_final else "partial" if any(final(m) for m in ms) else "future"
-        if state=="future":continue
-        result=dict(status=state,table=table,matches=ms,source=url,detail=f"Arquivo: {sum(final(m) for m in ms)}/10 jogos finais. ESPN: {dual}/10 placares comparados. CBF: conferência manual.",crossVerified=dual)
-        if dual==10 and all_final:cross=max(cross,r)
+        prev_round=data["rounds"].get(str(r-1),{})
+        prev=prev_round.get("table",[])
+        table_valid=False
+        if archive_ok and len(table)==20 and len(prev)==20 and prev_round.get("status")=="complete":
+            old={t["team"]:t for t in prev}
+            new={t["team"]:t for t in table}
+            for m in ms:
+                for n,gf,ga in [(m["home"],m["h"],m["a"]),(m["away"],m["a"],m["h"])]:
+                    p=old[n];t=new[n];played=final(m);gain=(3 if gf>ga else 1 if gf==ga else 0) if played else 0
+                    if t["j"]!=p["j"]+int(played) or t["points"]!=p["points"]+gain:
+                        raise ValueError("Tabela parcial diverge dos placares: "+n)
+            all_final=all(final(m) for m in ms)
+            if all_final:validate_complete(r,table,ms,prev)
+            table_valid=True
+        else:
+            table=existing.get("table",[])
+        final_count=sum(final(m) for m in ms)
+        live_count=sum(live(m) for m in ms)
+        all_final=final_count==10
+        dual=sum(1 for m in ms if final(m) and (m["home"],m["away"]) in espn and final(espn[(m["home"],m["away"])]) and same(m,espn[(m["home"],m["away"])]))
+        state="complete" if all_final and table_valid else "partial" if final_count or live_count else "future"
+        if dual==10 and all_final and table_valid:cross=max(cross,r)
+        detail=f"Jogos: {final_count}/10 encerrados; {live_count} ao vivo. ESPN: {dual}/10 placares finais comparados. "+("Tabela conferida." if table_valid else "Classificação oficial ainda não validada.")
+        result=dict(status=state,table=table,matches=ms,source=url,detail=detail,crossVerified=dual)
         successes+=1
         if result!=existing:data["rounds"][str(r)]=result;changed=True
     except Exception as e:errors.append(f"R{r}: {str(e)[:140]}")
@@ -176,9 +228,11 @@ for r in range(1,39):
     last=r
 data["latestComplete"]=last
 data["checked"]=now
-if successes:data["lastVerified"]=now
+if changed:
+    data["lastVerified"]=now
+    data["checked"]=now
+    data["updated"]=now
 if cross:data["crossVerifiedThrough"]=cross
-if changed:data["updated"]=now
-data["sync"]="Arquivo Rodada a Rodada + agenda ge; ESPN como segunda fonte independente quando disponível. Resultados divergentes não substituem o histórico. CBF: conferência manual. "+("; ".join(errors) if errors else "Sem divergências nesta consulta.")
+data["sync"]="Agenda pública + ESPN Scoreboard (consultas por data); execução agendada a cada 10 minutos. Placar ao vivo permanece parcial até o encerramento e a conferência da tabela. Resultados divergentes não substituem o histórico. CBF: conferência manual. "+("; ".join(errors) if errors else "Sem divergências nesta consulta.")
 path.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
 print(data["sync"])
