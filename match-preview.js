@@ -139,7 +139,13 @@ async function loadArchive(){
 }
 async function loadContext(year,activeYear,fixture){
  if(year!==activeYear||isFinal(fixture)||!['scheduled','live','paused','in_progress'].includes(fixture.status))return null;
- try{const r=await fetch(WORKER+'/match-preview.json?season='+year,{cache:'no-store',signal:AbortSignal.timeout(7000)});if(!r.ok)return null;const d=await r.json();return d?.ok?d:null;}catch(e){return null;}
+ try{
+  const r=await fetch('./match-context.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(7000)});
+  if(!r.ok)return null;const d=await r.json();
+  if(!d?.ok||Number(d.season)!==year||!d.fixture)return null;
+  if(teamKey(d.fixture.home)!==teamKey(fixture.home)||teamKey(d.fixture.away)!==teamKey(fixture.away)||d.fixture.date!==dateKey(fixture))return null;
+  return d;
+ }catch(e){return null;}
 }
 async function renderMatchPreview(data,year,activeYear){
  const root=document.getElementById('preMatch');if(!root)return;
