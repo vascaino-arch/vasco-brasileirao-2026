@@ -103,13 +103,13 @@ function formHTML(items,venue){
 function statsText(s){return s.j+' J · '+s.w+' V · '+s.d+' E · '+s.l+' D · '+s.gf+' GP · '+s.ga+' GC · '+s.points+' pts · Aproveitamento: '+(s.j?(100*s.points/(3*s.j)).toFixed(2).replace('.',',')+'%':'—');}
 function coachHTML(label,coach,reason){
  if(!coach?.name)return '<div class="pm-person"><b>'+esc(label)+'</b><span class="pm-muted">'+esc(reason||'Técnico não confirmado pela fonte')+'</span></div>';
- const recent=Number(coach.daysInCharge)<=90;
+ const recent=coach.daysInCharge!=null&&Number(coach.daysInCharge)<=90;
  const start=coach.startDate?'Desde '+new Date(coach.startDate+'T12:00:00-03:00').toLocaleDateString('pt-BR'):'Início não informado';
  const source=coach.sourceUrl?'<a href="'+esc(coach.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(coach.sourceLabel||'Fonte')+'</a>':'';
  return '<div class="pm-person"><b>'+esc(label)+': '+esc(coach.name)+'</b><span>'+(recent?'<i class="pm-tag recent">Troca recente</i>':'<i class="pm-tag">Comando atual</i>')+'</span><small>'+esc(start)+(source?' · '+source:'')+'</small></div>';
 }
 function injuriesHTML(context,home,away,year,activeYear){
- if(year!==activeYear)return '<p class="pm-muted">Registros históricos confiáveis de suspensões e lesões não estão disponíveis para esta temporada. Não exibimos nomes sem comprovação contemporânea.</p>';
+ if(year!==activeYear&&!context)return '<p class="pm-muted">Registros históricos confiáveis de suspensões e lesões não estão disponíveis para esta temporada. Não exibimos nomes sem comprovação contemporânea.</p>';
  if(!context?.injuries?.available)return '<p class="pm-muted">'+esc(context?.reason||context?.injuries?.error||'A fonte ainda não confirmou os desfalques deste confronto. Isso não significa que os elencos estejam completos.')+'</p>';
  const items=context.injuries.items||[];
  if(!items.length)return '<p class="pm-muted">A última consulta não listou ausências para esta partida. A fonte pode não cobrir todos os casos.</p>';
@@ -123,7 +123,7 @@ function injuriesHTML(context,home,away,year,activeYear){
  return '<div class="pm-absences">'+groups+'</div>'+(context.injuries.note?'<p class="pm-muted pm-note">'+esc(context.injuries.note)+'</p>':'');
 }
 function lineupsHTML(context,home,away,year,activeYear){
- if(year!==activeYear)return '<p class="pm-muted">Escalações históricas não disponíveis nesta base.</p>';
+ if(year!==activeYear&&!context)return '<p class="pm-muted">Escalações históricas não disponíveis nesta base.</p>';
  const lineups=context?.lineups;
  if(!lineups?.available)return '<p class="pm-muted">Escalações prováveis ainda não localizadas. A escalação oficial só será exibida quando houver publicação confiável.</p>';
  const cards=[home,away].map(team=>{
@@ -164,7 +164,7 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
  '<article class="pm-card"><h3>Forma recente geral · Brasileirão</h3><div class="pm-form-team"><b>'+esc(home)+' · geral</b>'+formHTML(homeOverall)+'</div><div class="pm-form-team"><b>'+esc(away)+' · geral</b>'+formHTML(awayOverall)+'</div><p class="pm-muted">V = vitória · E = empate · D = derrota. Cada sequência considera os últimos 10 jogos pelo Brasileirão, somando partidas em casa e fora. Passe o cursor sobre cada letra para ver adversário, placar e data.</p></article>'+
  '<article class="pm-card"><h3>Campanha por mando · '+year+'</h3><div class="pm-venue"><b>'+esc(home)+' · em casa</b><strong>'+statsText(homeVenue)+'</strong><small>'+(homeVenue.j&&homeVenue.w===0?'Ainda não venceu como mandante.':homeVenue.j?'Desempenho como mandante.':'Sem jogos como mandante nesta temporada.')+'</small></div><div class="pm-venue"><b>'+esc(home)+' · fora</b><strong>'+statsText(homeAwayVenue)+'</strong><small>Desempenho do mandante como visitante.</small></div><div class="pm-venue"><b>'+esc(away)+' · em casa</b><strong>'+statsText(awayHomeVenue)+'</strong><small>Desempenho do visitante como mandante.</small></div><div class="pm-venue"><b>'+esc(away)+' · fora</b><strong>'+statsText(awayVenue)+'</strong><small>'+(awayVenue.j&&awayVenue.w===0?'Ainda não venceu fora de casa nesta amostra.':awayVenue.j?'Desempenho como visitante.':'Sem jogos como visitante nesta temporada.')+'</small></div></article>'+
  '<article class="pm-card"><h3>Probabilidade de resultado</h3><p class="pm-muted">Estimativa própria a partir dos gols pró/contra em casa e fora, com suavização para amostras pequenas.</p>'+modelHtml+apiHtml+'</article>'+
- '<article class="pm-card"><h3>Comissão técnica</h3>'+(historical?'<p class="pm-muted">Não há registro histórico contemporâneo de técnicos nesta base. Não usamos o treinador atual para descrever temporadas passadas.</p>':coachHTML(home,context?.coaches?.home,context?.reason||context?.coaches?.error)+coachHTML(away,context?.coaches?.away,context?.reason||context?.coaches?.error))+'</article>'+
+ '<article class="pm-card"><h3>Comissão técnica</h3>'+(historical&&!context?'<p class="pm-muted">Não há registro histórico contemporâneo de técnicos nesta base. Não usamos o treinador atual para descrever temporadas passadas.</p>':coachHTML(home,context?.coaches?.home,context?.reason||context?.coaches?.error)+coachHTML(away,context?.coaches?.away,context?.reason||context?.coaches?.error))+'</article>'+
  '<article class="pm-card"><h3>Desfalques · lesionados e suspensos</h3>'+injuriesHTML(context,home,away,year,activeYear)+'</article>'+
  '<article class="pm-card"><h3>Escalações prováveis</h3>'+lineupsHTML(context,home,away,year,activeYear)+'</article></div>'+
  '<p class="pm-method">Probabilidade própria: distribuição de Poisson com desempenho ofensivo/defensivo por mando e suavização para amostras pequenas; é uma estimativa, não garantia nem cotação. A <a href="https://www.probabilidadesfutebol.online/" target="_blank" rel="noopener">UFMG</a> publica probabilidades de campanha (título, Libertadores e rebaixamento), não a chance isolada de vitória nesta partida. O <a href="https://ge.globo.com/gato-mestre/" target="_blank" rel="noopener">Gato Mestre/GE</a> usa microdados de finalizações e xG, metodologia mais rica que não estamos replicando. Quando disponível, mostramos também o modelo da <a href="https://www.api-football.com/documentation-v3" target="_blank" rel="noopener">API-Football</a>. Histórico H2H: bases públicas <a href="https://github.com/adaoduque/Brasileirao_Dataset" target="_blank" rel="noopener">Adão Duque</a>, <a href="https://github.com/leeofernandes1980/brasileirao-dataset" target="_blank" rel="noopener">leeofernandes1980</a> e <a href="https://github.com/openfootball/football.json" target="_blank" rel="noopener">openfootball</a>. Técnicos: comunicados dos clubes; prováveis escalações e desfalques: GE/Flashscore, com divergências explicitadas. Dados ausentes são sinalizados, nunca inventados.'+contextSourcesHTML(context)+' '+(data.roundRepair?.note?'Nota de reconstrução histórica: '+esc(data.roundRepair.note)+'. ':'')+(context?.updatedAt?'Última consulta externa: '+esc(new Date(context.updatedAt).toLocaleString('pt-BR'))+'.':'')+'</p>';
@@ -179,11 +179,14 @@ async function loadArchive(){
  return archivePromise;
 }
 async function loadContext(year,activeYear,fixture){
- if(year!==activeYear||isFinal(fixture)||!['scheduled','live','paused','in_progress'].includes(fixture.status))return null;
+ 
  const matchesFixture=d=>d?.ok&&Number(d.season)===year&&d.fixture&&teamKey(d.fixture.home)===teamKey(fixture.home)&&teamKey(d.fixture.away)===teamKey(fixture.away)&&d.fixture.date===dateKey(fixture);
  const read=async url=>{try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(3500)});return r.ok?await r.json():null;}catch(e){return null;}};
+ const archive=await read('./match-context-archive.json');
+ const saved=(archive?.matches||[]).find(matchesFixture)||null;
+ if(year!==activeYear||isFinal(fixture))return saved;
  const [api,fallback]=await Promise.all([read('./match-context.json?v='+Date.now()),read('./match-context-fallback.json?v=27')]);
- const a=matchesFixture(api)?api:null,f=matchesFixture(fallback)?fallback:null;
+ const a=matchesFixture(api)?api:null,f=matchesFixture(fallback)?fallback:saved;
  if(!a&&!f)return null;
  const merged={...(f||{}),...(a||{})};
  merged.fixture=a?.fixture||f?.fixture;
