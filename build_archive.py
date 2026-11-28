@@ -151,7 +151,11 @@ def main():
     all_matches=[m for year in sorted(historic,key=int) for m in historic[year]]
     archive=dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(),sourceDate=source_date,source=SOURCE,coverage={y:len(ms) for y,ms in historic.items()},matches=all_matches)
     write_json(H2H,archive)
-    print("Arquivo de confrontos:",len(all_matches),"partidas em",len(historic),"temporadas")
+    years={2026}
+    years.update(int(y) for y in historic if Path("temporadas",str(y)+".json").exists())
+    if Path("temporadas","2027.json").exists():years.add(2027)
+    write_json(Path("season-index.json"),dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(),seasons=sorted(years,reverse=True)))
+    print("Arquivo de confrontos:",len(all_matches),"partidas em",len(historic),"temporadas; bases:",sorted(years,reverse=True))
 
 if __name__=="__main__":
     main()
