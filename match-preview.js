@@ -112,7 +112,7 @@ function injuriesHTML(context,home,away,year,activeYear){
  const groups=[home,away].map(team=>{
   const rows=items.filter(x=>teamKey(x.team)===teamKey(team));
   return '<div><b>'+esc(team)+'</b>'+(rows.map(x=>{
-   const tag=x.confidence==='disputed'?'<i class="pm-tag recent">Divergência entre fontes</i>':x.confidence==='confirmed'?'<i class="pm-tag">Confirmado por fontes</i>':'<i class="pm-tag">Reportado</i>';
+   const tag=x.confidence==='disputed'?'<i class="pm-tag recent">Divergência entre fontes</i>':x.confidence==='confirmed'?'<i class="pm-tag">Coincidem nas fontes</i>':'<i class="pm-tag">Reportado</i>';
    return '<div class="pm-person"><span>'+esc(x.player||'Jogador não identificado')+'</span><small>'+esc(x.type||'Ausência')+' · '+esc(x.reason||'Motivo não detalhado')+'</small>'+tag+(x.sourceLabel?'<small>'+esc(x.sourceLabel)+'</small>':'')+'</div>';
   }).join('')||'<small class="pm-muted">Nenhuma ausência listada nas fontes consultadas</small>')+'</div>';
  }).join('');
