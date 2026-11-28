@@ -1,7 +1,7 @@
 name: Atualizar rodadas
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -9,7 +9,9 @@ on:
       - '.github/workflows/update.yml'
       - 'sync.py'
       - 'history.py'
-actions: read
+      - 'sync_season.py'
+permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -32,7 +34,8 @@ jobs:
         run: |
           node --check extras.js
           node --check sw.js
-          python -m py_compile sync.py history.py
+          python -m py_compile sync.py history.py sync_season.py
+          node --input-type=module --check < live-worker.js
       - name: Consultar resultados
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
@@ -45,12 +48,13 @@ jobs:
             python sync.py
           fi
           python history.py
+          python sync_season.py
       - name: Salvar histórico
         id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json temporadas
           if ! git diff --cached --quiet; then
             git commit -m "Atualizar resultados verificados"
             git push
@@ -64,6 +68,7 @@ jobs:
           mkdir -p public
           cp index.html data.json extras.js manifest.webmanifest icon.svg sw.js public/
           cp sao-januario-aerea.jpg public/
+          cp -r temporadas public/
       - uses: actions/configure-pages@v5
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v3
