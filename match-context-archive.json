@@ -339,6 +339,116 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 7,
+        "date": "2026-03-18",
+        "home": "Vasco",
+        "away": "Fluminense"
+      },
+      "coaches": {
+        "home": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-03-18",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Luis Zubeldía",
+          "sourceLabel": "GE · pré-jogo 2026-03-18",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Suspenso",
+            "reason": "Expulsão",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Fluminense",
+            "player": "Matheus Reis",
+            "type": "Lesionado",
+            "reason": "Entorse no joelho direito",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Fluminense",
+            "player": "Nonato",
+            "type": "Lesionado",
+            "reason": "Torção no tornozelo direito",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Fluminense",
+            "player": "Bernal",
+            "type": "Lesionado",
+            "reason": "Lesão parcial do ligamento cruzado posterior direito",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Fluminense",
+            "player": "Freytes",
+            "type": "Lesionado",
+            "reason": "Corte na testa",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-03-18",
+        "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Cuiabano; Hugo Moura, Thiago Mendes, Tchê Tchê; Nuno Moreira, Andrés Gómez, David"
+          },
+          {
+            "team": "Fluminense",
+            "players": "Fabio; Samuel Xavier, Ignácio, Jemmes, Renê; Hércules, Martinelli, Lucho, Savarino, Cannobio, John Kennedy"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "note": "Súmula ainda não verificada"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-03-18",
+          "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 10,
         "date": "2026-04-04",
         "home": "Vasco",
