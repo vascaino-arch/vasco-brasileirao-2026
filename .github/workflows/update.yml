@@ -34,6 +34,9 @@ jobs:
           node --check sw.js
           python -m py_compile sync.py history.py
       - name: Consultar resultados
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
           if python -c 'import json,sys;sys.exit(not (json.load(open("data.json"))["latestComplete"]==38))'; then
             echo "Temporada encerrada; dados preservados."
