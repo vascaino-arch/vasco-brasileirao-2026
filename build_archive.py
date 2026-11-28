@@ -96,27 +96,6 @@ def build_season(year,record,source_rows):
         games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=str(row.get("data") or ""),status="complete",source=SOURCE))
     return build_from_games(year,record,games,SOURCE)
 
-def build_api_season(year,record,token):
-    query=urllib.parse.urlencode({"league":71,"season":year,"timezone":"America/Sao_Paulo"})
-    req=urllib.request.Request("https://v3.football.api-sports.io/fixtures?"+query,headers={"User-Agent":"Vascaino1898/2.0","x-apisports-key":token,"Accept":"application/json"})
-    with urllib.request.urlopen(req,timeout=35) as response:payload=json.loads(response.read(12_000_000))
-    if payload.get("errors") and any(payload["errors"].values()):raise ValueError("API-Football: "+str(payload["errors"])[:150])
-    games=[]
-    for item in payload.get("response",[]):
-        status=(item.get("fixture") or {}).get("status",{}).get("short")
-        if status not in ("FT","AET","PEN"):continue
-        try:
-            rounds=re.findall(r"\d+",str((item.get("league") or {}).get("round") or ""))
-            rnd=int(rounds[-1]);h=int(item["goals"]["home"]);a=int(item["goals"]["away"])
-        except (TypeError,ValueError,KeyError,IndexError):continue
-        home=canonical((item.get("teams") or {}).get("home",{}).get("name"))
-        away=canonical((item.get("teams") or {}).get("away",{}).get("name"))
-        if not home or not away or home==away or h<0 or a<0 or not 1<=rnd<=int(record["total"]):
-            raise ValueError("API-Football retornou identificação/rodada inválida")
-        games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=(item.get("fixture") or {}).get("date") or "",status="complete",source="API-Football"))
-    return build_from_games(year,record,games,"API-Football")
-
-
 def fetch_json(url):
     request=urllib.request.Request(url,headers={"User-Agent":"Vascaino1898/2.0","Accept":"application/json"})
     with urllib.request.urlopen(request,timeout=35) as response:
