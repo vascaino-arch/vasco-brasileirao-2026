@@ -182,7 +182,7 @@ function renderSplits(){
 
 function seasonRecords(){
  const v=vas(latest),ms=seasonGames(dashboardYear),goals=ms.length===v.j?{gf:ms.reduce((s,m)=>s+m.gf,0),ga:ms.reduce((s,m)=>s+m.ga,0)}:{};
- const meta=data.seasonRecords?.[dashboardYear]||{};return {...(data.seasonRecords||{}),[dashboardYear]:{...meta,...v,...goals,clubs:meta.clubs||teams.length,relegated:meta.relegated||4,total:totalRounds(),status:latest===totalRounds()?(meta.status||'complete'):'partial'}};
+ const meta=data.seasonRecords?.[dashboardYear]||{};return {...(data.seasonRecords||{}),[dashboardYear]:{...meta,...v,...goals,position:meta.position||v.position,clubs:meta.clubs||teams.length,relegated:meta.relegated||4,total:totalRounds(),status:latest===totalRounds()?(meta.status||'complete'):'partial'}};
 }
 function historicalSeries(records){
  const hist=Object.fromEntries(Object.entries(data.historical||{}).map(([y,rows])=>[y,{...rows}]));
