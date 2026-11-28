@@ -100,7 +100,7 @@ function formHTML(items,venue){
  const side=venue==='home'?'como mandante':'como visitante';
  return '<div class="pm-formline">'+items.map(x=>'<span class="pm-form '+x.code.toLowerCase()+'" title="'+esc((x.date||'')+' · '+x.opponent+' · '+x.score)+'">'+x.code+'</span>').join('')+'</div><div class="pm-form-meta"><b>Aproveitamento: '+pct(possible?100*points/possible:NaN)+'</b><span>'+points+'/'+possible+' pts · '+period+' '+side+'</span></div>';
 }
-function statsText(s){return s.j+' J · '+s.w+' V · '+s.d+' E · '+s.l+' D · '+s.gf+' GP · '+s.ga+' GC · '+s.points+' pts';}
+function statsText(s){return s.j+' J · '+s.w+' V · '+s.d+' E · '+s.l+' D · '+s.gf+' GP · '+s.ga+' GC · '+s.points+' pts · Aproveitamento: '+(s.j?(100*s.points/(3*s.j)).toFixed(2).replace('.',',')+'%':'—');}
 function coachHTML(label,coach,reason){
  if(!coach?.name)return '<div class="pm-person"><b>'+esc(label)+'</b><span class="pm-muted">'+esc(reason||'Técnico não confirmado pela fonte')+'</span></div>';
  const recent=Number(coach.daysInCharge)<=90;
