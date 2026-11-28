@@ -1,5 +1,5 @@
-/* Publicação corrigida: cache v24 com assets versionados para evitar app preso em versão anterior. */
-const CACHE='vascaino1898-v24';const CORE=['./','./index.html','./match-preview.js?v=24','./extras.js?v=24','./manifest.webmanifest','./icon.svg','./sao-januario-aerea.jpg','./data.json','./season-index.json'];
+/* Publicação corrigida: cache v25 com assets versionados para evitar app preso em versão anterior. */
+const CACHE='vascaino1898-v25';const CORE=['./','./index.html','./match-preview.js?v=25','./extras.js?v=25','./manifest.webmanifest','./icon.svg','./sao-januario-aerea.jpg','./data.json','./season-index.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vascaino1898-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==location.origin)return;event.respondWith(fetch(event.request,{cache:'no-cache'}).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put(event.request,copy)));}return response;}).catch(async()=>{const hit=await caches.match(event.request);if(hit)return hit;if(event.request.mode==='navigate')return (await caches.match('./index.html'))||Response.error();return Response.error();}));});
