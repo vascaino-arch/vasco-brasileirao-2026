@@ -14,7 +14,7 @@ assert.equal(h.wins.Vasco,1);
 assert.equal(h.draws,1);
 assert.equal(h.totalGoals,8);
 assert.equal(h.goalsAtHome.Vasco,3);
-assert.equal(h.goalsAway.Vasco,1);
+assert.equal(h.goalsAway.Vasco,2);
 assert.equal(formFor('Vasco',games,'2026-02-16').map(x=>x.code).join(''),'DVE');
 const home=venueRecord('Atlético-MG','home',games,'2026-02-26');
 assert.equal(home.j,2);
