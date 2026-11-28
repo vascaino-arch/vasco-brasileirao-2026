@@ -46,7 +46,7 @@ function chooseFixture(matches,year,activeYear,now=new Date()){
 }
 function formFor(team,matches,cutoff,venue){
  const k=teamKey(team);
- return matches.filter(isFinal).filter(m=>(!venue||(venue==='home'?teamKey(m.home)===k:teamKey(m.away)===k))&&(!cutoff||!dateKey(m)||dateKey(m)<cutoff))
+ return matches.filter(isFinal).filter(m=>teamKey(m.home)===k||teamKey(m.away)===k).filter(m=>(!venue||(venue==='home'?teamKey(m.home)===k:teamKey(m.away)===k))&&(!cutoff||!dateKey(m)||dateKey(m)<cutoff))
   .sort((a,b)=>timeValue(a)-timeValue(b)).slice(-10).map(m=>({...resultFor(team,m),date:m.date||m.kickoff,round:m.round??m.r,score:teamKey(m.home)===k?m.h+' × '+m.a:m.a+' × '+m.h}));
 }
 function venueRecord(team,venue,matches,cutoff){
