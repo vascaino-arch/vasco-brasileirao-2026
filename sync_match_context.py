@@ -99,7 +99,12 @@ def main():
     token=os.environ.get("API_FOOTBALL_KEY","").strip()
     if not token:
         print("API_FOOTBALL_KEY não configurada; contexto pré-jogo não consultado.");return
-    data=json.loads(DATA.read_text(encoding="utf-8"));now=dt.datetime.now(TZ);year=int(data.get("season",now.year))
+    now=dt.datetime.now(TZ)
+    year=now.year-int(now.month==1 and now.day<10)
+    season_path=DATA if year==2026 else Path("temporadas")/f"{year}.json"
+    if not season_path.exists():
+        print("Base da temporada",year,"ainda não publicada; contexto pré-jogo aguardando.");return
+    data=json.loads(season_path.read_text(encoding="utf-8"))
     next_game=find_next(data,now)
     if not next_game:
         print("Sem próximo jogo do Vasco com data confirmada.");return
