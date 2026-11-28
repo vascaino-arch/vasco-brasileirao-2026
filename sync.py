@@ -143,7 +143,7 @@ def read_football_data():
         minute=item.get("minute");injury=item.get("injuryTime")
         clock="INTERVALO" if status=="paused" else (f"{minute}+{injury}'" if minute is not None and injury else f"{minute}'" if minute is not None else "")
         found[(home,away)]=dict(home=home,away=away,h=hg,a=ag,status=status,minute=clock,source="football-data.org",matchday=item.get("matchday"))
-    return found,dict(configured=True,ok=True,matches=len(found),message="Consulta documentada concluída")
+    return found,dict(configured=True,ok=bool(found),matches=len(found),message="Consulta documentada concluída" if found else "Nenhuma partida retornada no intervalo de datas")
 
 def read_api_football(schedule):
     token=os.getenv("API_FOOTBALL_KEY","").strip()
@@ -159,7 +159,7 @@ def read_api_football(schedule):
                 kickoffs.append(dt.datetime(day.year,day.month,day.day,int(match[4] or 20),int(match[5] or 0),tzinfo=tz))
     if not kickoffs:
         return {},dict(configured=True,ok=None,matches=0,message="Sem jogos programados hoje; cota preservada")
-    start=min(kickoffs)-dt.timedelta(minutes=90);end=max(kickoffs)+dt.timedelta(minutes=120)
+    start=min(kickoffs)-dt.timedelta(minutes=60);end=max(kickoffs)+dt.timedelta(minutes=90)
     if now_local<start or now_local>end:
         return {},dict(configured=True,ok=None,matches=0,message="Fora da janela dos jogos de hoje; aguardando próxima consulta")
     url=f"https://v3.football.api-sports.io/fixtures?league=71&season=2026&date={today:%Y-%m-%d}&timezone=America%2FSao_Paulo"
@@ -178,7 +178,7 @@ def read_api_football(schedule):
         elapsed=st.get("elapsed");extra=st.get("extra")
         clock="INTERVALO" if status=="paused" else (f"{elapsed}+{extra}'" if elapsed is not None and extra else f"{elapsed}'" if elapsed is not None else "")
         found[(home,away)]=dict(home=home,away=away,h=hg,a=ag,status=status,minute=clock,source="API-Football",fixtureId=fixture.get("id"))
-    return found,dict(configured=True,ok=True,matches=len(found),message="Consulta de placares e status concluída")
+    return found,dict(configured=True,ok=bool(found),matches=len(found),message="Consulta de placares e status concluída" if found else "API não retornou partidas para esta data; cobertura da temporada precisa ser conferida")
 
 def reconcile_match(base_match, observations):
     result=base_match.copy()

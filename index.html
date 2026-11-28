@@ -113,7 +113,7 @@ const pos=(n,p)=>rnd(n)?.table.find(t=>t.position===p);
 const moving=(r,t)=>{const prev=rnd(r-1)?.table.find(x=>x.team===t.team);return prev?prev.position-t.position:null};
 const moveHTML=n=>n==null?'—':n===0?'• 0':'<span class="'+(n>0?'up':'down')+'">'+(n>0?'▲ '+n:'▼ '+Math.abs(n))+'</span>';
 const score=m=>m&&Number.isInteger(m.h)&&Number.isInteger(m.a)?m.h+' × '+m.a:'—';
-const matchBadge=m=>m?.conflict?'<small class="conflict-status">DIVERGÊNCIA DE FONTES</small>':m?.status==='live'?'<small class="live-status"><span class="live-dot"></span>AO VIVO'+(m.minute?' · '+esc(m.minute):'')+'</small>':m?.status==='paused'?'<small class="paused-status">INTERVALO</small>':m?.status==='suspended'?'<small class="paused-status">SUSPENSO</small>':m?.status==='interrupted'?'<small class="paused-status">INTERROMPIDO</small>':m?.status==='stale'?'<small class="stale-status">SEM ATUALIZAÇÃO RECENTE</small>':m?.status==='complete'?'<small class="final-status">ENCERRADO'+(m.consensus?' · '+m.consensus+' FONTE(S)':'')+'</small>':'';
+const matchBadge=m=>m?.status==='live'?'<small class="live-status"><span class="live-dot"></span>AO VIVO'+(m.conflict?' · PLACAR EM CONFERÊNCIA':'')+(m.minute?' · <span class="live-clock">⏱ '+esc(m.minute)+'</span>':'')+'</small>':m?.conflict?'<small class="conflict-status">DIVERGÊNCIA DE FONTES</small>':m?.status==='paused'?'<small class="paused-status">INTERVALO</small>':m?.status==='suspended'?'<small class="paused-status">SUSPENSO</small>':m?.status==='interrupted'?'<small class="paused-status">INTERROMPIDO</small>':m?.status==='stale'?'<small class="stale-status">SEM ATUALIZAÇÃO RECENTE</small>':m?.status==='complete'?'<small class="final-status">ENCERRADO'+(m.consensus?' · '+m.consensus+' FONTE(S)':'')+'</small>':'';
 
 function renderLiveBanner(){
  const el=$('liveBanner');if(!el)return;
@@ -124,7 +124,7 @@ function renderLiveBanner(){
   const label=m.status==='paused'?'INTERVALO':m.status==='suspended'?'SUSPENSO':m.status==='interrupted'?'INTERROMPIDO':'AO VIVO';
   const clock=m.status==='paused'?'INTERVALO':m.minute||'EM ANDAMENTO';
   const result=Number.isInteger(m.h)&&Number.isInteger(m.a)?m.h+' × '+m.a:'PLACAR EM CONFERÊNCIA';
-  return '<div class="live-banner__item"><div><div class="live-banner__teams">'+esc(m.home)+' <span class="sub">×</span> '+esc(m.away)+'</div><div class="live-banner__note">'+label+(m.conflict?' · divergência entre fontes':'')+'</div></div><div style="text-align:right"><div class="live-banner__score">'+result+'</div><div class="live-banner__clock">⏱ '+esc(clock)+'</div></div></div>';
+  return '<div class="live-banner__item"><div><div class="live-banner__teams">'+esc(m.home)+' <span class="sub">×</span> '+esc(m.away)+'</div><div class="live-banner__note">'+label+(m.conflict?' · divergência entre fontes':'')+'</div></div><div style="text-align:right"><div class="live-banner__score">'+result+'</div><div class="live-banner__clock live-clock">⏱ '+esc(clock)+'</div></div></div>';
  }).join('');
 }
 
