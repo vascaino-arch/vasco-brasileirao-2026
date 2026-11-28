@@ -88,7 +88,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <aside class="vasco-mantra vasco-mantra--compact" aria-label="Epopeia da Tijuca · Unidos da Tijuca, 1998"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Epopeia da Tijuca · Unidos da Tijuca, 1998</span><p>“Campeão de terra e mar!”</p></div></aside>
 <section id="evolucao" class="panel"><div class="row"><h2>Evolução do campeonato</h2><span class="tag" id="chartTag"></span></div><p>Selecione o recorte. As posições são invertidas: subir no gráfico significa melhorar na classificação.</p>
 <div class="toolbar"><label class="control">Comparação<select id="mode"><option value="solo">Vasco sozinho</option><option value="g4">Vasco × G4</option><option value="g6">Vasco × G6</option><option value="g8" selected>Vasco × G8</option><option value="z4">Vasco × Z4</option><option value="middle">Vasco × 9º ao 16º</option><option value="custom">Selecionar clubes</option><optgroup label="Outros recortes"><option value="seven">Vasco × 7º colocado</option><option value="dynamic">Vasco × referência de 7º a cada rodada</option><option value="all">7º ao 20º + Vasco</option><option value="mid">7º ao 14º + Vasco</option><option value="low">14º ao 20º + Vasco</option></optgroup></select></label><label class="control">Indicador<select id="metric"><option value="position">Posição</option><option value="points">Pontos</option><option value="rate">Aproveitamento (%)</option><option value="gap">Diferença para G-8 / Z-4</option></select></label><label class="control">Da rodada<select id="start"></select></label><label class="control">Até a rodada<select id="end"></select></label><label class="control">Formato PNG<select id="format"><option value="wide">1920 × 1080</option><option value="portrait">1080 × 1350</option></select></label><button class="primary" id="png">↓ Baixar gráfico</button></div>
-<label class="sub"><input type="checkbox" id="crestToggle" class="flag" checked> Escudos nos pontos (siglas quando indisponíveis)</label><div class="checks" id="clubs"></div><div class="chartwrap"><canvas id="chart" width="1920" height="1080" aria-label="Gráfico de evolução por rodada"></canvas></div><div id="hover">Passe o mouse sobre uma rodada para ver os valores.</div><p class="sub">G4: 1º ao 4º · G6: 1º ao 6º · G8: 1º ao 8º · Z4: 17º ao 20º · Meio da tabela: 9º ao 16º. Os clubes são selecionados pela classificação da última rodada do intervalo e suas trajetórias individuais são exibidas em todo o período. O Vasco é incluído uma única vez. No indicador de diferença em pontos, são exibidas as referências G-8 e Z-4, independentemente do recorte. G-8 não garante vaga continental.</p></section>
+<label class="sub"><input type="checkbox" id="crestToggle" class="flag" checked> Escudos nos pontos (siglas quando indisponíveis)</label><div class="checks" id="clubs"></div><div class="chartwrap"><canvas id="chart" width="1920" height="1080" aria-label="Gráfico de evolução por rodada"></canvas></div><div id="hover">Passe o mouse sobre uma rodada para ver os valores.</div><p class="sub">G4: 1º ao 4º · G6: 1º ao 6º · G8: 1º ao 8º · Z4: últimas posições conforme o número de rebaixados da edição · Meio da tabela: posições intermediárias. Os clubes são selecionados pela classificação da última rodada do intervalo e suas trajetórias individuais são exibidas em todo o período. O Vasco é incluído uma única vez. No indicador de diferença em pontos, são exibidas as referências G-8 e Z-4, independentemente do recorte. G-8 não garante vaga continental.</p></section>
 <aside class="vasco-mantra vasco-mantra--compact" aria-label="Trecho do hino popular do Vasco"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Hino popular · voz da arquibancada</span><p>“Vamos todos cantar de coração.”</p></div></aside>
 <section id="chances" class="panel"><div class="row"><h2>Chances de classificação e cenários de pontos</h2><button id="projectionRun">↻ Recalcular estimativas</button></div><p id="probStatus"></p><div class="grid" id="probCards"></div><h2 class="miniHeader">Quantos pontos precisa conquistar?</h2><div class="grid" id="probMinimum"></div><p class="sub">Os ganhos mínimos observados dependem dos resultados dos adversários. Confira os confrontos na seção <a href="#torcida">Para quem torcer</a>.</p><h2 class="miniHeader">O que acontece com cada pontuação final?</h2><div class="scroll"><table><thead><tr><th>Pontos a conquistar</th><th>Pontos finais</th><th>Limites de posição*</th><th>G4</th><th>G6</th><th>G8</th><th>Z4</th></tr></thead><tbody id="probCases"></tbody></table></div><details><summary>Como calculamos as chances?</summary><p>Modelo exploratório, não calibrado: 20 mil simulações Monte Carlo com distribuição de Poisson independente para gols. Gols esperados do mandante = 1,35 × exp(0,30 × diferença de pontos por jogo); visitante = 1,05 × exp(−0,30 × diferença). Forças estimadas pelos pontos por jogo da última rodada completa; constantes ilustrativas, não estimadas em dados de treino. Resultados confirmados fixos; não considera lesões, escalações ou odds. O mesmo estado gera os mesmos resultados. Desempates por pontos, vitórias e saldo; faixa de estimativa quando outros critérios forem necessários. 0%/100% do modelo não são garantias, salvo quando explicitamente demonstrados pelos limites de pontos ou pelo resultado oficial final. *Limites conservadores baseados nos mínimos e máximos individuais de pontos, sem impor todas as dependências entre jogos; podem incluir posições inalcançáveis. G4/G6/G8 são posições, não vagas garantidas.</p></details></section>
 <aside class="vasco-mantra" aria-label="Mensagem vascaína"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">A cada rodada</span><p>“A temporada se mede em pontos. A paixão, em gerações.”</p></div></aside>
@@ -119,6 +119,7 @@ const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
 const PORTAL_BASE_YEAR=2026;
 const KNOWN_SEASONS=[2003,2004,2005,2006,2007,2008,2010,2011,2012,2013,2015,2017,2018,2019,2020,2023,2024,2025,2026,2027];
+let availableSeasonYears=[2026,2027];
 const portalParams=new URLSearchParams(location.search);
 function automaticSeason(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
@@ -135,7 +136,7 @@ const workerUrl='https://vascaino1898-live.juanpatrickmagalhaesazevedo.workers.d
 let dataOrigin='local';
 const seasonUrl=(year,view='temporada')=>'?'+new URLSearchParams(view==='temporada'?{ano:String(year)}:{aba:view}).toString();
 function renderSeasonNav(){
- const available=[...new Set([...KNOWN_SEASONS,...Object.keys(data?.seasonRecords||{}).map(Number),activeSeason,activeSeason+1])].filter(y=>y<=activeSeason+1).sort((a,b)=>b-a);
+ const available=[...new Set([...availableSeasonYears,activeSeason,activeSeason+1])].filter(y=>y<=activeSeason+1).sort((a,b)=>b-a);
  const main=[activeSeason,activeSeason+1];
  $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===activeSeason?' · Atual':y===activeSeason+1?' · Próxima':'')+'</a>').join('')+
  '<label class="control">Outras temporadas<select id="seasonPick"><option value="">Escolher ano</option>'+available.filter(y=>!main.includes(y)).map(y=>'<option value="'+y+'" '+(portalView==='temporada'&&selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'+
@@ -144,6 +145,7 @@ function renderSeasonNav(){
  if($('seasonPick'))$('seasonPick').onchange=e=>{if(e.target.value)location.href=seasonUrl(+e.target.value);};
  document.querySelector('header .eyebrow').textContent=portalView==='temporada'?'Brasileirão Série A · Temporada '+selectedSeason:portalView==='historico'?'Histórico · Pontos corridos':'Comparativos · Pontos corridos';
 }
+async function loadSeasonIndex(){try{const r=await fetch('./season-index.json?v='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d.seasons))availableSeasonYears=d.seasons.map(Number).filter(Number.isInteger);}}catch(e){}}
 async function fetchSeason(y,allowWorker=true){
  const valid=d=>d&&Number(d.season)===y&&d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds);
  const read=async(url)=>{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!valid(d))throw Error('Temporada incompatível');return d;};
@@ -254,7 +256,7 @@ function refresh(reset){
  const end=range()[1],mode=$('mode').value;
  const pick=rnd(end).table;
  if(reset&&mode!=='custom'){
- const limits={g4:[1,4],g6:[1,6],g8:[1,8],z4:[17,20],middle:[9,16],seven:[7,7],all:[7,20],mid:[7,14],low:[14,20]};
+ const z=relegationStart(),last=teams.length;const limits={g4:[1,4],g6:[1,6],g8:[1,8],z4:[z,last],middle:[9,z-1],seven:[7,7],all:[7,last],mid:[7,Math.min(14,last)],low:[Math.min(14,last),last]};
  const bounds=limits[mode];
  const names=bounds?pick.filter(t=>t.position>=bounds[0]&&t.position<=bounds[1]).sort((a,b)=>a.position-b.position).map(t=>t.team):[];
  selected=new Set(['Vasco',...names]);
@@ -277,7 +279,7 @@ function draw(canvas,W,H){
  const [a,b]=range(),left=75,right=W-38,top=142,bottom=H-(portrait?250:190),width=right-left,height=bottom-top;
  const values=series.flatMap(s=>s.values.map(v=>v[1])).filter(v=>v!=null);
  let min=position?1:metric==='gap'?Math.min(-5,Math.floor(Math.min(...values,0)/5)*5):0;
- let max=position?20:metric==='rate'?100:Math.max(5,Math.ceil(Math.max(...values,0)/5)*5);
+ let max=position?teams.length:metric==='rate'?100:Math.max(5,Math.ceil(Math.max(...values,0)/5)*5);
  const X=r=>left+(b===a?.5:(r-a)/(b-a))*width,Y=v=>top+(position?(v-min)/(max-min):(max-v)/(max-min))*height;
  ctx.fillStyle='#111317';ctx.fillRect(0,0,W,H);ctx.fillStyle='#db394c';ctx.fillRect(0,0,12,H);
  const text=(s,x,y,size=22,color='#f5f5f5',weight=400,align='left')=>{ctx.fillStyle=color;ctx.font=weight+' '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.fillText(s,x,y)};
@@ -285,7 +287,7 @@ function draw(canvas,W,H){
  const names={position:'Evolução de posições',points:'Evolução de pontos',rate:'Aproveitamento (%)',gap:'Distância em pontos · G-8 e Z-4'};
  text(names[metric],left,88,portrait?35:43,'#fff',800);const comparison={solo:'Vasco sozinho',g4:'Vasco × G4',g6:'Vasco × G6',g8:'Vasco × G8',z4:'Vasco × Z4',middle:'Vasco × 9º ao 16º',seven:'Vasco × 7º',dynamic:'Vasco × referência de 7º',all:'7º ao 20º + Vasco',mid:'7º ao 14º + Vasco',low:'14º ao 20º + Vasco',custom:'Clubes selecionados'}[$('mode').value]||'';text('Rodadas '+a+' a '+b+' • '+(metric==='gap'?'Diferença para G-8 / Z-4':comparison),left,115,19,'#b6bbc4');
  if(position){const z=relegationStart();ctx.fillStyle='rgba(50,159,104,.12)';ctx.fillRect(left,top,width,Y(8.5)-top);ctx.fillStyle='rgba(223,53,73,.15)';ctx.fillRect(left,Y(z-.5),width,bottom-Y(z-.5));}
- let ticks=position?Array.from({length:20},(_,i)=>i+1):Array.from({length:6},(_,i)=>min+(max-min)*i/5);
+ let ticks=position?Array.from({length:teams.length},(_,i)=>i+1):Array.from({length:6},(_,i)=>min+(max-min)*i/5);
  ticks.forEach(v=>{const y=Y(v);ctx.strokeStyle='#343740';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();text(position?v+'º':fmt(v),left-12,y+6,position?18:20,'#b6bbc4',500,'right')});
  if(metric==='gap'&&min<=0&&max>=0){ctx.strokeStyle='#b3b7bd';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(left,Y(0));ctx.lineTo(right,Y(0));ctx.stroke();ctx.setLineDash([])}
  for(let r=a;r<=b;r++){const x=X(r);ctx.strokeStyle='#23262c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();text(r,x,bottom+27,portrait?14:17,'#b6bbc4',500,'center')}
@@ -323,9 +325,10 @@ function startAutoRefresh(){
  timer=setTimeout(tick,60000);
 }
 async function bootPortal(){
- renderSeasonNav();
+ await loadSeasonIndex();renderSeasonNav();
  const archive=await fetchSeason(2026,portalView==='temporada'&&selectedSeason===2026);
  let chosen=portalView==='temporada'?selectedSeason:activeSeason;
+ if(chosen<2026&&!availableSeasonYears.includes(chosen))throw Error('A temporada '+chosen+' ainda não possui uma base histórica completa e validada. Consulte a aba Histórico.');
  let d=chosen===2026?archive:await fetchSeason(chosen);
  const chosenOrigin=dataOrigin;
  const older=await Promise.all(Array.from({length:Math.max(0,chosen-2027)},(_,i)=>fetchSeason(2027+i,false)));
