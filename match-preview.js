@@ -44,9 +44,9 @@ function chooseFixture(matches,year,activeYear,now=new Date()){
  const done=vasco.filter(isFinal).sort((a,b)=>timeValue(a)-timeValue(b));
  return done.at(-1)||future[0]||vasco.at(-1)||null;
 }
-function formFor(team,matches,cutoff){
+function formFor(team,matches,cutoff,venue){
  const k=teamKey(team);
- return matches.filter(isFinal).filter(m=>(teamKey(m.home)===k||teamKey(m.away)===k)&&(!cutoff||!dateKey(m)||dateKey(m)<cutoff))
+ return matches.filter(isFinal).filter(m=>(venue==='home'?teamKey(m.home)===k:teamKey(m.away)===k)&&(!cutoff||!dateKey(m)||dateKey(m)<cutoff))
   .sort((a,b)=>timeValue(a)-timeValue(b)).slice(-10).map(m=>({...resultFor(team,m),date:m.date||m.kickoff,round:m.round??m.r,score:teamKey(m.home)===k?m.h+' × '+m.a:m.a+' × '+m.h}));
 }
 function venueRecord(team,venue,matches,cutoff){
@@ -92,9 +92,13 @@ function modelProbabilities(home,away,seasonMatches,archiveMatches,year,cutoff){
  return {home:100*hw/total,draw:100*dr/total,away:100*aw/total,lambdaHome:lh,lambdaAway:la,sampleHome:nHome,sampleAway:nAway,priorMatches:previous.length,method:'Poisson independente com ataque/defesa por mando e suavização para amostras pequenas'};
 }
 function pct(v){return Number.isFinite(v)?v.toFixed(1).replace('.',',')+'%':'—';}
-function formHTML(items){
+function formHTML(items,venue){
  if(!items.length)return '<span class="pm-muted">Sem jogos suficientes</span>';
- return '<div class="pm-formline">'+items.map(x=>'<span class="pm-form '+x.code.toLowerCase()+'" title="'+esc((x.date||'')+' · '+x.opponent+' · '+x.score)+'">'+x.code+'</span>').join('')+'</div>';
+ const points=items.reduce((sum,x)=>sum+(x.code==='V'?3:x.code==='E'?1:0),0);
+ const possible=items.length*3;
+ const period=items.length===10?'Últimos 10 jogos':'Últimos '+items.length+' jogos disponíveis';
+ const side=venue==='home'?'como mandante':'como visitante';
+ return '<div class="pm-formline">'+items.map(x=>'<span class="pm-form '+x.code.toLowerCase()+'" title="'+esc((x.date||'')+' · '+x.opponent+' · '+x.score)+'">'+x.code+'</span>').join('')+'</div><div class="pm-form-meta"><b>Aproveitamento: '+pct(possible?100*points/possible:NaN)+'</b><span>'+points+'/'+possible+' pts · '+period+' '+side+'</span></div>';
 }
 function statsText(s){return s.j+' J · '+s.w+' V · '+s.d+' E · '+s.l+' D · '+s.gf+' GP · '+s.ga+' GC · '+s.points+' pts';}
 function coachHTML(label,coach,reason){
@@ -139,7 +143,7 @@ function contextSourcesHTML(context){
 function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixture,context){
  const home=fixture.home,away=fixture.away,cutoff=dateKey(fixture),historical=year<activeYear,done=isFinal(fixture),live=['live','paused','suspended','interrupted'].includes(fixture.status);
  const h2h=headToHead(home,away,allMatches,cutoff);
- const homeForm=formFor(home,seasonMatches,cutoff),awayForm=formFor(away,seasonMatches,cutoff);
+ const homeForm=formFor(home,seasonMatches,cutoff,'home'),awayForm=formFor(away,seasonMatches,cutoff,'away');
  const homeVenue=venueRecord(home,'home',seasonMatches,cutoff),homeAwayVenue=venueRecord(home,'away',seasonMatches,cutoff),awayHomeVenue=venueRecord(away,'home',seasonMatches,cutoff),awayVenue=venueRecord(away,'away',seasonMatches,cutoff);
  const probability=modelProbabilities(home,away,seasonMatches,allMatches,year,cutoff);
  const vKey=teamKey('Vasco'),vascoIsHome=teamKey(home)===vKey;
@@ -153,10 +157,10 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
  const apiPct=context?.predictions?.percent;
  const apiHtml=apiPct?'<div class="pm-api-prob"><b>Modelo API-Football</b><div class="pm-probline"><span>'+esc(home)+'</span><strong>'+esc(apiPct.home||'—')+'</strong></div><div class="pm-probline"><span>Empate</span><strong>'+esc(apiPct.draw||'—')+'</strong></div><div class="pm-probline"><span>'+esc(away)+'</span><strong>'+esc(apiPct.away||'—')+'</strong></div><small>Previsão própria da API; não são odds de casas de apostas.</small></div>' :'<p class="pm-muted">A previsão externa da API-Football não oferece cobertura confiável desta temporada. A estimativa própria acima usa os jogos disponíveis de 2026 e a amostra histórica; não representa odds.</p>';
  root.innerHTML='<div class="row pm-head"><div><div class="eyebrow">Análise pré-jogo · Campeonato Brasileiro</div><h2>'+esc(matchTitle)+'</h2><p>'+esc(date)+' · '+esc(fixture.round?'Rodada '+fixture.round:'Brasileirão Série A')+' · '+status+'</p></div><label class="control">Selecionar jogo do Vasco<select id="pmFixtureSelect"></select></label></div>'+
- '<div class="pm-scoreline"><div class="pm-side"><b>'+esc(home)+'</b><small>MANDANTE</small>'+formHTML(homeForm)+'</div><div class="pm-vs">×</div><div class="pm-side"><b>'+esc(away)+'</b><small>VISITANTE</small>'+formHTML(awayForm)+'</div></div>'+
+ '<div class="pm-scoreline"><div class="pm-side"><b>'+esc(home)+'</b><small>MANDANTE</small>'+formHTML(homeForm,'home')+'</div><div class="pm-vs">×</div><div class="pm-side"><b>'+esc(away)+'</b><small>VISITANTE</small>'+formHTML(awayForm,'away')+'</div></div>'+
  '<div class="pm-grid">'+
  '<article class="pm-card pm-h2h"><h3>Confrontos diretos · últimos '+h2h.rows.length+'</h3><p class="pm-muted">'+(h2h.rows.length===10?'Últimos 10 encontros pelo Brasileirão':h2h.rows.length+' confrontos localizados; exibindo todos os disponíveis')+'</p><div class="pm-three"><div><strong>'+homeWins+'</strong><small>Vitórias '+esc(home)+'</small></div><div><strong>'+h2h.draws+'</strong><small>Empates</small></div><div><strong>'+awayWins+'</strong><small>Vitórias '+esc(away)+'</small></div></div><div class="pm-h2h-stats"><div><b>'+esc(home)+'</b><span>'+homeVenueWins+' vitórias em casa · '+(homeWins-homeVenueWins)+' fora</span><span>'+h2h.goals[home]+' gols · casa '+h2h.goalsAtHome[home]+' · fora '+h2h.goalsAway[home]+'</span></div><div><b>'+esc(away)+'</b><span>'+awayVenueWins+' vitórias em casa · '+(awayWins-awayVenueWins)+' fora</span><span>'+h2h.goals[away]+' gols · casa '+h2h.goalsAtHome[away]+' · fora '+h2h.goalsAway[away]+'</span></div></div><p class="pm-total-goals">Gols nos confrontos: <b>'+h2h.totalGoals+'</b></p><details><summary>Ver os confrontos</summary>'+h2hList+'</details></article>'+
- '<article class="pm-card"><h3>Forma recente · Brasileirão</h3><div class="pm-form-team"><b>'+esc(home)+'</b>'+formHTML(homeForm)+'<small>'+homeForm.length+' jogos anteriores</small></div><div class="pm-form-team"><b>'+esc(away)+'</b>'+formHTML(awayForm)+'<small>'+awayForm.length+' jogos anteriores</small></div><p class="pm-muted">V = vitória · E = empate · D = derrota. Passe o cursor sobre cada letra para ver adversário, placar e data.</p></article>'+
+ '<article class="pm-card"><h3>Forma recente · Brasileirão</h3><div class="pm-form-team"><b>'+esc(home)+' · mandante</b>'+formHTML(homeForm,'home')+'</div><div class="pm-form-team"><b>'+esc(away)+' · visitante</b>'+formHTML(awayForm,'away')+'</div><p class="pm-muted">V = vitória · E = empate · D = derrota. Cada sequência considera apenas jogos como mandante ou visitante, respectivamente. Passe o cursor sobre cada letra para ver adversário, placar e data.</p></article>'+
  '<article class="pm-card"><h3>Campanha por mando · '+year+'</h3><div class="pm-venue"><b>'+esc(home)+' · em casa</b><strong>'+statsText(homeVenue)+'</strong><small>'+(homeVenue.j&&homeVenue.w===0?'Ainda não venceu como mandante.':homeVenue.j?'Desempenho como mandante.':'Sem jogos como mandante nesta temporada.')+'</small></div><div class="pm-venue"><b>'+esc(home)+' · fora</b><strong>'+statsText(homeAwayVenue)+'</strong><small>Desempenho do mandante como visitante.</small></div><div class="pm-venue"><b>'+esc(away)+' · em casa</b><strong>'+statsText(awayHomeVenue)+'</strong><small>Desempenho do visitante como mandante.</small></div><div class="pm-venue"><b>'+esc(away)+' · fora</b><strong>'+statsText(awayVenue)+'</strong><small>'+(awayVenue.j&&awayVenue.w===0?'Ainda não venceu fora de casa nesta amostra.':awayVenue.j?'Desempenho como visitante.':'Sem jogos como visitante nesta temporada.')+'</small></div></article>'+
  '<article class="pm-card"><h3>Probabilidade de resultado</h3><p class="pm-muted">Estimativa própria a partir dos gols pró/contra em casa e fora, com suavização para amostras pequenas.</p>'+modelHtml+apiHtml+'</article>'+
  '<article class="pm-card"><h3>Comissão técnica</h3>'+(historical?'<p class="pm-muted">Não há registro histórico contemporâneo de técnicos nesta base. Não usamos o treinador atual para descrever temporadas passadas.</p>':coachHTML(home,context?.coaches?.home,context?.reason||context?.coaches?.error)+coachHTML(away,context?.coaches?.away,context?.reason||context?.coaches?.error))+'</article>'+
