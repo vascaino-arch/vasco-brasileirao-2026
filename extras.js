@@ -17,14 +17,27 @@ function initExtras(){
  $('crestToggle').onchange=()=>draw($('chart'),1920,1080);
  for(const [name,src] of Object.entries(data.crests||{})){if(!/^data:image\/(png|webp|jpeg);base64,/.test(src))continue; const img=new Image(); img.onload=()=>{crestImages[name]=img;if($('crestToggle').checked)draw($('chart'),1920,1080)};img.src=src;}
  initSimulation();renderSplits();renderHistorical();initNewFeatures();
- $('health').innerHTML=stat('Última atualização com dados novos',localDate(data.checked),'Consulta automática a cada 10 min')+stat('Último dado validado',localDate(data.lastVerified),'Fonte e consistência')+stat('Rodada encerrada',latest+'/38','Histórico preservado')+stat('Validação cruzada',data.crossVerifiedThrough?'R'+data.crossVerifiedThrough:'Pendente',data.crossVerifiedThrough?'Rodada com 10 placares cruzados':'Não confirmada');
+ $('health').innerHTML=stat('Última atualização com dados novos',localDate(data.checked),'Consulta automática a cada 10 min')+stat('Último dado validado',localDate(data.lastVerified),'Fonte e consistência')+stat('Rodada encerrada',latest+'/38','Histórico preservado')+stat('Fontes ativas',(data.providers?.activeCount||0)+'/4','Feeds automáticos disponíveis')+stat('Validação cruzada',data.crossVerifiedThrough?'R'+data.crossVerifiedThrough:'Pendente',data.crossVerifiedThrough?'Rodada com 10 placares cruzados':'Não confirmada');
+ renderProviders();
  $('healthDetail').textContent=data.sync||'Sem tentativa registrada.';
  $('install').onclick=()=>{if(installPrompt){installPrompt.prompt();}else $('installHint').hidden=false;};
 }
+
+function renderProviders(){
+ const labels=[['archive','Rodada a Rodada'],['espn','ESPN Scoreboard'],['football_data','football-data.org'],['api_football','API-Football'],['cbf','CBF · referência oficial']];
+ $('providers').innerHTML=labels.map(([key,label])=>{
+  const p=data.providers?.[key]||{};
+  const state=key==='cbf'?'REFERÊNCIA MANUAL':p.configured===false?'CHAVE PENDENTE':p.ok===true?'ATIVA':p.ok===null?'AGUARDANDO JOGOS':'INDISPONÍVEL';
+  const cls=p.ok===true?'up':p.ok===null||key==='cbf'?'warning':'down';
+  const detail=p.message||'Sem informação desta fonte.';
+  return '<div class="stat"><span>'+esc(label)+'</span><strong class="'+cls+'">'+state+'</strong><small>'+esc(detail)+'</small></div>';
+ }).join('');
+}
+
 function localDate(v){if(!v)return 'Pendente';if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v.split('-').reverse().join('/');const d=new Date(v);return isNaN(d)?v:d.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'});}
 function initSimulation(){
  simBase=rnd(latest).table.map(t=>({...t}));
- simGames=Object.keys(data.rounds).map(Number).filter(r=>r>latest).sort((a,b)=>a-b).flatMap(r=>rnd(r).matches.map(m=>({...m,r,key:r+'-'+m.home,final:Number.isInteger(m.h)&&Number.isInteger(m.a)&&m.status!=='live'})));
+ simGames=Object.keys(data.rounds).map(Number).filter(r=>r>latest).sort((a,b)=>a-b).flatMap(r=>rnd(r).matches.map(m=>({...m,r,key:r+'-'+m.home,final:Number.isInteger(m.h)&&Number.isInteger(m.a)&&!m.conflict&&!['live','in_progress','paused','suspended','interrupted','conflict','stale'].includes(m.status)})));
  renderSimulation();
 }
 function outcome(t,h,a){t.j++;t.w+=+(h>a);t.d+=+(h===a);t.l+=+(h<a);t.points+=h>a?3:h===a?1:0;if(t.gd!=null)t.gd+=h-a;if(t.gf!=null)t.gf+=h;}
