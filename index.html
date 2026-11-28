@@ -113,7 +113,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
 <div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
-<script src="./match-preview.js?v=1"></script><script src="./extras.js?v=20"></script><script>
+<script src="./match-preview.js?v=2"></script><script src="./extras.js?v=21"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
@@ -148,15 +148,11 @@ function renderSeasonNav(){
 async function loadSeasonIndex(){try{const r=await fetch('./season-index.json?v='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d.seasons))availableSeasonYears=d.seasons.map(Number).filter(Number.isInteger);}}catch(e){}}
 async function fetchSeason(y,allowWorker=true){
  const valid=d=>d&&Number(d.season)===y&&d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds);
- const read=async(url)=>{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!valid(d))throw Error('Temporada incompatível');return d;};
- let local=null;try{local=await read(localSeasonPath(y));}catch(e){}
- if(allowWorker&&y===activeSeason){
-  try{const remote=await read(workerUrl+'?season='+y);
-   const remoteTime=Date.parse(remote.liveSync?.checkedAt||remote.checked||remote.updated||''),localTime=Date.parse(local?.checked||local?.updated||'');
-   if(Number.isFinite(remoteTime)&&Date.now()-remoteTime<15*60000&&remoteTime<=Date.now()+60000&&(!local||!Number.isFinite(localTime)||remoteTime>=localTime)&&(!local||Number(remote.latestComplete||0)>=Number(local.latestComplete||0))){dataOrigin='Cloudflare';return remote;}
-  }catch(e){}
- }
- dataOrigin='local';return local;
+ const r=await fetch(localSeasonPath(y),{cache:'no-store',signal:AbortSignal.timeout(6000)});
+ if(!r.ok)throw Error('Não foi possível abrir a base da temporada '+y+' (HTTP '+r.status+').');
+ const d=await r.json();
+ if(!valid(d))throw Error('A base publicada da temporada '+y+' está incompleta ou incompatível.');
+ dataOrigin='local';return d;
 }
 function mergeArchive(target,archive){
  if(!archive||target===archive)return target;
@@ -340,7 +336,8 @@ async function bootPortal(){
  }
  data=mergeArchive(d,archive);for(const old of older)if(old&&Number(old.season)!==Number(d.season))data=mergeArchive(data,old);dashboardYear=Number(data.season);
  if(dashboardYear!==2026){$('campanha').querySelector('p').textContent='Histórico por rodada nominal da temporada '+dashboardYear+'.';}
- renderSeasonNav();init();initExtras();if(window.renderMatchPreview)await window.renderMatchPreview(data,dashboardYear,activeSeason);reorganizePortal();applyPortalView();startAutoRefresh();
+ renderSeasonNav();init();initExtras();reorganizePortal();applyPortalView();startAutoRefresh();
+ if(window.renderMatchPreview)window.renderMatchPreview(data,dashboardYear,activeSeason).catch(e=>{const root=$('preMatch');if(root)root.insertAdjacentHTML('beforeend','<p class="pm-muted">A análise complementar está temporariamente indisponível; a classificação e os resultados já estão carregados.</p>');});
  $('status').insertAdjacentHTML('beforeend','<div class="sub">Origem: '+esc(dataOrigin==='Cloudflare'?'Cloudflare (cache recente)':'base publicada no GitHub')+'</div>');
  const saved=sessionStorage.getItem('vasco1898Scroll');if(saved!==null){sessionStorage.removeItem('vasco1898Scroll');window.scrollTo(0,Number(saved)||0);}
 }
