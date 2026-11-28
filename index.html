@@ -146,13 +146,26 @@ function renderSeasonNav(){
  document.querySelector('header .eyebrow').textContent=portalView==='temporada'?'Brasileirão Série A · Temporada '+selectedSeason:portalView==='historico'?'Histórico · Pontos corridos':'Comparativos · Pontos corridos';
 }
 async function loadSeasonIndex(){try{const r=await fetch('./season-index.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(2500)});if(r.ok){const d=await r.json();if(Array.isArray(d.seasons))availableSeasonYears=d.seasons.map(Number).filter(Number.isInteger);}}catch(e){}}
+async function fetchJsonWithTimeout(url,ms=7000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
+ try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}
+ finally{clearTimeout(timer);}
+}
 async function fetchSeason(y,allowWorker=true){
  const valid=d=>d&&Number(d.season)===y&&d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds);
- const r=await fetch(localSeasonPath(y),{cache:'no-store',signal:AbortSignal.timeout(6000)});
- if(!r.ok)throw Error('Não foi possível abrir a base da temporada '+y+' (HTTP '+r.status+').');
- const d=await r.json();
- if(!valid(d))throw Error('A base publicada da temporada '+y+' está incompleta ou incompatível.');
- dataOrigin='local';return d;
+ const path=y===2026?'data.json':'temporadas/'+y+'.json';
+ const urls=['./'+path,'https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/'+path];
+ if(y===2026&&allowWorker)urls.push(workerUrl);
+ const errors=[];
+ for(const url of urls){
+  try{
+   const d=await fetchJsonWithTimeout(url,7000);
+   if(!valid(d))throw Error('JSON recebido, mas a estrutura/temporada não confere.');
+   dataOrigin=url===workerUrl?'Cloudflare':url.startsWith('https://raw.')?'GitHub':'local';
+   return d;
+  }catch(e){errors.push(url.replace('https://raw.githubusercontent.com/','GitHub: ').replace(workerUrl,'Cloudflare: ')+' — '+(e?.message||String(e)));}
+ }
+ throw Error('Não foi possível carregar a base '+y+'. '+errors.join(' | '));
 }
 function mergeArchive(target,archive){
  if(!archive||target===archive)return target;
@@ -320,14 +333,25 @@ function startAutoRefresh(){
  }
  timer=setTimeout(tick,60000);
 }
+function setBootStatus(message){
+ const el=$('status');if(el)el.innerHTML='<span class="tag">'+esc(message)+'</span>';
+}
+function showBootError(error){
+ const message=error?.message||String(error||'Erro desconhecido');
+ const status=$('status');if(status)status.innerHTML='<span class="tag" style="background:#64232b;color:#fff">Falha ao carregar</span><div class="sub">'+esc(message)+'</div>';
+ const box=$('error');if(box){box.hidden=false;box.textContent='Não foi possível carregar o portal: '+message;}
+}
 async function bootPortal(){
+ setBootStatus('Preparando portal…');
  renderSeasonNav();
  loadSeasonIndex().then(()=>{try{renderSeasonNav();}catch(e){}});
+ setBootStatus('Buscando dados do Brasileirão…');
  const archive=await fetchSeason(2026,portalView==='temporada'&&selectedSeason===2026);
  let chosen=portalView==='temporada'?selectedSeason:activeSeason;
  if(chosen<2026&&!availableSeasonYears.includes(chosen))throw Error('A temporada '+chosen+' ainda não possui uma base histórica completa e validada. Consulte a aba Histórico.');
  let d=chosen===2026?archive:await fetchSeason(chosen);
  const chosenOrigin=dataOrigin;
+ setBootStatus('Organizando temporadas e classificação…');
  const older=await Promise.all(Array.from({length:Math.max(0,chosen-2027)},(_,i)=>fetchSeason(2027+i,false)));
  if(portalView!=='temporada'&&!Object.values(d?.rounds||{}).some(r=>r.status==='complete'))d=[...older].reverse().find(x=>Object.values(x?.rounds||{}).some(r=>r.status==='complete'))||archive;
  dataOrigin=Number(d?.season)===chosen?chosenOrigin:'local';
@@ -337,10 +361,13 @@ async function bootPortal(){
  }
  data=mergeArchive(d,archive);for(const old of older)if(old&&Number(old.season)!==Number(d.season))data=mergeArchive(data,old);dashboardYear=Number(data.season);
  if(dashboardYear!==2026){$('campanha').querySelector('p').textContent='Histórico por rodada nominal da temporada '+dashboardYear+'.';}
+ setBootStatus('Montando painel e gráficos…');
  renderSeasonNav();init();initExtras();reorganizePortal();applyPortalView();startAutoRefresh();
  if(window.renderMatchPreview)window.renderMatchPreview(data,dashboardYear,activeSeason).catch(e=>{const root=$('preMatch');if(root)root.insertAdjacentHTML('beforeend','<p class="pm-muted">A análise complementar está temporariamente indisponível; a classificação e os resultados já estão carregados.</p>');});
- $('status').insertAdjacentHTML('beforeend','<div class="sub">Origem: '+esc(dataOrigin==='Cloudflare'?'Cloudflare (cache recente)':'base publicada no GitHub')+'</div>');
+ $('status').insertAdjacentHTML('beforeend','<div class="sub">Origem: '+esc(dataOrigin==='Cloudflare'?'Cloudflare (cache recente)':dataOrigin==='GitHub'?'GitHub (base pública de contingência)':'base publicada no GitHub Pages')+'</div>');
  const saved=sessionStorage.getItem('vasco1898Scroll');if(saved!==null){sessionStorage.removeItem('vasco1898Scroll');window.scrollTo(0,Number(saved)||0);}
 }
-bootPortal().catch(e=>{$('error').hidden=false;$('error').textContent='Não foi possível carregar os dados: '+e.message+'. Tente novamente.'});
+window.addEventListener('error',event=>{if(event?.message)showBootError(event.message);});
+window.addEventListener('unhandledrejection',event=>showBootError(event?.reason));
+bootPortal().catch(showBootError);
 </script></body></html>
