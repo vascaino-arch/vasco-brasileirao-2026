@@ -63,10 +63,12 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 .vasco-mantra--compact p{font-size:clamp(15px,1.5vw,18px)}
 @media(max-width:760px){.vasco-mantra{gap:11px;padding:14px 13px;margin:13px 0}.mantra-cross{flex-basis:34px;width:34px;height:34px;font-size:22px}.vasco-mantra--main{padding:16px 13px}.vasco-mantra--main .mantra-cross{flex-basis:40px;width:40px;height:40px;font-size:26px}.vasco-mantra--main p{font-size:18px}.mantra-kicker{font-size:9px;letter-spacing:.12em}}
 
+
+[hidden]{display:none!important}.season-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:12px;background:#17191d;border:1px solid #303238;border-radius:12px}.season-nav a{padding:9px 14px;border:1px solid #42454d;border-radius:8px;text-decoration:none;color:#eee;font-weight:700}.season-nav a[aria-current="page"]{background:#c82036;border-color:#f05a68;color:#fff}.season-nav .season-note{margin-left:auto;color:#acb1ba;font-size:12px}.season-intro{padding:22px}.season-intro h2{font-size:clamp(24px,4vw,40px)}.season-intro .stat{min-width:0}.season-nav select{max-width:100%}.comparison-controls{display:flex;flex-wrap:wrap;gap:12px}.comparison-controls label{flex:1;min-width:120px}main.no-sidebar{margin-left:auto;max-width:1440px}.season-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Carregando dados…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
-<nav class="quicknav" id="quicknav" aria-label="Menu principal" hidden><div class="navBrand">✠ <b>VASCAÍNO 1898</b><small>Central de estatísticas</small></div><a href="#inicio">Início</a><a href="#classificacao">Classificação</a><a href="#evolucao">Evolução</a><a href="#chances">Chances e cenários</a><a href="#simulador">Simulador</a><a href="#torcida">Para quem torcer</a><a href="#recortes">Recortes</a><a href="#campanha">Campanha 2026</a><a href="#historico">Histórico</a><a href="#recordes">Recordes</a><a href="#temporadas">Temporadas</a><a href="#artes">Criar artes</a><a href="#dados">Dados e fontes</a></nav><p id="installHint" class="sub" hidden>No celular, use o menu do navegador → Instalar aplicativo ou, no Safari, Compartilhar → Adicionar à Tela de Início. Disponível após publicação HTTPS; suporte varia por navegador.</p><figure class="stadium-banner" id="stadiumBanner"><img src="./sao-januario-aerea.jpg" width="1179" height="1426" alt="Vista aérea de São Januário, estádio do Vasco da Gama" decoding="async" fetchpriority="high"></figure>
-<div id="app" hidden>
+<nav class="quicknav" id="quicknav" aria-label="Menu principal" hidden><div class="navBrand">✠ <b>VASCAÍNO 1898</b><small>Central de estatísticas</small></div><a href="#inicio">Início</a><a href="#classificacao">Classificação</a><a href="#evolucao">Evolução</a><a href="#chances">Chances e cenários</a><a href="#simulador">Simulador</a><a href="#torcida">Para quem torcer</a><a href="#recortes">Recortes</a><a href="#campanha">Campanha</a><a href="#historico">Histórico</a><a href="#recordes">Recordes</a><a href="#temporadas">Temporadas</a><a href="#artes">Criar artes</a><a href="#dados">Dados e fontes</a></nav><p id="installHint" class="sub" hidden>No celular, use o menu do navegador → Instalar aplicativo ou, no Safari, Compartilhar → Adicionar à Tela de Início. Disponível após publicação HTTPS; suporte varia por navegador.</p><figure class="stadium-banner" id="stadiumBanner"><img src="./sao-januario-aerea.jpg" width="1179" height="1426" alt="Vista aérea de São Januário, estádio do Vasco da Gama" decoding="async" fetchpriority="high"></figure>
+<nav id="seasonNav" class="season-nav" aria-label="Temporadas e histórico"></nav><section id="seasonIntro" class="panel season-intro" hidden></section><section id="pairComparison" class="panel" hidden></section><div id="app" hidden>
 <div id="liveBanner" class="live-banner" hidden aria-live="polite"></div>
 <div id="inicio" class="panel hero"><div class="eyebrow">Última rodada encerrada</div><h2 id="headline"></h2><p id="summary"></p><div class="progress"><div id="progress"></div></div><div class="sub" id="progressText"></div></div>
 <div class="grid" id="stats"></div><div class="grid gap-grid" id="gapStats" aria-label="Distâncias para G4, G6, G8 e Z4"></div><aside class="vasco-mantra vasco-mantra--main" aria-label="Lema histórico do Vasco"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O espírito da Colina</span><p>“Enquanto houver um coração infantil, o Vasco será imortal!”</p><small>Frase histórica associada a São Januário</small></div></aside>
@@ -84,7 +86,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <aside class="vasco-mantra vasco-mantra--compact" aria-label="Na Barreira · canto da arquibancada"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Na Barreira · canto da arquibancada</span><p>“Na Barreira eu vou festejar!”</p></div></aside>
 <section id="recortes" class="panel"><div class="row"><h2>Ranking por recorte</h2><label class="control">Período<select id="splitMode"><option value="last5">Últimas 5 rodadas</option><option value="last10">Últimas 10 rodadas</option><option value="first">Primeiro turno</option><option value="second">Segundo turno</option><option value="home">Em casa</option><option value="away">Fora de casa</option></select></label></div><p id="splitNote"></p><div class="scroll"><table><thead><tr><th>Pos.</th><th class="team">Clube</th><th>J</th><th>Pts</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Aprov.</th></tr></thead><tbody id="splitTable"></tbody></table></div></section>
 <aside class="vasco-mantra vasco-mantra--compact" aria-label="Canto tradicional · minha vida, minha história"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Anna Júlia · versão vascaína</span><p>“Vasco da Gama, minha vida, minha história, meu amor!”</p></div></aside>
-<section id="historico" class="panel"><div class="row"><h2>História do Vasco nos pontos corridos · 2003–2026</h2><button id="histPng">↓ Baixar gráfico</button></div><p>Todos os anos em que o Vasco disputou a Série A. As campanhas com 46, 42 e 38 jogos podem ser comparadas por aproveitamento.</p><div class="grid" id="historyOverview"></div>
+<section id="historico" class="panel"><div class="row"><h2>História do Vasco nos pontos corridos · desde 2003</h2><button id="histPng">↓ Baixar gráfico</button></div><p>Todos os anos em que o Vasco disputou a Série A. As campanhas com 46, 42 e 38 jogos podem ser comparadas por aproveitamento.</p><div class="grid" id="historyOverview"></div>
 <div class="row"><h2>Campanhas temporada por temporada</h2><label class="control">Filtro<select id="seasonFilter"><option value="all">Todas as participações</option><option value="relegated">Anos de rebaixamento</option><option value="top10">Top 10 (encerradas)</option></select></label></div>
 <div class="scroll"><table class="seasonRecords"><thead><tr><th>Ano</th><th>Clubes</th><th>J / total</th><th>Caem</th><th>Pos.</th><th>Pts</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>Aprov.</th><th>Situação</th><th>Rodadas (pts)</th></tr></thead><tbody id="seasonTable"></tbody></table></div><p class="sub">J / total = jogos disputados / previstos por clube. Caem = número de clubes rebaixados naquela edição (não necessariamente o Z-4). Aproveitamento = pontos ÷ (3 × jogos). 2009, 2014, 2016, 2021 e 2022: Vasco na Série B (fora do recorte). 2026 usa a última rodada completa da base; 2027 ainda não iniciada.</p>
 <h2 class="miniHeader">Comparativo das campanhas</h2><div class="toolbar"><label class="control">Visualização<select id="histView"><option value="annual" selected>Por temporada</option><option value="round">Rodada a rodada</option></select></label><label class="control">Temporadas<select id="histYear"><option value="all" selected>Todas · 2003–2026</option><option value="recent">2023–2026</option><option value="relegations">Rebaixamentos × 2026</option><option value="2026">2026</option><option value="2025">2025 × 2026</option><option value="2024">2024 × 2026</option><option value="2023">2023 × 2026</option><option value="2020">2020 × 2026</option><option value="2019">2019 × 2026</option><option value="2018">2018 × 2026</option><option value="2017">2017 × 2026</option><option value="2015">2015 × 2026</option><option value="2013">2013 × 2026</option><option value="2012">2012 × 2026</option><option value="2011">2011 × 2026</option><option value="2010">2010 × 2026</option><option value="2008">2008 × 2026</option><option value="2007">2007 × 2026</option><option value="2006">2006 × 2026</option><option value="2005">2005 × 2026</option><option value="2004">2004 × 2026</option><option value="2003">2003 × 2026</option></select></label><label class="control">Rodada<select id="histRound"><option value="final">Última disponível</option><option value="30" selected>R30</option></select></label><label class="control">Indicador<select id="histMetric"><option value="points">Pontos</option><option value="position">Posição</option><option value="aprov" selected>Aproveitamento (%)</option></select></label></div>
@@ -95,13 +97,89 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <aside class="vasco-mantra vasco-mantra--compact" aria-label="O sentimento não pode parar · Guerreiros do Almirante"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O sentimento não pode parar · Guerreiros do Almirante</span><p>“O sentimento não pode parar!”</p></div></aside>
 <section id="classificacao" class="panel"><div class="row"><h2>Classificação completa</h2><label class="control">Rodada<select id="tableRound"></select></label></div><div class="scroll"><table id="standings"><thead><tr><th>Pos.</th><th class="team">Clube</th><th>Δ pos.</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Aprov.</th></tr></thead><tbody></tbody></table></div></section>
 <aside class="vasco-mantra vasco-mantra--compact" aria-label="O time da virada · canto tradicional"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O time da virada · canto tradicional</span><p>“O Vasco é o time da virada!”</p></div></aside>
-<section class="panel"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. Jogos e placares são consultados automaticamente a cada 10 minutos; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
-<section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino1898/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
+<section class="panel"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
+<section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
 <div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
-<script src="./extras.js?v=13"></script><script>
+<script src="./extras.js?v=19"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
+const PORTAL_BASE_YEAR=2026;
+const portalParams=new URLSearchParams(location.search);
+function automaticSeason(now=new Date()){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+ const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+ return Math.max(PORTAL_BASE_YEAR,+p.year-(+p.month===1&&+p.day<10?1:0));
+}
+const activeSeason=automaticSeason();
+const explicitYear=Number(portalParams.get('ano'));
+const selectedSeason=Number.isInteger(explicitYear)&&explicitYear>=2026&&explicitYear<=activeSeason+1?explicitYear:activeSeason;
+const portalView=['historico','comparativos'].includes(portalParams.get('aba'))?portalParams.get('aba'):'temporada';
+let dashboardYear=2026;
+const localSeasonPath=y=>y===2026?'./data.json':'./temporadas/'+y+'.json';
+const workerUrl='https://vascaino1898-live.juanpatrickmagalhaesazevedo.workers.dev/data.json';
+let dataOrigin='local';
+const seasonUrl=(year,view='temporada')=>'?'+new URLSearchParams(view==='temporada'?{ano:String(year)}:{aba:view}).toString();
+function renderSeasonNav(){
+ const years=Array.from({length:activeSeason-2026+2},(_,i)=>2026+i).reverse();
+ $('seasonNav').innerHTML=years.slice(0,3).map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>Brasileirão '+y+(y===activeSeason?' · Atual':'')+'</a>').join('')+
+ (years.length>3?'<label class="control">Outras temporadas<select id="olderSeason"><option value="">Selecionar</option>'+years.slice(3).map(y=>'<option value="'+y+'" '+(selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>':'')+
+ ['historico','comparativos'].map(v=>'<a href="'+seasonUrl(activeSeason,v)+'" '+(portalView===v?'aria-current="page"':'')+'>'+(v==='historico'?'Histórico':'Comparativos')+'</a>').join('')+
+ '<span class="season-note">Temporada em destaque: '+activeSeason+'</span>';
+ if($('olderSeason'))$('olderSeason').onchange=e=>{if(e.target.value)location.href=seasonUrl(+e.target.value);};
+ document.querySelector('header .eyebrow').textContent=portalView==='temporada'?'Brasileirão Série A · Temporada '+selectedSeason:portalView==='historico'?'Histórico · Pontos corridos':'Comparativos · Pontos corridos';
+}
+async function fetchSeason(y,allowWorker=true){
+ const valid=d=>d&&Number(d.season)===y&&d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds);
+ const read=async(url)=>{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!valid(d))throw Error('Temporada incompatível');return d;};
+ let local=null;try{local=await read(localSeasonPath(y));}catch(e){}
+ if(allowWorker&&y===activeSeason){
+  try{const remote=await read(workerUrl+'?season='+y);
+   const remoteTime=Date.parse(remote.checked||remote.updated||''),localTime=Date.parse(local?.checked||local?.updated||'');
+   if(Number.isFinite(remoteTime)&&Date.now()-remoteTime<15*60000&&(!local||!Number.isFinite(localTime)||remoteTime>=localTime)&&(!local||Number(remote.latestComplete||0)>=Number(local.latestComplete||0))){dataOrigin='Cloudflare';return remote;}
+  }catch(e){}
+ }
+ dataOrigin='local';return local;
+}
+function mergeArchive(target,archive){
+ if(!archive||target===archive)return target;
+ const h={...archive.historical,...target.historical},rec={...archive.seasonRecords,...target.seasonRecords},games={...archive.historicalMatches,...target.historicalMatches};
+ const rs=Object.keys(archive.rounds||{}).map(Number).filter(r=>archive.rounds[r].status==='complete').sort((a,b)=>a-b),last=rs.at(-1),v=archive.rounds[last]?.table?.find(t=>t.team==='Vasco');
+ if(v){const ms=rs.flatMap(r=>(archive.rounds[r].matches||[]).filter(m=>(m.home==='Vasco'||m.away==='Vasco')&&Number.isInteger(m.h)&&Number.isInteger(m.a)).map(m=>({r,opponent:m.home==='Vasco'?m.away:m.home,home:m.home==='Vasco',gf:m.home==='Vasco'?m.h:m.a,ga:m.home==='Vasco'?m.a:m.h,date:m.date})));rec[archive.season]={...v,clubs:20,relegated:4,total:38,status:last===38?(v.position>=17?'relegated':'complete'):'partial',...(ms.length===v.j?{gf:ms.reduce((s,m)=>s+m.gf,0),ga:ms.reduce((s,m)=>s+m.ga,0)}:{})};h[archive.season]=Object.fromEntries(rs.map(r=>{const t=archive.rounds[r].table.find(t=>t.team==='Vasco');return [r,[t?.position??null,t?.points??null]]}));games[archive.season]=ms;}
+ return {...target,historical:h,seasonRecords:rec,historicalMatches:games};
+}
+function showPreseason(d){
+ document.querySelector('main').classList.add('no-sidebar');
+ $('status').textContent='Temporada '+selectedSeason+' · Aguardando dados';
+ $('seasonIntro').hidden=false;
+ const fixtures=Object.entries(d?.rounds||{}).flatMap(([r,v])=>(v.matches||[]).filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>({...m,r})));
+ $('seasonIntro').innerHTML='<div class="eyebrow">Brasileirão Série A · '+selectedSeason+'</div><h2>Temporada '+selectedSeason+'</h2><p>'+(selectedSeason===2027?'Início previsto: 27/01/2027. ':'')+'Aguardando a base oficial da temporada. Nenhum clube, placar ou classificação será inventado.</p><div class="grid">'+stat('Jogos encerrados','—','Aguardando confirmação')+stat('Pontos','—','Sem classificação')+stat('Posição','—','Sem rodada encerrada')+'</div><h3>Agenda do Vasco</h3>'+(fixtures.length?fixtures.map(m=>'<div class="match"><span>R'+esc(m.r)+' · '+esc(m.home)+' × '+esc(m.away)+'</span><span>'+esc(m.date||'Horário a confirmar')+'</span></div>').join(''):'<p>Calendário ainda não disponível nesta base.</p>')+'<p><a href="'+seasonUrl(2026)+'">Consultar a campanha de 2026</a> · <a href="'+seasonUrl(activeSeason,'historico')+'">Histórico desde 2003</a></p>';
+ $('install').onclick=()=>{if(installPrompt)installPrompt.prompt();else $('installHint').hidden=false;};
+}
+function applyPortalView(){
+ const app=$('app'),historical=portalView!=='temporada';
+ const keep=new Set(portalView==='historico'?['historico','recordes','temporadas']:portalView==='comparativos'?['historico']:[]);
+ const historyIds=new Set(['historico','recordes','temporadas']);
+ for(const el of app.children){if(historical)el.hidden=!keep.has(el.id)&&!el.classList.contains('footer');else if(historyIds.has(el.id))el.hidden=true;}
+ if(historical){for(const el of $('quicknav').querySelectorAll('a'))el.hidden=!keep.has(el.hash.slice(1));}
+ else{for(const el of $('quicknav').querySelectorAll('a')){if(historyIds.has(el.hash.slice(1)))el.hidden=true;if(dashboardYear<activeSeason&&['#chances','#simulador','#torcida'].includes(el.hash))el.hidden=true;}if(dashboardYear<activeSeason)for(const id of ['chances','simulador','torcida','liveBanner'])$(id).hidden=true;}
+ if(portalView==='comparativos')renderPairComparison();
+}
+function renderPairComparison(){
+ const records=seasonRecords(),hist=historicalSeries(records),years=Object.keys(records).sort((a,b)=>+b-+a);
+ const el=$('pairComparison');el.hidden=false;
+ const options=years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+ el.innerHTML='<h2>Comparar duas temporadas</h2><div class="comparison-controls"><label class="control">Temporada A<select id="pairA">'+options+'</select></label><label class="control">Temporada B<select id="pairB">'+options+'</select></label><label class="control">Recorte<select id="pairRound"><option value="final">Última disponível</option>'+Array.from({length:46},(_,i)=>'<option value="'+(i+1)+'">Rodada '+(i+1)+'</option>').join('')+'</select></label></div><div class="scroll"><table><thead><tr><th>Indicador</th><th id="pairHeadA"></th><th id="pairHeadB"></th></tr></thead><tbody id="pairRows"></tbody></table></div><p class="sub">Na mesma rodada, são exibidos somente os indicadores com cobertura histórica. Não interpolamos dados ausentes.</p>';
+ $('pairB').value=years[1]||years[0];
+ function update(){const a=$('pairA').value,b=$('pairB').value,r=$('pairRound').value;
+  $('pairHeadA').textContent=a;$('pairHeadB').textContent=b;
+  const values=y=>{const t=records[y],n=r==='final'?t.j:+r,h=r==='final'?[t.position,t.points]:hist[y]?.[n],ms=seasonGames(y).filter(m=>m.r<=n),covered=ms.length===n&&new Set(ms.map(m=>m.r)).size===n;
+   const sum=f=>ms.reduce((s,m)=>s+f(m),0);
+   return [r==='final'?t.j:h?n:null,h?.[0],h?.[1],h?.[1]!=null?historyPercent(h[1],n):null,r==='final'?t.w:covered?sum(m=>+(m.gf>m.ga)):null,r==='final'?t.d:covered?sum(m=>+(m.gf===m.ga)):null,r==='final'?t.l:covered?sum(m=>+(m.gf<m.ga)):null,r==='final'?t.gf:covered?sum(m=>m.gf):null,r==='final'?t.ga:covered?sum(m=>m.ga):null,r==='final'?t.gd:covered?sum(m=>m.gf-m.ga):null,t.clubs,t.relegated];};
+  const x=values(a),y=values(b);$('pairRows').innerHTML=['Jogos / rodada nominal','Posição','Pontos','Aproveitamento','Vitórias','Empates','Derrotas','GP','GC','SG','Clubes','Rebaixados'].map((label,i)=>'<tr><td class="team">'+label+'</td><td>'+esc(x[i])+'</td><td>'+esc(y[i])+'</td></tr>').join('');}
+ for(const id of ['pairA','pairB','pairRound'])$(id).onchange=update;update();
+}
+
 const colors={"Vasco":"#ffffff","Atlético-MG":"#a8b5cc","Bragantino":"#f0a749","Santos":"#bba5e8","São Paulo":"#fb6a78","Coritiba":"#75df9a","Vitória":"#f38642","Botafogo":"#9da3af","Corinthians":"#d7c3ac","Grêmio":"#58c1ef","Mirassol":"#e8de53","Internacional":"#f1496a","Remo":"#5686ff","Chapecoense":"#39b28a","Flamengo":"#d74238","Palmeiras":"#63ab53","Cruzeiro":"#627cf4","Fluminense":"#c87aab","Athletico-PR":"#a95e44","Bahia":"#70a4e2"};
 const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1});
@@ -184,7 +262,7 @@ function draw(canvas,W,H){
  const X=r=>left+(b===a?.5:(r-a)/(b-a))*width,Y=v=>top+(position?(v-min)/(max-min):(max-v)/(max-min))*height;
  ctx.fillStyle='#111317';ctx.fillRect(0,0,W,H);ctx.fillStyle='#db394c';ctx.fillRect(0,0,12,H);
  const text=(s,x,y,size=22,color='#f5f5f5',weight=400,align='left')=>{ctx.fillStyle=color;ctx.font=weight+' '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.fillText(s,x,y)};
- text('VASCO 2026  /  BRASILEIRÃO SÉRIE A',left,39,18,'#ec6575',800);
+ text('VASCO '+dashboardYear+'  /  BRASILEIRÃO SÉRIE A',left,39,18,'#ec6575',800);
  const names={position:'Evolução de posições',points:'Evolução de pontos',rate:'Aproveitamento (%)',gap:'Distância em pontos · G-8 e Z-4'};
  text(names[metric],left,88,portrait?35:43,'#fff',800);const comparison={solo:'Vasco sozinho',g4:'Vasco × G4',g6:'Vasco × G6',g8:'Vasco × G8',z4:'Vasco × Z4',middle:'Vasco × 9º ao 16º',seven:'Vasco × 7º',dynamic:'Vasco × referência de 7º',all:'7º ao 20º + Vasco',mid:'7º ao 14º + Vasco',low:'14º ao 20º + Vasco',custom:'Clubes selecionados'}[$('mode').value]||'';text('Rodadas '+a+' a '+b+' • '+(metric==='gap'?'Diferença para G-8 / Z-4':comparison),left,115,19,'#b6bbc4');
  if(position){ctx.fillStyle='rgba(50,159,104,.12)';ctx.fillRect(left,top,width,Y(8.5)-top);ctx.fillStyle='rgba(223,53,73,.15)';ctx.fillRect(left,Y(16.5),width,bottom-Y(16.5));}
@@ -205,26 +283,41 @@ function showTable(){const r=+$('tableRound').value,round=rnd(r);$('standings').
  $('matches').innerHTML='<span class="pill '+esc(round.status)+'">'+({complete:'Rodada encerrada',partial:'Rodada parcial',future:'Rodada futura'}[round.status]||'Pendente')+'</span> <span class="sub">'+round.matches.filter(m=>score(m)!=='—').length+' placares disponíveis na base · <a href="'+esc(round.source)+'" target="_blank" rel="noopener noreferrer">fonte</a></span>'+round.matches.map(m=>'<div class="match"><b>'+esc(m.home)+'</b><span class="ball">'+(score(m)==='—'?esc(m.date||'A confirmar'):score(m))+matchBadge(m)+'</span><b>'+esc(m.away)+'</b></div>').join('')+(round.matches.length<10?'<p class="sub warning">A lista de partidas está incompleta; a sincronização tentará preencher as lacunas.</p>':'');
 }
 function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
-$('png').onclick=()=>{const c=document.createElement('canvas');const p=$('format').value==='portrait';draw(c,p?1080:1920,p?1350:1080);dl(c.toDataURL('image/png'),'vasco-2026-r'+range().join('-')+'-'+$('metric').value+'.png')};
-$('csv').onclick=()=>{const headers=['Rodada','Adversário','Mando','Placar','V/E/D','Pts na rodada','Posição','Variação','Pts','Aproveitamento','7º colocado','Dif G8','Dif Z4'];const csv=[headers,...historyRows()].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));dl(u,'vasco-2026.csv');setTimeout(()=>URL.revokeObjectURL(u),500)};
+$('png').onclick=()=>{const c=document.createElement('canvas');const p=$('format').value==='portrait';draw(c,p?1080:1920,p?1350:1080);dl(c.toDataURL('image/png'),'vasco-'+dashboardYear+'-r'+range().join('-')+'-'+$('metric').value+'.png')};
+$('csv').onclick=()=>{const headers=['Rodada','Adversário','Mando','Placar','V/E/D','Pts na rodada','Posição','Variação','Pts','Aproveitamento','7º colocado','Dif G8','Dif Z4'];const csv=[headers,...historyRows()].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));dl(u,'vasco-'+dashboardYear+'.csv');setTimeout(()=>URL.revokeObjectURL(u),500)};
 $('mode').onchange=()=>refresh(true);$('metric').onchange=()=>refresh(false);$('start').onchange=()=>refresh(true);$('end').onchange=()=>refresh(true);$('tableRound').onchange=showTable;
 $('chart').onpointermove=e=>{if(!drawState)return;const rect=$('chart').getBoundingClientRect(),x=(e.clientX-rect.left)*drawState.W/rect.width;const r=Math.max(drawState.a,Math.min(drawState.b,Math.round(drawState.a+(x-drawState.left)/(drawState.right-drawState.left)*(drawState.b-drawState.a))));$('hover').textContent='R'+r+' · '+series.map(s=>s.name+': '+fmt(s.values.find(v=>v[0]===r)?.[1])).join(' | ')};
 $('chart').onpointerleave=()=>$('hover').textContent='Passe o mouse sobre uma rodada para ver os valores.';
 $('reload').onclick=()=>location.reload();
 function startAutoRefresh(){
- let seen=data.updated||'';
- setInterval(async()=>{
-  if(document.hidden)return;
-  try{
-   const r=await fetch('data.json',{cache:'no-store'});
-   if(!r.ok)return;
-   const fresh=await r.json();
-   if(fresh.updated&&fresh.updated!==seen){
-    sessionStorage.setItem('vasco1898Scroll',String(window.scrollY));
-    location.reload();
-   }
-  }catch(e){}
- },600000);
+ const current=()=>data?.updated||'';
+ let seen=current(),timer;
+ async function tick(){
+  if(!portalParams.has('ano')&&automaticSeason()!==activeSeason){location.reload();return;}
+  if(!document.hidden&&portalView==='temporada'&&selectedSeason===activeSeason){
+   try{const fresh=await fetchSeason(selectedSeason);if(fresh&&fresh.updated&&fresh.updated!==seen){sessionStorage.setItem('vasco1898Scroll',String(window.scrollY));location.reload();return;}}catch(e){}
+  }
+  const live=Object.values(data?.rounds||{}).some(r=>(r.matches||[]).some(m=>['live','paused','interrupted'].includes(m.status)));
+  const now=Date.now(),near=Object.values(data?.rounds||{}).some(r=>(r.matches||[]).some(m=>{const t=Date.parse(m.kickoff||m.dateTime||m.utcDate||'');return Number.isFinite(t)&&now>=t-15*60000&&now<=t+150*60000;}));
+  timer=setTimeout(tick,live||near?60000:300000);
+ }
+ timer=setTimeout(tick,60000);
 }
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;init();initExtras();startAutoRefresh();const saved=sessionStorage.getItem('vasco1898Scroll');if(saved!==null){sessionStorage.removeItem('vasco1898Scroll');window.scrollTo(0,Number(saved)||0);}}).catch(e=>{$('error').hidden=false;$('error').textContent='Não foi possível carregar os dados: '+e.message+'. Tente novamente ou consulte o repositório.'});
+async function bootPortal(){
+ renderSeasonNav();
+ const archive=await fetchSeason(2026,portalView==='temporada'&&selectedSeason===2026);
+ let chosen=portalView==='temporada'?selectedSeason:activeSeason;
+ let d=chosen===2026?archive:await fetchSeason(chosen);
+ if(portalView!=='temporada'&&!Object.values(d?.rounds||{}).some(r=>r.status==='complete'))d=archive;
+ if(!d||!Object.values(d.rounds||{}).some(r=>r.status==='complete')){
+  if(portalView==='temporada'&&selectedSeason>2026){data=d;showPreseason(d);startAutoRefresh();return;}
+  throw Error('Nenhuma rodada encerrada disponível');
+ }
+ data=mergeArchive(d,archive);dashboardYear=Number(data.season);
+ if(dashboardYear!==2026){$('campanha').querySelector('p').textContent='Histórico por rodada nominal da temporada '+dashboardYear+'.';}
+ init();initExtras();applyPortalView();startAutoRefresh();
+ $('status').insertAdjacentHTML('beforeend','<div class="sub">Origem: '+esc(dataOrigin==='Cloudflare'?'Cloudflare (cache recente)':'base publicada no GitHub')+'</div>');
+ const saved=sessionStorage.getItem('vasco1898Scroll');if(saved!==null){sessionStorage.removeItem('vasco1898Scroll');window.scrollTo(0,Number(saved)||0);}
+}
+bootPortal().catch(e=>{$('error').hidden=false;$('error').textContent='Não foi possível carregar os dados: '+e.message+'. Tente novamente.'});
 </script></body></html>
