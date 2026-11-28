@@ -185,9 +185,10 @@ def current_season_matches(data):
     result=[]
     for rnd,round_data in data.get("rounds",{}).items():
         for m in round_data.get("matches",[]):
-            if m.get("status")!="complete" or type(m.get("h")) is not int or type(m.get("a")) is not int:
+            status=m.get("status") or round_data.get("status")
+            if status!="complete" or type(m.get("h")) is not int or type(m.get("a")) is not int or m.get("conflict"):
                 continue
-            result.append(dict(season=int(data["season"]),round=int(rnd),home=canonical(m.get("home")),away=canonical(m.get("away")),h=m["h"],a=m["a"],date=str(m.get("date") or m.get("kickoff") or ""),status="complete",source=m.get("source") or data.get("source") or "Base da temporada"))
+            result.append(dict(season=int(data["season"]),round=int(rnd),home=canonical(m.get("home")),away=canonical(m.get("away")),h=m["h"],a=m["a"],date=str(m.get("date") or m.get("kickoff") or ""),status="complete",source=m.get("source") or round_data.get("source") or data.get("source") or "Base da temporada"))
     return result
 
 def write_json(path,value):
@@ -250,6 +251,26 @@ def main():
         fallback_date=today
     else:
         fallback_date=old.get("fallbackDate")
+    # Reaproveita arquivos históricos completos que já existem no repositório,
+    # mesmo quando a coleta do arquivo H2H anterior deixou de indexá-los.
+    for sy,record in records.items():
+        year=int(sy)
+        if year>=int(data["season"]) or str(year) in historic:
+            continue
+        season_path=OUT/f"{year}.json"
+        if not season_path.exists():
+            continue
+        try:
+            season=json.loads(season_path.read_text(encoding="utf-8"))
+            matches=[m for rd in season.get("rounds",{}).values() for m in rd.get("matches",[])]
+            expected=int(record["clubs"])*int(record["total"])//2
+            valid=(len(matches)==expected and all(m.get("status")=="complete" and type(m.get("h")) is int and type(m.get("a")) is int and m.get("date") for m in matches))
+            if valid:
+                historic[str(year)]=matches
+            else:
+                print("Arquivo histórico existente não entrou no H2H:",year,"cobertura/data incompleta")
+        except Exception as exc:
+            print("Não foi possível ler arquivo histórico existente",year,":",str(exc)[:160])
     current=current_season_matches(data)
     historic[str(data["season"])]=current
     all_matches=[m for year in sorted(historic,key=int) for m in historic[year]]
