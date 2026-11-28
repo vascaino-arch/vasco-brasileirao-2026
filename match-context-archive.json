@@ -410,6 +410,109 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 5,
+        "date": "2026-03-12",
+        "home": "Vasco",
+        "away": "Palmeiras"
+      },
+      "coaches": {
+        "home": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-03-12",
+          "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Abel Ferreira",
+          "sourceLabel": "GE · pré-jogo 2026-03-12",
+          "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Palmeiras",
+            "player": "Vitor Roque",
+            "type": "Ausência",
+            "reason": "Recuperação de dores",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Palmeiras",
+            "player": "Maurício",
+            "type": "Lesionado",
+            "reason": "Corte no pé",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Palmeiras",
+            "player": "Murilo",
+            "type": "Lesionado",
+            "reason": "Ligamento colateral medial do joelho esquerdo",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Palmeiras",
+            "player": "Paulinho",
+            "type": "Ausência",
+            "reason": "Transição física",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ],
+        "note": "Nenhum suspenso informado no pré-jogo."
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-03-12",
+        "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Lucas Piton; Thiago Mendes, Hugo Moura (Barros), Tchê Tchê, Johan Rojas, Andrés Gómez e David"
+          },
+          {
+            "team": "Palmeiras",
+            "players": "Carlos Miguel; Khellven (Giay), Gustavo Gómez, Bruno Fuchs e Piquerez; Marlon Freitas (Martínez), Andreas Pereira, Arias e Allan (Felipe Anderson); Flaco López e Sosa"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "note": "Súmula não verificada"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-03-12",
+          "url": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 7,
         "date": "2026-03-18",
         "home": "Vasco",
