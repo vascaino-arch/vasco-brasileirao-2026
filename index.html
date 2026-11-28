@@ -258,7 +258,7 @@ function init(){
  complete=Object.keys(data.rounds).map(Number).filter(r=>rnd(r).status==='complete').sort((a,b)=>a-b);latest=complete.at(-1);
  if(!latest)throw Error('Nenhuma rodada encerrada na base.');
  teams=rnd(latest).table.map(t=>t.team);const v=vas(latest),total=totalRounds();
- $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Base: '+esc(data.updated||'—')+'</div>';
+ $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v27 · Base: '+esc(data.updated||'—')+'</div>';
  $('headline').textContent=v.position+'º lugar · '+v.points+' pontos';
  $('summary').textContent=v.w+' vitórias · '+v.d+' empates · '+v.l+' derrotas · '+pct(v)+' de aproveitamento';
  $('progress').style.width=(complete.length/total*100)+'%';
