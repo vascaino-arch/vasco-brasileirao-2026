@@ -27,7 +27,7 @@ jobs:
       - name: Preparar arquivos públicos
         run: |
           mkdir -p public
-          cp index.html data.json extras.js match-preview.js historical-matches.json match-context.json season-index.json manifest.webmanifest icon.svg sw.js public/
+          cp index.html data.json extras.js match-preview.js historical-matches.json match-context.json match-context-fallback.json season-index.json manifest.webmanifest icon.svg sw.js public/
           cp sao-januario-aerea.jpg public/
           cp -r temporadas public/
       - uses: actions/configure-pages@v5
