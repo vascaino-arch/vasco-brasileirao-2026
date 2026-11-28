@@ -68,8 +68,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Carregando dados…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <nav class="quicknav" id="quicknav" aria-label="Menu principal" hidden><div class="navBrand">✠ <b>VASCAÍNO 1898</b><small>Central de estatísticas</small></div><a href="#inicio">Início</a><a href="#classificacao">Classificação</a><a href="#evolucao">Evolução</a><a href="#chances">Chances e cenários</a><a href="#simulador">Simulador</a><a href="#torcida">Para quem torcer</a><a href="#recortes">Recortes</a><a href="#campanha">Campanha</a><a href="#historico">Histórico</a><a href="#recordes">Recordes</a><a href="#temporadas">Temporadas</a><a href="#artes">Criar artes</a><a href="#dados">Dados e fontes</a></nav><p id="installHint" class="sub" hidden>No celular, use o menu do navegador → Instalar aplicativo ou, no Safari, Compartilhar → Adicionar à Tela de Início. Disponível após publicação HTTPS; suporte varia por navegador.</p><figure class="stadium-banner" id="stadiumBanner"><img src="./sao-januario-aerea.jpg" width="1179" height="1426" alt="Vista aérea de São Januário, estádio do Vasco da Gama" decoding="async" fetchpriority="high"></figure>
-<nav id="seasonNav" class="season-nav" aria-label="Temporadas e histórico"></nav><section id="seasonIntro" class="panel season-intro" hidden></section><section id="pairComparison" class="panel" hidden></section><div id="app" hidden>
-<div id="liveBanner" class="live-banner" hidden aria-live="polite"></div>
+<nav id="seasonNav" class="season-nav" aria-label="Temporadas e histórico"></nav><section id="seasonIntro" class="panel season-intro" hidden></section><section id="pairComparison" class="panel" hidden></section><div id="liveBanner" class="live-banner" hidden aria-live="polite"></div><div id="app" hidden>
 <div id="inicio" class="panel hero"><div class="eyebrow">Última rodada encerrada</div><h2 id="headline"></h2><p id="summary"></p><div class="progress"><div id="progress"></div></div><div class="sub" id="progressText"></div></div>
 <div class="grid" id="stats"></div><div class="grid gap-grid" id="gapStats" aria-label="Distâncias para G4, G6, G8 e Z4"></div><aside class="vasco-mantra vasco-mantra--main" aria-label="Lema histórico do Vasco"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O espírito da Colina</span><p>“Enquanto houver um coração infantil, o Vasco será imortal!”</p><small>Frase histórica associada a São Januário</small></div></aside>
 <aside class="vasco-mantra vasco-mantra--compact" aria-label="Epopeia da Tijuca · Unidos da Tijuca, 1998"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Epopeia da Tijuca · Unidos da Tijuca, 1998</span><p>“Campeão de terra e mar!”</p></div></aside>
@@ -135,8 +134,8 @@ async function fetchSeason(y,allowWorker=true){
  let local=null;try{local=await read(localSeasonPath(y));}catch(e){}
  if(allowWorker&&y===activeSeason){
   try{const remote=await read(workerUrl+'?season='+y);
-   const remoteTime=Date.parse(remote.checked||remote.updated||''),localTime=Date.parse(local?.checked||local?.updated||'');
-   if(Number.isFinite(remoteTime)&&Date.now()-remoteTime<15*60000&&(!local||!Number.isFinite(localTime)||remoteTime>=localTime)&&(!local||Number(remote.latestComplete||0)>=Number(local.latestComplete||0))){dataOrigin='Cloudflare';return remote;}
+   const remoteTime=Date.parse(remote.liveSync?.checkedAt||remote.checked||remote.updated||''),localTime=Date.parse(local?.checked||local?.updated||'');
+   if(Number.isFinite(remoteTime)&&Date.now()-remoteTime<15*60000&&remoteTime<=Date.now()+60000&&(!local||!Number.isFinite(localTime)||remoteTime>=localTime)&&(!local||Number(remote.latestComplete||0)>=Number(local.latestComplete||0))){dataOrigin='Cloudflare';return remote;}
   }catch(e){}
  }
  dataOrigin='local';return local;
@@ -153,7 +152,7 @@ function showPreseason(d){
  $('status').textContent='Temporada '+selectedSeason+' · Aguardando dados';
  $('seasonIntro').hidden=false;
  const fixtures=Object.entries(d?.rounds||{}).flatMap(([r,v])=>(v.matches||[]).filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>({...m,r})));
- $('seasonIntro').innerHTML='<div class="eyebrow">Brasileirão Série A · '+selectedSeason+'</div><h2>Temporada '+selectedSeason+'</h2><p>'+(selectedSeason===2027?'Início previsto: 27/01/2027. ':'')+'Aguardando a base oficial da temporada. Nenhum clube, placar ou classificação será inventado.</p><div class="grid">'+stat('Jogos encerrados','—','Aguardando confirmação')+stat('Pontos','—','Sem classificação')+stat('Posição','—','Sem rodada encerrada')+'</div><h3>Agenda do Vasco</h3>'+(fixtures.length?fixtures.map(m=>'<div class="match"><span>R'+esc(m.r)+' · '+esc(m.home)+' × '+esc(m.away)+'</span><span>'+esc(m.date||'Horário a confirmar')+'</span></div>').join(''):'<p>Calendário ainda não disponível nesta base.</p>')+'<p><a href="'+seasonUrl(2026)+'">Consultar a campanha de 2026</a> · <a href="'+seasonUrl(activeSeason,'historico')+'">Histórico desde 2003</a></p>';
+ $('seasonIntro').innerHTML='<div class="eyebrow">Brasileirão Série A · '+selectedSeason+'</div><h2>Temporada '+selectedSeason+'</h2><p>'+(selectedSeason===2027?'Início previsto: 27/01/2027. ':'')+'Aguardando a base oficial da temporada. Nenhum clube, placar ou classificação será inventado.</p><div class="grid">'+stat('Jogos encerrados','—','Aguardando confirmação')+stat('Pontos','—','Sem classificação')+stat('Posição','—','Sem rodada encerrada')+'</div><h3>Agenda do Vasco</h3>'+(fixtures.length?fixtures.map(m=>'<div class="match"><span>R'+esc(m.r)+' · '+esc(m.home)+' × '+esc(m.away)+'</span><span>'+esc(score(m)==='—'?m.date||'Horário a confirmar':score(m))+matchBadge(m)+'</span></div>').join(''):'<p>Calendário ainda não disponível nesta base.</p>')+'<p><a href="'+seasonUrl(2026)+'">Consultar a campanha de 2026</a> · <a href="'+seasonUrl(activeSeason,'historico')+'">Histórico desde 2003</a></p>';
  $('install').onclick=()=>{if(installPrompt)installPrompt.prompt();else $('installHint').hidden=false;};
 }
 function applyPortalView(){
@@ -163,6 +162,7 @@ function applyPortalView(){
  for(const el of app.children){if(historical)el.hidden=!keep.has(el.id)&&!el.classList.contains('footer');else if(historyIds.has(el.id))el.hidden=true;}
  if(historical){for(const el of $('quicknav').querySelectorAll('a'))el.hidden=!keep.has(el.hash.slice(1));}
  else{for(const el of $('quicknav').querySelectorAll('a')){if(historyIds.has(el.hash.slice(1)))el.hidden=true;if(dashboardYear<activeSeason&&['#chances','#simulador','#torcida'].includes(el.hash))el.hidden=true;}if(dashboardYear<activeSeason)for(const id of ['chances','simulador','torcida','liveBanner'])$(id).hidden=true;}
+ if(historical)$('liveBanner').hidden=true;
  if(portalView==='comparativos')renderPairComparison();
 }
 function renderPairComparison(){
@@ -298,7 +298,7 @@ function startAutoRefresh(){
    try{const fresh=await fetchSeason(selectedSeason);if(fresh&&fresh.updated&&fresh.updated!==seen){sessionStorage.setItem('vasco1898Scroll',String(window.scrollY));location.reload();return;}}catch(e){}
   }
   const live=Object.values(data?.rounds||{}).some(r=>(r.matches||[]).some(m=>['live','paused','interrupted'].includes(m.status)));
-  const now=Date.now(),near=Object.values(data?.rounds||{}).some(r=>(r.matches||[]).some(m=>{const t=Date.parse(m.kickoff||m.dateTime||m.utcDate||'');return Number.isFinite(t)&&now>=t-15*60000&&now<=t+150*60000;}));
+  const now=Date.now(),near=Object.values(data?.rounds||{}).some(r=>(r.matches||[]).some(m=>{const raw=m.kickoff||m.dateTime||m.utcDate||m.date||'';const br=String(raw).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/);const t=br?Date.UTC(+br[3],+br[2]-1,+br[1],+br[4]+3,+br[5]):Date.parse(raw);return Number.isFinite(t)&&now>=t-15*60000&&now<=t+150*60000;}));
   timer=setTimeout(tick,live||near?60000:300000);
  }
  timer=setTimeout(tick,60000);
@@ -310,7 +310,7 @@ async function bootPortal(){
  let d=chosen===2026?archive:await fetchSeason(chosen);
  if(portalView!=='temporada'&&!Object.values(d?.rounds||{}).some(r=>r.status==='complete'))d=archive;
  if(!d||!Object.values(d.rounds||{}).some(r=>r.status==='complete')){
-  if(portalView==='temporada'&&selectedSeason>2026){data=d;showPreseason(d);startAutoRefresh();return;}
+  if(portalView==='temporada'&&selectedSeason>2026){data=d;showPreseason(d);if(d)renderLiveBanner();startAutoRefresh();return;}
   throw Error('Nenhuma rodada encerrada disponível');
  }
  data=mergeArchive(d,archive);dashboardYear=Number(data.season);
