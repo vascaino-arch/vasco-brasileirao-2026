@@ -1,0 +1,502 @@
+{
+  "matches": [
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "home": "Atlético-MG",
+        "away": "Vasco",
+        "date": "2026-11-29",
+        "round": 37
+      },
+      "source": "Contexto pré-jogo compilado de fontes públicas identificadas",
+      "updatedAt": "2026-11-28T09:00:00-03:00",
+      "coaches": {
+        "home": {
+          "name": "Eduardo Domínguez",
+          "startDate": "2026-02-24",
+          "daysInCharge": 277,
+          "sourceLabel": "ge · técnico em atividade (25/11)",
+          "sourceUrl": "https://ge.globo.com/google/amp/futebol/times/atletico-mg/noticia/2026/11/25/fica-no-atletico-mg-eduardo-dominguez-evita-falar-sobre-o-futuro-a-pergunta-nao-e-para-mim.ghtml"
+        },
+        "away": {
+          "name": "Pedro Emanuel",
+          "startDate": "2026-07-10",
+          "daysInCharge": 141,
+          "sourceLabel": "ge · técnico em atividade (22/11)",
+          "sourceUrl": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/11/22/tche-tche-fica-fora-de-jogo-do-vasco-e-deve-deixar-o-clube-em-2027.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "completeness": "partial",
+        "items": [
+          {
+            "team": "Atlético-MG",
+            "player": "Thiago Borbas",
+            "type": "Suspenso",
+            "reason": "Expulsão na partida anterior",
+            "confidence": "confirmed",
+            "sourceLabel": "GE + Flashscore · 28/11"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Alan Franco",
+            "type": "Lesão muscular na coxa esquerda",
+            "reason": "Ausência listada pelo Flashscore; GE/Cartola não o relacionou entre os lesionados desta rodada",
+            "confidence": "disputed",
+            "sourceLabel": "Flashscore · 28/11; divergência com GE/Cartola"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Maycon",
+            "type": "Lesão muscular na coxa esquerda",
+            "reason": "Ausência listada pelo Flashscore; GE/Cartola não o relacionou entre os lesionados desta rodada",
+            "confidence": "disputed",
+            "sourceLabel": "Flashscore · 28/11; divergência com GE/Cartola"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Alan Minda",
+            "type": "Lesão no músculo posterior da coxa esquerda",
+            "reason": "Ausência listada pelo Flashscore; GE/Cartola não o relacionou entre os lesionados desta rodada",
+            "confidence": "disputed",
+            "sourceLabel": "Flashscore · 28/11; divergência com GE/Cartola"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Reinier",
+            "type": "Lesão no músculo posterior da coxa esquerda",
+            "reason": "Ausência listada pelo Flashscore; GE/Cartola não o relacionou entre os lesionados desta rodada",
+            "confidence": "disputed",
+            "sourceLabel": "Flashscore · 28/11; divergência com GE/Cartola"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Suspenso",
+            "reason": "Acúmulo de cartões amarelos",
+            "confidence": "reported",
+            "sourceLabel": "GE/Cartola · 28/11"
+          },
+          {
+            "team": "Vasco",
+            "player": "Robert Renan",
+            "type": "Suspenso",
+            "reason": "Suspensão após expulsão",
+            "confidence": "confirmed",
+            "sourceLabel": "GE + Flashscore · 28/11"
+          },
+          {
+            "team": "Vasco",
+            "player": "Carlos Cuesta",
+            "type": "Lesão no quadril",
+            "reason": "Desfalque listado para a partida",
+            "confidence": "reported",
+            "sourceLabel": "GE + Flashscore · 28/11"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cauan Barros",
+            "type": "Corte profundo no pé esquerdo",
+            "reason": "Desfalque listado para a partida",
+            "confidence": "reported",
+            "sourceLabel": "GE + Flashscore · 28/11"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Tendinopatia na perna direita",
+            "reason": "Desfalque listado para a partida",
+            "confidence": "reported",
+            "sourceLabel": "GE + Flashscore · 28/11"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Dores no adutor da coxa direita",
+            "reason": "Desfalque listado para a partida",
+            "confidence": "reported",
+            "sourceLabel": "GE + Flashscore · 28/11"
+          }
+        ],
+        "note": "Vasco: GE/Cartola lista Paulo Henrique e Robert Renan como suspensos; o Flashscore também aponta Robert Renan. As duas fontes coincidem nos quatro lesionados do Vasco. Atlético-MG: Thiago Borbas aparece suspenso nas duas fontes; há divergência sobre lesões — o GE/Cartola, em 28/11, informou 'ninguém' entre os lesionados, enquanto o Flashscore lista Alan Franco, Maycon, Alan Minda e Reinier. Esses quatro nomes estão marcados como informação divergente, não como ausência confirmada por consenso."
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · Cartola, rodada 37",
+        "sourceUrl": "https://ge.globo.com/google/amp/cartola/noticia/2026/11/28/cartola-2026-veja-suspensos-lesionados-e-escalacoes-provaveis-da-rodada-37-do-brasileirao.ghtml",
+        "updatedAt": "2026-11-28T07:00:00-03:00",
+        "items": [
+          {
+            "team": "Atlético-MG",
+            "players": [
+              "Everson",
+              "Natanael",
+              "Ruan Tressoldi",
+              "Vitão",
+              "Renan Lodi",
+              "Castaño",
+              "Cissé",
+              "Fred",
+              "Bernard",
+              "Cassierra (Igor Gomes)",
+              "Cuello"
+            ]
+          },
+          {
+            "team": "Vasco",
+            "players": [
+              "Léo Jardim",
+              "Puma Rodríguez",
+              "Gabriel Pereira",
+              "Lucas Freitas (Saldivia)",
+              "Cuiabano",
+              "Sosa",
+              "Thiago Mendes",
+              "Lescano",
+              "Andrés Gómez",
+              "Colidio",
+              "Bruno Duarte"
+            ]
+          }
+        ],
+        "note": "Prováveis escalações publicadas pelo GE em 28/11; não são escalações oficiais. O Flashscore apresenta divergências em alguns nomes, especialmente na defesa do Vasco. A confirmação definitiva depende da divulgação oficial das equipes."
+      },
+      "sources": [
+        {
+          "label": "GE · desfalques e prováveis escalações (28/11)",
+          "url": "https://ge.globo.com/google/amp/cartola/noticia/2026/11/28/cartola-2026-veja-suspensos-lesionados-e-escalacoes-provaveis-da-rodada-37-do-brasileirao.ghtml"
+        },
+        {
+          "label": "Flashscore · desfalques e escalações prováveis",
+          "url": "https://www.flashscore.com.br/noticias/futebol-brasileirao-serie-a-confira-desfalques-e-escalacoes-provaveis-da-37-rodada-do-brasileirao/S2GPTN6s/"
+        },
+        {
+          "label": "GE · Eduardo Domínguez em atividade no Atlético (25/11)",
+          "url": "https://ge.globo.com/google/amp/futebol/times/atletico-mg/noticia/2026/11/25/fica-no-atletico-mg-eduardo-dominguez-evita-falar-sobre-o-futuro-a-pergunta-nao-e-para-mim.ghtml"
+        },
+        {
+          "label": "GE · Pedro Emanuel no comando do Vasco (22/11)",
+          "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/11/22/tche-tche-fica-fora-de-jogo-do-vasco-e-deve-deixar-o-clube-em-2027.ghtml"
+        },
+        {
+          "label": "Atlético-MG · anúncio oficial de Eduardo Domínguez",
+          "url": "https://atletico.com.br/eduardo-dominguez-e-o-novo-tecnico-do-galo/"
+        },
+        {
+          "label": "Vasco · partida oficial com Pedro Emanuel (22/07)",
+          "url": "https://vasco.com.br/vasco/vasco-empata-com-o-independiente-medellin-na-colombia/"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 21,
+        "date": "2026-11-14",
+        "home": "Chapecoense",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Rodrigo Chipp (interino)",
+          "sourceLabel": "GE · pré-jogo 2026-11-14",
+          "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-11-14",
+          "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Chapecoense",
+            "player": "Doma",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-11-14"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Garcez",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-11-14"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Lesionado",
+            "reason": "Dores nas costas",
+            "sourceLabel": "GE · pré-jogo 2026-11-14"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Lesionado",
+            "reason": "Coxa direita",
+            "sourceLabel": "GE · pré-jogo 2026-11-14"
+          },
+          {
+            "team": "Vasco",
+            "player": "Sosa",
+            "type": "Lesionado",
+            "reason": "Coxa esquerda",
+            "sourceLabel": "GE · pré-jogo 2026-11-14"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Lesionado",
+            "reason": "Tendinopatia",
+            "sourceLabel": "GE · pré-jogo 2026-11-14"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Lesionado",
+            "reason": "Quadril",
+            "sourceLabel": "GE · pré-jogo 2026-11-14"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "items": [
+          {
+            "team": "Chapecoense",
+            "players": "Gabriel Werner; Heitor, Kauan Faria, Victor Caetano, Bruno Pacheco; Camilo, David, Yago Felipe, Giovanni Augusto; Dylan Borrero e Túlio Eduardo"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique (Puma Rodríguez), Saldivia, Robert Renan, Cuiabano; Jair, Ramon Rique, Lescano; Andrés Gómez, Bruno Duarte, Colidio"
+          }
+        ],
+        "sourceLabel": "GE · pré-jogo 2026-11-14",
+        "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-11-14",
+          "url": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 36,
+        "date": "2026-11-22",
+        "home": "Bragantino",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Vagner Mancini",
+          "sourceLabel": "GE · pré-jogo 2026-11-22",
+          "sourceUrl": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/brasileirao-serie-a/noticia/2026/11/22/bragantino-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-11-22",
+          "sourceUrl": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/brasileirao-serie-a/noticia/2026/11/22/bragantino-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Bragantino",
+            "player": "Fernando",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-11-22"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Matheus Fernandes",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-11-22"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Rodriguinho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-11-22"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Davi Gomes",
+            "type": "Lesionado",
+            "reason": "Recuperação de cirurgia",
+            "sourceLabel": "GE · pré-jogo 2026-11-22"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Lesionado",
+            "reason": "Adutor da coxa direita",
+            "sourceLabel": "GE · pré-jogo 2026-11-22"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Lesionado",
+            "reason": "Quadril",
+            "sourceLabel": "GE · pré-jogo 2026-11-22"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "items": [
+          {
+            "team": "Bragantino",
+            "players": "Volpi; Agustin Sant'Anna, Guzmán Rodríguez, Gustavo Marques, Juninho Capixaba; Fabinho, Eric Ramires, Lucas Barbosa; Wallace Yan, Herrera (Mosquera), Eduardo Sasha"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique (Puma Rodríguez), Saldivia (Gabriel Pereira), Robert Renan, Cuiabano; Sosa, Thiago Mendes, Lescano; Andrés Gómez, Colidio, Bruno Duarte"
+          }
+        ],
+        "sourceLabel": "GE · pré-jogo 2026-11-22",
+        "sourceUrl": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/brasileirao-serie-a/noticia/2026/11/22/bragantino-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-11-22",
+          "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/brasileirao-serie-a/noticia/2026/11/22/bragantino-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 34,
+        "date": "2026-11-04",
+        "home": "Athletico-PR",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Odair Hellmann",
+          "sourceLabel": "GE · pré-jogo 2026-11-04",
+          "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/11/04/athletico-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-11-04",
+          "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/11/04/athletico-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Athletico-PR",
+            "player": "Terán",
+            "type": "Ausência",
+            "reason": "Questão contratual",
+            "sourceLabel": "GE · pré-jogo 2026-11-04"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "Claudinho",
+            "type": "Lesionado",
+            "reason": "Pós-operatório LCA",
+            "sourceLabel": "GE · pré-jogo 2026-11-04"
+          },
+          {
+            "team": "Vasco",
+            "player": "Marino",
+            "type": "Lesionado",
+            "reason": "Pé esquerdo",
+            "sourceLabel": "GE · pré-jogo 2026-11-04"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Lesionado",
+            "reason": "Quadril",
+            "sourceLabel": "GE · pré-jogo 2026-11-04"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "items": [
+          {
+            "team": "Athletico-PR",
+            "players": "Mycael; Dantas, Aguirre, Arthur Dias; Gilberto Moraes, Luiz Gustavo, Jadson, Esquivel; Vargas (Leozinho), Viveros, Mendoza"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Gabriel, Robert Renan, Lucas Piton (Cuiabano); Sosa (Jair), Thiago Mendes, Lescano (Ramon Rique); Andrés Gómez (Adson), Bruno Duarte, Colidio (Brenner)"
+          }
+        ],
+        "sourceLabel": "GE · pré-jogo 2026-11-04",
+        "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/11/04/athletico-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-11-04",
+          "url": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/11/04/athletico-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 35,
+        "date": "2026-11-19",
+        "home": "Vasco",
+        "away": "Internacional"
+      },
+      "coaches": {
+        "home": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-11-19",
+          "sourceUrl": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/18/escalacao-do-vasco-thiago-mendes-e-sosa-devem-retornar-contra-o-inter-veja-o-provavel-time.ghtml"
+        },
+        "away": null
+      },
+      "injuries": {
+        "available": false,
+        "items": []
+      },
+      "lineups": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique (Puma Rodríguez), Saldivia, Robert Renan, Cuiabano; Sosa, Thiago Mendes, Lescano; Andrés Gómez, Colidio, Bruno Duarte"
+          }
+        ],
+        "sourceLabel": "GE · pré-jogo 2026-11-19",
+        "sourceUrl": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/18/escalacao-do-vasco-thiago-mendes-e-sosa-devem-retornar-contra-o-inter-veja-o-provavel-time.ghtml"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-11-19",
+          "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/18/escalacao-do-vasco-thiago-mendes-e-sosa-devem-retornar-contra-o-inter-veja-o-provavel-time.ghtml"
+        }
+      ]
+    }
+  ]
+}
