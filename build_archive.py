@@ -1,6 +1,7 @@
 """Constrói arquivos de temporadas históricas e a base H2H do Brasileirão.
 Só publica uma temporada quando a fonte passa por validações de cobertura e retrospecto do Vasco.
 """
+# Inclui também temporadas já validadas localmente, ainda que faltem no índice H2H anterior.
 import csv, datetime as dt, io, json, re, unicodedata, urllib.request
 from pathlib import Path
 
