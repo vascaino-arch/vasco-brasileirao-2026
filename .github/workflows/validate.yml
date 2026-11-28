@@ -24,4 +24,6 @@ jobs:
           python -m unittest test_sync_season.py test_build_archive.py
           python build_archive.py
           python -c 'import json; d=json.load(open("season-index.json")); assert 2026 in d["seasons"] and 2027 in d["seasons"]'
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           python -c 'import json; assert json.load(open("data.json"))["season"]==2026; assert json.load(open("temporadas/2027.json"))["season"]==2027'
