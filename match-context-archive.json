@@ -513,6 +513,145 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 6,
+        "date": "2026-03-15",
+        "home": "Cruzeiro",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Tite",
+          "sourceLabel": "GE · pré-jogo 2026-03-15",
+          "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-03-15",
+          "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Cruzeiro",
+            "player": "Cássio",
+            "reason": "Lesão multiligamentar no joelho",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Cruzeiro",
+            "player": "Bruno Rodrigues",
+            "reason": "Estiramento na coxa",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Cruzeiro",
+            "player": "Kaio Jorge",
+            "reason": "Trauma no pé",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Cruzeiro",
+            "player": "Lucas Romero",
+            "reason": "Fratura na costela",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Cruzeiro",
+            "player": "Luís Sinisterra",
+            "reason": "Lesão muscular na coxa",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Cruzeiro",
+            "player": "Marquinhos",
+            "reason": "Lesão no joelho",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "reason": "Departamento médico",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "reason": "Terceiro cartão amarelo",
+            "type": "Suspenso",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ],
+        "note": "Cruzeiro: nenhum suspenso informado no pré-jogo."
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-03-15",
+        "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Cruzeiro",
+            "players": "Matheus Cunha; William, Fabrício Bruno, Villalba, Kaiki; Matheus Henrique, Lucas Silva, Christian, Gerson, Matheus Pereira; Néiser (Chico da Costa)"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Cuiabano; Hugo Moura, Barros, Tchê Tchê; Nuno Moreira, Andrés Gómez, David"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": true,
+        "status": "confirmada",
+        "sourceLabel": "oGol · ficha de jogo 2026-03-15",
+        "sourceUrl": "https://www.ogol.com.br/jogo/2026-03-15-cruzeiro-vasco/11860834",
+        "items": [
+          {
+            "team": "Cruzeiro",
+            "players": "Matheus Cunha; William, Fabrício Bruno, Lucas Villalba, Kaiki; Lucas Silva, Matheus Henrique, Christian, Matheus Pereira, Gerson; Chico da Costa"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Robert Renan, Alan Saldivia, Cuiabano; Hugo Moura, Nuno Moreira, Tchê Tchê, Cauan Barros, Andrés Gómez; David"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-03-15",
+          "url": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "oGol · ficha de jogo 2026-03-15",
+          "url": "https://www.ogol.com.br/jogo/2026-03-15-cruzeiro-vasco/11860834"
+        },
+        {
+          "label": "CBF · partida 2026-03-15",
+          "url": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/cruzeiro-x-vasco-da-gama-saf/831944"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 7,
         "date": "2026-03-18",
         "home": "Vasco",
