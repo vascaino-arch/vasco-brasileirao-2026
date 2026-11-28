@@ -41,4 +41,16 @@ class ArchiveTests(unittest.TestCase):
         matches=current_season_matches(d)
         self.assertEqual(len(matches),1)
         self.assertEqual(matches[0]["home"],"Vasco")
+
+    def test_current_archive_uses_round_status_when_match_status_missing(self):
+        d={"season":2026,"rounds":{"1":{"status":"complete","matches":[
+            {"home":"Vasco","away":"A","h":1,"a":0,"date":"29/01/2026"},
+            {"home":"B","away":"C","h":2,"a":1,"date":"29/01/2026"}
+        ]},"2":{"status":"partial","matches":[
+            {"home":"A","away":"Vasco","h":None,"a":None,"date":"05/02/2026"}
+        ]}}}
+        matches=current_season_matches(d)
+        self.assertEqual(len(matches),2)
+        self.assertTrue(all(m["status"]=="complete" for m in matches))
+        self.assertEqual(matches[0]["date"],"29/01/2026")
 if __name__=="__main__":unittest.main()
