@@ -153,12 +153,18 @@ def main():
     current=current_season_matches(data)
     historic[str(data["season"])]=current
     all_matches=[m for year in sorted(historic,key=int) for m in historic[year]]
-    archive=dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(),sourceDate=source_date,source=SOURCE,coverage={y:len(ms) for y,ms in historic.items()},matches=all_matches)
+    coverage={y:len(ms) for y,ms in historic.items()}
+    unchanged=old.get("matches")==all_matches and old.get("coverage")==coverage and old.get("sourceDate")==source_date
+    archive=dict(updated=old.get("updated") if unchanged else dt.datetime.now(dt.timezone.utc).isoformat(),sourceDate=source_date,source=SOURCE,coverage=coverage,matches=all_matches)
     write_json(H2H,archive)
     years={2026}
     years.update(int(y) for y in historic if Path("temporadas",str(y)+".json").exists())
     if Path("temporadas","2027.json").exists():years.add(2027)
-    write_json(Path("season-index.json"),dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(),seasons=sorted(years,reverse=True)))
+    index_path=Path("season-index.json")
+    old_index=json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+    season_list=sorted(years,reverse=True)
+    index=dict(updated=old_index.get("updated") if old_index.get("seasons")==season_list else dt.datetime.now(dt.timezone.utc).isoformat(),seasons=season_list)
+    write_json(index_path,index)
     print("Arquivo de confrontos:",len(all_matches),"partidas em",len(historic),"temporadas; bases:",sorted(years,reverse=True))
 
 if __name__=="__main__":
