@@ -497,6 +497,128 @@
           "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/18/escalacao-do-vasco-thiago-mendes-e-sosa-devem-retornar-contra-o-inter-veja-o-provavel-time.ghtml"
         }
       ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 2,
+        "date": "2026-02-05",
+        "home": "Vasco",
+        "away": "Chapecoense"
+      },
+      "coaches": {
+        "home": {
+          "name": "Fernando Diniz",
+          "sourceLabel": "GE · pré-jogo 05/02/2026",
+          "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/02/05/vasco-x-chapecoense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Gilmar Dal Pozzo",
+          "sourceLabel": "GE · pré-jogo 05/02/2026",
+          "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/02/05/vasco-x-chapecoense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Lesionado",
+            "reason": "Dores no pé esquerdo",
+            "sourceLabel": "GE · pré-jogo 05/02/2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 05/02/2026"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Rafael Thyere",
+            "type": "Lesionado",
+            "reason": "Recuperação no departamento médico",
+            "sourceLabel": "GE · pré-jogo 05/02/2026"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Robert",
+            "type": "Lesionado",
+            "reason": "Recuperação no departamento médico",
+            "sourceLabel": "GE · pré-jogo 05/02/2026"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Neto Pessoa",
+            "type": "Lesionado",
+            "reason": "Recuperação no departamento médico",
+            "sourceLabel": "GE · pré-jogo 05/02/2026"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Bruno Matias",
+            "type": "Lesionado",
+            "reason": "Recuperação no departamento médico",
+            "sourceLabel": "GE · pré-jogo 05/02/2026"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Mancha",
+            "type": "Lesionado",
+            "reason": "Recuperação no departamento médico",
+            "sourceLabel": "GE · pré-jogo 05/02/2026"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "sourceLabel": "GE · pré-jogo 05/02/2026",
+        "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/02/05/vasco-x-chapecoense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": [
+              "Léo Jardim",
+              "Puma Rodríguez",
+              "Cuesta",
+              "Robert Renan",
+              "Lucas Piton",
+              "Barros",
+              "Thiago Mendes",
+              "Andres Gomez",
+              "Coutinho",
+              "Nuno Moreira",
+              "Brenner (Johan Rojas)"
+            ]
+          },
+          {
+            "team": "Chapecoense",
+            "players": [
+              "Léo Vieira",
+              "Victor Caetano",
+              "Eduardo Doma",
+              "João Paulo",
+              "Everton",
+              "Walter Clar",
+              "Camilo",
+              "Rafael Carvalheira",
+              "Giovanni Augusto",
+              "Marcinho",
+              "Italo"
+            ]
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 05/02/2026",
+          "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/02/05/vasco-x-chapecoense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
     }
   ]
 }
