@@ -129,7 +129,7 @@ def read_football_data():
         score=item.get("score") or {}
         if status=="complete":
             ft=score.get("fullTime") or score.get("regularTime") or {}
-            hg=ft.get("homeTeam");ag=ft.get("awayTeam")
+            hg=ft.get("home",ft.get("homeTeam"));ag=ft.get("away",ft.get("awayTeam"))
         elif status in ("live","paused"):
             goals=item.get("goals")
             if isinstance(goals,list):
@@ -137,7 +137,7 @@ def read_football_data():
                 ag=sum(1 for g in goals if team((g.get("team") or {}).get("name",""))==away)
             else:
                 ft=score.get("fullTime") or {}
-                hg=ft.get("homeTeam");ag=ft.get("awayTeam")
+                hg=ft.get("home",ft.get("homeTeam"));ag=ft.get("away",ft.get("awayTeam"))
         else:
             hg=ag=None
         minute=item.get("minute");injury=item.get("injuryTime")
@@ -160,7 +160,7 @@ def read_api_football(schedule):
     if not kickoffs:
         return {},dict(configured=True,ok=None,matches=0,message="Sem jogos programados hoje; cota preservada")
     start=min(kickoffs)-dt.timedelta(minutes=60);end=max(kickoffs)+dt.timedelta(minutes=90)
-    if now_local<start or now_local>end:
+    if now_local<start or now_local>end or now_local.minute%30>=5:
         return {},dict(configured=True,ok=None,matches=0,message="Fora da janela dos jogos de hoje; aguardando próxima consulta")
     url=f"https://v3.football.api-sports.io/fixtures?league=71&season=2026&date={today:%Y-%m-%d}&timezone=America%2FSao_Paulo"
     payload=json.loads(get(url,headers={"x-apisports-key":token}))
@@ -367,7 +367,7 @@ provider_status={
 }
 provider_status["activeCount"]=sum(1 for key in ("archive","espn","football_data","api_football") if provider_status[key].get("ok") is True)
 if provider_status!=data.get("providers"):data["providers"]=provider_status;changed=True
-sync_message="Fontes automáticas: ESPN + football-data.org + API-Football + agenda/arquivo Rodada a Rodada. Consulta agendada a cada 10 minutos. API-Football respeita a janela de partidas e o limite do plano gratuito. Divergências são sinalizadas; placares conflitantes não são tratados como confirmados. CBF: referência oficial para conferência."
+sync_message="Fontes automáticas: ESPN + football-data.org + API-Football + agenda/arquivo Rodada a Rodada. Consulta agendada a cada 5 minutos, sujeita à fila do GitHub. API-Football respeita a janela de partidas e o limite do plano gratuito. Divergências são sinalizadas; placares conflitantes não são tratados como confirmados. CBF: referência oficial para conferência."
 sync_message+=" "+("; ".join(errors) if errors else "Sem falhas relevantes nesta consulta.")
 if data.get("sync")!=sync_message:data["sync"]=sync_message;changed=True
 if changed:
