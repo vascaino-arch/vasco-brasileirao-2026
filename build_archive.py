@@ -162,7 +162,7 @@ def build_leeo_season(year,record):
             except (TypeError,ValueError):continue
             games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=normalized_date(item.get("date"),year),status="complete",source="https://github.com/leeofernandes1980/brasileirao-dataset",rescheduledFromRound=item.get("_rescheduled_from_round")))
     result=build_from_games(year,record,games,"leeofernandes1980/brasileirao-dataset")
-    if repaired:result["roundRepair"]={"type":"inferred-adjacent-postponement","moves":[{"from":int(re.findall(r"\\d+",str(b))[0]),"to":int(re.findall(r"\\d+",str(a))[0])} for a,b in repaired],"note":"Partida deslocada para a rodada anterior porque era o único confronto entre os dois clubes ausentes naquela rodada e a rodada seguinte tinha uma partida excedente."}
+    if repaired:result["roundRepair"]={"type":"inferred-adjacent-postponement","moves":[{"from":int(re.findall(r"\d+",str(b))[0]),"to":int(re.findall(r"\d+",str(a))[0])} for a,b in repaired],"note":"Partida deslocada para a rodada anterior porque era o único confronto entre os dois clubes ausentes naquela rodada e a rodada seguinte tinha uma partida excedente."}
     return result
 
 def build_openfootball_2025(record):
