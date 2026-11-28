@@ -201,7 +201,7 @@ function applyPortalView(){
  const historyIds=new Set(['historico','recordes','temporadas']);
  for(const el of app.children){if(historical)el.hidden=!keep.has(el.id)&&!el.classList.contains('footer');else if(historyIds.has(el.id))el.hidden=true;}
  if(historical){for(const el of $('quicknav').querySelectorAll('a'))el.hidden=!keep.has(el.hash.slice(1));}
- else{for(const el of $('quicknav').querySelectorAll('a')){if(historyIds.has(el.hash.slice(1)))el.hidden=true;if(dashboardYear<activeSeason&&['#chances','#simulador','#torcida'].includes(el.hash))el.hidden=true;}if(dashboardYear<activeSeason)for(const id of ['chances','simulador','torcida','liveBanner'])$(id).hidden=true;}
+ else{for(const el of $('quicknav').querySelectorAll('a')){if(historyIds.has(el.hash.slice(1)))el.hidden=true;if(dashboardYear<activeSeason&&['#chances','#simulador','#torcida'].includes(el.hash))el.hidden=true;}if(dashboardYear<activeSeason)for(const id of ['chances','simulador','torcida','liveBanner','mantra09','mantra10','mantra11'])$(id).hidden=true;}
  if(historical)$('liveBanner').hidden=true;
  if(portalView==='comparativos')renderPairComparison();
 }
@@ -333,7 +333,7 @@ $('chart').onpointerleave=()=>$('hover').textContent='Passe o mouse sobre uma ro
 $('reload').onclick=()=>location.reload();
 function reorganizePortal(){
  const app=$('app');if(!app)return;
- const order=['preMatch','mantra01','classificacao','mantra02','liveBanner','fixtures','mantra03','liveAgenda','mantra04','inicio','stats','gapStats','mantra05','evolucao','mantra06','recortes','mantra07','chances','mantra08','simulador','mantra09','torcida','mantra10','campanha','mantra11','temporadas','historico','recordes','artes','mantra12','dados','mantra13','mantra14'];
+ const order=['preMatch','mantra01','classificacao','mantra02','liveBanner','fixtures','mantra03','liveAgenda','mantra04','inicio','mantra05','stats','gapStats','mantra06','evolucao','mantra07','recortes','mantra08','chances','mantra09','simulador','mantra10','torcida','mantra11','campanha','mantra12','temporadas','historico','recordes','artes','mantra13','dados','mantra14'];
  for(const id of order){const el=$(id);if(el)app.appendChild(el);}
  const footer=app.querySelector('.footer');if(footer)app.appendChild(footer);
 }
