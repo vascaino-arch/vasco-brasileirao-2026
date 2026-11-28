@@ -339,6 +339,77 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 4,
+        "date": "2026-02-26",
+        "home": "Santos",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Juan Pablo Vojvoda",
+          "sourceUrl": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+          "sourceLabel": "GE · pré-jogo 2026-02-26"
+        },
+        "away": {
+          "name": "Bruno Lazaroni",
+          "sourceUrl": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+          "sourceLabel": "GE · pré-jogo 2026-02-26"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceUrl": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · pré-jogo 2026-02-26"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceUrl": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · pré-jogo 2026-02-26"
+          }
+        ],
+        "note": "Santos: nenhum desfalque informado."
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceUrl": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "sourceLabel": "GE · pré-jogo 2026-02-26",
+        "items": [
+          {
+            "team": "Santos",
+            "players": "Gabriel Brazão; Igor Vinicius, Adonis Frías, Luan Peres, Escobar; Willian Arão, Gabriel Menino, Gabriel Bontempo (Miguelito), Neymar; Rony, Gabriel Barbosa"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Lucas Piton; Barros, Thiago Mendes, Rojas; Andrés Gómez, Spinelli, Marino Hinestroza (Nuno Moreira)"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "note": "Súmula não verificada"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-02-26",
+          "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 7,
         "date": "2026-03-18",
         "home": "Vasco",
