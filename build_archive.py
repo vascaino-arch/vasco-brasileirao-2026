@@ -128,9 +128,28 @@ def normalized_date(value,year):
     if x:return "-".join(x.groups())
     return raw
 
+def repair_adjacent_postponement(payload,club_count):
+    keys=sorted(payload,key=lambda k:int(re.findall(r"\d+",str(k))[0]) if re.findall(r"\d+",str(k)) else 999)
+    all_clubs={canonical((m.get("clubs") or {}).get(side)) for rows in payload.values() if isinstance(rows,list) for m in rows for side in ("home","away")}
+    moved=[]
+    for i,key in enumerate(keys[:-1]):
+        current=payload.get(key,[])
+        if not isinstance(current,list):continue
+        participants={canonical((m.get("clubs") or {}).get(side)) for m in current for side in ("home","away")}
+        if len(current)==club_count//2 and len(participants)==club_count:continue
+        missing=all_clubs-participants
+        if len(current)==club_count//2-1 and len(missing)==2:
+            next_key=keys[i+1];following=payload.get(next_key,[])
+            candidates=[m for m in following if {canonical((m.get("clubs") or {}).get("home")),canonical((m.get("clubs") or {}).get("away"))}==missing]
+            if len(candidates)==1 and len(following)==club_count//2+1:
+                candidate=candidates[0];following.remove(candidate);candidate["_rescheduled_from_round"]=int(re.findall(r"\d+",str(next_key))[0]);current.append(candidate)
+                moved.append((key,next_key))
+    return moved
+
 def build_leeo_season(year,record):
     url=f"https://raw.githubusercontent.com/leeofernandes1980/brasileirao-dataset/main/data/brasileirao-{year}.json"
     payload=fetch_json(url);games=[]
+    repaired=repair_adjacent_postponement(payload,int(record["clubs"])) if year==2003 else []
     for label,items in payload.items():
         nums=re.findall(r"\d+",str(label))
         if not nums or not isinstance(items,list):continue
@@ -141,8 +160,10 @@ def build_leeo_season(year,record):
                 away=canonical((item.get("clubs") or {}).get("away"))
                 h=int((item.get("goals") or {}).get("home"));a=int((item.get("goals") or {}).get("away"))
             except (TypeError,ValueError):continue
-            games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=normalized_date(item.get("date"),year),status="complete",source="https://github.com/leeofernandes1980/brasileirao-dataset"))
-    return build_from_games(year,record,games,"leeofernandes1980/brasileirao-dataset")
+            games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=normalized_date(item.get("date"),year),status="complete",source="https://github.com/leeofernandes1980/brasileirao-dataset",rescheduledFromRound=item.get("_rescheduled_from_round")))
+    result=build_from_games(year,record,games,"leeofernandes1980/brasileirao-dataset")
+    if repaired:result["roundRepair"]={"type":"inferred-adjacent-postponement","moves":[{"from":int(re.findall(r"\\d+",str(b))[0]),"to":int(re.findall(r"\\d+",str(a))[0])} for a,b in repaired],"note":"Partida deslocada para a rodada anterior porque era o único confronto entre os dois clubes ausentes naquela rodada e a rodada seguinte tinha uma partida excedente."}
+    return result
 
 def build_openfootball_2025(record):
     url="https://raw.githubusercontent.com/openfootball/football.json/master/2025/br.1.json"
