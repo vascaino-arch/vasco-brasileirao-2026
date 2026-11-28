@@ -37,7 +37,7 @@ CANONICAL_NAMES={
  "saocaetano":"São Caetano","vitoria":"Vitória","vasco":"Vasco","atleticomg":"Atlético-MG",
  "atleticopr":"Athletico-PR","gremio":"Grêmio","flamengo":"Flamengo","saopaulo":"São Paulo",
  "santos":"Santos","botafogo":"Botafogo","palmeiras":"Palmeiras","bragantino":"Bragantino",
- "rem o":"Remo","remo":"Remo","mirassol":"Mirassol","chapecoense":"Chapecoense",
+"remo":"Remo","mirassol":"Mirassol","chapecoense":"Chapecoense",
  "atleticogo":"Atlético-GO","cuiaba":"Cuiabá","ceara":"Ceará","sport":"Sport",
  "america":"América-MG","avai":"Avaí","nautico":"Náutico","santacruz":"Santa Cruz"
 }
