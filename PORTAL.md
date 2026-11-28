@@ -3,7 +3,7 @@
 ## Temporadas e histórico
 - A página principal escolhe a temporada em destaque automaticamente às 00h de 10 de janeiro, no fuso `America/Sao_Paulo`.
 - `data.json` preserva a temporada 2026; `temporadas/AAAA.json` guarda temporadas independentes.
-- `season-index.json` lista somente temporadas com base de partidas validada. Atualmente, o pipeline valida 19 edições do Vasco na Série A: 2003–2008 (exceto 2009, quando o clube não disputou a Série A), 2010–2013, 2015, 2017–2020, 2023–2027, com os anos sem Série A fora do seletor.
+- `season-index.json` lista somente temporadas com base de partidas validada. Atualmente, o pipeline valida 19 temporadas disputadas pelo Vasco na Série A: 2003–2008, 2010–2013, 2015, 2017–2020 e 2023–2026. A base de 2027 está preparada, sem resultados fictícios. Os anos em que o Vasco não disputou a Série A ficam fora do seletor.
 - Fontes históricas: dataset Adão Duque para a maior parte das edições; dataset leeofernandes1980 para 2003 e 2020; openfootball para 2025. Cada partida conserva a indicação de fonte.
 - Em 2003, uma partida foi atribuída à rodada 14 em vez da 15 por inferência: era o único confronto entre os dois clubes ausentes na 14ª rodada e a rodada 15 tinha uma partida excedente. A edição registra essa correção explicitamente.
 - Classificações históricas são reconstruídas por pontos, vitórias, saldo e gols pró. Desempates residuais, punições e decisões disciplinares podem diferir da tabela oficial.
