@@ -124,6 +124,10 @@ def main():
         except Exception:old={}
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     historic={str(y):list(ms) for y,ms in old.get("seasons",{}).items() if str(y)!=str(data["season"])}
+    if not historic:
+        for item in old.get("matches",[]):
+            sy=str(item.get("season") or "")
+            if sy and sy!=str(data["season"]):historic.setdefault(sy,[]).append(item)
     need_source=not historic or old.get("sourceDate")!=today
     if need_source:
         try:
