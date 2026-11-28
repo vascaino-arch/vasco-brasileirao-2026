@@ -1,3 +1,4 @@
+/* Publicação corrigida: cache v21 com assets versionados para evitar app preso em versão anterior. */
 const CACHE='vascaino1898-v21';const CORE=['./','./index.html','./match-preview.js?v=2','./extras.js?v=21','./manifest.webmanifest','./icon.svg','./sao-januario-aerea.jpg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vascaino1898-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
