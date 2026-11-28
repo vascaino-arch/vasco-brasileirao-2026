@@ -1,7 +1,7 @@
 """Constrói arquivos de temporadas históricas e a base H2H do Brasileirão.
 Só publica uma temporada quando a fonte passa por validações de cobertura e retrospecto do Vasco.
 """
-import csv, datetime as dt, io, json, re, unicodedata, urllib.request
+import csv, datetime as dt, io, json, os, re, unicodedata, urllib.parse, urllib.request
 from pathlib import Path
 
 DATA=Path("data.json")
@@ -60,20 +60,7 @@ def ranked(table):
     ordered=sorted(table.values(),key=lambda t:(-t["points"],-t["w"],-t["gd"],-t["gf"],norm(t["team"])))
     return [dict(item,position=i+1) for i,item in enumerate(ordered)]
 
-def build_season(year,record,source_rows):
-    games=[]
-    for row in source_rows:
-        if year_of(row.get("data"))!=year:
-            continue
-        round_value=row.get("rodada") or row.get("rodata")
-        try:
-            rnd=int(round_value);h=int(row["mandante_Placar"]);a=int(row["visitante_Placar"])
-        except (TypeError,ValueError,KeyError):
-            continue
-        home=canonical(row.get("mandante"));away=canonical(row.get("visitante"))
-        if not home or not away or home==away or h<0 or a<0 or not 1<=rnd<=int(record["total"]):
-            raise ValueError("Partida com identificação ou placar inválido")
-        games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=str(row.get("data") or ""),status="complete",source=SOURCE))
+def build_from_games(year,record,games,source):
     clubs={m["home"] for m in games}|{m["away"] for m in games}
     expected=int(record["clubs"])*int(record["total"])//2
     if len(games)!=expected or len(clubs)!=int(record["clubs"]) or "Vasco" not in clubs:
@@ -87,14 +74,47 @@ def build_season(year,record,source_rows):
         participants=[name for m in current for name in (m["home"],m["away"])]
         if len(current)!=int(record["clubs"])//2 or len(participants)!=int(record["clubs"]) or len(set(participants))!=int(record["clubs"]):
             raise ValueError(f"{year}: rodada {rnd} incompleta ou com clube repetido")
-        for m in current:
-            apply_result(table,m["home"],m["away"],m["h"],m["a"])
-        rounds[str(rnd)]=dict(status="complete",table=ranked(table),matches=[{k:v for k,v in m.items() if k not in ("season","round")} for m in current],source=SOURCE,detail="Classificação histórica reconstituída por pontos, vitórias, saldo e gols pró. Desempates oficiais e decisões disciplinares podem alterar posições.")
+        for m in current:apply_result(table,m["home"],m["away"],m["h"],m["a"])
+        rounds[str(rnd)]=dict(status="complete",table=ranked(table),matches=[{k:v for k,v in m.items() if k not in ("season","round")} for m in current],source=source,detail="Classificação histórica reconstituída por pontos, vitórias, saldo e gols pró. Desempates oficiais e decisões disciplinares podem alterar posições.")
     v=table["Vasco"]
-    for key in ("points","w","gd","gf","d","l","ga"):
-        if v[key]!=int(record[key]):
-            raise ValueError(f"{year}: retrospecto final do Vasco diverge em {key}")
-    return dict(season=year,status="complete",updated=dt.datetime.now(dt.timezone.utc).isoformat(),checked=dt.datetime.now(dt.timezone.utc).isoformat(),latestComplete=int(record["total"]),rounds=rounds,source=SOURCE,classificationMethod="reconstruída; desempates residuais não oficiais",officialVascoPosition=int(record["position"]))
+    if any(v[key]!=int(record[key]) for key in ("points","w","gd","gf","d","l","ga")):
+        raise ValueError(f"{year}: retrospecto final do Vasco diverge do registro de referência")
+    if any(t["j"]!=int(record["total"]) for t in table.values()):
+        raise ValueError(f"{year}: clubes não completaram o número esperado de jogos")
+    return dict(season=year,status="complete",updated=dt.datetime.now(dt.timezone.utc).isoformat(),checked=dt.datetime.now(dt.timezone.utc).isoformat(),latestComplete=int(record["total"]),rounds=rounds,source=source,classificationMethod="reconstruída; desempates residuais não oficiais",officialVascoPosition=int(record["position"]))
+
+def build_season(year,record,source_rows):
+    games=[]
+    for row in source_rows:
+        if year_of(row.get("data"))!=year:continue
+        round_value=row.get("rodada") or row.get("rodata")
+        try:rnd=int(round_value);h=int(row["mandante_Placar"]);a=int(row["visitante_Placar"])
+        except (TypeError,ValueError,KeyError):continue
+        home=canonical(row.get("mandante"));away=canonical(row.get("visitante"))
+        if not home or not away or home==away or h<0 or a<0 or not 1<=rnd<=int(record["total"]):
+            raise ValueError("Partida com identificação ou placar inválido")
+        games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=str(row.get("data") or ""),status="complete",source=SOURCE))
+    return build_from_games(year,record,games,SOURCE)
+
+def build_api_season(year,record,token):
+    query=urllib.parse.urlencode({"league":71,"season":year,"timezone":"America/Sao_Paulo"})
+    req=urllib.request.Request("https://v3.football.api-sports.io/fixtures?"+query,headers={"User-Agent":"Vascaino1898/2.0","x-apisports-key":token,"Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=35) as response:payload=json.loads(response.read(12_000_000))
+    if payload.get("errors") and any(payload["errors"].values()):raise ValueError("API-Football: "+str(payload["errors"])[:150])
+    games=[]
+    for item in payload.get("response",[]):
+        status=(item.get("fixture") or {}).get("status",{}).get("short")
+        if status not in ("FT","AET","PEN"):continue
+        try:
+            rounds=re.findall(r"\d+",str((item.get("league") or {}).get("round") or ""))
+            rnd=int(rounds[-1]);h=int(item["goals"]["home"]);a=int(item["goals"]["away"])
+        except (TypeError,ValueError,KeyError,IndexError):continue
+        home=canonical((item.get("teams") or {}).get("home",{}).get("name"))
+        away=canonical((item.get("teams") or {}).get("away",{}).get("name"))
+        if not home or not away or home==away or h<0 or a<0 or not 1<=rnd<=int(record["total"]):
+            raise ValueError("API-Football retornou identificação/rodada inválida")
+        games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=(item.get("fixture") or {}).get("date") or "",status="complete",source="API-Football"))
+    return build_from_games(year,record,games,"API-Football")
 
 def current_season_matches(data):
     result=[]
@@ -150,12 +170,27 @@ def main():
             source_date=old.get("sourceDate")
     else:
         source_date=old.get("sourceDate")
+    api_fallback_date=old.get("apiFallbackDate")
+    token=os.environ.get("API_FOOTBALL_KEY","").strip()
+    if token and api_fallback_date!=today:
+        for year in (2020,2025):
+            record=records.get(str(year))
+            if not record or Path(OUT,f"{year}.json").exists():continue
+            try:
+                season=build_api_season(year,record,token)
+                OUT.mkdir(exist_ok=True);write_json(OUT/f"{year}.json",season)
+                historic[str(year)]=[m for rd in season["rounds"].values() for m in rd["matches"]]
+                print("Temporada",year,"recuperada via API-Football:",len(historic[str(year)]),"jogos")
+            except Exception as exc:print("API-Football não validou",year,":",str(exc)[:180])
+        api_fallback_date=today
+    else:
+        api_fallback_date=old.get("apiFallbackDate")
     current=current_season_matches(data)
     historic[str(data["season"])]=current
     all_matches=[m for year in sorted(historic,key=int) for m in historic[year]]
     coverage={y:len(ms) for y,ms in historic.items()}
-    unchanged=old.get("matches")==all_matches and old.get("coverage")==coverage and old.get("sourceDate")==source_date
-    archive=dict(updated=old.get("updated") if unchanged else dt.datetime.now(dt.timezone.utc).isoformat(),sourceDate=source_date,source=SOURCE,coverage=coverage,matches=all_matches)
+    unchanged=old.get("matches")==all_matches and old.get("coverage")==coverage and old.get("sourceDate")==source_date and old.get("apiFallbackDate")==api_fallback_date
+    archive=dict(updated=old.get("updated") if unchanged else dt.datetime.now(dt.timezone.utc).isoformat(),sourceDate=source_date,apiFallbackDate=api_fallback_date,source=SOURCE,coverage=coverage,matches=all_matches)
     write_json(H2H,archive)
     years={2026}
     years.update(int(y) for y in historic if Path("temporadas",str(y)+".json").exists())
