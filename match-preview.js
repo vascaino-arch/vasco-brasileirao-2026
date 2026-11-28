@@ -137,13 +137,13 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
 }
 let archivePromise=null;
 async function loadArchive(){
- if(!archivePromise)archivePromise=fetch('./historical-matches.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ if(!archivePromise)archivePromise=fetch('./historical-matches.json',{cache:'no-store',signal:AbortSignal.timeout(5000)}).then(r=>r.ok?r.json():null).catch(()=>null);
  return archivePromise;
 }
 async function loadContext(year,activeYear,fixture){
  if(year!==activeYear||isFinal(fixture)||!['scheduled','live','paused','in_progress'].includes(fixture.status))return null;
  try{
-  const r=await fetch('./match-context.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(7000)});
+  const r=await fetch('./match-context.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(3500)});
   if(!r.ok)return null;const d=await r.json();
   if(!d?.ok||Number(d.season)!==year||!d.fixture)return null;
   if(teamKey(d.fixture.home)!==teamKey(fixture.home)||teamKey(d.fixture.away)!==teamKey(fixture.away)||d.fixture.date!==dateKey(fixture))return null;
