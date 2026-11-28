@@ -16,8 +16,10 @@ jobs:
       - name: Validar código e importador
         run: |
           node --check extras.js
+          node --check match-preview.js
           node --check sw.js
+          node test_match_preview.js
           node --input-type=module --check < live-worker.js
-          python -m py_compile sync.py history.py sync_season.py
-          python -m unittest test_sync_season.py
+          python -m py_compile sync.py history.py sync_season.py build_archive.py sync_match_context.py test_build_archive.py
+          python -m unittest test_sync_season.py test_build_archive.py
           python -c 'import json; assert json.load(open("data.json"))["season"]==2026; assert json.load(open("temporadas/2027.json"))["season"]==2027'
