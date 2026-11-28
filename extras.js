@@ -11,9 +11,9 @@ function initExtras(){
  $('simWin').onclick=()=>{simGames.filter(m=>!m.final&&(m.home==='Vasco'||m.away==='Vasco')).forEach(m=>simInputs[m.key]=m.home==='Vasco'?[1,0]:[0,1]);renderSimulation()};
  $('splitMode').onchange=renderSplits;
  $('histYear').onchange=renderHistorical;
- $('histRound').onchange=renderHistorical;
+ $('histRound').onchange=()=>{if($('histRound').value!=='final')$('histView').value='round';renderHistorical();};
  $('histMetric').onchange=renderHistorical;
- $('histView').onchange=renderHistorical;
+ $('histView').onchange=()=>{if($('histView').value==='round'&&$('histRound').value==='final')$('histRound').value='30';renderHistorical();};
  $('seasonFilter').onchange=()=>{const r=seasonRecords();renderSeasonSummary(r,historicalSeries(r));};
  $('histPng').onclick=()=>dl($('historicalChart').toDataURL('image/png'),'vascaino1898-historico.png');
  $('crestToggle').onchange=()=>draw($('chart'),1920,1080);
@@ -196,6 +196,11 @@ function historicalYears(records){
  if(value==='all')return all;
  if(value==='recent')return all.filter(y=>y>=2023);
  if(value==='relegations')return all.filter(y=>records[y].status==='relegated'||y===dashboardYear);
+ if(value==='custom'){
+  let a=Number($('histYearA').value),b=Number($('histYearB').value);
+  if(!records[a])a=all.at(-2);if(!records[b]||b===a)b=all.find(y=>y!==a)??a;
+  return [...new Set([a,b])].filter(y=>records[y]).sort((x,y)=>x-y);
+ }
  return [Number(value),dashboardYear].filter((y,i,a)=>a.indexOf(y)===i&&records[y]);
 }
 function historyPercent(pts,j){return pts==null||!j?'—':(100*pts/(3*j)).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';}
@@ -225,12 +230,21 @@ function drawHistoricalAnnual(records,years,metric){
  txt('J / total abaixo de cada ano. Pontos e posição finais; temporada selecionada conforme a última rodada encerrada.',90,820,18);
 }
 function renderHistorical(){
- const records=seasonRecords(),hist=historicalSeries(records),years=historicalYears(records);
+ const records=seasonRecords(),allYears=Object.keys(records).map(Number).sort((a,b)=>a-b);
+ const custom=$('histYear').value==='custom',labelA=$('histYearALabel'),labelB=$('histYearBLabel'),selectA=$('histYearA'),selectB=$('histYearB');
+ const oldA=Number(selectA.value)||2025,oldB=Number(selectB.value)||dashboardYear;
+ const yearOptions=allYears.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+ selectA.innerHTML=yearOptions;selectB.innerHTML=yearOptions;
+ selectA.value=String(records[oldA]?oldA:(allYears.at(-2)??allYears[0]));
+ selectB.value=String(records[oldB]&&oldB!==Number(selectA.value)?oldB:(allYears.find(y=>y!==Number(selectA.value))??Number(selectA.value)));
+ labelA.hidden=!custom;labelB.hidden=!custom;
+ const hist=historicalSeries(records),years=historicalYears(records);
  if(!years.length)return;
  const maxRound=Math.max(...years.map(y=>records[y].total)),maxClubs=Math.max(...years.map(y=>records[y].clubs));
- const roundSelect=$('histRound'),old=roundSelect.value||'30';
+ const roundSelect=$('histRound'),old=roundSelect.value||'final';
  roundSelect.innerHTML='<option value="final">Última disponível</option>'+Array.from({length:maxRound},(_,i)=>'<option value="'+(i+1)+'">R'+(i+1)+'</option>').join('');
- roundSelect.value=old==='final'?'final':String(Math.min(maxRound,Number(old)||30));const annualMode=$('histView').value==='annual',finalMode=annualMode||roundSelect.value==='final',rs=Number(roundSelect.value);roundSelect.disabled=annualMode;
+ roundSelect.value=old==='final'?'final':String(Math.min(maxRound,Number(old)||30));
+ const annualMode=$('histView').value==='annual',finalMode=annualMode||roundSelect.value==='final',rs=Number(roundSelect.value);roundSelect.disabled=false;
  const metric=$('histMetric').value;
  $('histTable').innerHTML=years.map(y=>{const a=records[y],r=finalMode?a.j:rs,t=hist[y]?.[r];return '<tr class="'+(y===dashboardYear?'vasco':a.status==='relegated'?'historicalRelegated':'')+'"><td>'+y+'</td><td>'+a.clubs+'</td><td>'+r+'/'+a.total+'</td><td>'+a.relegated+'</td><td>'+(t?.[0]==null?'—':t[0]+'º')+'</td><td>'+fmt(t?.[1])+'</td><td>'+historyPercent(t?.[1],r)+'</td><td>'+(!t||t[1]==null?'Sem registro':t[0]==null?'Pontos disponíveis':'Pontos e posição')+'</td></tr>'}).join('');
  if(annualMode){drawHistoricalAnnual(records,years,metric);$('histCoverage').textContent='Resumo de todas as campanhas selecionadas, sem depender da cobertura por rodada.';renderSeasonSummary(records,hist);return;}
@@ -323,11 +337,18 @@ function renderRecords(){
  const r=calculateRecords(seasonRecords());
  $('recordCards').innerHTML=r.metrics.map(([label,[y,t],format])=>stat(label,format(t),'Temporada '+y)).join('')+Object.entries(r.streaks).map(([k,t])=>stat(({invicta:'Maior invencibilidade',vitórias:'Maior série de vitórias',semVencer:'Maior série sem vencer'})[k],t.n+' jogos',t.year+' · R'+t.from+' a R'+t.to,k==='semVencer'?'down':'up')).join('')+Object.entries(r.turns).filter(([k,t])=>t.year).map(([k,t])=>stat(k==='first'?'Melhor primeiro turno':'Melhor segundo turno',historyPercent(t.pts,t.j),t.year+' · '+t.pts+' pontos')).join('');
 }
+function formatArchiveDate(value){
+ if(!value)return '—';
+ const raw=String(value).trim();
+ const iso=raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}:\d{2}))?/);
+ if(iso)return iso[3]+'/'+iso[2]+'/'+iso[1]+(iso[4]?' '+iso[4]:'');
+ return raw;
+}
 function renderSeasonCenter(){
  const y=+$('archiveYear').value,records=seasonRecords(),t=records[y],games=seasonGames(y);
  if(!t){$('archiveCards').innerHTML=stat('Temporada '+y,'Aguardando','Calendário e resultados oficiais');$('archiveMatches').innerHTML='<tr><td colspan="7">Temporada ainda não iniciada nesta base. Nenhum resultado fictício.</td></tr>';$('archiveStatus').textContent='Temporada reservada. Aguardando fonte e calendário confirmados.';return;}
  $('archiveCards').innerHTML=stat('Posição',t.position+'º',t.status==='partial'?'Parcial':'Classificação final')+stat('Pontos',t.points,t.j+'/'+t.total+' jogos')+stat('Aproveitamento',historyPercent(t.points,t.j),t.clubs+' clubes · '+t.relegated+' rebaixados')+stat('V / E / D',t.w+' / '+t.d+' / '+t.l,'Campanha')+stat('Gols',fmt(t.gf)+' / '+fmt(t.ga),'Marcados / sofridos');
- let pts=0;$('archiveMatches').innerHTML=games.map(m=>{const p=matchPoints(m);pts+=p;return '<tr><td>'+m.r+'</td><td class="team">'+esc(m.opponent)+'</td><td>'+esc(m.date||'—')+'</td><td>'+(m.home?'Casa':'Fora')+'</td><td>'+m.gf+' × '+m.ga+'</td><td class="'+(p===3?'up':p===0?'down':'')+'">'+(p===3?'V':p===1?'E':'D')+'</td><td>'+pts+'</td></tr>';}).join('')||'<tr><td colspan="7">Placares não disponíveis.</td></tr>';
+ let pts=0;$('archiveMatches').innerHTML=games.map(m=>{const p=matchPoints(m);pts+=p;return '<tr><td>'+m.r+'</td><td class="team">'+esc(m.opponent)+'</td><td>'+esc(formatArchiveDate(m.date))+'</td><td>'+(m.home?'Casa':'Fora')+'</td><td>'+m.gf+' × '+m.ga+'</td><td class="'+(p===3?'up':p===0?'down':'')+'">'+(p===3?'V':p===1?'E':'D')+'</td><td>'+pts+'</td></tr>';}).join('')||'<tr><td colspan="7">Placares não disponíveis.</td></tr>';
  $('archiveStatus').textContent=games.length+'/'+t.j+' placares carregados. '+(y===dashboardYear?'Base de rodadas encerradas.':y===2025?'Fonte: NETVASCO; rodadas nominais.':'Fonte: Brasileirão Dataset; rodadas nominais, não ordem cronológica.')+(games.length!==t.j?' Pontos acumulados da tabela podem estar incompletos.':'');
 }
 function drawSocial(){
@@ -346,7 +367,7 @@ let socialPhoto=null;
 function initNewFeatures(){
  $('projectionRun').onclick=renderProjection;renderProjection();renderRecords();
  $('archiveYear').innerHTML=[...new Set([...Object.keys(seasonRecords()),String(activeSeason),String(activeSeason+1)])].sort((a,b)=>+b-+a).map(y=>'<option value="'+y+'">'+y+(!seasonRecords()[y]?' (aguardando)':'')+'</option>').join('');$('archiveYear').value=String(dashboardYear);
- const historyOptions=[['all','Todas as participações'],['recent','Desde 2023'],['relegations','Rebaixamentos × '+dashboardYear],...Object.keys(seasonRecords()).sort((a,b)=>+b-+a).map(y=>[y,y==dashboardYear?y:y+' × '+dashboardYear])];opts($('histYear'),historyOptions);$('archiveYear').onchange=renderSeasonCenter;renderSeasonCenter();
+ const historyOptions=[['all','Todas as participações'],['recent','Desde 2023'],['relegations','Rebaixamentos × '+dashboardYear],['custom','Escolha livre · comparar dois anos'],...Object.keys(seasonRecords()).sort((a,b)=>+b-+a).map(y=>[y,y==dashboardYear?y:y+' × '+dashboardYear])];opts($('histYear'),historyOptions);$('archiveYear').onchange=renderSeasonCenter;$('histYearA').onchange=renderHistorical;$('histYearB').onchange=renderHistorical;renderSeasonCenter();renderHistorical();
  socialPhoto=new Image();socialPhoto.onload=drawSocial;socialPhoto.src="./sao-januario-aerea.jpg";
  $('socialType').onchange=drawSocial;$('socialFormat').onchange=drawSocial;$('socialDownload').onclick=()=>{drawSocial();dl($('socialCanvas').toDataURL('image/png'),'vascaino1898-r'+latest+'-'+$('socialType').value+'.png');};drawSocial();
 }
