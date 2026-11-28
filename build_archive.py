@@ -29,9 +29,23 @@ ALIASES={
  "sccorinthianspaulista":"Corinthians","corinthianspaulista":"Corinthians",
  "fluminensefc":"Fluminense","screcife":"Sport","fortalezaec":"Fortaleza","ecjuventude":"Juventude","camineiro":"Atlético-MG","cearasc":"Ceará"
 }
+CANONICAL_NAMES={
+ "bahia":"Bahia","cruzeiro":"Cruzeiro","corinthians":"Corinthians","coritiba":"Coritiba",
+ "criciuma":"Criciúma","figueirense":"Figueirense","fluminense":"Fluminense",
+ "fortaleza":"Fortaleza","goias":"Goiás","guarani":"Guarani","internacional":"Internacional",
+ "juventude":"Juventude","paysandu":"Paysandu","parana":"Paraná","pontepreta":"Ponte Preta",
+ "saocaetano":"São Caetano","vitoria":"Vitória","vasco":"Vasco","atleticomg":"Atlético-MG",
+ "atleticopr":"Athletico-PR","gremio":"Grêmio","flamengo":"Flamengo","saopaulo":"São Paulo",
+ "santos":"Santos","botafogo":"Botafogo","palmeiras":"Palmeiras","bragantino":"Bragantino",
+ "rem o":"Remo","remo":"Remo","mirassol":"Mirassol","chapecoense":"Chapecoense",
+ "atleticogo":"Atlético-GO","cuiaba":"Cuiabá","ceara":"Ceará","sport":"Sport",
+ "america":"América-MG","avai":"Avaí","nautico":"Náutico","santacruz":"Santa Cruz"
+}
+
 def canonical(value):
-    raw=str(value or "").strip()
-    return ALIASES.get(norm(raw),raw)
+    raw=" ".join(str(value or "").split())
+    key=norm(raw)
+    return ALIASES.get(key,CANONICAL_NAMES.get(key,raw.title()))
 
 def year_of(value):
     found=re.search(r"\b(20\d{2})\b",str(value or ""))
