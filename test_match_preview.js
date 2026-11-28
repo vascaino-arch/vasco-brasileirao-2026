@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {headToHead,formFor,venueRecord,modelProbabilities,chooseFixture}=require('./match-preview.js');
+const {headToHead,formFor,venueRecord,modelProbabilities,chooseFixture,flatSeason}=require('./match-preview.js');
 const games=[
  {season:2026,round:1,home:'Atlético-MG',away:'Vasco',h:2,a:1,date:'01/02/2026',status:'complete'},
  {season:2026,round:2,home:'Vasco',away:'Atlético-MG',h:3,a:0,date:'08/02/2026',status:'complete'},
@@ -26,6 +26,13 @@ assert.equal(empty.home,null);
 const p=modelProbabilities('Atlético-MG','Vasco',games,games,2026,'2026-02-26');
 assert.ok(Math.abs(p.home+p.draw+p.away-100)<1e-8);
 assert.ok(p.home>0&&p.draw>0&&p.away>0);
+const derived=flatSeason({rounds:{
+ '1':{status:'complete',matches:[{home:'Atlético-MG',away:'Vasco',h:2,a:1,date:'29/01/2026'}]},
+ '2':{status:'partial',matches:[{home:'Vasco',away:'Atlético-MG',h:null,a:null,date:'05/02/2026 20:00'}]}
+}},2026);
+assert.equal(derived[0].status,'complete');
+assert.equal(derived[1].status,'scheduled');
+assert.equal(formFor('Vasco',derived,'2026-02-06').length,1);
 const next=chooseFixture([...games,{season:2026,round:6,home:'Atlético-MG',away:'Vasco',h:null,a:null,date:'01/03/2026 18:00',status:'scheduled'}],2026,2026,new Date('2026-02-27T12:00:00-03:00'));
 assert.equal(next.round,6);
 console.log('match-preview tests passed');
