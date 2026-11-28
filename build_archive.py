@@ -1,0 +1,157 @@
+"""Constrói arquivos de temporadas históricas e a base H2H do Brasileirão.
+Só publica uma temporada quando a fonte passa por validações de cobertura e retrospecto do Vasco.
+"""
+import csv, datetime as dt, io, json, re, unicodedata, urllib.request
+from pathlib import Path
+
+DATA=Path("data.json")
+OUT=Path("temporadas")
+H2H=Path("historical-matches.json")
+SOURCE="https://github.com/adaoduque/Brasileirao_Dataset"
+CSV_URL="https://raw.githubusercontent.com/adaoduque/Brasileirao_Dataset/master/campeonato-brasileiro-full.csv"
+
+def norm(value):
+    return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(value or "")).encode("ascii","ignore").decode().lower())
+
+ALIASES={
+ "vascodagama":"Vasco","crvascodagama":"Vasco","vascodagamasaf":"Vasco","vasco":"Vasco",
+ "atleticomineiro":"Atlético-MG","atleticomg":"Atlético-MG","clubeatleticomineiro":"Atlético-MG",
+ "athleticoparanaense":"Athletico-PR","athleticopr":"Athletico-PR","atleticopr":"Athletico-PR",
+ "redbullbragantino":"Bragantino","rbbragantino":"Bragantino","bragantino":"Bragantino",
+ "saopaulo":"São Paulo","saopaulofc":"São Paulo","saopaulofutebolclube":"São Paulo",
+ "gremio":"Grêmio","gremiofbpa":"Grêmio","gremioportoalegrense":"Grêmio",
+ "botafogorj":"Botafogo","botafogofr":"Botafogo",
+ "flamengo":"Flamengo","crflamengo":"Flamengo","clubederegatasflamengo":"Flamengo",
+ "santosfc":"Santos","santos":"Santos","cruzeiroec":"Cruzeiro",
+ "ecbahia":"Bahia","esporteclubebahia":"Bahia","ecvitoria":"Vitória",
+ "clubedoremo":"Remo","mirassolfc":"Mirassol","scinternacional":"Internacional",
+ "chapecoense":"Chapecoense","coritibafc":"Coritiba","coritibasaf":"Coritiba",
+ "sccorinthianspaulista":"Corinthians","corinthianspaulista":"Corinthians",
+ "fluminensefc":"Fluminense"
+}
+def canonical(value):
+    raw=str(value or "").strip()
+    return ALIASES.get(norm(raw),raw)
+
+def year_of(value):
+    found=re.search(r"\b(20\d{2})\b",str(value or ""))
+    return int(found.group(1)) if found else None
+
+def read_source():
+    request=urllib.request.Request(CSV_URL,headers={"User-Agent":"Vascaino1898/2.0","Accept":"text/csv"})
+    with urllib.request.urlopen(request,timeout=35) as response:
+        raw=response.read(15_000_001)
+    if len(raw)>15_000_000:
+        raise ValueError("CSV histórico excede o limite de leitura")
+    return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+
+def empty_team(name):
+    return dict(team=name,j=0,points=0,w=0,d=0,l=0,gf=0,ga=0,gd=0)
+
+def apply_result(table,home,away,h,a):
+    for name,gf,ga in ((home,h,a),(away,a,h)):
+        t=table[name]
+        t["j"]+=1
+        t["w"]+=int(gf>ga);t["d"]+=int(gf==ga);t["l"]+=int(gf<ga)
+        t["points"]+=3 if gf>ga else 1 if gf==ga else 0
+        t["gf"]+=gf;t["ga"]+=ga;t["gd"]+=gf-ga
+
+def ranked(table):
+    ordered=sorted(table.values(),key=lambda t:(-t["points"],-t["w"],-t["gd"],-t["gf"],norm(t["team"])))
+    return [dict(item,position=i+1) for i,item in enumerate(ordered)]
+
+def build_season(year,record,source_rows):
+    games=[]
+    for row in source_rows:
+        if year_of(row.get("data"))!=year:
+            continue
+        round_value=row.get("rodada") or row.get("rodata")
+        try:
+            rnd=int(round_value);h=int(row["mandante_Placar"]);a=int(row["visitante_Placar"])
+        except (TypeError,ValueError,KeyError):
+            continue
+        home=canonical(row.get("mandante"));away=canonical(row.get("visitante"))
+        if not home or not away or home==away or h<0 or a<0 or not 1<=rnd<=int(record["total"]):
+            raise ValueError("Partida com identificação ou placar inválido")
+        games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=str(row.get("data") or ""),status="complete",source=SOURCE))
+    clubs={m["home"] for m in games}|{m["away"] for m in games}
+    expected=int(record["clubs"])*int(record["total"])//2
+    if len(games)!=expected or len(clubs)!=int(record["clubs"]) or "Vasco" not in clubs:
+        raise ValueError(f"{year}: cobertura incompleta ({len(games)}/{expected} jogos; {len(clubs)}/{record['clubs']} clubes)")
+    if len({(m["round"],m["home"],m["away"]) for m in games})!=len(games):
+        raise ValueError(f"{year}: confrontos duplicados")
+    table={club:empty_team(club) for club in clubs}
+    rounds={}
+    for rnd in range(1,int(record["total"])+1):
+        current=sorted([m for m in games if m["round"]==rnd],key=lambda m:(m["date"],m["home"],m["away"]))
+        participants=[name for m in current for name in (m["home"],m["away"])]
+        if len(current)!=int(record["clubs"])//2 or len(participants)!=int(record["clubs"]) or len(set(participants))!=int(record["clubs"]):
+            raise ValueError(f"{year}: rodada {rnd} incompleta ou com clube repetido")
+        for m in current:
+            apply_result(table,m["home"],m["away"],m["h"],m["a"])
+        rounds[str(rnd)]=dict(status="complete",table=ranked(table),matches=[{k:v for k,v in m.items() if k not in ("season","round")} for m in current],source=SOURCE,detail="Classificação histórica reconstituída por pontos, vitórias, saldo e gols pró. Desempates oficiais e decisões disciplinares podem alterar posições.")
+    v=table["Vasco"]
+    for key in ("points","w","gd","gf","d","l","ga"):
+        if v[key]!=int(record[key]):
+            raise ValueError(f"{year}: retrospecto final do Vasco diverge em {key}")
+    return dict(season=year,status="complete",updated=dt.datetime.now(dt.timezone.utc).isoformat(),checked=dt.datetime.now(dt.timezone.utc).isoformat(),latestComplete=int(record["total"]),rounds=rounds,source=SOURCE,classificationMethod="reconstruída; desempates residuais não oficiais",officialVascoPosition=int(record["position"]))
+
+def current_season_matches(data):
+    result=[]
+    for rnd,round_data in data.get("rounds",{}).items():
+        for m in round_data.get("matches",[]):
+            if m.get("status")!="complete" or type(m.get("h")) is not int or type(m.get("a")) is not int:
+                continue
+            result.append(dict(season=int(data["season"]),round=int(rnd),home=canonical(m.get("home")),away=canonical(m.get("away")),h=m["h"],a=m["a"],date=str(m.get("date") or m.get("kickoff") or ""),status="complete",source=m.get("source") or data.get("source") or "Base da temporada"))
+    return result
+
+def write_json(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    text=json.dumps(value,ensure_ascii=False,separators=(",",":"))+"\n"
+    if path.exists() and path.read_text(encoding="utf-8")==text:
+        return False
+    temp=path.with_suffix(path.suffix+".tmp")
+    temp.write_text(text,encoding="utf-8")
+    temp.replace(path)
+    return True
+
+def main():
+    data=json.loads(DATA.read_text(encoding="utf-8"))
+    records=data.get("seasonRecords",{})
+    old={}
+    if H2H.exists():
+        try:old=json.loads(H2H.read_text(encoding="utf-8"))
+        except Exception:old={}
+    today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+    historic={str(y):list(ms) for y,ms in old.get("seasons",{}).items() if str(y)!=str(data["season"])}
+    need_source=not historic or old.get("sourceDate")!=today
+    if need_source:
+        try:
+            rows=read_source()
+            for sy,record in records.items():
+                year=int(sy)
+                if year>=int(data["season"]):
+                    continue
+                try:
+                    season=build_season(year,record,rows)
+                    OUT.mkdir(exist_ok=True)
+                    write_json(OUT/f"{year}.json",season)
+                    historic[str(year)]=[m for r in season["rounds"].values() for m in r["matches"]]
+                except Exception as exc:
+                    if str(year) not in historic:
+                        print("Arquivo histórico não criado:",str(exc)[:220])
+            source_date=today
+        except Exception as exc:
+            print("Fonte histórica indisponível; arquivos existentes preservados:",str(exc)[:220])
+            source_date=old.get("sourceDate")
+    else:
+        source_date=old.get("sourceDate")
+    current=current_season_matches(data)
+    historic[str(data["season"])]=current
+    all_matches=[m for year in sorted(historic,key=int) for m in historic[year]]
+    archive=dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(),sourceDate=source_date,source=SOURCE,coverage={y:len(ms) for y,ms in historic.items()},matches=all_matches)
+    write_json(H2H,archive)
+    print("Arquivo de confrontos:",len(all_matches),"partidas em",len(historic),"temporadas")
+
+if __name__=="__main__":
+    main()
