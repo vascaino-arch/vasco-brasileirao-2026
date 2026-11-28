@@ -449,6 +449,148 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 9,
+        "date": "2026-04-01",
+        "home": "Coritiba",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Fernando Seabra",
+          "sourceLabel": "GE · pré-jogo 2026-04-01",
+          "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-04-01",
+          "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Coritiba",
+            "player": "Pedro Morisco",
+            "type": "Lesionado",
+            "reason": "Cirurgia no ombro",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Rodrigo Rodrigues",
+            "type": "Lesionado",
+            "reason": "Recuperação de cirurgia no joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Maicon",
+            "type": "Suspenso",
+            "reason": "Expulsão",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Breno Lopes",
+            "type": "Lesionado",
+            "reason": "Lombalgia",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Walisson",
+            "type": "Lesionado",
+            "reason": "Mialgia no adutor",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Lesionado",
+            "reason": "Desconforto muscular",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Claudio Spinelli",
+            "type": "Lesionado",
+            "reason": "Dores no tornozelo",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Puma Rodríguez",
+            "type": "Ausência",
+            "reason": "Retorno da seleção",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-04-01",
+        "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Coritiba",
+            "players": "Pedro Rangel; JP Chermont, Jacy, Tiago Cóser, Bruno Melo; Willian Oliveira (Vini Paulista), Sebastián Gómez, Josué; Lucas Ronier, Lavega, Pedro Rocha"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Lucas Piton; Hugo Moura, Thiago Mendes, Tchê Tchê; Nuno Moreira, Marino Hinestroza (Adson), David"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "status": "pendente"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-04-01",
+          "url": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 10,
         "date": "2026-04-04",
         "home": "Vasco",
@@ -539,6 +681,100 @@
         {
           "label": "GE · pré-jogo 2026-04-04",
           "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/04/04/vasco-x-botafogo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 11,
+        "date": "2026-04-11",
+        "home": "Remo",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Léo Condé",
+          "sourceLabel": "GE · pré-jogo 2026-04-11",
+          "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-04-11",
+          "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Remo",
+            "player": "Vitor Bueno",
+            "type": "Lesionado",
+            "reason": "Machucado",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "Yago Pikachu",
+            "type": "Suspenso",
+            "reason": "Expulsão",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Puma Rodríguez",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-04-11",
+        "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Remo",
+            "players": "Marcelo Rangel; Marcelinho, Marllon, Tchamba, Mayk; Picco, Patrick, David Braga (Zé Ricardo); Jajá, Alef Manga, Taliari"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Cuiabano; Barros, Thiago Mendes, Tchê Tchê; Rojas, Andrés Gómez, David"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "status": "pendente"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-04-11",
+          "url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
       ]
     },
@@ -833,6 +1069,108 @@
         {
           "label": "GE · pré-jogo 2026-10-07",
           "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/07/botafogo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 30,
+        "date": "2026-10-10",
+        "home": "Vasco",
+        "away": "Remo"
+      },
+      "coaches": {
+        "home": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-10-10",
+          "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Thiago Carpini",
+          "sourceLabel": "GE · pré-jogo 2026-10-10",
+          "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Ausência",
+            "reason": "Transição",
+            "sourceLabel": "GE · pré-jogo 2026-10-10",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "Tchamba",
+            "type": "Ausência",
+            "reason": "Preservado",
+            "sourceLabel": "GE · pré-jogo 2026-10-10",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "Edson Fernando",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-10",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "Galeano",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-10-10",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "Matheus Felipe",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-10-10",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "João Lucas",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-10-10",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-10-10",
+        "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Cuiabano (Lucas Piton); Sosa, Thiago Mendes, Lescano; Andrés Gómez, David (Bruno Duarte), Colidio"
+          },
+          {
+            "team": "Remo",
+            "players": "Marcelo Rangel; Marcelinho, Marllon, Zé Ivaldo, Marlon; Picco, Zé Ricardo, Vitor Bueno; Pikachu, Jajá, Taliari"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "status": "pendente"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-10-10",
+          "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
       ]
     },
