@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc"><title id="title">Calendário do Futebol Brasileiro 2027</title><desc id="desc">Linha do tempo das competições profissionais masculinas em 2027, com pausa para a Copa do Mundo Feminina, Datas FIFA e janelas de registro.</desc><style>
+text{font-family:Arial,sans-serif}.head{font-size:28px;font-weight:800;fill:#fff}.sub{font-size:11px;font-weight:600;fill:#c7d6e6;letter-spacing:.4px}.month{font-size:10px;font-weight:800;fill:#3e4b5c}.label{font-size:11px;font-weight:700;fill:#253344}.period{font-size:9px;fill:#637184}.bt{font-size:9px;font-weight:700;fill:#fff}.small{font-size:7px;fill:#45566a}.foot{font-size:8px;fill:#8a96a5}.note{font-size:10px;font-weight:600;fill:#fff}.note2{font-size:10px;fill:#c9d8e7}
+</style>
+<rect x="0.0" y="0.0" width="1280.0" height="720.0" fill="#fff"/>
+<rect x="0.0" y="0.0" width="1280.0" height="80.0" fill="#0b3156"/>
+<rect x="0.0" y="0.0" width="10.0" height="80.0" fill="#e7c63d"/>
+<text x="30.0" y="39.0" class="head">CALENDÁRIO DO FUTEBOL BRASILEIRO | 2027</text>
+<text x="31.0" y="61.0" class="sub">MODELO 1  •  LINHA DO TEMPO COMPLETA — 12 COLUNAS, DATAS REAIS</text>
+<rect x="982.0" y="16.0" width="264.0" height="40.0" fill="#174b76" rx="12"/>
+<text x="1114.0" y="41.0" class="note" text-anchor="middle">PAUSA NO MEIO DO ANO  •  DETALHADA</text>
+<rect x="18.0" y="96.0" width="1240.0" height="379.0" fill="#fff" rx="10" stroke="#d9e0e8" stroke-width="1"/>
+<rect x="19.0" y="97.0" width="1238.0" height="21.0" fill="#eaf0f7" rx="7"/>
+<rect x="19.0" y="118.0" width="281.0" height="348.0" fill="#fbfcfe"/>
+<path d="M300.0 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="339.6" y="111.0" class="month" text-anchor="middle">JAN</text>
+<rect x="379.2" y="118.0" width="79.2" height="348.0" fill="#f4f7fb"/>
+<path d="M379.2 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="418.8" y="111.0" class="month" text-anchor="middle">FEV</text>
+<path d="M458.3 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="497.9" y="111.0" class="month" text-anchor="middle">MAR</text>
+<rect x="537.5" y="118.0" width="79.2" height="348.0" fill="#f4f7fb"/>
+<path d="M537.5 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="577.1" y="111.0" class="month" text-anchor="middle">ABR</text>
+<path d="M616.7 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="656.3" y="111.0" class="month" text-anchor="middle">MAI</text>
+<rect x="695.8" y="118.0" width="79.2" height="348.0" fill="#f4f7fb"/>
+<path d="M695.8 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="735.4" y="111.0" class="month" text-anchor="middle">JUN</text>
+<path d="M775.0 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="814.6" y="111.0" class="month" text-anchor="middle">JUL</text>
+<rect x="854.2" y="118.0" width="79.2" height="348.0" fill="#f4f7fb"/>
+<path d="M854.2 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="893.8" y="111.0" class="month" text-anchor="middle">AGO</text>
+<path d="M933.3 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="972.9" y="111.0" class="month" text-anchor="middle">SET</text>
+<rect x="1012.5" y="118.0" width="79.2" height="348.0" fill="#f4f7fb"/>
+<path d="M1012.5 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="1052.1" y="111.0" class="month" text-anchor="middle">OUT</text>
+<path d="M1091.7 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="1131.2" y="111.0" class="month" text-anchor="middle">NOV</text>
+<rect x="1170.8" y="118.0" width="79.2" height="348.0" fill="#f4f7fb"/>
+<path d="M1170.8 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="1210.4" y="111.0" class="month" text-anchor="middle">DEZ</text>
+<path d="M1250.0 118.0V466.0" stroke="#dbe2ea" stroke-width="1"/>
+<rect x="752.9" y="118.0" width="83.3" height="348.0" fill="#fce3ed"/>
+<path d="M752.9 118.0V466.0" stroke="#e98caf" stroke-width="2"/>
+<path d="M836.2 118.0V466.0" stroke="#e98caf" stroke-width="2"/>
+<text x="30.0" y="111.0" class="month">COMPETIÇÃO</text>
+<text x="204.0" y="111.0" class="month">PERÍODO</text>
+<path d="M19 149.8H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="128.0" width="6.0" height="12.0" fill="#9957bf" rx="3"/>
+<text x="41.0" y="138.0" class="label">Supercopa do Brasil</text>
+<text x="204.0" y="138.0" class="period">24/01</text>
+<circle cx="359.9" cy="134.0" r="5.3" fill="#fff" stroke="#9957bf" stroke-width="3"/>
+<path d="M19 181.2H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="159.5" width="6.0" height="12.0" fill="#ed674e" rx="3"/>
+<text x="41.0" y="169.5" class="label">Campeonatos Estaduais</text>
+<text x="204.0" y="169.5" class="period">10/01 a 07/03</text>
+<rect x="323.4" y="156.5" width="145.8" height="18.0" fill="#ed674e" rx="7"/>
+<text x="396.3" y="168.5" class="bt" text-anchor="middle">10/01 — 07/03</text>
+<path d="M19 212.8H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="191.0" width="6.0" height="12.0" fill="#e0b313" rx="3"/>
+<text x="41.0" y="201.0" class="label">Copa do Brasil</text>
+<text x="204.0" y="201.0" class="period">06/01 a 05/12</text>
+<rect x="313.0" y="188.0" width="866.7" height="18.0" fill="#e0b313" rx="7"/>
+<text x="746.4" y="200.0" class="bt" text-anchor="middle">06/01 — 05/12</text>
+<path d="M19 244.2H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="222.5" width="6.0" height="12.0" fill="#8eb44c" rx="3"/>
+<text x="41.0" y="232.5" class="label">Recopa Sul-Americana</text>
+<text x="204.0" y="232.5" class="period">17 e 24/02</text>
+<circle cx="422.3" cy="228.5" r="5.3" fill="#fff" stroke="#8eb44c" stroke-width="3"/>
+<circle cx="440.5" cy="228.5" r="5.3" fill="#fff" stroke="#8eb44c" stroke-width="3"/>
+<path d="M19 275.8H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="254.0" width="6.0" height="12.0" fill="#7057c5" rx="3"/>
+<text x="41.0" y="264.0" class="label">CONMEBOL Libertadores</text>
+<text x="204.0" y="264.0" class="period">17/02 a 27/11</text>
+<rect x="422.3" y="251.0" width="736.6" height="18.0" fill="#7057c5" rx="7"/>
+<text x="790.6" y="263.0" class="bt" text-anchor="middle">17/02 — 27/11</text>
+<path d="M19 307.2H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="285.5" width="6.0" height="12.0" fill="#13a795" rx="3"/>
+<text x="41.0" y="295.5" class="label">CONMEBOL Sul-Americana</text>
+<text x="204.0" y="295.5" class="period">07/04 a 20/11</text>
+<rect x="549.9" y="282.5" width="590.8" height="18.0" fill="#13a795" rx="7"/>
+<text x="845.3" y="294.5" class="bt" text-anchor="middle">07/04 — 20/11</text>
+<path d="M19 338.8H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="317.0" width="6.0" height="12.0" fill="#1fb6cc" rx="3"/>
+<text x="41.0" y="327.0" class="label">Competições regionais</text>
+<text x="204.0" y="327.0" class="period">24/03 a 13/06</text>
+<rect x="513.4" y="314.0" width="210.8" height="18.0" fill="#1fb6cc" rx="7"/>
+<text x="618.8" y="326.0" class="bt" text-anchor="middle">24/03 — 13/06</text>
+<path d="M19 370.2H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="348.5" width="6.0" height="12.0" fill="#3078e6" rx="3"/>
+<text x="41.0" y="358.5" class="label">Brasileirão Série A</text>
+<text x="204.0" y="358.5" class="period">27/01 a 01/12</text>
+<rect x="367.7" y="345.5" width="367.0" height="18.0" fill="#3078e6" rx="7"/>
+<text x="551.2" y="357.5" class="bt" text-anchor="middle">27/01 — 17/06</text>
+<rect x="841.4" y="345.5" width="327.9" height="18.0" fill="#3078e6" rx="7"/>
+<text x="1005.3" y="357.5" class="bt" text-anchor="middle">28/07 — 01/12</text>
+<text x="794.5" y="357.5" class="small" text-anchor="middle">PAUSA</text>
+<path d="M19 401.8H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="380.0" width="6.0" height="12.0" fill="#ec9235" rx="3"/>
+<text x="41.0" y="390.0" class="label">Brasileirão Série B</text>
+<text x="204.0" y="390.0" class="period">20/03 a 27/11</text>
+<rect x="503.0" y="377.0" width="226.4" height="18.0" fill="#ec9235" rx="7"/>
+<text x="616.2" y="389.0" class="bt" text-anchor="middle">20/03 — 15/06</text>
+<rect x="838.8" y="377.0" width="320.1" height="18.0" fill="#ec9235" rx="7"/>
+<text x="998.8" y="389.0" class="bt" text-anchor="middle">27/07 — 27/11</text>
+<text x="794.5" y="389.0" class="small" text-anchor="middle">PAUSA</text>
+<path d="M19 433.2H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="411.5" width="6.0" height="12.0" fill="#cf59a8" rx="3"/>
+<text x="41.0" y="421.5" class="label">Brasileirão Série C</text>
+<text x="204.0" y="421.5" class="period">04/04 a 31/10</text>
+<rect x="542.1" y="408.5" width="195.2" height="18.0" fill="#cf59a8" rx="7"/>
+<text x="639.7" y="420.5" class="bt" text-anchor="middle">04/04 — 18/06</text>
+<rect x="797.1" y="408.5" width="291.5" height="18.0" fill="#cf59a8" rx="7"/>
+<text x="942.9" y="420.5" class="bt" text-anchor="middle">11/07 — 31/10</text>
+<path d="M19 464.8H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="443.0" width="6.0" height="12.0" fill="#7e9f3d" rx="3"/>
+<text x="41.0" y="453.0" class="label">Brasileirão Série D</text>
+<text x="204.0" y="453.0" class="period">04/04 a 12/09</text>
+<rect x="542.1" y="440.0" width="195.2" height="18.0" fill="#7e9f3d" rx="7"/>
+<text x="639.7" y="452.0" class="bt" text-anchor="middle">04/04 — 18/06</text>
+<rect x="797.1" y="440.0" width="164.0" height="18.0" fill="#7e9f3d" rx="7"/>
+<text x="879.1" y="452.0" class="bt" text-anchor="middle">11/07 — 12/09</text>
+<text x="23.0" y="494.0" class="label">EVENTOS E JANELAS</text>
+<rect x="18.0" y="500.0" width="1240.0" height="103.0" fill="#fff" rx="9" stroke="#d9e0e8" stroke-width="1"/>
+<rect x="19.0" y="501.0" width="281.0" height="101.0" fill="#fbfcfe"/>
+<path d="M300.0 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<path d="M300.0 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<rect x="379.2" y="501.0" width="79.2" height="101.0" fill="#f4f7fb"/>
+<path d="M379.2 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<path d="M458.3 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<rect x="537.5" y="501.0" width="79.2" height="101.0" fill="#f4f7fb"/>
+<path d="M537.5 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<path d="M616.7 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<rect x="695.8" y="501.0" width="79.2" height="101.0" fill="#f4f7fb"/>
+<path d="M695.8 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<path d="M775.0 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<rect x="854.2" y="501.0" width="79.2" height="101.0" fill="#f4f7fb"/>
+<path d="M854.2 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<path d="M933.3 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<rect x="1012.5" y="501.0" width="79.2" height="101.0" fill="#f4f7fb"/>
+<path d="M1012.5 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<path d="M1091.7 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<rect x="1170.8" y="501.0" width="79.2" height="101.0" fill="#f4f7fb"/>
+<path d="M1170.8 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<path d="M1250.0 501.0V602.0" stroke="#dbe2ea" stroke-width="1"/>
+<path d="M19 535H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="514.0" width="6.0" height="12.0" fill="#e96b9b" rx="3"/>
+<text x="41.0" y="524.0" class="label">Mundial Feminino da FIFA</text>
+<text x="204.0" y="524.0" class="period">24/06 a 25/07</text>
+<rect x="752.9" y="511.0" width="80.7" height="18.0" fill="#e96b9b" rx="7"/>
+<text x="793.2" y="523.0" class="bt" text-anchor="middle">24/06–25/07</text>
+<path d="M19 565H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="544.0" width="6.0" height="12.0" fill="#69a9dc" rx="3"/>
+<text x="41.0" y="554.0" class="label">Datas FIFA</text>
+<text x="204.0" y="554.0" class="period">4 períodos</text>
+<rect x="508.2" y="542.0" width="20.8" height="16.0" fill="#69a9dc" rx="7"/>
+<rect x="708.6" y="542.0" width="20.8" height="16.0" fill="#69a9dc" rx="7"/>
+<rect x="981.9" y="542.0" width="41.6" height="16.0" fill="#69a9dc" rx="7"/>
+<rect x="1109.5" y="542.0" width="20.8" height="16.0" fill="#69a9dc" rx="7"/>
+<path d="M19 595H1258" stroke="#e5eaf0"/>
+<rect x="28.0" y="574.0" width="6.0" height="12.0" fill="#1da89b" rx="3"/>
+<text x="41.0" y="584.0" class="label">Registro de atletas</text>
+<text x="204.0" y="584.0" class="period">2 janelas</text>
+<rect x="307.8" y="572.0" width="148.4" height="16.0" fill="#1da89b" rx="7"/>
+<text x="382.0" y="583.0" class="bt" text-anchor="middle">04/01–02/03</text>
+<rect x="817.9" y="572.0" width="137.9" height="16.0" fill="#1da89b" rx="7"/>
+<text x="886.9" y="583.0" class="bt" text-anchor="middle">19/07–10/09</text>
+<text x="40.0" y="616.0" class="small">RECESSO A/B (18 DIAS)</text>
+<text x="40.0" y="630.0" class="small">INTERTEMPORADA A/B (15 DIAS)</text>
+<rect x="752.9" y="609.0" width="44.2" height="7.0" fill="#a9bfd8" rx="4"/>
+<rect x="799.7" y="623.0" width="36.4" height="7.0" fill="#65aaa7" rx="4"/>
+<text x="752.9" y="607.0" class="small" text-anchor="middle">24/06</text>
+<text x="797.1" y="607.0" class="small" text-anchor="middle">11/07</text>
+<text x="799.7" y="621.0" class="small" text-anchor="middle">12/07</text>
+<text x="836.2" y="621.0" class="small" text-anchor="middle">26/07</text>
+<rect x="22.0" y="640.0" width="1236.0" height="48.0" fill="#0b3156" rx="10"/>
+<text x="34.0" y="658.0" class="note">ATENÇÃO AO MUNDIAL FEMININO</text>
+<text x="34.0" y="675.0" class="note">Série A: último jogo 17/06 • volta 28/07   |   Série B: último jogo 15/06 • volta 27/07</text>
+<text x="670.0" y="658.0" class="note">Séries C e D têm partidas em julho (11, 18 e 24/07).</text>
+<text x="670.0" y="675.0" class="note2">Faixa rosa = Mundial 24/06–25/07, não paralisação geral.</text>
+<text x="24.0" y="707.0" class="foot">Fonte: CBF — Calendário do Futebol do Brasil 2027 (09/10/2026). Datas-base sujeitas a tabelas detalhadas e ajustes.</text>
+</svg>
