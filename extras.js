@@ -236,7 +236,7 @@ function renderHistorical(){
  const yearOptions=allYears.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
  selectA.innerHTML=yearOptions;selectB.innerHTML=yearOptions;
  selectA.value=String(records[oldA]?oldA:(allYears.at(-2)??allYears[0]));
- selectB.value=String(records[oldB]&&oldB!==Number(selectA.value)?oldB:(allYears.find(y=>y!==Number(selectA.value))??Number(selectA.value)));
+ selectB.value=String(records[oldB]&&oldB!==Number(selectA.value)?oldB:(allYears.filter(y=>y!==Number(selectA.value)).at(-1)??Number(selectA.value)));
  labelA.hidden=!custom;labelB.hidden=!custom;
  const hist=historicalSeries(records),years=historicalYears(records);
  if(!years.length)return;
