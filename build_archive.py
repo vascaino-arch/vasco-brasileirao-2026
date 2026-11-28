@@ -1,7 +1,7 @@
 """Constrói arquivos de temporadas históricas e a base H2H do Brasileirão.
 Só publica uma temporada quando a fonte passa por validações de cobertura e retrospecto do Vasco.
 """
-import csv, datetime as dt, io, json, os, re, unicodedata, urllib.parse, urllib.request
+import csv, datetime as dt, io, json, re, unicodedata, urllib.request
 from pathlib import Path
 
 DATA=Path("data.json")
@@ -27,7 +27,7 @@ ALIASES={
  "clubedoremo":"Remo","mirassolfc":"Mirassol","scinternacional":"Internacional",
  "chapecoense":"Chapecoense","coritibafc":"Coritiba","coritibasaf":"Coritiba",
  "sccorinthianspaulista":"Corinthians","corinthianspaulista":"Corinthians",
- "fluminensefc":"Fluminense"
+ "fluminensefc":"Fluminense","screcife":"Sport","fortalezaec":"Fortaleza","ecjuventude":"Juventude","camineiro":"Atlético-MG","cearasc":"Ceará"
 }
 def canonical(value):
     raw=str(value or "").strip()
@@ -116,6 +116,57 @@ def build_api_season(year,record,token):
         games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=(item.get("fixture") or {}).get("date") or "",status="complete",source="API-Football"))
     return build_from_games(year,record,games,"API-Football")
 
+
+def fetch_json(url):
+    request=urllib.request.Request(url,headers={"User-Agent":"Vascaino1898/2.0","Accept":"application/json"})
+    with urllib.request.urlopen(request,timeout=35) as response:
+        raw=response.read(12_000_001)
+    if len(raw)>12_000_000:raise ValueError("Arquivo histórico excede o limite de leitura")
+    return json.loads(raw)
+
+def normalized_date(value,year):
+    raw=str(value or "").strip()
+    x=re.match(r"^(\d{1,2})/(\d{1,2})/(\d{2,4})$",raw)
+    if x:
+        day,month,yr=map(int,x.groups())
+        if yr<100:yr=2000+yr
+        return f"{yr:04d}-{month:02d}-{day:02d}"
+    x=re.match(r"^(\d{4})-(\d{2})-(\d{2})",raw)
+    if x:return "-".join(x.groups())
+    return raw
+
+def build_leeo_season(year,record):
+    url=f"https://raw.githubusercontent.com/leeofernandes1980/brasileirao-dataset/main/data/brasileirao-{year}.json"
+    payload=fetch_json(url);games=[]
+    for label,items in payload.items():
+        nums=re.findall(r"\d+",str(label))
+        if not nums or not isinstance(items,list):continue
+        rnd=int(nums[0])
+        for item in items:
+            try:
+                home=canonical((item.get("clubs") or {}).get("home"))
+                away=canonical((item.get("clubs") or {}).get("away"))
+                h=int((item.get("goals") or {}).get("home"));a=int((item.get("goals") or {}).get("away"))
+            except (TypeError,ValueError):continue
+            games.append(dict(season=year,round=rnd,home=home,away=away,h=h,a=a,date=normalized_date(item.get("date"),year),status="complete",source="https://github.com/leeofernandes1980/brasileirao-dataset"))
+    return build_from_games(year,record,games,"leeofernandes1980/brasileirao-dataset")
+
+def build_openfootball_2025(record):
+    url="https://raw.githubusercontent.com/openfootball/football.json/master/2025/br.1.json"
+    payload=fetch_json(url);games=[]
+    for item in payload.get("matches",[]):
+        nums=re.findall(r"\d+",str(item.get("round") or ""))
+        if not nums:continue
+        score=item.get("score")
+        if isinstance(score,list) and len(score)>=2:ft=score
+        elif isinstance(score,dict):ft=score.get("ft")
+        else:ft=None
+        if not isinstance(ft,list) or len(ft)<2:continue
+        try:h=int(ft[0]);a=int(ft[1])
+        except (TypeError,ValueError):continue
+        games.append(dict(season=2025,round=int(nums[-1]),home=canonical(item.get("team1")),away=canonical(item.get("team2")),h=h,a=a,date=normalized_date(item.get("date"),2025),status="complete",source="https://github.com/openfootball/football.json"))
+    return build_from_games(2025,record,games,"openfootball/football.json")
+
 def current_season_matches(data):
     result=[]
     for rnd,round_data in data.get("rounds",{}).items():
@@ -170,27 +221,27 @@ def main():
             source_date=old.get("sourceDate")
     else:
         source_date=old.get("sourceDate")
-    api_fallback_date=old.get("apiFallbackDate")
-    token=os.environ.get("API_FOOTBALL_KEY","").strip()
-    if token and api_fallback_date!=today:
-        for year in (2020,2025):
+    fallback_date=old.get("fallbackDate")
+    if fallback_date!=today:
+        sources={2003:build_leeo_season,2020:build_leeo_season,2025:build_openfootball_2025}
+        for year,builder in sources.items():
             record=records.get(str(year))
             if not record or Path(OUT,f"{year}.json").exists():continue
             try:
-                season=build_api_season(year,record,token)
+                season=builder(year,record) if year!=2025 else builder(record)
                 OUT.mkdir(exist_ok=True);write_json(OUT/f"{year}.json",season)
                 historic[str(year)]=[m for rd in season["rounds"].values() for m in rd["matches"]]
-                print("Temporada",year,"recuperada via API-Football:",len(historic[str(year)]),"jogos")
-            except Exception as exc:print("API-Football não validou",year,":",str(exc)[:180])
-        api_fallback_date=today
+                print("Temporada",year,"validada por fonte alternativa:",len(historic[str(year)]),"jogos")
+            except Exception as exc:print("Fonte alternativa não validou",year,":",str(exc)[:180])
+        fallback_date=today
     else:
-        api_fallback_date=old.get("apiFallbackDate")
+        fallback_date=old.get("fallbackDate")
     current=current_season_matches(data)
     historic[str(data["season"])]=current
     all_matches=[m for year in sorted(historic,key=int) for m in historic[year]]
     coverage={y:len(ms) for y,ms in historic.items()}
-    unchanged=old.get("matches")==all_matches and old.get("coverage")==coverage and old.get("sourceDate")==source_date and old.get("apiFallbackDate")==api_fallback_date
-    archive=dict(updated=old.get("updated") if unchanged else dt.datetime.now(dt.timezone.utc).isoformat(),sourceDate=source_date,apiFallbackDate=api_fallback_date,source=SOURCE,coverage=coverage,matches=all_matches)
+    unchanged=old.get("matches")==all_matches and old.get("coverage")==coverage and old.get("sourceDate")==source_date and old.get("fallbackDate")==fallback_date
+    archive=dict(updated=old.get("updated") if unchanged else dt.datetime.now(dt.timezone.utc).isoformat(),sourceDate=source_date,fallbackDate=fallback_date,source=SOURCE,coverage=coverage,matches=all_matches)
     write_json(H2H,archive)
     years={2026}
     years.update(int(y) for y in historic if Path("temporadas",str(y)+".json").exists())
