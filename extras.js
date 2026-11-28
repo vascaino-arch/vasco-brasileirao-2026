@@ -1,6 +1,8 @@
 /* Vascaíno 1898 — módulos de análise. Não altera resultados oficiais. */
 let simGames=[], simBase=[], simInputs={}, crestImages={};
 const code=n=>({"Vasco":"VAS","Atlético-MG":"CAM","Athletico-PR":"CAP","Bragantino":"RBB","Corinthians":"COR","Coritiba":"CFC","Fluminense":"FLU","Flamengo":"FLA","Cruzeiro":"CRU","Chapecoense":"CHA","Botafogo":"BOT","Bahia":"BAH","Grêmio":"GRE","Internacional":"INT","Mirassol":"MIR","Palmeiras":"PAL","Remo":"REM","Santos":"SAN","São Paulo":"SAO","Vitória":"VIT"}[n]||n.slice(0,3).toUpperCase());
+function totalRounds(){return Math.max(...Object.keys(data.rounds||{}).map(Number));}
+function relegationStart(){const rec=data.seasonRecords?.[dashboardYear]||{};return teams.length-(Number(rec.relegated)||4)+1;}
 function initExtras(){
  const nav=$('quicknav');nav.hidden=false;
  $('simGoal').onchange=renderSimulation;
@@ -17,7 +19,7 @@ function initExtras(){
  $('crestToggle').onchange=()=>draw($('chart'),1920,1080);
  for(const [name,src] of Object.entries(data.crests||{})){if(!/^data:image\/(png|webp|jpeg);base64,/.test(src))continue; const img=new Image(); img.onload=()=>{crestImages[name]=img;if($('crestToggle').checked)draw($('chart'),1920,1080)};img.src=src;}
  initSimulation();renderSplits();renderHistorical();initNewFeatures();
- $('health').innerHTML=stat('Última atualização com dados novos',localDate(data.checked),'Consulta automática a cada 10 min')+stat('Último dado validado',localDate(data.lastVerified),'Fonte e consistência')+stat('Rodada encerrada',latest+'/38','Histórico preservado')+stat('Fontes ativas',(data.providers?.activeCount||0)+'/4','Feeds automáticos disponíveis')+stat('Validação cruzada',data.crossVerifiedThrough?'R'+data.crossVerifiedThrough:'Pendente',data.crossVerifiedThrough?'Rodada com 10 placares cruzados':'Não confirmada');
+ $('health').innerHTML=stat('Última atualização com dados novos',localDate(data.checked),'Consulta periódica da base')+stat('Último dado validado',localDate(data.lastVerified),'Fonte e consistência')+stat('Rodada encerrada',latest+'/'+totalRounds(),'Histórico preservado')+stat('Fontes ativas',(data.providers?.activeCount||0)+'/4','Feeds automáticos disponíveis')+stat('Validação cruzada',data.crossVerifiedThrough?'R'+data.crossVerifiedThrough:'Pendente',data.crossVerifiedThrough?'Rodada com 10 placares cruzados':'Não confirmada');
  renderProviders();
  $('healthDetail').textContent=data.sync||'Sem tentativa registrada.';
  $('install').onclick=()=>{if(installPrompt){installPrompt.prompt();}else $('installHint').hidden=false;};
@@ -41,7 +43,7 @@ function initSimulation(){
  renderSimulation();
 }
 function outcome(t,h,a){t.j++;t.w+=+(h>a);t.d+=+(h===a);t.l+=+(h<a);t.points+=h>a?3:h===a?1:0;if(t.gd!=null)t.gd+=h-a;if(t.gf!=null)t.gf+=h;}
-function simulate(overrides={},assume=false,until=38){
+function simulate(overrides={},assume=false,until=totalRounds()){
  const table=simBase.map(t=>({...t})), lookup=Object.fromEntries(table.map(t=>[t.team,t]));let missing=0,done=0;
  for(const m of simGames.filter(m=>m.r<=until)){const s=m.final?[m.h,m.a]:overrides[m.key]||simInputs[m.key]||(assume?[0,0]:null);if(!s||!s.every(Number.isInteger)){missing++;continue;}if(!lookup[m.home]||!lookup[m.away])continue;outcome(lookup[m.home],s[0],s[1]);outcome(lookup[m.away],s[1],s[0]);done++;}
  table.sort((a,b)=>b.points-a.points||b.w-a.w||(b.gd??0)-(a.gd??0)||a.team.localeCompare(b.team,'pt-BR'));
@@ -50,8 +52,8 @@ function simulate(overrides={},assume=false,until=38){
  return {table,v:lookup.Vasco,missing,done,eight:table[7],z:table[16]};
 }
 function renderSimulation(){
- const remain=simGames.filter(m=>!m.final), expected=(38-latest)*10, full=simGames.length===expected&&Array.from(new Set(simGames.map(m=>m.r))).every(r=>{const g=simGames.filter(m=>m.r===r);return g.length===10&&new Set(g.flatMap(m=>[m.home,m.away])).size===20;});
- $('simStatus').textContent=latest===38?'Campeonato encerrado.':full?'Agenda completa: '+remain.length+' partidas ainda sem resultado confirmado.':'Agenda incompleta: não é possível garantir classificação final.';
+ const remain=simGames.filter(m=>!m.final), perRound=teams.length/2, expected=(totalRounds()-latest)*perRound, full=simGames.length===expected&&Array.from({length:totalRounds()-latest},(_,i)=>latest+i+1).every(r=>{const g=simGames.filter(m=>m.r===r);return g.length===perRound&&new Set(g.flatMap(m=>[m.home,m.away])).size===teams.length;});
+ $('simStatus').textContent=latest===totalRounds()?'Campeonato encerrado.':full?'Agenda completa: '+remain.length+' partidas ainda sem resultado confirmado.':'Agenda incompleta: não é possível garantir classificação final.';
  $('simMatches').innerHTML=simGames.map(m=>{const s=m.final?[m.h,m.a]:simInputs[m.key]||['',''];return '<div class="simMatch"><span class="sub">R'+m.r+'</span><b>'+esc(m.home)+'</b><div class="scoreInputs"><input type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Gols '+esc(m.home)+'" data-key="'+esc(m.key)+'" data-side="0" value="'+s[0]+'" '+(m.final?'disabled':'')+'><span>×</span><input type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Gols '+esc(m.away)+'" data-key="'+esc(m.key)+'" data-side="1" value="'+s[1]+'" '+(m.final?'disabled':'')+'></div><b>'+esc(m.away)+'</b><span class="sub">'+(m.final?'Confirmado':esc(m.date||'Simular'))+'</span></div>'}).join('')||'<p>Não há partidas pendentes.</p>';
  $('simMatches').querySelectorAll('input:not(:disabled)').forEach(el=>el.addEventListener('input',()=>{const pair=[...$('simMatches').querySelectorAll('input')].filter(e=>e.dataset.key===el.dataset.key);const vals=pair.map(e=>e.value===''?null:Number(e.value));if(vals.every(v=>Number.isInteger(v)&&v>=0&&v<=99))simInputs[el.dataset.key]=vals;else delete simInputs[el.dataset.key];renderSimResults(full);}));
  renderSimResults(full);
@@ -82,8 +84,8 @@ function renderSplits(){
  const rounds=
   mode==='last5'?complete.slice(-5):
   mode==='last10'?complete.slice(-10):
-  mode==='first'?complete.filter(r=>r<=19):
-  mode==='second'?complete.filter(r=>r>=20):
+  mode==='first'?complete.filter(r=>r<=totalRounds()/2):
+  mode==='second'?complete.filter(r=>r>totalRounds()/2):
   complete;
 
  const rows=teams.map(team=>({
@@ -179,12 +181,12 @@ function renderSplits(){
 }
 
 function seasonRecords(){
- const v=vas(latest),ms=seasonGames(2026),goals=ms.length===v.j?{gf:ms.reduce((s,m)=>s+m.gf,0),ga:ms.reduce((s,m)=>s+m.ga,0)}:{};
- return {...(data.seasonRecords||{}),2026:{...v,...goals,clubs:20,relegated:4,total:38,status:latest===38?(v.position>=17?'relegated':'complete'):'partial'}};
+ const v=vas(latest),ms=seasonGames(dashboardYear),goals=ms.length===v.j?{gf:ms.reduce((s,m)=>s+m.gf,0),ga:ms.reduce((s,m)=>s+m.ga,0)}:{};
+ const meta=data.seasonRecords?.[dashboardYear]||{};return {...(data.seasonRecords||{}),[dashboardYear]:{...meta,...v,...goals,position:meta.position||v.position,clubs:meta.clubs||teams.length,relegated:meta.relegated||4,total:totalRounds(),status:latest===totalRounds()?(meta.status||'complete'):'partial'}};
 }
 function historicalSeries(records){
  const hist=Object.fromEntries(Object.entries(data.historical||{}).map(([y,rows])=>[y,{...rows}]));
- hist[2026]=Object.fromEntries(complete.map(r=>[r,[vas(r).position,vas(r).points]]));
+ hist[dashboardYear]=Object.fromEntries(complete.map(r=>[r,[vas(r).position,vas(r).points]]));
  for(const [year,t] of Object.entries(records)){(hist[year]??={})[t.j]=[t.position,t.points];}
  return hist;
 }
@@ -193,8 +195,8 @@ function historicalYears(records){
  const all=Object.keys(records).map(Number).sort((a,b)=>a-b);
  if(value==='all')return all;
  if(value==='recent')return all.filter(y=>y>=2023);
- if(value==='relegations')return all.filter(y=>records[y].status==='relegated'||y===2026);
- return [Number(value),2026].filter((y,i,a)=>a.indexOf(y)===i&&records[y]);
+ if(value==='relegations')return all.filter(y=>records[y].status==='relegated'||y===dashboardYear);
+ return [Number(value),dashboardYear].filter((y,i,a)=>a.indexOf(y)===i&&records[y]);
 }
 function historyPercent(pts,j){return pts==null||!j?'—':(100*pts/(3*j)).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';}
 function renderSeasonSummary(records,hist){
@@ -205,7 +207,7 @@ function renderSeasonSummary(records,hist){
  $('historyOverview').innerHTML=stat('Participações',seasons.length,'Série A desde 2003')+stat('Jogos disputados',totalJ,totalP+' pontos somados')+stat('Aproveitamento geral',historyPercent(totalP,totalJ),'Ponderado pelo número de jogos')+stat('Rebaixamentos',closed.filter(([y,t])=>t.status==='relegated').length,'Temporadas encerradas')+stat('Melhor campanha',best[0]+' · '+best[1].position+'º',historyPercent(best[1].points,best[1].j),'up')+stat('Pior campanha',worst[0]+' · '+worst[1].position+'º',historyPercent(worst[1].points,worst[1].j),'down');
  const filter=$('seasonFilter').value;
  const items=filter==='relegated'?seasons.filter(([y,t])=>t.status==='relegated'):filter==='top10'?seasons.filter(([y,t])=>t.position<=10&&t.status!=='partial'):seasons;
- $('seasonTable').innerHTML=items.map(([y,t])=>'<tr class="'+(y==='2026'?'vasco':t.status==='relegated'?'historicalRelegated':'')+'"><td><b>'+y+'</b></td><td>'+t.clubs+'</td><td>'+t.j+'/'+t.total+'</td><td>'+t.relegated+' (Z-'+t.relegated+')</td><td>'+t.position+'º</td><td><b>'+t.points+'</b></td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+fmt(t.gf)+'</td><td>'+fmt(t.ga)+'</td><td>'+delta(t.gd)+'</td><td>'+historyPercent(t.points,t.j)+'</td><td class="'+(t.status==='relegated'?'down':t.status==='partial'?'warning':'up')+'">'+(t.status==='relegated'?'Rebaixado':t.status==='partial'?'Em andamento':t.position===2?'Vice-campeão':t.position===1?'Campeão':'Permaneceu')+'</td><td>'+Object.keys(hist[y]||{}).filter(r=>hist[y][r]?.[1]!=null).length+'/'+t.j+'</td></tr>').join('');
+ $('seasonTable').innerHTML=items.map(([y,t])=>'<tr class="'+(Number(y)===dashboardYear?'vasco':t.status==='relegated'?'historicalRelegated':'')+'"><td><b>'+y+'</b></td><td>'+t.clubs+'</td><td>'+t.j+'/'+t.total+'</td><td>'+t.relegated+' (Z-'+t.relegated+')</td><td>'+t.position+'º</td><td><b>'+t.points+'</b></td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+fmt(t.gf)+'</td><td>'+fmt(t.ga)+'</td><td>'+delta(t.gd)+'</td><td>'+historyPercent(t.points,t.j)+'</td><td class="'+(t.status==='relegated'?'down':t.status==='partial'?'warning':'up')+'">'+(t.status==='relegated'?'Rebaixado':t.status==='partial'?'Em andamento':t.position===2?'Vice-campeão':t.position===1?'Campeão':'Permaneceu')+'</td><td>'+Object.keys(hist[y]||{}).filter(r=>hist[y][r]?.[1]!=null).length+'/'+t.j+'</td></tr>').join('');
 }
 function drawHistoricalAnnual(records,years,metric){
  const c=$('historicalChart'),ctx=c.getContext('2d');c.width=1600;c.height=850;ctx.fillStyle='#111317';ctx.fillRect(0,0,1600,850);
@@ -216,11 +218,11 @@ function drawHistoricalAnnual(records,years,metric){
  txt('VASCAÍNO 1898 / HISTÓRICO',90,45,22,'#f05a68');txt(metric==='position'?'Classificação de cada temporada':metric==='aprov'?'Aproveitamento por temporada':'Pontuação por temporada',90,95,37,'#fff');
  const ticks=metric==='position'?Array.from({length:limit},(_,i)=>i+1):[0,1,2,3,4,5].map(i=>i*limit/5);
  for(const t of ticks){ctx.strokeStyle='#343740';ctx.beginPath();ctx.moveTo(85,y(t));ctx.lineTo(1530,y(t));ctx.stroke();txt(String(Math.round(t))+(metric==='aprov'?'%':''),30,y(t)+6,18);}
- years.forEach((yr,i)=>{const t=records[yr],v=values[i],xx=x(i),yy=y(v),color=t.status==='partial'?'#ffc876':t.status==='relegated'?'#f07887':yr===2026?'#fff':'#77c6a4';
+ years.forEach((yr,i)=>{const t=records[yr],v=values[i],xx=x(i),yy=y(v),color=t.status==='partial'?'#ffc876':t.status==='relegated'?'#f07887':yr===dashboardYear?'#fff':'#77c6a4';
  ctx.fillStyle=color;if(metric==='position'){ctx.beginPath();ctx.arc(xx,yy,10,0,Math.PI*2);ctx.fill();}else{const w=Math.min(95,step*.66);ctx.fillRect(xx-w/2,yy,w,660-yy);}
  txt(metric==='position'?v+'º':metric==='aprov'?v.toFixed(1).replace('.',',')+'%':String(v),xx,yy-13,years.length>12?15:21,color,'center');txt(String(yr),xx,702,years.length>12?17:21,'#ddd','center');txt(t.j+'/'+t.total,xx,729,15,'#aeb7c5','center');});
  txt('Verde: permaneceu · Vermelho: rebaixado · Amarelo: em andamento',90,778,21,'#d2d7e0');
- txt('J / total abaixo de cada ano. Pontos e posição finais; 2026 conforme a última rodada encerrada.',90,820,18);
+ txt('J / total abaixo de cada ano. Pontos e posição finais; temporada selecionada conforme a última rodada encerrada.',90,820,18);
 }
 function renderHistorical(){
  const records=seasonRecords(),hist=historicalSeries(records),years=historicalYears(records);
@@ -230,10 +232,10 @@ function renderHistorical(){
  roundSelect.innerHTML='<option value="final">Última disponível</option>'+Array.from({length:maxRound},(_,i)=>'<option value="'+(i+1)+'">R'+(i+1)+'</option>').join('');
  roundSelect.value=old==='final'?'final':String(Math.min(maxRound,Number(old)||30));const annualMode=$('histView').value==='annual',finalMode=annualMode||roundSelect.value==='final',rs=Number(roundSelect.value);roundSelect.disabled=annualMode;
  const metric=$('histMetric').value;
- $('histTable').innerHTML=years.map(y=>{const a=records[y],r=finalMode?a.j:rs,t=hist[y]?.[r];return '<tr class="'+(y===2026?'vasco':a.status==='relegated'?'historicalRelegated':'')+'"><td>'+y+'</td><td>'+a.clubs+'</td><td>'+r+'/'+a.total+'</td><td>'+a.relegated+'</td><td>'+(t?.[0]==null?'—':t[0]+'º')+'</td><td>'+fmt(t?.[1])+'</td><td>'+historyPercent(t?.[1],r)+'</td><td>'+(!t||t[1]==null?'Sem registro':t[0]==null?'Pontos disponíveis':'Pontos e posição')+'</td></tr>'}).join('');
+ $('histTable').innerHTML=years.map(y=>{const a=records[y],r=finalMode?a.j:rs,t=hist[y]?.[r];return '<tr class="'+(y===dashboardYear?'vasco':a.status==='relegated'?'historicalRelegated':'')+'"><td>'+y+'</td><td>'+a.clubs+'</td><td>'+r+'/'+a.total+'</td><td>'+a.relegated+'</td><td>'+(t?.[0]==null?'—':t[0]+'º')+'</td><td>'+fmt(t?.[1])+'</td><td>'+historyPercent(t?.[1],r)+'</td><td>'+(!t||t[1]==null?'Sem registro':t[0]==null?'Pontos disponíveis':'Pontos e posição')+'</td></tr>'}).join('');
  if(annualMode){drawHistoricalAnnual(records,years,metric);$('histCoverage').textContent='Resumo de todas as campanhas selecionadas, sem depender da cobertura por rodada.';renderSeasonSummary(records,hist);return;}
  const value=(t,r)=>metric==='position'?t?.[0]:metric==='aprov'?(t?.[1]==null?null:t[1]*100/(3*r)):t?.[1];
- const series=years.map((yr,i)=>({yr,rows:Object.entries(hist[yr]||{}).map(([r,t])=>[+r,value(t,+r)]).filter(([r,v])=>v!=null&&Number.isFinite(v)).sort((a,b)=>a[0]-b[0]),color:yr===2026?'#ffffff':({2023:'#e2ae5e',2024:'#69bde5',2025:'#70dca4'}[yr]||'hsl('+((i*137.508+25)%360)+' 72% 70%)')}));
+ const series=years.map((yr,i)=>({yr,rows:Object.entries(hist[yr]||{}).map(([r,t])=>[+r,value(t,+r)]).filter(([r,v])=>v!=null&&Number.isFinite(v)).sort((a,b)=>a[0]-b[0]),color:yr===dashboardYear?'#ffffff':({2023:'#e2ae5e',2024:'#69bde5',2025:'#70dca4'}[yr]||'hsl('+((i*137.508+25)%360)+' 72% 70%)')}));
  const maxValue=metric==='position'?maxClubs:metric==='aprov'?100:Math.max(75,Math.ceil(Math.max(0,...series.flatMap(s=>s.rows.map(t=>t[1])))/10)*10);
  const c=$('historicalChart'),ctx=c.getContext('2d'),legendRows=Math.ceil(years.length/8),H=810+legendRows*33;c.width=1600;c.height=H;ctx.fillStyle='#111317';ctx.fillRect(0,0,1600,H);
  const x=r=>90+(r-1)/(maxRound-1)*1440,y=v=>metric==='position'?130+(v-1)/(maxClubs-1)*550:680-v/maxValue*550;
@@ -243,7 +245,7 @@ function renderHistorical(){
  for(const v of ticks){ctx.strokeStyle='#343740';ctx.beginPath();ctx.moveTo(85,y(v));ctx.lineTo(1530,y(v));ctx.stroke();txt(String(Math.round(v))+(metric==='aprov'?'%':''),20,y(v)+6,18);}
  for(const r of new Set([1,5,10,15,20,25,30,35,...(maxRound>38?[40]:[]),maxRound]))txt('R'+r,x(r)-15,715,18);
  if(!finalMode){ctx.strokeStyle='#e13245';ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(x(rs),130);ctx.lineTo(x(rs),680);ctx.stroke();ctx.setLineDash([]);}
- for(const s of series){ctx.strokeStyle=s.color;ctx.lineWidth=s.yr===2026?5:2.5;ctx.beginPath();let prev=null;for(const [r,v] of s.rows){if(prev===r-1)ctx.lineTo(x(r),y(v));else ctx.moveTo(x(r),y(v));prev=r;}ctx.stroke();for(const [r,v] of s.rows){ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x(r),y(v),years.length>8?3.5:5,0,Math.PI*2);ctx.fill();}}
+ for(const s of series){ctx.strokeStyle=s.color;ctx.lineWidth=s.yr===dashboardYear?5:2.5;ctx.beginPath();let prev=null;for(const [r,v] of s.rows){if(prev===r-1)ctx.lineTo(x(r),y(v));else ctx.moveTo(x(r),y(v));prev=r;}ctx.stroke();for(const [r,v] of s.rows){ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x(r),y(v),years.length>8?3.5:5,0,Math.PI*2);ctx.fill();}}
  series.forEach((s,i)=>txt(String(s.yr),90+(i%8)*182,765+Math.floor(i/8)*33,23,s.color));
  txt('Rodada nominal. Pontos isolados = registros disponíveis; sem interpolação. Temporadas encerradas: posição final com decisões oficiais.',90,H-22,17);
  $('histCoverage').textContent=years.map(yr=>{const t=records[yr],h=hist[yr]||{},n=Object.values(h).filter(v=>v?.[1]!=null).length,p=Object.values(h).filter(v=>v?.[0]!=null).length;return yr+': '+n+'/'+t.j+' pontos · '+p+'/'+t.j+' posições';}).join(' | ');
@@ -257,7 +259,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 const projectionTargets=[['G4',4],['G6',6],['G8',8],['Z4',17]];
 function pendingModel(){
  const base=rnd(latest).table, remaining=simGames.filter(m=>!m.final), names=new Set(base.map(t=>t.team));
- const valid=names.size===20&&base.every(t=>t.j===latest&&Number.isFinite(t.points)&&Number.isFinite(t.w)&&Number.isFinite(t.gd))&&simGames.length===(38-latest)*10&&Array.from({length:38-latest},(_,i)=>latest+i+1).every(r=>{const g=simGames.filter(m=>m.r===r);return g.length===10&&new Set(g.flatMap(m=>[m.home,m.away])).size===20&&g.every(m=>names.has(m.home)&&names.has(m.away)&&m.home!==m.away);});
+ const perRound=names.size/2,total=totalRounds();const valid=names.size>=20&&names.size%2===0&&base.every(t=>t.j===latest&&Number.isFinite(t.points)&&Number.isFinite(t.w)&&Number.isFinite(t.gd))&&simGames.length===(total-latest)*perRound&&Array.from({length:total-latest},(_,i)=>latest+i+1).every(r=>{const g=simGames.filter(m=>m.r===r);return g.length===perRound&&new Set(g.flatMap(m=>[m.home,m.away])).size===names.size&&g.every(m=>names.has(m.home)&&names.has(m.away)&&m.home!==m.away);});
  if(!valid)return null;
  const table=base.map(t=>({...t})), lookup=Object.fromEntries(table.map((t,i)=>[t.team,i]));
  for(const m of simGames.filter(m=>m.final)){outcome(table[lookup[m.home]],m.h,m.a);outcome(table[lookup[m.away]],m.a,m.h);}
@@ -280,7 +282,7 @@ function ownPointCases(model){
  rec([]);return Object.values(all).sort((a,b)=>a.gain-b.gain);
 }
 function calculateProjection(model,n=20000,seed=1898){
- const rng=seededRandom(seed),{table,fixtures,vi}=model,counts=projectionTargets.map(()=>[0,0]),groups={},rankCounts=Array(20).fill(0);let avg=0;
+ const rng=seededRandom(seed),{table,fixtures,vi}=model,counts=projectionTargets.map(()=>[0,0]),groups={},rankCounts=Array(table.length).fill(0);let avg=0;
  for(let i=0;i<n;i++){
  const rows=table.map(t=>({points:t.points,w:t.w,gd:t.gd}));
  for(const m of fixtures){const h=poisson(m.lh,rng),a=poisson(m.la,rng),x=rows[m.hi],y=rows[m.ai];x.points+=h>a?3:h===a?1:0;y.points+=a>h?3:a===h?1:0;x.w+=+(h>a);y.w+=+(a>h);x.gd+=h-a;y.gd+=a-h;}
@@ -294,14 +296,14 @@ function renderProjection(){
  const model=pendingModel();
  if(!model){$('probStatus').textContent='Agenda ou classificação incompleta. Estimativas suspensas até a validação.';$('probCards').innerHTML='';$('probMinimum').innerHTML='';$('probCases').innerHTML='<tr><td colspan="7">Dados insuficientes.</td></tr>';return;}
  const b=pointBounds(model),cases=ownPointCases(model),r=calculateProjection(model);
- if(latest===38){b.best=b.worst=vas(latest).position;for(const c of cases)c.best=c.worst=b.best;}
- $('probStatus').textContent=latest===38?'Temporada encerrada: resultado observado.':'Base R'+latest+' · '+model.fixtures.length+' jogos a simular · '+r.n.toLocaleString('pt-BR')+' cenários independentes. Placares confirmados preservados.';
- $('probCards').innerHTML=projectionTargets.map(([label,k],i)=>{const impossible=label==='Z4'?b.worst<k:b.best>k,guaranteed=label==='Z4'?b.best>=k:b.worst<=k;return stat(label==='Z4'?'Risco de Z4':'Chance de '+label,impossible?'0%':guaranteed?'100%':estimateText(r.counts[i],r.n),impossible?'Impossível pelos pontos':guaranteed?'Garantido pelos pontos':latest===38?'Resultado observado':'Estimativa do modelo',label==='Z4'?(impossible?'up':'warning'):impossible?'':'up')}).join('')+stat('Pontos finais possíveis',b.min+'–'+b.max,'Mínimo e máximo pelos jogos restantes')+stat('Pontos finais médios',fmt(r.avg),'Média dos cenários simulados');
+ if(latest===totalRounds()){b.best=b.worst=vas(latest).position;for(const c of cases)c.best=c.worst=b.best;}
+ $('probStatus').textContent=latest===totalRounds()?'Temporada encerrada: resultado observado.':'Base R'+latest+' · '+model.fixtures.length+' jogos a simular · '+r.n.toLocaleString('pt-BR')+' cenários independentes. Placares confirmados preservados.';
+ $('probCards').innerHTML=projectionTargets.map(([label,k],i)=>{const impossible=label==='Z4'?b.worst<k:b.best>k,guaranteed=label==='Z4'?b.best>=k:b.worst<=k;return stat(label==='Z4'?'Risco de Z4':'Chance de '+label,impossible?'0%':guaranteed?'100%':estimateText(r.counts[i],r.n),impossible?'Impossível pelos pontos':guaranteed?'Garantido pelos pontos':latest===totalRounds()?'Resultado observado':'Estimativa do modelo',label==='Z4'?(impossible?'up':'warning'):impossible?'':'up')}).join('')+stat('Pontos finais possíveis',b.min+'–'+b.max,'Mínimo e máximo pelos jogos restantes')+stat('Pontos finais médios',fmt(r.avg),'Média dos cenários simulados');
  $('probMinimum').innerHTML=projectionTargets.map(([label,k],i)=>{const possible=cases.find(c=>label==='Z4'?c.best<k:c.best<=k),guaranteed=cases.find(c=>label==='Z4'?c.worst<k:c.worst<=k),sample=cases.find(c=>r.groups[c.gain]&&(label==='Z4'?r.groups[c.gain].counts[i][0]<r.groups[c.gain].n:r.groups[c.gain].counts[i][1]>0));return '<div class="stat"><span>'+esc(label==='Z4'?'Evitar Z4':'Buscar '+label)+'</span><strong>'+(!cases.length?'—':!possible?'Impossível':sample?sample.gain+' pts':'Sem cenário na amostra')+'</strong><small>'+(!cases.length?'Detalhamento indisponível':!possible?'Nem o limite otimista permite':('Menor ganho observado na amostra. '+(guaranteed?'Garantia por pontos: '+guaranteed.gain+' pts.':'Sem garantia demonstrada pelos limites de pontos.')) )+'</small></div>'}).join('');
  $('probCases').innerHTML=cases.map(c=>{const sample=r.groups[c.gain];return '<tr><td>'+c.gain+'</td><td><b>'+c.final+'</b></td><td>'+c.best+'º–'+c.worst+'º</td>'+projectionTargets.map(([label,k],j)=>{const impossible=label==='Z4'?c.worst<k:c.best>k,guaranteed=label==='Z4'?c.best>=k:c.worst<=k;return '<td class="'+(impossible?'':'up')+'">'+(impossible?'0%':guaranteed?'100%':sample?estimateText(sample.counts[j],sample.n):'—')+'</td>'}).join('')+'</tr>';}).join('')||'<tr><td colspan="7">Detalhamento por pontos disponível quando faltarem até seis jogos do Vasco.</td></tr>';
 }
 function seasonGames(year){
- if(+year!==2026)return data.historicalMatches?.[year]||[];
+ if(+year!==dashboardYear)return data.historicalMatches?.[year]||[];
  return complete.flatMap(r=>{const m=rnd(r).matches.find(m=>m.home==='Vasco'||m.away==='Vasco');if(!m||!Number.isInteger(m.h)||!Number.isInteger(m.a))return [];const home=m.home==='Vasco';return [{r,opponent:home?m.away:m.home,home,gf:home?m.h:m.a,ga:home?m.a:m.h,date:m.date}];});
 }
 function matchPoints(m){return m.gf>m.ga?3:m.gf===m.ga?1:0;}
@@ -323,10 +325,10 @@ function renderRecords(){
 }
 function renderSeasonCenter(){
  const y=+$('archiveYear').value,records=seasonRecords(),t=records[y],games=seasonGames(y);
- if(!t){$('archiveCards').innerHTML=stat('Temporada '+y,'Aguardando','Calendário e resultados oficiais');$('archiveMatches').innerHTML='<tr><td colspan="7">Temporada ainda não iniciada nesta base. Nenhum resultado fictício.</td></tr>';$('archiveStatus').textContent='2027 reservado. A atualização automática desta edição será configurada quando houver fonte e calendário confirmados.';return;}
+ if(!t){$('archiveCards').innerHTML=stat('Temporada '+y,'Aguardando','Calendário e resultados oficiais');$('archiveMatches').innerHTML='<tr><td colspan="7">Temporada ainda não iniciada nesta base. Nenhum resultado fictício.</td></tr>';$('archiveStatus').textContent='Temporada reservada. Aguardando fonte e calendário confirmados.';return;}
  $('archiveCards').innerHTML=stat('Posição',t.position+'º',t.status==='partial'?'Parcial':'Classificação final')+stat('Pontos',t.points,t.j+'/'+t.total+' jogos')+stat('Aproveitamento',historyPercent(t.points,t.j),t.clubs+' clubes · '+t.relegated+' rebaixados')+stat('V / E / D',t.w+' / '+t.d+' / '+t.l,'Campanha')+stat('Gols',fmt(t.gf)+' / '+fmt(t.ga),'Marcados / sofridos');
  let pts=0;$('archiveMatches').innerHTML=games.map(m=>{const p=matchPoints(m);pts+=p;return '<tr><td>'+m.r+'</td><td class="team">'+esc(m.opponent)+'</td><td>'+esc(m.date||'—')+'</td><td>'+(m.home?'Casa':'Fora')+'</td><td>'+m.gf+' × '+m.ga+'</td><td class="'+(p===3?'up':p===0?'down':'')+'">'+(p===3?'V':p===1?'E':'D')+'</td><td>'+pts+'</td></tr>';}).join('')||'<tr><td colspan="7">Placares não disponíveis.</td></tr>';
- $('archiveStatus').textContent=games.length+'/'+t.j+' placares carregados. '+(y===2026?'Base de rodadas encerradas.':y===2025?'Fonte: NETVASCO; rodadas nominais.':'Fonte: Brasileirão Dataset; rodadas nominais, não ordem cronológica.')+(games.length!==t.j?' Pontos acumulados da tabela podem estar incompletos.':'');
+ $('archiveStatus').textContent=games.length+'/'+t.j+' placares carregados. '+(y===dashboardYear?'Base de rodadas encerradas.':y===2025?'Fonte: NETVASCO; rodadas nominais.':'Fonte: Brasileirão Dataset; rodadas nominais, não ordem cronológica.')+(games.length!==t.j?' Pontos acumulados da tabela podem estar incompletos.':'');
 }
 function drawSocial(){
  const c=$('socialCanvas'),ctx=c.getContext('2d'),wide=$('socialFormat').value==='wide',type=$('socialType').value,v=vas(latest);const W=wide?1920:1080,H=wide?1080:1350;c.width=W;c.height=H;
@@ -334,16 +336,17 @@ function drawSocial(){
  const gradient=ctx.createLinearGradient(0,0,0,H*.55);gradient.addColorStop(0,'rgba(8,9,11,.12)');gradient.addColorStop(.7,'rgba(8,9,11,.64)');gradient.addColorStop(1,'#111317');ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H*.55);
  const pad=wide?110:65;const txt=(s,x,y,size,color='#fff',weight=700)=>{ctx.font=weight+' '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(String(s),x,y);};
  txt('✠  VASCAÍNO 1898',pad,92,wide?44:37,'#fff',800);ctx.fillStyle='#e13245';ctx.fillRect(pad,118,130,7);
- txt('BRASILEIRÃO 2026  /  R'+latest,pad,185,wide?42:29,'#ff929e');
+ txt('BRASILEIRÃO '+dashboardYear+'  /  R'+latest,pad,185,wide?42:29,'#ff929e');
  if(type==='summary'){txt(v.position+'º LUGAR',pad,H*.36,wide?112:90);txt(v.points+' PONTOS',pad,H*.47,wide?100:82);const vals=[['VITÓRIAS',v.w],['EMPATES',v.d],['DERROTAS',v.l],['APROVEITAMENTO',pct(v)]];vals.forEach(([a,b],i)=>{const x=pad+(i%2)*(W-2*pad)/2,y=H*.59+Math.floor(i/2)*H*.125;txt(a,x,y,wide?30:24,'#b9c0ca',600);txt(b,x,y+H*.06,wide?62:55);});}
- else if(type==='distance'){txt('A DISTÂNCIA DOS GRUPOS',pad,H*.32,wide?82:45);[[4,'G4'],[6,'G6'],[8,'G8'],[17,'Z4']].forEach(([p,label],i)=>{const x=pos(latest,p),d=v.points-x.points,px=pad+(i%2)*(W-pad*2)/2,py=H*.48+Math.floor(i/2)*H*.20;txt(label,px,py,wide?42:36,'#b9c0ca');txt(delta(d)+' pts',px,py+H*.075,wide?75:62,d>=0?'#70dca4':'#ffc876');txt(x.team+' · '+x.points+' pts',px,py+H*.11,wide?27:22,'#b9c0ca',500);});}
- else{txt('ÚLTIMOS 5 RESULTADOS',pad,H*.32,wide?80:54);seasonGames(2026).slice(-5).forEach((m,i)=>{const y=H*.43+i*H*.09;txt('R'+m.r+' · '+m.opponent,pad,y,wide?38:27,'#e2e5ea',600);txt(m.gf+' × '+m.ga,wide?W*.68:W*.70,y,wide?50:38,m.gf>m.ga?'#70dca4':m.gf<m.ga?'#ff7888':'#ffc876');});}
- txt('Rodadas encerradas · Base '+(data.updated||'—'),pad,H-72,wide?29:22,'#afb6c2',500);txt('vascaino1898.github.io/vasco-brasileirao-2026',pad,H-32,wide?24:19,'#afb6c2',500);
+ else if(type==='distance'){txt('A DISTÂNCIA DOS GRUPOS',pad,H*.32,wide?82:45);[[4,'G4'],[6,'G6'],[8,'G8'],[relegationStart(),'Z'+relegatedCount()]].forEach(([p,label],i)=>{const x=pos(latest,p),d=v.points-x.points,px=pad+(i%2)*(W-pad*2)/2,py=H*.48+Math.floor(i/2)*H*.20;txt(label,px,py,wide?42:36,'#b9c0ca');txt(delta(d)+' pts',px,py+H*.075,wide?75:62,d>=0?'#70dca4':'#ffc876');txt(x.team+' · '+x.points+' pts',px,py+H*.11,wide?27:22,'#b9c0ca',500);});}
+ else{txt('ÚLTIMOS 5 RESULTADOS',pad,H*.32,wide?80:54);seasonGames(dashboardYear).slice(-5).forEach((m,i)=>{const y=H*.43+i*H*.09;txt('R'+m.r+' · '+m.opponent,pad,y,wide?38:27,'#e2e5ea',600);txt(m.gf+' × '+m.ga,wide?W*.68:W*.70,y,wide?50:38,m.gf>m.ga?'#70dca4':m.gf<m.ga?'#ff7888':'#ffc876');});}
+ txt('Rodadas encerradas · Base '+(data.updated||'—'),pad,H-72,wide?29:22,'#afb6c2',500);txt('vascaino-arch.github.io/vasco-brasileirao-2026',pad,H-32,wide?24:19,'#afb6c2',500);
 }
 let socialPhoto=null;
 function initNewFeatures(){
  $('projectionRun').onclick=renderProjection;renderProjection();renderRecords();
- $('archiveYear').innerHTML=Object.keys(seasonRecords()).concat('2027').sort((a,b)=>+b-+a).map(y=>'<option value="'+y+'">'+y+(y==='2027'?' (aguardando)':'')+'</option>').join('');$('archiveYear').value='2026';$('archiveYear').onchange=renderSeasonCenter;renderSeasonCenter();
+ $('archiveYear').innerHTML=[...new Set([...Object.keys(seasonRecords()),String(activeSeason),String(activeSeason+1)])].sort((a,b)=>+b-+a).map(y=>'<option value="'+y+'">'+y+(!seasonRecords()[y]?' (aguardando)':'')+'</option>').join('');$('archiveYear').value=String(dashboardYear);
+ const historyOptions=[['all','Todas as participações'],['recent','Desde 2023'],['relegations','Rebaixamentos × '+dashboardYear],...Object.keys(seasonRecords()).sort((a,b)=>+b-+a).map(y=>[y,y==dashboardYear?y:y+' × '+dashboardYear])];opts($('histYear'),historyOptions);$('archiveYear').onchange=renderSeasonCenter;renderSeasonCenter();
  socialPhoto=new Image();socialPhoto.onload=drawSocial;socialPhoto.src="./sao-januario-aerea.jpg";
  $('socialType').onchange=drawSocial;$('socialFormat').onchange=drawSocial;$('socialDownload').onclick=()=>{drawSocial();dl($('socialCanvas').toDataURL('image/png'),'vascaino1898-r'+latest+'-'+$('socialType').value+'.png');};drawSocial();
 }

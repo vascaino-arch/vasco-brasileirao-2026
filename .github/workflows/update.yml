@@ -1,7 +1,7 @@
 name: Atualizar rodadas
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -9,7 +9,12 @@ on:
       - '.github/workflows/update.yml'
       - 'sync.py'
       - 'history.py'
-actions: read
+      - 'sync_season.py'
+      - 'build_archive.py'
+      - 'sync_match_context.py'
+      - 'match-preview.js'
+permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -31,8 +36,12 @@ jobs:
       - name: Verificar código
         run: |
           node --check extras.js
+          node --check match-preview.js
           node --check sw.js
-          python -m py_compile sync.py history.py
+          node test_match_preview.js
+          python -m py_compile sync.py history.py sync_season.py build_archive.py sync_match_context.py test_build_archive.py
+          python -m unittest test_build_archive.py
+          node --input-type=module --check < live-worker.js
       - name: Consultar resultados
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
@@ -45,12 +54,15 @@ jobs:
             python sync.py
           fi
           python history.py
+          python sync_season.py
+          python build_archive.py
+          python sync_match_context.py
       - name: Salvar histórico
         id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json temporadas historical-matches.json match-context.json season-index.json
           if ! git diff --cached --quiet; then
             git commit -m "Atualizar resultados verificados"
             git push
@@ -62,8 +74,9 @@ jobs:
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           mkdir -p public
-          cp index.html data.json extras.js manifest.webmanifest icon.svg sw.js public/
+          cp index.html data.json extras.js match-preview.js historical-matches.json match-context.json season-index.json manifest.webmanifest icon.svg sw.js public/
           cp sao-januario-aerea.jpg public/
+          cp -r temporadas public/
       - uses: actions/configure-pages@v5
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v3
