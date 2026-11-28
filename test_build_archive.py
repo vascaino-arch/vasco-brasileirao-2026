@@ -1,0 +1,28 @@
+import unittest
+from build_archive import build_season, canonical, current_season_matches
+
+class ArchiveTests(unittest.TestCase):
+    def test_team_aliases(self):
+        self.assertEqual(canonical("Vasco da Gama"),"Vasco")
+        self.assertEqual(canonical("Atletico-MG"),"Atlético-MG")
+    def test_build_historical_rounds(self):
+        rows=[
+          {"data":"01/01/2003","rodada":"1","mandante":"Vasco da Gama","visitante":"A","mandante_Placar":"2","visitante_Placar":"0"},
+          {"data":"01/01/2003","rodada":"1","mandante":"B","visitante":"C","mandante_Placar":"1","visitante_Placar":"0"},
+          {"data":"08/01/2003","rodada":"2","mandante":"A","visitante":"B","mandante_Placar":"1","visitante_Placar":"1"},
+          {"data":"08/01/2003","rodada":"2","mandante":"C","visitante":"Vasco da Gama","mandante_Placar":"0","visitante_Placar":"2"},
+          {"data":"15/01/2003","rodada":"3","mandante":"Vasco da Gama","visitante":"B","mandante_Placar":"1","visitante_Placar":"1"},
+          {"data":"15/01/2003","rodada":"3","mandante":"C","visitante":"A","mandante_Placar":"0","visitante_Placar":"3"}
+        ]
+        record={"clubs":4,"total":3,"points":4,"w":1,"d":1,"l":1,"gf":4,"ga":3,"gd":1,"position":2}
+        season=build_season(2003,record,rows)
+        self.assertEqual(season["latestComplete"],3)
+        self.assertEqual(len(season["rounds"]["1"]["table"]),4)
+        self.assertEqual(season["rounds"]["3"]["status"],"complete")
+        self.assertEqual(next(x for x in season["rounds"]["3"]["table"] if x["team"]=="Vasco")["points"],4)
+    def test_current_archive_only_finished(self):
+        d={"season":2026,"rounds":{"1":{"matches":[{"home":"Vasco","away":"A","h":1,"a":0,"status":"complete"},{"home":"B","away":"C","h":None,"a":None,"status":"scheduled"}]}}}
+        matches=current_season_matches(d)
+        self.assertEqual(len(matches),1)
+        self.assertEqual(matches[0]["home"],"Vasco")
+if __name__=="__main__":unittest.main()
