@@ -75,18 +75,109 @@ function renderSupport(full){
  const tone=same.length===3?'neutral':same.length===2?'multiple':same[0].s[0]===same[0].s[1]?'draw':'win';
  return '<div class="supportItem support-'+tone+'"><div><span class="sub">R'+m.r+' · '+esc(m.home)+' × '+esc(m.away)+'</span><strong class="supportRecommendation support-'+tone+'"><span class="supportSymbol" aria-hidden="true">'+({win:'✓',draw:'=',multiple:'↔',neutral:'–'})[tone]+'</span> '+esc(same.length===3?'Indiferente neste cenário':same.map(s=>s.label).join(' ou '))+'</strong></div><span class="sub">Vasco: '+best.x.v.display+'º, '+best.x.v.points+' pts · '+esc('dif. '+label)+' '+delta(margin(best.x))+'</span></div>'}).join('')||'<p>Não há mais jogos pendentes.</p>';
 }
+
 function renderSplits(){
  const mode=$('splitMode').value;
- let a=1,b=latest;if(mode==='last5')a=Math.max(1,b-4);if(mode==='last10')a=Math.max(1,b-9);if(mode==='first')b=Math.min(19,latest);if(mode==='second')a=20;
- let rows=[];const matchMode=mode==='home'||mode==='away';
- if(matchMode){
-  rows=teams.map(n=>{const t={team:n,j:0,points:0,w:0,d:0,l:0,gf:0,gd:0};for(const r of complete){for(const m of rnd(r).matches){if(!Number.isInteger(m.h)||!Number.isInteger(m.a))continue;if(mode==='home'&&m.home===n)outcome(t,m.h,m.a);if(mode==='away'&&m.away===n)outcome(t,m.a,m.h);}}return t});
- }else if(a<=b){rows=rnd(b).table.map(t=>{const prev=rnd(a-1)?.table.find(u=>u.team===t.team)||{points:0,j:0,w:0,d:0,l:0,gd:0};return {team:t.team,points:t.points-prev.points,j:t.j-prev.j,w:t.w-prev.w,d:t.d-prev.d,l:t.l-prev.l,gd:t.gd!=null&&prev.gd!=null?t.gd-prev.gd:null}});}
- const allScores=complete.every(r=>rnd(r).matches.filter(m=>Number.isInteger(m.h)&&Number.isInteger(m.a)).length===10);
- rows.sort((a,b)=>b.points-a.points||b.w-a.w||(b.gd??0)-(a.gd??0)||a.team.localeCompare(b.team,'pt-BR'));
- $('splitNote').textContent=matchMode?(allScores?'Todos os placares da base disponíveis.':'Vasco: campanha disponível. Outros clubes: cobertura parcial; ordem não representa ranking oficial por mando.'):a<=b?'R'+a+' a R'+b+' — pontos e V/E/D pela diferença de snapshots. Desempates podem estar incompletos.':'Recorte ainda não disputado.';
- $('splitTable').innerHTML=rows.map((t,i)=>'<tr class="'+(t.team==='Vasco'?'vasco':'')+'"><td>'+(matchMode&&!allScores?'—':i+1)+'</td><td class="team">'+esc(t.team)+'</td><td>'+t.j+'</td><td>'+t.points+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+delta(t.gd)+'</td><td>'+pct(t)+'</td></tr>').join('');
+
+ const rounds=
+  mode==='last5'?complete.slice(-5):
+  mode==='last10'?complete.slice(-10):
+  mode==='first'?complete.filter(r=>r<=19):
+  mode==='second'?complete.filter(r=>r>=20):
+  complete;
+
+ const rows=teams.map(team=>({
+  team,j:0,points:0,w:0,d:0,l:0,
+  gf:0,ga:0,gd:0
+ }));
+
+ const byTeam=new Map(rows.map(t=>[t.team,t]));
+ let full=rounds.length>0,valid=0;
+
+ const add=(t,gf,ga)=>{
+  outcome(t,gf,ga);
+  t.ga+=ga;
+ };
+
+ for(const r of rounds){
+  const seen=new Set();
+  const matches=rnd(r)?.matches||[];
+
+  if(matches.length!==teams.length/2)full=false;
+
+  for(const m of matches){
+   if(!byTeam.has(m.home)||
+      !byTeam.has(m.away)||
+      m.home===m.away||
+      seen.has(m.home)||
+      seen.has(m.away)||
+      !Number.isInteger(m.h)||
+      !Number.isInteger(m.a)||
+      m.h<0||m.a<0||m.conflict){
+    full=false;
+    continue;
+   }
+
+   seen.add(m.home);
+   seen.add(m.away);
+   valid++;
+
+   if(mode!=='away')add(byTeam.get(m.home),m.h,m.a);
+   if(mode!=='home')add(byTeam.get(m.away),m.a,m.h);
+  }
+
+  if(seen.size!==teams.length)full=false;
+ }
+
+ rows.sort((a,b)=>
+  b.points-a.points||
+  b.w-a.w||
+  b.gd-a.gd||
+  b.gf-a.gf||
+  a.team.localeCompare(b.team,'pt-BR')
+ );
+
+ const header=$('splitTable').closest('table').tHead.rows[0];
+
+ if(!Array.from(header.cells).some(c=>c.textContent.trim()==='GP')){
+  const sg=Array.from(header.cells).find(c=>c.textContent.trim()==='SG');
+
+  if(sg){
+   for(const name of ['GP','GC']){
+    const th=document.createElement('th');
+    th.textContent=name;
+    header.insertBefore(th,sg);
+   }
+  }
+ }
+
+ const period=rounds.length?
+  'R'+rounds[0]+' a R'+rounds.at(-1):
+  'Recorte ainda não disputado';
+
+ $('splitNote').textContent=period+
+  ' — Estatísticas calculadas jogo a jogo. '+
+  (full?'Todos os placares disponíveis.':
+   'ATENÇÃO: cobertura parcial de placares.')+
+  ' Partidas verificadas: '+valid+
+  '. Desempates: pontos, vitórias, SG e GP.';
+
+ $('splitTable').innerHTML=rows.map((t,i)=>
+  '<tr class="'+(t.team==='Vasco'?'vasco':'')+'">'+
+  '<td>'+(full?i+1:'—')+'</td>'+
+  '<td class="team">'+esc(t.team)+'</td>'+
+  '<td>'+t.j+'</td>'+
+  '<td>'+t.points+'</td>'+
+  '<td>'+t.w+'</td>'+
+  '<td>'+t.d+'</td>'+
+  '<td>'+t.l+'</td>'+
+  '<td>'+t.gf+'</td>'+
+  '<td>'+t.ga+'</td>'+
+  '<td>'+delta(t.gd)+'</td>'+
+  '<td>'+pct(t)+'</td></tr>'
+ ).join('');
 }
+
 function seasonRecords(){
  const v=vas(latest),ms=seasonGames(2026),goals=ms.length===v.j?{gf:ms.reduce((s,m)=>s+m.gf,0),ga:ms.reduce((s,m)=>s+m.ga,0)}:{};
  return {...(data.seasonRecords||{}),2026:{...v,...goals,clubs:20,relegated:4,total:38,status:latest===38?(v.position>=17?'relegated':'complete'):'partial'}};
