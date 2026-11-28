@@ -237,6 +237,19 @@ def validate_complete(r,table,ms,prev):
 errors=[]; changed=False; successes=0; cross=data.get("crossVerifiedThrough",0); last=data["latestComplete"]
 try:schedule=read_schedule()
 except Exception as e:schedule={};errors.append("Agenda: "+str(e)[:140])
+
+# Preenche datas ausentes de partidas já encerradas usando a tabela pública de jogos.
+# Não substitui datas existentes; jogos com mudança oficial de data preservam a fonte da agenda.
+for round_number,round_data in data.get("rounds",{}).items():
+    scheduled=schedule.get(int(round_number),{})
+    for match in round_data.get("matches",[]):
+        key=(match.get("home"),match.get("away"))
+        reference=scheduled.get(key)
+        if not match.get("date") and reference and reference.get("date"):
+            match["date"]=reference["date"]
+            match["dateSource"]=reference.get("source","Agenda pública")
+            changed=True
+
 try:
     espn,espn_issues=read_espn()
     espn_health=dict(configured=True,ok=len(espn_issues)<7,matches=len(espn),message=("; ".join(espn_issues[:2]) if espn_issues else "Consulta pública concluída"))
