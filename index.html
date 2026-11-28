@@ -308,12 +308,15 @@ async function bootPortal(){
  const archive=await fetchSeason(2026,portalView==='temporada'&&selectedSeason===2026);
  let chosen=portalView==='temporada'?selectedSeason:activeSeason;
  let d=chosen===2026?archive:await fetchSeason(chosen);
- if(portalView!=='temporada'&&!Object.values(d?.rounds||{}).some(r=>r.status==='complete'))d=archive;
+ const chosenOrigin=dataOrigin;
+ const older=await Promise.all(Array.from({length:Math.max(0,chosen-2027)},(_,i)=>fetchSeason(2027+i,false)));
+ if(portalView!=='temporada'&&!Object.values(d?.rounds||{}).some(r=>r.status==='complete'))d=[...older].reverse().find(x=>Object.values(x?.rounds||{}).some(r=>r.status==='complete'))||archive;
+ dataOrigin=Number(d?.season)===chosen?chosenOrigin:'local';
  if(!d||!Object.values(d.rounds||{}).some(r=>r.status==='complete')){
   if(portalView==='temporada'&&selectedSeason>2026){data=d;showPreseason(d);if(d)renderLiveBanner();startAutoRefresh();return;}
   throw Error('Nenhuma rodada encerrada disponível');
  }
- data=mergeArchive(d,archive);dashboardYear=Number(data.season);
+ data=mergeArchive(d,archive);for(const old of older)if(old&&Number(old.season)!==Number(d.season))data=mergeArchive(data,old);dashboardYear=Number(data.season);
  if(dashboardYear!==2026){$('campanha').querySelector('p').textContent='Histórico por rodada nominal da temporada '+dashboardYear+'.';}
  init();initExtras();applyPortalView();startAutoRefresh();
  $('status').insertAdjacentHTML('beforeend','<div class="sub">Origem: '+esc(dataOrigin==='Cloudflare'?'Cloudflare (cache recente)':'base publicada no GitHub')+'</div>');
