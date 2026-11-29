@@ -217,8 +217,32 @@
         {
           "label": "GE · pré-jogo 05/02/2026",
           "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/02/05/vasco-x-chapecoense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "Vasco da Gama · ficha técnica 06/02/2026 (jogo 05/02/2026)",
+          "url": "https://vasco.com.br/futebol/com-gol-de-puma-rodriguez-vasco-empata-com-a-chapecoense-em-sao-januario/"
+        },
+        {
+          "label": "UOL · ficha técnica 05/02/2026",
+          "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/02/05/vasco-chapecoense-brasileirao-como-foi-o-jogo.amp.htm"
         }
-      ]
+      ],
+      "officialLineups": {
+        "available": true,
+        "status": "confirmada",
+        "sourceLabel": "Vasco da Gama · ficha técnica 06/02/2026 (jogo 05/02/2026)",
+        "sourceUrl": "https://vasco.com.br/futebol/com-gol-de-puma-rodriguez-vasco-empata-com-a-chapecoense-em-sao-januario/",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma Rodríguez, Cuesta, Robert Renan, Lucas Piton; Thiago Mendes, Cauan Barros, Coutinho; Nuno Moreira, Andrés Gómez, Brenner"
+          },
+          {
+            "team": "Chapecoense",
+            "players": "Léo Vieira; Victor Caetano, Bruno Leonardo, Eduardo Doma, Everton; Walter Clar, Camilo, Rafael Carvalheira, Giovanni Augusto; Italo, Garcez"
+          }
+        ]
+      }
     },
     {
       "ok": true,
