@@ -762,6 +762,93 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 8,
+        "date": "2026-03-22",
+        "home": "Vasco",
+        "away": "Grêmio"
+      },
+      "coaches": {
+        "home": {
+          "name": "Renato Gaúcho",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+          "sourceLabel": "GE · pré-jogo 2026-03-22"
+        },
+        "away": {
+          "name": "Luís Castro",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+          "sourceLabel": "GE · pré-jogo 2026-03-22"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "reason": "Lesão no joelho",
+            "type": "Lesionado",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · pré-jogo 2026-03-22"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "reason": "Lesão no joelho",
+            "type": "Lesionado",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · pré-jogo 2026-03-22"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Marlon",
+            "reason": "Fratura no tornozelo direito",
+            "type": "Lesionado",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · pré-jogo 2026-03-22"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Villasanti",
+            "reason": "Recuperação de cirurgia no joelho esquerdo",
+            "type": "Lesionado",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · pré-jogo 2026-03-22"
+          }
+        ],
+        "note": "Nenhum suspenso informado pelo GE; Barros retornava de suspensão."
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "sourceLabel": "GE · pré-jogo 2026-03-22",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Cuiabano; Hugo Moura (Barros), Thiago Mendes, Tchê Tchê; Nuno Moreira, Andrés Gómez, David"
+          },
+          {
+            "team": "Grêmio",
+            "players": "Weverton; Pavon, Gustavo Martins, Viery, Caio Paulista; Noriega, Arthur, Monsalve (Nardoni); Enamorado, Amuzu, Carlos Vinicius"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "note": "Súmula não verificada"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-03-22",
+          "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 9,
         "date": "2026-04-01",
         "home": "Coritiba",
