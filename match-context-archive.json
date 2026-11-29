@@ -2066,6 +2066,444 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 17,
+        "date": "2026-05-24",
+        "home": "Vasco",
+        "away": "Bragantino"
+      },
+      "coaches": {
+        "home": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-05-24",
+          "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Não confirmado — fontes divergentes",
+          "sourceLabel": "GE · pré-jogo 2026-05-24",
+          "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Lesionado",
+            "reason": "Entorse no tornozelo",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Dúvida",
+            "reason": "Retorno após problema na coxa",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Pedro Henrique",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Davi Gomes",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Ryan",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Matheus Fernandes",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Eduardo",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Fabinho",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Fabricio",
+            "type": "Ausência",
+            "reason": "Transição física",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Guzmán Rodríguez",
+            "type": "Ausência",
+            "reason": "Transição física",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Andres Hurtado",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Gabriel",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Isidro Pitta",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Henry Mosquera",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Matheus Fernandes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bragantino",
+            "player": "Rodriguinho",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-24",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-05-24",
+        "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma Rodríguez, Saldivia, Robert Renan, Lucas Piton (Cuiabano); Barros, Thiago Mendes, Johan Rojas; Andrés Gómez, Spinelli, Adson"
+          },
+          {
+            "team": "Bragantino",
+            "players": "Volpi; Agustin Sant'Anna, Alix Vinícius, Gustavo Marques, Juninho Capixaba; Gabriel, Eric Ramires, Herrera; Lucas Barbosa, Henry Mosquera, Isidro Pitta"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-05-24",
+          "url": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "Lance! · pré-jogo 2026-05-24",
+          "url": "https://www.lance.com.br/onde-assistir/vasco-x-rb-bragantino-onde-assistir-e-provaveis-escalacoes-do-jogo-pelo-brasileirao.html"
+        }
+      ],
+      "expectations": "Vasco buscava se afastar do Z-4; Bragantino mirava a zona de Libertadores. GE diverge internamente sobre o técnico visitante (Vagner Mancini no texto e Fernando Seabra no subtítulo)."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 18,
+        "date": "2026-05-31",
+        "home": "Vasco",
+        "away": "Atlético-MG"
+      },
+      "coaches": {
+        "home": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-05-31",
+          "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Eduardo Domínguez",
+          "sourceLabel": "GE · pré-jogo 2026-05-31",
+          "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo e convocação colombiana",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Junior Alonso",
+            "type": "Ausência",
+            "reason": "Convocação",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Alan Franco",
+            "type": "Ausência",
+            "reason": "Convocação",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Preciado",
+            "type": "Ausência",
+            "reason": "Convocação",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Alan Minda",
+            "type": "Ausência",
+            "reason": "Convocação",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Ruan Tressoldi",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Maycon",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Scarpa",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Patrick",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Índio",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Tomás Pérez",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Ivan Román",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Atlético-MG",
+            "player": "Alonso",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-31",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-05-31",
+        "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique (Puma Rodríguez), Cuesta, Robert Renan, Cuiabano; Barros, Thiago Mendes, Rojas, Adson, David (Nuno Moreira), Spinelli"
+          },
+          {
+            "team": "Atlético-MG",
+            "players": "Everson; Natanael, Lyanco, Vitor Hugo, Renan Lodi; Tomás Pérez, Alexsander (Cissé), Bernard, Victor Hugo; Cuello, Cassierra"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-05-31",
+          "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/05/31/vasco-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "No Ataque · pré-jogo 2026-05-30",
+          "url": "https://noataque.com.br/futebol/brasileirao-serie-a/atletico-mg/noticia/2026/05/30/vasco-x-atletico-desfalques-e-provaveis-escalacoes-pelo-brasileiro/"
+        }
+      ],
+      "expectations": "Vasco pretendia chegar à pausa da Copa fora do Z-4; Atlético buscava reação no campeonato. GE indicava retorno de Puma, enquanto No Ataque ainda o listava como desfalque."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 19,
         "date": "2026-07-16",
         "home": "Vitória",
@@ -2511,6 +2949,185 @@
           "url": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
       ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 22,
+        "date": "2026-08-09",
+        "home": "Bahia",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Rogério Ceni",
+          "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+          "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+        },
+        "away": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+          "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Bahia",
+            "player": "Erick Pulga",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Erick",
+            "type": "Lesionado",
+            "reason": "Infecção no pé",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Everton Ribeiro",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Léo Vieira",
+            "type": "Lesionado",
+            "reason": "Departamento médico",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Caio Alexandre",
+            "type": "Dúvida",
+            "reason": "Possível retorno à lista de relacionados",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Marco Moreno",
+            "type": "Dúvida",
+            "reason": "Possível retorno à lista de relacionados",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Erick",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Ronaldo",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Kanu",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Jean Lucas",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Ademir",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Bahia",
+            "player": "Everaldo",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+            "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "VASCONet / ge · pré-jogo 2026-08-09",
+        "sourceUrl": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/",
+        "items": [
+          {
+            "team": "Bahia",
+            "players": "Ronaldo; Roman Gomez, David Duarte, Ramos Mingo, Luciano Juba; Acevedo, Jean Lucas, Rodrigo Nestor; Ademir, Willian José (Sanabria), Alejo Veliz"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Cuesta, Robert Renan, Cuiabano; Jair, Tchê Tchê, Thiago Mendes; Andrés Gómez, Brenner, David (Adson)"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "VASCONet / ge · pré-jogo 2026-08-09",
+          "url": "https://vasconet.com.br/2026/08/09/confira-desfalques-e-pendurados-de-bahia-e-vasco-3/"
+        }
+      ],
+      "expectations": "Bahia recuperava David Duarte e Zé Guilherme após suspensão; Vasco pretendia manter a base do clássico da Copa do Brasil, com David como possível substituto de Nuno Moreira."
     },
     {
       "ok": true,
