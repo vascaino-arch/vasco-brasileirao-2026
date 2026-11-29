@@ -1275,6 +1275,351 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 12,
+        "date": "2026-04-18",
+        "home": "Vasco",
+        "away": "São Paulo"
+      },
+      "coaches": {
+        "home": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-04-18",
+          "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/04/18/vasco-x-sao-paulo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Roger Machado",
+          "sourceLabel": "GE · pré-jogo 2026-04-18",
+          "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/04/18/vasco-x-sao-paulo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Alan Saldivia",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Dúvida",
+            "reason": "Entorse no tornozelo direito",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Lucas Ramon",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Rafael Tolói",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Ferreira",
+            "type": "Lesionado",
+            "reason": "Edema na coxa esquerda",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Pablo Maia",
+            "type": "Lesionado",
+            "reason": "Cirurgia facial",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Marcos Antônio",
+            "type": "Lesionado",
+            "reason": "Coxa direita",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Lucas",
+            "type": "Lesionado",
+            "reason": "Fraturas nas costelas",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Alan Franco",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Wendell",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Luciano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Ferreirinha",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-18"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "sourceLabel": "GE · pré-jogo 2026-04-18",
+        "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/04/18/vasco-x-sao-paulo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Cuesta, Robert Renan, Cuiabano; Hugo Moura (Barros), Thiago Mendes, Tchê Tchê; Rojas, Andrés Gómez, David"
+          },
+          {
+            "team": "São Paulo",
+            "players": "Rafael; Cédric, Alan Franco, Sabino, Wendell; Bobadilla, Danielzinho, Luciano; Artur, Calleri, Ferreira"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-04-18",
+          "url": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/04/18/vasco-x-sao-paulo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ],
+      "expectations": "Vasco buscava encerrar cinco jogos sem vitória; São Paulo era terceiro. A fonte lista Ferreira tanto na previsão quanto entre os desfalques; divergência mantida."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 13,
+        "date": "2026-04-26",
+        "home": "Corinthians",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Fernando Diniz",
+          "sourceLabel": "GE · pré-jogo 2026-04-26",
+          "sourceUrl": "https://ge.globo.com/google/amp/sp/futebol/brasileirao-serie-a/noticia/2026/04/26/corinthians-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-04-26",
+          "sourceUrl": "https://ge.globo.com/google/amp/sp/futebol/brasileirao-serie-a/noticia/2026/04/26/corinthians-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Corinthians",
+            "player": "Hugo Souza",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Matheuzinho",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "João Pedro Tchoca",
+            "type": "Lesionado",
+            "reason": "Dores no púbis",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Kayke",
+            "type": "Lesionado",
+            "reason": "Ligamento do joelho esquerdo",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Gui Negão",
+            "type": "Desfalque",
+            "reason": "Transição médica",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Memphis Depay",
+            "type": "Desfalque",
+            "reason": "Fisioterapia",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Charles",
+            "type": "Lesionado",
+            "reason": "Calcanhar direito",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Hugo",
+            "type": "Lesionado",
+            "reason": "Pós-operatório do menisco",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Allan",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "André Carrillo",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Fabrizio Angileri",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Gustavo Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Hugo Souza",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Rodrigo Garro",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Dúvida",
+            "reason": "Dores na coxa durante a semana; liberado após treino",
+            "sourceLabel": "GE · pré-jogo 2026-04-26"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "sourceLabel": "GE · pré-jogo 2026-04-26",
+        "sourceUrl": "https://ge.globo.com/google/amp/sp/futebol/brasileirao-serie-a/noticia/2026/04/26/corinthians-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Corinthians",
+            "players": "Kauê; Pedro Milans (Raniele), Gabriel Paulista, Gustavo Henrique, Matheus Bidu; Allan, André, Breno Bidon, Rodrigo Garro; Jesse Lingard (Kaio César ou Vitinho), Yuri Alberto"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Cuiabano; Barros, Thiago Mendes (Hugo Moura), Tchê Tchê; Johan Rojas, Andrés Gómez, Spinelli (David)"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-04-26",
+          "url": "https://ge.globo.com/google/amp/sp/futebol/brasileirao-serie-a/noticia/2026/04/26/corinthians-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ],
+      "expectations": "Saldivia retornava de suspensão; havia alternativas no ataque vascaíno."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 14,
         "date": "2026-05-03",
         "home": "Flamengo",
@@ -1398,6 +1743,168 @@
           "url": "https://odia.ig.com.br/esporte/brasileirao/2026/05/7245020-com-dois-gols-no-fim-vasco-arranca-empate-do-flamengo-no-brasileiro.html"
         }
       ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 15,
+        "date": "2026-05-10",
+        "home": "Vasco",
+        "away": "Athletico-PR"
+      },
+      "coaches": {
+        "home": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-05-10",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/10/vasco-x-athletico-pr-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Fábio Moreno",
+          "sourceLabel": "GE · pré-jogo 2026-05-10",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/10/vasco-x-athletico-pr-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Suspenso",
+            "reason": "Terceiro amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Vasco",
+            "player": "Johan Rojas",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "Odair Hellmann",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "Viveros",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "Benavídez",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "Esquivel",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "Julimar",
+            "type": "Lesionado",
+            "reason": "Dores no tornozelo direito",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "João Cruz",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "Portilla",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          },
+          {
+            "team": "Athletico-PR",
+            "player": "Santos",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-10"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "sourceLabel": "GE · pré-jogo 2026-05-10",
+        "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/10/vasco-x-athletico-pr-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma Rodríguez, Cuesta, Robert Renan, Cuiabano; Hugo Moura, Thiago Mendes, Rojas; Adson, Andrés Gómez, David"
+          },
+          {
+            "team": "Athletico-PR",
+            "players": "Santos; Aguirre, Arthur Dias, Terán; Gilberto, Luiz Gustavo, Portilla, João Cruz (Léo Derik), Mendoza; Bruninho, Renan Peixoto"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-05-10",
+          "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/10/vasco-x-athletico-pr-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ],
+      "expectations": "Vasco vinha de três partidas invicto e esperava o retorno de Cuiabano; Athletico buscava voltar a vencer fora. Fábio Moreno substituía Odair Hellmann suspenso."
     },
     {
       "ok": true,
