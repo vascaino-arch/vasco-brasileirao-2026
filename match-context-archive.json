@@ -1183,6 +1183,135 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 14,
+        "date": "2026-05-03",
+        "home": "Flamengo",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Leonardo Jardim",
+          "sourceLabel": "GE · pré-jogo 2026-05-03",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-05-03",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Flamengo",
+            "player": "Arrascaeta",
+            "reason": "Fratura na clavícula direita",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Paquetá",
+            "reason": "Lesão na coxa esquerda",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Pulgar",
+            "reason": "Lesão no ombro direito",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Carrascal",
+            "reason": "Suspensão",
+            "type": "Suspenso",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "reason": "Lesão na coxa; dúvida no pré-jogo",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "reason": "Departamento médico",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "reason": "Departamento médico",
+            "type": "Lesionado",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "sourceLabel": "GE · pré-jogo 2026-05-03",
+        "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Flamengo",
+            "players": "Rossi; Varela, Léo Ortiz, Léo Pereira, Alex Sandro; Evertton Araújo, Jorginho, Luiz Araújo (De la Cruz); Plata, Lino, Pedro"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia, Robert Renan, Piton; Barros, Thiago Mendes; Rojas, Adson, Andrés Gómez; Spinelli"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": true,
+        "status": "confirmada",
+        "sourceLabel": "oGol · ficha de jogo 2026-05-03",
+        "sourceUrl": "https://www.ogol.com.br/jogo/2026-05-03-flamengo-vasco/11861035",
+        "items": [
+          {
+            "team": "Flamengo",
+            "players": "Rossi; Varela, Léo Ortiz, Léo Pereira, Alex Sandro; Evertton Araújo, Jorginho, Luiz Araújo; Plata, Samuel Lino, Pedro"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Cuesta, Robert Renan, Lucas Piton; Barros, Thiago Mendes, Rojas; Puma Rodríguez, David, Brenner"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-05-03",
+          "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "oGol · ficha de jogo 2026-05-03",
+          "url": "https://www.ogol.com.br/jogo/2026-05-03-flamengo-vasco/11861035"
+        },
+        {
+          "label": "O Dia · ficha técnica 2026-05-03",
+          "url": "https://odia.ig.com.br/esporte/brasileirao/2026/05/7245020-com-dois-gols-no-fim-vasco-arranca-empate-do-flamengo-no-brasileiro.html"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 21,
         "date": "2026-11-14",
         "home": "Chapecoense",
