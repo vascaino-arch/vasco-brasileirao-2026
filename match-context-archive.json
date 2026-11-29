@@ -95,8 +95,36 @@
         {
           "label": "GE · pré-jogo 2026-01-29",
           "url": "https://ge.globo.com/sp/tem-esporte/futebol/brasileirao-serie-a/noticia/2026/01/29/mirassol-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "TS Rádio Mirassol · ficha técnica 29/01/2026",
+          "url": "https://tsradio.com.br/post/205736/mirassol-vence-o-vasco-de-virada-na-estreia-do-brasileirao"
+        },
+        {
+          "label": "iG · escalações 29/01/2026",
+          "url": "https://esporte.ig.com.br/futebol/2026-01-29/ao-vivo--mirassol-vasco-enfrentam-brasileirao.html"
+        },
+        {
+          "label": "CBF · registro da partida 29/01/2026",
+          "url": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/mirassol-x-vasco-da-gama-saf/831893?view=escalacao"
         }
-      ]
+      ],
+      "officialLineups": {
+        "available": true,
+        "status": "confirmada",
+        "sourceLabel": "TS Rádio Mirassol · ficha técnica 29/01/2026",
+        "sourceUrl": "https://tsradio.com.br/post/205736/mirassol-vence-o-vasco-de-virada-na-estreia-do-brasileirao",
+        "items": [
+          {
+            "team": "Mirassol",
+            "players": "Walter; Igor Formiga, João Victor, Willian Machado, Reinaldo; Yuri Lara, Neto Moura, Eduardo; Negueba, Alesson, Renato Marques"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma Rodríguez, Cuesta, Robert Renan, Lucas Piton; Cauan Barros, Thiago Mendes, Coutinho; Nuno Moreira, Johan Rojas, Andrés Gómez"
+          }
+        ]
+      }
     },
     {
       "ok": true,
