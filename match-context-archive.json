@@ -1911,6 +1911,514 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 16,
+        "date": "2026-05-16",
+        "home": "Internacional",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Paulo Pezzolano",
+          "sourceLabel": "GE · pré-jogo 2026-05-16",
+          "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/05/16/internacional-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Renato Gaúcho",
+          "sourceLabel": "GE · pré-jogo 2026-05-16",
+          "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/05/16/internacional-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Internacional",
+            "player": "Félix Torres",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Internacional",
+            "player": "Victor Gabriel",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Internacional",
+            "player": "Paulinho",
+            "type": "Lesionado",
+            "reason": "Coxa direita",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Internacional",
+            "player": "Carbonero",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Internacional",
+            "player": "Pezzolano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Johan Rojas",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Jair",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Lesionado",
+            "reason": "Edema na coxa esquerda",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Lesionado",
+            "reason": "Tornozelo",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Adson",
+            "type": "Desfalque",
+            "reason": "Controle de carga",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Spinelli",
+            "type": "Desfalque",
+            "reason": "Nascimento da filha",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-05-16"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "sourceLabel": "GE · pré-jogo 2026-05-16",
+        "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/05/16/internacional-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Internacional",
+            "players": "Rochet; Bruno Gomes, Mercado, Juninho, Matheus Bahia; Villagra, Bruno Henrique, Vitinho, Bernabei; Carbonero, Alerrandro"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma Rodríguez, Cuesta, Robert Renan, Lucas Piton; Barros, Hugo Moura, Tchê Tchê; Nuno Moreira (Marino), Andrés Gómez, David"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-05-16",
+          "url": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/05/16/internacional-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ],
+      "expectations": "Vasco chegava invicto havia cinco jogos; Inter precisava reorganizar a defesa."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 19,
+        "date": "2026-07-16",
+        "home": "Vitória",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Jair Ventura",
+          "sourceLabel": "GE · pré-jogo 2026-07-16",
+          "sourceUrl": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/noticia/2026/07/16/vitoria-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-07-16",
+          "sourceUrl": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/noticia/2026/07/16/vitoria-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vitória",
+            "player": "Caíque Gonçalves",
+            "type": "Suspenso",
+            "reason": "Suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Fabiano",
+            "type": "Desfalque",
+            "reason": "Regularização pendente",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Camutanga",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Dudu",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Nathan Mendes",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Anderson Pato",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Edu",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · relacionados 2026-07-16 18h37"
+          },
+          {
+            "team": "Vitória",
+            "player": "Rúben Ismael",
+            "type": "Desfalque",
+            "reason": "Transição física",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Martínez",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Renê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vitória",
+            "player": "Jair Ventura",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Dúvida",
+            "reason": "Titularidade após seleção",
+            "sourceLabel": "GE · pré-jogo 2026-07-16"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "sourceLabel": "GE · pré-jogo 2026-07-16",
+        "sourceUrl": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/noticia/2026/07/16/vitoria-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vitória",
+            "players": "Lucas Arcanjo; Mateus Silva, Cacá, Luan Cândido, Ramon; Baralhas, Zé Vitor, Martínez; Erick, Matheuzinho, Renê"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique (Puma Rodríguez), Cuesta, Robert Renan, Cuiabano; Barros, Thiago Mendes; Adson, Rojas, Nuno Moreira (Andrés Gómez); Spinelli"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-07-16",
+          "url": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/noticia/2026/07/16/vitoria-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "GE · relacionados 2026-07-16 18h37",
+          "url": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/07/16/relacionados-vitoria-divulga-lista-com-reforcos-para-jogo-contra-o-vasco.ghtml"
+        }
+      ],
+      "expectations": "Estreia de Pedro Emanuel; Vitória apostava no desempenho em casa."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 20,
+        "date": "2026-07-25",
+        "home": "Vasco",
+        "away": "Mirassol"
+      },
+      "coaches": {
+        "home": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-07-25",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/07/25/vasco-x-mirassol-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Rafael Guanaes",
+          "sourceLabel": "GE · pré-jogo 2026-07-25",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/07/25/vasco-x-mirassol-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Brenner",
+            "type": "Desfalque",
+            "reason": "Gastroenterite viral",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Desfalque",
+            "reason": "Gastroenterite viral",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Vasco",
+            "player": "Saldivia",
+            "type": "Lesionado",
+            "reason": "Panturrilha esquerda",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Lesionado",
+            "reason": "Joelho",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Neto Moura",
+            "type": "Dúvida",
+            "reason": "Disponibilidade incerta",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Negueba",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Alex Muralha",
+            "type": "Lesionado",
+            "reason": "Lesão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Lucas Oliveira",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Nathan Fogaça",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Walter",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Denilson",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "André Luís",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Victor Luís",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Alesson",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Reinaldo",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Carlos Eduardo",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-07-25"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "sourceLabel": "GE · pré-jogo 2026-07-25",
+        "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/07/25/vasco-x-mirassol-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Cuesta, Robert Renan, Cuiabano; Barros, Tchê Tchê (Ramon Rique); Andrés Gómez, Adson; Nuno Moreira, Spinelli"
+          },
+          {
+            "team": "Mirassol",
+            "players": "Walter; Igor Formiga, João Victor, Willian Machado (Gabriel Knesowitsch), Reinaldo; Denilson, Aldo Filho, Japa (Eduardo); Edson Carioca, Alesson, Bruno Santos"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-07-25",
+          "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/07/25/vasco-x-mirassol-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "GE · desfalques 2026-07-25 17h37",
+          "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/07/25/brenner-e-thiago-mendes-desfalcam-o-vasco-contra-o-mirassol.ghtml"
+        }
+      ],
+      "expectations": "Duelo entre 17º e 18º colocados, ambos na zona de rebaixamento."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 21,
         "date": "2026-11-14",
         "home": "Chapecoense",
