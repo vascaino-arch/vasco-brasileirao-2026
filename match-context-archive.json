@@ -316,10 +316,10 @@
           {
             "team": "Vasco",
             "player": "Hugo Moura",
-            "type": "Ausência",
-            "reason": "Motivo não especificado",
-            "sourceLabel": "GE · pré-jogo 2026-02-11",
-            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/02/11/vasco-x-bahia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+            "type": "Lesionado",
+            "reason": "Desconforto na posterior da coxa direita",
+            "sourceLabel": "Lance! · escalação e desfalques 11/02/2026",
+            "sourceUrl": "https://www.lance.com.br/vasco/vasco-esta-definido-para-enfrentar-o-bahia-veja-a-escalacao.html"
           },
           {
             "team": "Bahia",
@@ -360,6 +360,14 @@
             "reason": "Suspensão",
             "sourceLabel": "GE · pré-jogo 2026-02-11",
             "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/02/11/vasco-x-bahia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Lucas Freitas",
+            "type": "Ausência",
+            "reason": "Recuperação de herpes zóster",
+            "sourceLabel": "Lance! · escalação e desfalques 11/02/2026",
+            "sourceUrl": "https://www.lance.com.br/vasco/vasco-esta-definido-para-enfrentar-o-bahia-veja-a-escalacao.html"
           }
         ]
       },
@@ -383,8 +391,40 @@
         {
           "label": "GE · pré-jogo 2026-02-11",
           "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/02/11/vasco-x-bahia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "Agência Esporte / Sudeste em Pauta · ficha técnica 11/02/2026",
+          "url": "https://sudesteempauta.com.br/2026/02/11/"
+        },
+        {
+          "label": "Lance! · escalação e desfalques 11/02/2026",
+          "url": "https://www.lance.com.br/vasco/vasco-esta-definido-para-enfrentar-o-bahia-veja-a-escalacao.html"
+        },
+        {
+          "label": "CBF · registro da partida 11/02/2026",
+          "url": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/vasco-da-gama-saf-x-bahia/831910?view=escalacao"
+        },
+        {
+          "label": "ESPN · escalações da partida 11/02/2026",
+          "url": "https://www.espn.com.ec/futbol/partido/_/juegoId/401840994/bahia-vasco-da-gama"
         }
-      ]
+      ],
+      "officialLineups": {
+        "available": true,
+        "status": "confirmada",
+        "sourceLabel": "Agência Esporte / Sudeste em Pauta · ficha técnica 11/02/2026",
+        "sourceUrl": "https://sudesteempauta.com.br/2026/02/11/",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma Rodríguez, Cuesta, Robert Renan, Lucas Piton; Cauan Barros, Thiago Mendes, Coutinho; Nuno Moreira, Andrés Gómez, Brenner"
+          },
+          {
+            "team": "Bahia",
+            "players": "Ronaldo; Román Gómez, Kanu, Ramos Mingo, Luciano Juba; Nicolás Acevedo, Everton Ribeiro, Jean Lucas; Ademir, Kike Olivera, Willian José"
+          }
+        ]
+      }
     },
     {
       "ok": true,
