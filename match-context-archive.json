@@ -73,8 +73,17 @@
             "reason": "Recondicionamento físico",
             "type": "Desfalque",
             "sourceLabel": "GE · pré-jogo 2026-01-29"
+          },
+          {
+            "team": "Mirassol",
+            "player": "Negueba",
+            "type": "Dúvida",
+            "reason": "Possível titular após recuperação de lesão",
+            "sourceLabel": "GE · pré-jogo 2026-01-29",
+            "sourceUrl": "https://ge.globo.com/sp/tem-esporte/futebol/brasileirao-serie-a/noticia/2026/01/29/mirassol-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
-        ]
+        ],
+        "note": "Pendurados não informados nas fontes pré-jogo consultadas; não equivale a confirmação de ausência."
       },
       "lineups": {
         "available": true,
@@ -89,7 +98,8 @@
             "team": "Vasco",
             "players": "Léo Jardim; Puma Rodríguez, Cuesta, Robert Renan, Lucas Piton; Cauan Barros, Thiago Mendes; Nuno Moreira, Coutinho, Andrés Gómez; GB"
           }
-        ]
+        ],
+        "status": "provável"
       },
       "sources": [
         {
@@ -107,6 +117,10 @@
         {
           "label": "CBF · registro da partida 29/01/2026",
           "url": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/mirassol-x-vasco-da-gama-saf/831893?view=escalacao"
+        },
+        {
+          "url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/01/28/escalacao-do-mirassol-negueba-pode-ser-titular-contra-o-vasco.ghtml",
+          "label": "GE · pré-jogo 2026-01-28 18h14"
         }
       ],
       "officialLineups": {
@@ -124,7 +138,8 @@
             "players": "Léo Jardim; Puma Rodríguez, Cuesta, Robert Renan, Lucas Piton; Cauan Barros, Thiago Mendes, Coutinho; Nuno Moreira, Johan Rojas, Andrés Gómez"
           }
         ]
-      }
+      },
+      "expectations": "Estreia nacional: Mirassol vinha de goleada por 4 a 0 no estadual; Vasco apresentava criação ofensiva, mas dificuldades defensivas. Em 28/01 havia alternativas Daniel Borges e Neto Moura; a previsão de 29/01 indicava Igor Formiga e Yuri Lara."
     },
     {
       "ok": true,
@@ -199,8 +214,25 @@
             "type": "Lesionado",
             "reason": "Recuperação no departamento médico",
             "sourceLabel": "GE · pré-jogo 05/02/2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Brenner",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Johan Rojas",
+            "sourceLabel": "GE · pré-jogo 05/02/2026",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/02/05/vasco-x-chapecoense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Everton",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Marcos Vinícius",
+            "sourceLabel": "GE · pré-jogo 05/02/2026",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/02/05/vasco-x-chapecoense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
-        ]
+        ],
+        "note": "Pendurados não informados nas fontes pré-jogo consultadas; não equivale a confirmação de ausência."
       },
       "lineups": {
         "available": true,
@@ -239,7 +271,8 @@
               "Italo"
             ]
           }
-        ]
+        ],
+        "status": "provável"
       },
       "sources": [
         {
@@ -270,7 +303,8 @@
             "players": "Léo Vieira; Victor Caetano, Bruno Leonardo, Eduardo Doma, Everton; Walter Clar, Camilo, Rafael Carvalheira, Giovanni Augusto; Italo, Garcez"
           }
         ]
-      }
+      },
+      "expectations": "Vasco buscava reação após derrota na estreia; Brenner e Marino estavam disponíveis pela primeira vez no Brasileirão. Chape vinha de bom momento, com 12 gols feitos e três sofridos em três jogos; João Paulo e Giovanni Augusto retornavam, Bruno Pacheco e Garcez estavam disponíveis."
     },
     {
       "ok": true,
@@ -316,10 +350,10 @@
           {
             "team": "Vasco",
             "player": "Hugo Moura",
-            "type": "Lesionado",
-            "reason": "Desconforto na posterior da coxa direita",
-            "sourceLabel": "Lance! · escalação e desfalques 11/02/2026",
-            "sourceUrl": "https://www.lance.com.br/vasco/vasco-esta-definido-para-enfrentar-o-bahia-veja-a-escalacao.html"
+            "type": "Desfalque",
+            "reason": "Desfalque informado no pré-jogo; motivo não detalhado nesta fonte",
+            "sourceLabel": "GE · pré-jogo 2026-02-11",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/02/11/vasco-x-bahia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           },
           {
             "team": "Bahia",
@@ -368,8 +402,25 @@
             "reason": "Recuperação de herpes zóster",
             "sourceLabel": "Lance! · escalação e desfalques 11/02/2026",
             "sourceUrl": "https://www.lance.com.br/vasco/vasco-esta-definido-para-enfrentar-o-bahia-veja-a-escalacao.html"
+          },
+          {
+            "team": "Vasco",
+            "player": "Puma Rodríguez",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Paulo Henrique",
+            "sourceLabel": "GE · pré-jogo 2026-02-11",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/02/11/vasco-x-bahia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Bahia",
+            "player": "Gabriel Xavier",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Kanu",
+            "sourceLabel": "GE · pré-jogo 2026-02-11",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/02/11/vasco-x-bahia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
-        ]
+        ],
+        "note": "Pendurados não informados nas fontes pré-jogo consultadas; não equivale a confirmação de ausência."
       },
       "lineups": {
         "available": true,
@@ -407,6 +458,14 @@
         {
           "label": "ESPN · escalações da partida 11/02/2026",
           "url": "https://www.espn.com.ec/futbol/partido/_/juegoId/401840994/bahia-vasco-da-gama"
+        },
+        {
+          "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/02/10/escalacao-do-vasco-diniz-nao-contara-com-cuiabano-na-partida-contra-o-bahia.ghtml",
+          "label": "GE · pré-jogo 2026-02-10 15h27"
+        },
+        {
+          "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/02/10/spinelli-e-inscrito-no-bid-e-sera-relacionado-para-vasco-x-bahia.ghtml",
+          "label": "GE · pré-jogo 2026-02-10 19h13"
         }
       ],
       "officialLineups": {
@@ -424,7 +483,8 @@
             "players": "Ronaldo; Román Gómez, Kanu, Ramos Mingo, Luciano Juba; Nicolás Acevedo, Everton Ribeiro, Jean Lucas; Ademir, Kike Olivera, Willian José"
           }
         ]
-      }
+      },
+      "expectations": "Vasco buscava primeira vitória no campeonato; Spinelli estava regularizado e disponível, Cuiabano não seria relacionado. Bahia chegava invicto na temporada, com titulares preservados no estadual."
     },
     {
       "ok": true,
