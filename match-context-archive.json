@@ -3789,6 +3789,452 @@
       "available": true,
       "season": 2026,
       "fixture": {
+        "round": 27,
+        "date": "2026-09-12",
+        "home": "Grêmio",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Luís Castro",
+          "sourceLabel": "GE · pré-jogo 2026-09-12",
+          "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-09-12",
+          "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Grêmio",
+            "player": "Marlon",
+            "type": "Desfalque",
+            "reason": "lesão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Dodi",
+            "type": "Desfalque",
+            "reason": "lesão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Pavon",
+            "type": "Suspenso",
+            "reason": "suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Dodi",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Nardoni",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Weverton",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Gustavo Martins",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Pedro Gabriel",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Desfalque",
+            "reason": "lesão multiligamentar no joelho esquerdo",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Brenner",
+            "type": "Desfalque",
+            "reason": "lesão ligamentar no pé esquerdo",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Amuzu",
+            "type": "Dúvida",
+            "reason": "Lesão muscular",
+            "sourceLabel": "GE · pré-jogo 2026-09-11",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/09/11/escalacao-do-gremio-sem-marlon-e-pavon-veja-provavel-time-contra-o-vasco.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Jovane Cabral",
+            "type": "Dúvida",
+            "reason": "Retorno aos treinos",
+            "sourceLabel": "GE · pré-jogo 2026-09-11",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/09/11/escalacao-do-gremio-sem-marlon-e-pavon-veja-provavel-time-contra-o-vasco.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-09-12",
+        "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Grêmio",
+            "players": "Weverton; Diego Caito, Wallace, Gustavo Martins (Kannemann), Pedro Gabriel (Caio Paulista); Noriega, Villasanti, Krovinovic; Tetê (Enamorado), Jovane Cabral (Nardoni), Carlos Vinicius",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Cuesta, Robert Renan, Cuiabano (Lucas Piton); Sosa, Tchê Tchê, Thiago Mendes; Andrés Gómez, Colidio, Bruno Duarte (Adson)",
+            "sourceLabel": "GE · pré-jogo 2026-09-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "status": "pendente"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-09-12",
+          "url": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/12/gremio-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "GE · pré-jogo 2026-09-11",
+          "url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/09/11/escalacao-do-gremio-sem-marlon-e-pavon-veja-provavel-time-contra-o-vasco.ghtml"
+        }
+      ],
+      "expectations": "Confronto direto contra o rebaixamento; Lescano relacionado pela primeira vez, Jair e Cuiabano retornavam."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 28,
+        "date": "2026-09-19",
+        "home": "Vasco",
+        "away": "Coritiba"
+      },
+      "coaches": {
+        "home": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-09-19",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Fernando Seabra",
+          "sourceLabel": "GE · pré-jogo 2026-09-19",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Desfalque",
+            "reason": "lesão multiligamentar no joelho esquerdo",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Brenner",
+            "type": "Desfalque",
+            "reason": "lesão ligamentar no pé esquerdo",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Suspenso",
+            "reason": "suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Lucas Ronier",
+            "type": "Desfalque",
+            "reason": "cirurgia de LCA",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Tinga",
+            "type": "Desfalque",
+            "reason": "lesão muscular na coxa",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Brian Ocampo",
+            "type": "Desfalque",
+            "reason": "entorse no tornozelo",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Felipe Jonatan",
+            "type": "Desfalque",
+            "reason": "entorse no tornozelo",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Keno",
+            "type": "Desfalque",
+            "reason": "tendinopatia no joelho",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "JP Chermont",
+            "type": "Desfalque",
+            "reason": "entorse no tornozelo",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Jacy",
+            "type": "Desfalque",
+            "reason": "edema muscular na coxa",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Breno Lopes",
+            "type": "Suspenso",
+            "reason": "suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Bruno Melo",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Jacy",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Josué",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "JP Chermont",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Pedro Rocha",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Lesionado",
+            "reason": "Lesão na coxa direita",
+            "sourceLabel": "O Dia · 2026-09-19 18h31",
+            "sourceUrl": "https://odia.ig.com.br/esporte/vasco/2026/09/amp/7303741-com-desfalques-vasco-divulga-relacionados-para-encarar-o-coritiba.html"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Ausência",
+            "reason": "Dores no quadril esquerdo",
+            "sourceLabel": "O Dia · 2026-09-19 18h31",
+            "sourceUrl": "https://odia.ig.com.br/esporte/vasco/2026/09/amp/7303741-com-desfalques-vasco-divulga-relacionados-para-encarar-o-coritiba.html"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Bruno Melo",
+            "type": "Dúvida",
+            "reason": "Problema no joelho",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-09-19",
+        "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Paulo Henrique, Saldivia ou Gabriel Pereira, Robert Renan, Cuiabano (Lucas Piton); Sosa, Thiago Mendes, Lescano; Andrés Gómez, Colidio, Adson (Bruno Duarte)",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "players": "Pedro Morisco; Bustos, Tiago Cóser, Rodrigo Moledo, Bruno Melo; Thiago Santos, Sebastián Gómez, Josué; Lavega, Pedro Rocha, Fabinho (Paulo Roberto)",
+            "sourceLabel": "GE · pré-jogo 2026-09-19",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "status": "pendente"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-09-19",
+          "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/09/19/vasco-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "O Dia · 2026-09-19 18h31",
+          "url": "https://odia.ig.com.br/esporte/vasco/2026/09/amp/7303741-com-desfalques-vasco-divulga-relacionados-para-encarar-o-coritiba.html"
+        }
+      ],
+      "expectations": "Vasco buscava sair do Z-4; Coritiba era oitavo com 38 pontos. Previsão matinal ajustada apenas para excluir Cuesta após boletim médico, sem confirmação de substituto."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
         "round": 29,
         "date": "2026-10-07",
         "home": "Botafogo",
@@ -3976,6 +4422,719 @@
           "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/10/10/vasco-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
       ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 31,
+        "date": "2026-10-17",
+        "home": "São Paulo",
+        "away": "Vasco"
+      },
+      "coaches": {
+        "home": {
+          "name": "Dorival Júnior",
+          "sourceLabel": "GE · pré-jogo 2026-10-17",
+          "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-10-17",
+          "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "São Paulo",
+            "player": "Danielzinho",
+            "type": "Desfalque",
+            "reason": "lesão de sindesmose",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Nicolas",
+            "type": "Desfalque",
+            "reason": "sutura no menisco",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Aurélio Buta",
+            "type": "Desfalque",
+            "reason": "lesão no menisco",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Domingos Duarte",
+            "type": "Desfalque",
+            "reason": "ruptura de LCA",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Cauly",
+            "type": "Ausência",
+            "reason": "poupado",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Djhordney",
+            "type": "Suspenso",
+            "reason": "suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Sabino",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Lucas Ramon",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Wendell",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Danielzinho",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Marcos Antônio",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Ferreirinha",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "Luciano",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "São Paulo",
+            "player": "André Silva",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Nuno Moreira",
+            "type": "Desfalque",
+            "reason": "gripe",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Mateus Carvalho",
+            "type": "Ausência",
+            "reason": "transição",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Spinelli",
+            "type": "Desfalque",
+            "reason": "pancada no pé",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Desfalque",
+            "reason": "corte no pé",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Marino Hinestroza",
+            "type": "Ausência",
+            "reason": "preservado após pancada",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Desfalque",
+            "reason": "lesão no quadril",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-10-17",
+        "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "São Paulo",
+            "players": "Rafael; Newton, Arboleda, Sabino; Pedro Lima (Lucas Ramon), Bobadilla, Marcos Antônio, Iago; Artur, Luciano, Calleri",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma Rodríguez (PH), Saldivia, Robert Renan, Lucas Piton; Sosa, Thiago Mendes (Tchê Tchê), Lescano; Andrés Gómez, Brenner (David), Colidio",
+            "sourceLabel": "GE · pré-jogo 2026-10-17",
+            "sourceUrl": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "status": "pendente"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-10-17",
+          "url": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/10/17/sao-paulo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      ],
+      "expectations": "São Paulo tinha 39 pontos; Vasco 35 e poderia poupar atletas devido à semifinal continental."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 32,
+        "date": "2026-10-24",
+        "home": "Vasco",
+        "away": "Corinthians"
+      },
+      "coaches": {
+        "home": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-10-24",
+          "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Clarence Seedorf",
+          "sourceLabel": "GE · pré-jogo 2026-10-24",
+          "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Desfalque",
+            "reason": "corte no pé",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Desfalque",
+            "reason": "lesão no quadril",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Colidio",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Raniele",
+            "type": "Desfalque",
+            "reason": "recuperação de cirurgia no joelho",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Memphis Depay",
+            "type": "Desfalque",
+            "reason": "edema muscular na coxa",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Gabriel Paulista",
+            "type": "Desfalque",
+            "reason": "estiramento no adutor",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Zakaria Labyad",
+            "type": "Desfalque",
+            "reason": "recuperação de cirurgia no joelho",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Kayke",
+            "type": "Desfalque",
+            "reason": "recuperação de cirurgia no joelho",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Alex Santana",
+            "type": "Desfalque",
+            "reason": "entorse no tornozelo",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "André Carrillo",
+            "type": "Ausência",
+            "reason": "controle de carga",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Vitinho",
+            "type": "Ausência",
+            "reason": "controle de carga",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "André",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Breno Bidon",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Kauê",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Jesse Lingard",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Matheus Bidu",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Matheus Pereira",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Matheuzinho",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "player": "Yuri Alberto",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-10-24",
+        "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma Rodríguez, Gabriel Pereira, Robert Renan, Cuiabano; Sosa, Thiago Mendes, Lescano; Andrés Gómez, Colidio, Marino Hinestroza (Bruno Duarte)",
+            "sourceLabel": "GE · pré-jogo 2026-10-24 11h54",
+            "sourceUrl": "https://ge.globo.com/futebol/times/vasco/noticia/2026/10/24/escalacao-do-vasco-puma-sera-titular-contra-o-corinthians-e-marino-pode-ganhar-chance.ghtml"
+          },
+          {
+            "team": "Corinthians",
+            "players": "Hugo Souza; Matheuzinho, André Ramalho, Gustavo Henrique, Fabrizio Angileri; André, Breno Bidon, Rodrigo Garro; Jesse Lingard (Matheus Bidu), Yuri Alberto, Kaio César (Gui Negão)",
+            "sourceLabel": "GE · pré-jogo 2026-10-24",
+            "sourceUrl": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "status": "pendente"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-10-24",
+          "url": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/10/24/vasco-x-corinthians-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "GE · pré-jogo 2026-10-24 11h54",
+          "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/10/24/escalacao-do-vasco-puma-sera-titular-contra-o-corinthians-e-marino-pode-ganhar-chance.ghtml"
+        }
+      ],
+      "expectations": "Confronto direto pela permanência: Vasco 35 pontos e Corinthians 33."
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "round": 33,
+        "date": "2026-10-29",
+        "home": "Vasco",
+        "away": "Flamengo"
+      },
+      "coaches": {
+        "home": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · pré-jogo 2026-10-29",
+          "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Leonardo Jardim",
+          "sourceLabel": "GE · pré-jogo 2026-10-29",
+          "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Desfalque",
+            "reason": "corte no pé",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuesta",
+            "type": "Desfalque",
+            "reason": "lesão no quadril",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Colidio",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Danilo",
+            "type": "Desfalque",
+            "reason": "fratura na mandíbula",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Saúl",
+            "type": "Desfalque",
+            "reason": "problema na coxa esquerda",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Valencia",
+            "type": "Desfalque",
+            "reason": "conjuntivite",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Carrascal",
+            "type": "Suspenso",
+            "reason": "suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Léo Pereira",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Bruno Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Pedro",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Alex Sandro",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Pulgar",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Arrascaeta",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Plata",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Luiz Araújo",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Vitão",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Dúvida",
+            "reason": "Dores no pé esquerdo; tendência de ausência",
+            "sourceLabel": "GE · pré-jogo 2026-10-29 13h41",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/10/29/leo-jardim-pega-virose-mas-sera-titular-em-vasco-x-flamengo.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Léo Jardim",
+            "type": "Condição física",
+            "reason": "Virose; previsão de titularidade",
+            "sourceLabel": "GE · pré-jogo 2026-10-29 13h41",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/10/29/leo-jardim-pega-virose-mas-sera-titular-em-vasco-x-flamengo.ghtml"
+          }
+        ]
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · pré-jogo 2026-10-29",
+        "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": "Léo Jardim; Puma (PH), Gabriel (Saldivia), Robert Renan, Cuiabano; Sosa, Thiago Mendes, Lescano; Marino Hinestroza, Colidio, Brenner",
+            "sourceLabel": "GE · pré-jogo 2026-10-29 13h41",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/10/29/leo-jardim-pega-virose-mas-sera-titular-em-vasco-x-flamengo.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "players": "Rossi; Varela (Royal), Léo Ortiz, Léo Pereira, Alex Sandro (Ayrton Lucas); Pulgar, Jorginho, Arrascaeta; Plata, Samuel Lino, Pedro",
+            "sourceLabel": "GE · pré-jogo 2026-10-29",
+            "sourceUrl": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": false,
+        "status": "pendente"
+      },
+      "sources": [
+        {
+          "label": "GE · pré-jogo 2026-10-29",
+          "url": "https://ge.globo.com/google/amp/futebol/brasileirao-serie-a/noticia/2026/10/29/vasco-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "GE · pré-jogo 2026-10-29 13h41",
+          "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/10/29/leo-jardim-pega-virose-mas-sera-titular-em-vasco-x-flamengo.ghtml"
+        }
+      ],
+      "expectations": "Vasco tinha quatro pontos de vantagem sobre o Z-4; Flamengo liderava com 70 pontos e poderia abrir três de vantagem."
     },
     {
       "ok": true,
