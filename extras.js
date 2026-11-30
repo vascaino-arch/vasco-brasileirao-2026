@@ -56,7 +56,7 @@ function initSimulation(){
 function outcome(t,h,a){t.j++;t.w+=+(h>a);t.d+=+(h===a);t.l+=+(h<a);t.points+=h>a?3:h===a?1:0;if(t.gd!=null)t.gd+=h-a;if(t.gf!=null)t.gf+=h;}
 function simulate(overrides={},assume=false,until=extrasTotalRounds()){
  const table=simBase.map(t=>({...t})), lookup=Object.fromEntries(table.map(t=>[t.team,t]));let missing=0,done=0;
- for(const m of simGames.filter(m=>m.r<=until)){const s=m.final?[m.h,m.a]:overrides[m.key]||simInputs[m.key]||(assume?[0,0]:null);if(!s||!s.every(Number.isInteger)){missing++;continue;}if(!lookup[m.home]||!lookup[m.away])continue;outcome(lookup[m.home],s[0],s[1]);outcome(lookup[m.away],s[1],s[0]);done++;}
+ for(const m of simGames.filter(m=>m.r<=until)){const s=m.final?[m.h,m.a]:overrides[m.key]||simInputs[m.key]||(assume?[0,0]:null);if(!s||s.length!==2||!s.every(n=>Number.isInteger(n)&&n>=0)){missing++;continue;}if(!lookup[m.home]||!lookup[m.away])continue;outcome(lookup[m.home],s[0],s[1]);outcome(lookup[m.away],s[1],s[0]);done++;}
  table.sort((a,b)=>b.points-a.points||b.w-a.w||(b.gd??0)-(a.gd??0)||(Number.isFinite(a.gf)&&Number.isFinite(b.gf)?b.gf-a.gf:0)||a.team.localeCompare(b.team,'pt-BR'));
  const tie=(a,b)=>a.points===b.points&&a.w===b.w&&(a.gd==null||b.gd==null||a.gd===b.gd)&&(!Number.isFinite(a.gf)||!Number.isFinite(b.gf)||a.gf===b.gf);
  table.forEach((t,i)=>{let lo=i,hi=i;while(lo>0&&tie(t,table[lo-1]))lo--;while(hi<table.length-1&&tie(t,table[hi+1]))hi++;t.low=lo+1;t.high=hi+1;t.display=lo===hi?String(lo+1):String(lo+1)+'–'+String(hi+1);});
@@ -70,11 +70,19 @@ function renderSimulation(){
  renderSimResults(full);
 }
 function renderSimResults(full){
- const x=simulate(),v=x.v,finished=full&&x.missing===0;
- $('simKpi').innerHTML=stat('Pontos do Vasco',v.points,'Com placares preenchidos')+stat('Posição projetada',finished?v.display+'º':'—',finished?'Faixa se desempate desconhecido':'Preencha todos os jogos')+stat('Aproveitamento',pct(v),v.j+' jogos considerados')+stat('Distância G-8 / Z-4',finished?delta(v.points-x.eight.points)+' / '+delta(v.points-x.z.points):'—','Pontos sobre 8º / 17º');
- $('simTable').innerHTML=finished?x.table.map(t=>'<tr class="'+(t.team==='Vasco'?'vasco ':'')+(t.high<=8?'top8':t.low>=17?'z4':'')+'"><td>'+t.display+'º</td><td class="team">'+esc(t.team)+'</td><td>'+t.points+'</td><td>'+t.w+'</td><td>'+delta(t.gd)+'</td><td>'+t.j+'</td></tr>').join(''):'<tr><td colspan="6">Faltam '+x.missing+' placares da agenda disponível. Use os atalhos ou preencha cada jogo.</td></tr>';
+ const x=simulate(),v=x.v,finished=full&&x.missing===0,baseByTeam=new Map(simBase.map(t=>[t.team,t]));
+ const label=finished?'Projeção completa':'Simulação parcial';
+ const z=x.table[extrasRelegationStart()-1],eight=x.table[7];
+ $('simKpi').innerHTML=stat('Pontos do Vasco',v.points,'Com placares preenchidos')+stat('Posição simulada',v.display+'º',finished?'Projeção com todos os jogos':'Somente os placares preenchidos')+stat('Aproveitamento',pct(v),v.j+' jogos considerados')+stat('Distância G-8 / Z-4',eight&&z?delta(v.points-eight.points)+' / '+delta(v.points-z.points):'—','Pontos sobre 8º / '+extrasRelegationStart()+'º');
+ const total=simGames.length;
+ $('simTableNote').textContent=label+' · '+x.done+'/'+total+' jogos considerados'+(x.missing?' · '+x.missing+' sem placar, não contabilizados':'')+(!full?' · agenda incompleta':'')+' · não é a classificação oficial.';
+ $('simTable').innerHTML=x.table.map(t=>{
+  const base=baseByTeam.get(t.team),gain=base?t.points-base.points:0,move=base&&!(base.positionEnd>base.position)&&t.low===t.high?base.position-t.low:null;
+  const movement=move==null?'—':move===0?'0':move>0?'▲ '+move:'▼ '+Math.abs(move);
+  return '<tr class="'+(t.team==='Vasco'?'vasco ':'')+(t.high<=8?'top8':t.low>=extrasRelegationStart()?'z4':'')+'"><td>'+t.display+'º</td><td class="team">'+esc(t.team)+'</td><td class="'+(move>0?'up':move<0?'down':'')+'">'+movement+'</td><td><b>'+t.points+'</b>'+(gain>0?'<span class="sim-gain">+'+gain+'</span>':'')+'</td><td>'+t.j+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+delta(t.gd)+'</td><td>'+fmt(t.gf)+'</td><td>'+pct(t)+'</td></tr>';
+ }).join('');
  const vascoRemaining=simGames.filter(m=>!m.final&&!simInputs[m.key]&&(m.home==='Vasco'||m.away==='Vasco')).length;
- $('simRange').textContent='Pontuação final possível nos jogos do Vasco ainda sem escolha: '+v.points+' a '+(v.points+3*vascoRemaining)+' pontos. '+(finished?'Projeção hipotética, não classificação oficial.':'');
+ $('simRange').textContent='Pontuação final possível nos jogos do Vasco ainda sem escolha: '+v.points+' a '+(v.points+3*vascoRemaining)+' pontos. '+(finished?'Projeção hipotética, não classificação oficial.':'Classificação parcial: os jogos sem placar não foram contabilizados.');
  renderSupport(full);
 }
 function renderSupport(full){
