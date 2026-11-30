@@ -526,9 +526,25 @@
             "reason": "Departamento médico",
             "sourceUrl": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
             "sourceLabel": "GE · pré-jogo 2026-02-26"
+          },
+          {
+            "team": "Santos",
+            "player": "Gabriel Bontempo",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Miguelito",
+            "sourceLabel": "GE · pré-jogo 2026-02-26",
+            "sourceUrl": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Marino Hinestroza",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Nuno Moreira",
+            "sourceLabel": "GE · pré-jogo 2026-02-26",
+            "sourceUrl": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ],
-        "note": "Santos: nenhum desfalque informado."
+        "note": "Santos: nenhum desfalque informado. Santos e Vasco: nenhum pendurado informado pelo GE."
       },
       "lineups": {
         "available": true,
@@ -555,7 +571,8 @@
           "label": "GE · pré-jogo 2026-02-26",
           "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/brasileirao-serie-a/noticia/2026/02/26/santos-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
-      ]
+      ],
+      "expectations": "Santos buscava reagir à má fase com Neymar e Gabigol; Vasco tinha um ponto e estreava Bruno Lazaroni como interino, com perspectiva de jogo mais reativo."
     },
     {
       "ok": true,
@@ -629,9 +646,49 @@
             "reason": "Transição física",
             "sourceLabel": "GE · pré-jogo 2026-03-12",
             "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Hugo Moura",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Barros",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Palmeiras",
+            "player": "Khellven",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Giay",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Palmeiras",
+            "player": "Marlon Freitas",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Martínez",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Palmeiras",
+            "player": "Allan",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Felipe Anderson",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão por cartão amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-03-12",
+            "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ],
-        "note": "Nenhum suspenso informado no pré-jogo."
+        "note": "Nenhum suspenso informado no pré-jogo. Palmeiras: nenhum pendurado informado pelo GE."
       },
       "lineups": {
         "available": true,
@@ -658,7 +715,8 @@
           "label": "GE · pré-jogo 2026-03-12",
           "url": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/03/12/vasco-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
-      ]
+      ],
+      "expectations": "Renato Gaúcho estreava no Vasco e testava três volantes para reforçar a defesa. Palmeiras chegava líder e campeão paulista, com mudanças por desfalques."
     },
     {
       "ok": true,
@@ -748,9 +806,33 @@
             "type": "Suspenso",
             "sourceLabel": "GE · pré-jogo 2026-03-15",
             "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Cruzeiro",
+            "player": "Néiser",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Chico da Costa",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Cruzeiro",
+            "player": "Fabrício Bruno",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão por cartão amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Cruzeiro",
+            "player": "Matheus Pereira",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão por cartão amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-03-15",
+            "sourceUrl": "https://ge.globo.com/google/amp/mg/futebol/brasileirao-serie-a/noticia/2026/03/15/cruzeiro-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ],
-        "note": "Cruzeiro: nenhum suspenso informado no pré-jogo."
+        "note": "Cruzeiro: nenhum suspenso informado no pré-jogo. Vasco: nenhum pendurado informado pelo GE."
       },
       "lineups": {
         "available": true,
@@ -797,7 +879,8 @@
           "label": "CBF · partida 2026-03-15",
           "url": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/cruzeiro-x-vasco-da-gama-saf/831944"
         }
-      ]
+      ],
+      "expectations": "Cruzeiro era lanterna com dois pontos e Tite estava pressionado; William retornava de suspensão. Vasco buscava avançar na tabela após a estreia vitoriosa de Renato, com Cuiabano cotado para a lateral e Barros para substituir Thiago Mendes."
     },
     {
       "ok": true,
@@ -879,6 +962,30 @@
             "reason": "Corte na testa",
             "sourceLabel": "GE · pré-jogo 2026-03-18",
             "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão por cartão amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Fluminense",
+            "player": "Nonato",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão por cartão amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Fluminense",
+            "player": "Freytes",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão por cartão amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-03-18",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ]
       },
@@ -907,7 +1014,8 @@
           "label": "GE · pré-jogo 2026-03-18",
           "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/18/vasco-x-fluminense-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
-      ]
+      ],
+      "expectations": "Vasco buscava subir na tabela, com retorno de Thiago Mendes e manutenção dos três volantes. Fluminense era terceiro com 13 pontos e vinha de duas vitórias; Jemmes e Renê deveriam retornar."
     },
     {
       "ok": true,
@@ -965,6 +1073,38 @@
             "type": "Lesionado",
             "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
             "sourceLabel": "GE · pré-jogo 2026-03-22"
+          },
+          {
+            "team": "Vasco",
+            "player": "Hugo Moura",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Barros",
+            "sourceLabel": "GE · pré-jogo 2026-03-22",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "Monsalve",
+            "type": "Dúvida",
+            "reason": "Disputa vaga com Nardoni",
+            "sourceLabel": "GE · pré-jogo 2026-03-22",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão por cartão amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-03-22",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Grêmio",
+            "player": "André Henrique",
+            "type": "Pendurado",
+            "reason": "Risco de suspensão por cartão amarelo",
+            "sourceLabel": "GE · pré-jogo 2026-03-22",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ],
         "note": "Nenhum suspenso informado pelo GE; Barros retornava de suspensão."
@@ -994,7 +1134,8 @@
           "label": "GE · pré-jogo 2026-03-22",
           "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/03/22/vasco-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
-      ]
+      ],
+      "expectations": "Vasco estava invicto em três jogos sob Renato e buscava subir na tabela. Grêmio vinha de oito partidas sem perder; Arthur e Gustavo Martins retornavam de lesões, e Caio Paulista era cotado para substituir Marlon."
     },
     {
       "ok": true,
