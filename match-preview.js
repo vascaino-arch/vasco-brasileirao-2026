@@ -236,8 +236,28 @@ function calendarVenueSvg(isHome){
  :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.2-7.6L3 10.2 21 3Z"/><path d="m10.6 13.4 4.2-4.2"/></svg>';
 }
 function calendarShortDate(match){
- const key=dateKey(match);
- return key?key.slice(8,10)+'/'+key.slice(5,7):'R'+(match.round||match.r||'—');
+ const raw=String(pmRaw(match)||'').trim();
+ let p=typeof globalThis.portalDateParts==='function'?globalThis.portalDateParts(raw):null;
+ if(!p&&typeof globalThis.portalDateParts!=='function'){
+  const key=dateKey(match),hm=raw.match(/(?:T|\s)(\d{1,2}):(\d{2})/);
+  if(key){
+   let localKey=key,time=hm&&+hm[1]<24&&+hm[2]<60?hm[1].padStart(2,'0')+':'+hm[2]:'';
+   if(/T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw)&&Number.isFinite(Date.parse(raw))){
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(raw)).map(x=>[x.type,x.value]));
+    localKey=parts.year+'-'+parts.month+'-'+parts.day;time=parts.hour+':'+parts.minute;
+   }
+   const day=Date.parse(localKey+'T00:00:00Z');
+   if(Number.isFinite(day)&&new Date(day).toISOString().slice(0,10)===localKey)p={key:localKey,day,time};
+  }
+ }
+ if(!p)return {date:'R'+(match.round||match.r||'—'),weekday:'Data a definir',shortDay:'',time:'Horário a definir'};
+ const weekday=new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',weekday:'long'}).format(new Date(p.day));
+ const shortDay=['dom.','seg.','ter.','qua.','qui.','sex.','sáb.'][new Date(p.day).getUTCDay()];
+ return {date:p.key.slice(8,10)+'/'+p.key.slice(5,7),weekday,shortDay,time:p.time?p.time.replace(':','h'):'Horário a definir'};
+}
+function calendarDateHTML(match,single){
+ const d=calendarShortDate(match);
+ return '<small class="pm-calendar-difficulty__date" title="'+esc(d.date+' · '+d.weekday+' · '+d.time)+'"><span>'+esc(d.date+(d.shortDay?' · '+(single?d.weekday:d.shortDay):''))+'</span><span>'+esc(d.time)+'</span></small>';
 }
 function calendarDifficultyHTML(data,year,matches=null,now=new Date()){
  const seasonMatches=matches||flatSeason(data,year),upcoming=upcomingVascoFixtures(seasonMatches,now);
@@ -256,7 +276,7 @@ function calendarDifficultyHTML(data,year,matches=null,now=new Date()){
  const tiles=rated.map(item=>{
   const match=item.match,home=item.vascoHome,round=match.round||match.r||'—';
   const title='R'+round+' · '+item.opponent+' · '+(home?'Vasco em casa':'Vasco fora')+' · '+pmDate(pmRaw(match))+' · '+item.level+' ('+Math.round(item.score)+'/100) · '+item.reasons.join('; ');
-  return '<div class="pm-calendar-difficulty__fixture"><div class="pm-calendar-difficulty__tile is-'+item.band+'" title="'+esc(title)+'" aria-label="'+esc(title)+'"><span class="pm-calendar-difficulty__crest">'+esc(calendarTeamCode(item.opponent))+'</span><span class="pm-calendar-difficulty__venue" aria-label="'+(home?'Jogo em casa':'Jogo fora')+'">'+calendarVenueSvg(home)+'</span></div><small>'+esc(calendarShortDate(match))+'</small></div>';
+  return '<div class="pm-calendar-difficulty__fixture"><div class="pm-calendar-difficulty__tile is-'+item.band+'" title="'+esc(title)+'" aria-label="'+esc(title)+'"><span class="pm-calendar-difficulty__crest">'+esc(calendarTeamCode(item.opponent))+'</span><span class="pm-calendar-difficulty__venue" aria-label="'+(home?'Jogo em casa':'Jogo fora')+'">'+calendarVenueSvg(home)+'</span></div>'+calendarDateHTML(match,rated.length===1)+'</div>';
  }).join('');
  const tableRound=latestValidatedCalendarTable(data).round;
  const limited=rated.some(item=>item.sampleLimited);
