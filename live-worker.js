@@ -1,6 +1,7 @@
 const RAW_BASE = "https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/";
 const rawUrl = year => RAW_BASE + (year===2026?"data.json":"temporadas/"+year+".json");
 const cacheKey = year => "data-"+year+".json";
+const WORKER_VERSION = "live-2026-12-01-v2";
 function activeYear(now=new Date()){const p=dateParts(now);return Math.max(2026,+p.year-(+p.month===1&&+p.day<10?1:0));}
 const LIVE = new Set(["live", "paused", "suspended", "interrupted"]);
 const CORS = {
@@ -94,7 +95,7 @@ async function getJson(url, headers) {
   const response = await fetch(url, {
     headers: headers || {},
     cache: "no-store",
-    cf: { cacheTtl: 0 }
+    signal: AbortSignal.timeout(5000)
   });
   if (!response.ok) throw new Error("HTTP " + response.status + " em " + url);
   return await response.json();
@@ -370,13 +371,13 @@ async function refresh(env) {
   const baseResponse = await fetch(rawUrl(year) + "?v=" + now.getTime(), {
     headers: { "Accept": "application/json" },
     cache: "no-store",
-    cf: { cacheTtl: 0 }
+    signal: AbortSignal.timeout(7000)
   });
   if (!baseResponse.ok) throw new Error("Não foi possível ler data.json: HTTP " + baseResponse.status);
   const baseData = await baseResponse.json();
 
   if(Number(baseData.season)!==year)throw Error("Base de temporada incompatível");
-  const cachedText = await env.LIVE_CACHE.get(kvKey);
+  const cachedText = await env.LIVE_CACHE.get(kvKey, { cacheTtl: 30 });
   const cachedData = cachedText ? JSON.parse(cachedText) : null;
   let data = baseData;
   if(cachedData&&Number(cachedData.season)===year)data=preserveRecentLive(cachedData,baseData,now);
@@ -392,14 +393,12 @@ async function refresh(env) {
   if (inWindow) {
     let espn = { matches: new Map(), health: { configured: true, ok: false, matches: 0, message: "ESPN indisponível" } };
     let football = { matches: new Map(), health: footballHealth };
-    try { espn = await readEspn(resolve, now); } catch (error) {
-      espn.health = { configured: true, ok: false, matches: 0, message: String(error.message || error).slice(0, 140) };
-    }
-    try { football = await readFootballData(resolve, env.FOOTBALL_DATA_TOKEN || "", now, year); } catch (error) {
-      football.health = { configured: true, ok: false, matches: 0, message: String(error.message || error).slice(0, 140) };
-    }
     let api={matches:new Map(),health:apiHealth};
-    if(now.getUTCMinutes()%30===0){try{api=await readApiFootball(resolve,env.API_FOOTBALL_KEY||"",now,year);}catch(e){api.health={configured:!!env.API_FOOTBALL_KEY,ok:false,matches:0,message:String(e.message||e).slice(0,140)};}}
+    await Promise.all([
+      (async()=>{try{espn=await readEspn(resolve,now);}catch(error){espn.health={configured:true,ok:false,matches:0,message:String(error.message||error).slice(0,140)};}})(),
+      (async()=>{try{football=await readFootballData(resolve,env.FOOTBALL_DATA_TOKEN||"",now,year);}catch(error){football.health={configured:!!env.FOOTBALL_DATA_TOKEN,ok:false,matches:0,message:String(error.message||error).slice(0,140)};}})(),
+      (async()=>{if(now.getUTCMinutes()%30!==0)return;try{api=await readApiFootball(resolve,env.API_FOOTBALL_KEY||"",now,year);}catch(error){api.health={configured:!!env.API_FOOTBALL_KEY,ok:false,matches:0,message:String(error.message||error).slice(0,140)};}})()
+    ]);
     apiHealth=api.health;
     espnHealth = espn.health;
     footballHealth = football.health;
@@ -466,11 +465,8 @@ async function refresh(env) {
     }
   }
 
-  if (changed) {
-    data.updated = nowIso;
-    data.checked = nowIso;
-    data.lastVerified = nowIso;
-  }
+  if (changed) data.updated = nowIso;
+  data.checked = nowIso;
 
   if(!inWindow)data.liveSync={provider:"Cloudflare Workers Cron",intervalSeconds:300,checkedAt:nowIso,activeMatches:0};
   const serialized = JSON.stringify(data);
@@ -490,10 +486,10 @@ export default {
 
     if (url.pathname === "/health") {
       try {
-        const cached = await env.LIVE_CACHE.get(kvKey);
-        if (!cached) return jsonResponse({ ok: true, cache: "empty", message: "Aguardando a primeira execução do agendador" });
+        const cached = await env.LIVE_CACHE.get(kvKey, { cacheTtl: 30 });
+        if (!cached) return jsonResponse({ ok: true, version:WORKER_VERSION, season:year, cache: "empty", message: "Aguardando a primeira execução do agendador" });
         const data = JSON.parse(cached);
-        return jsonResponse({ ok: true, season:year, updated: data.updated || null, liveSync: data.liveSync || null });
+        return jsonResponse({ ok: true, version:WORKER_VERSION, season:year, updated: data.updated || null, checked:data.checked||null, liveSync: data.liveSync || null });
       } catch (error) {
         return jsonResponse({ ok: false, error: String(error.message || error) }, 500);
       }
@@ -501,9 +497,9 @@ export default {
 
     if (url.pathname === "/data.json" || url.pathname === "/") {
       try {
-        let cached = await env.LIVE_CACHE.get(kvKey);
+        let cached = await env.LIVE_CACHE.get(kvKey, { cacheTtl: 30 });
         if (!cached) {
-          const response = await fetch(rawUrl(year) + "?v=" + Date.now(), { cache: "no-store", cf: { cacheTtl: 0 } });
+          const response = await fetch(rawUrl(year) + "?v=" + Date.now(), { cache: "no-store", signal: AbortSignal.timeout(7000) });
           if (!response.ok) return jsonResponse({ ok: false, error: "Base de dados indisponível" }, 502);
           cached = await response.text();
         }
