@@ -98,32 +98,32 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 /* Dificuldade do calendário — módulo compartilhado entre as temporadas 2026 e 2027. */
 .pm-head{display:grid;grid-template-columns:minmax(220px,1fr) minmax(380px,1.45fr) minmax(220px,260px);align-items:start;gap:14px;margin-bottom:14px}
 .pm-head__intro{min-width:0}
-.pm-calendar-difficulty{min-width:0;padding:12px 14px;background:linear-gradient(145deg,#1a1c21,#15171b);border:1px solid #343840;border-radius:12px;display:flex;flex-direction:column;gap:9px}
-.pm-calendar-difficulty__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pm-calendar-difficulty__head>div{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pm-calendar-difficulty__head b{font-size:13px;line-height:1.25;color:#f7f7f8}
-.pm-calendar-difficulty__head span{font-size:12px;color:#b8bdc6}
+.pm-calendar-difficulty{min-width:0;padding:9px 11px;background:linear-gradient(145deg,#1a1c21,#15171b);border:1px solid #343840;border-radius:10px;display:flex;flex-direction:column;gap:6px}
+.pm-calendar-difficulty__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pm-calendar-difficulty__head>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pm-calendar-difficulty__head b{font-size:12px;line-height:1.2;color:#f7f7f8}
+.pm-calendar-difficulty__head span{font-size:11px;color:#b8bdc6}
 .pm-calendar-difficulty__head strong{font-weight:800;margin-left:5px}
 .pm-calendar-difficulty__head strong.is-hard{color:#f06a78}
 .pm-calendar-difficulty__head strong.is-medium{color:#f1c45c}
 .pm-calendar-difficulty__head strong.is-easy{color:#61d69a}
-.pm-calendar-difficulty__chevron{font-size:26px!important;line-height:1;color:#f4f4f5!important}
+.pm-calendar-difficulty__chevron{font-size:22px!important;line-height:1;color:#f4f4f5!important}
 .pm-calendar-difficulty__pending{font-size:20px!important;color:#e7c36a!important}
-.pm-calendar-difficulty__items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pm-calendar-difficulty__items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .pm-calendar-difficulty__items.is-single{grid-template-columns:minmax(0,1fr)}
-.pm-calendar-difficulty__fixture{min-width:0;display:flex;flex-direction:column;gap:3px}
-.pm-calendar-difficulty__tile{min-width:0;min-height:49px;padding:7px 5px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px}
+.pm-calendar-difficulty__fixture{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pm-calendar-difficulty__tile{min-width:0;min-height:38px;padding:4px 3px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:7px}
 .pm-calendar-difficulty__tile.is-hard{background:rgba(226,65,78,.17);border-color:rgba(226,65,78,.14);color:#f16c79}
 .pm-calendar-difficulty__tile.is-medium{background:rgba(226,177,49,.16);border-color:rgba(226,177,49,.14);color:#f0c75e}
 .pm-calendar-difficulty__tile.is-easy{background:rgba(54,166,100,.18);border-color:rgba(54,166,100,.14);color:#65d89c}
-.pm-calendar-difficulty__crest{width:27px;height:27px;flex:0 0 27px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:900;letter-spacing:-.04em}
+.pm-calendar-difficulty__crest{width:22px;height:22px;flex:0 0 22px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:900;letter-spacing:-.04em}
 .pm-calendar-difficulty__venue{display:grid;place-items:center}
-.pm-calendar-difficulty__venue svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pm-calendar-difficulty__fixture>small{text-align:center;color:#aeb4be;font-size:10px;line-height:1.2}
-.pm-calendar-difficulty__note,.pm-calendar-difficulty__empty{margin:0;color:#9fa6b1;font-size:10px;line-height:1.4}
+.pm-calendar-difficulty__venue svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pm-calendar-difficulty__fixture>small{text-align:center;color:#aeb4be;font-size:9px;line-height:1.1}
+.pm-calendar-difficulty__note,.pm-calendar-difficulty__empty{margin:0;color:#9fa6b1;font-size:9px;line-height:1.3}
 .pm-calendar-difficulty__empty{padding:8px 10px;border:1px dashed #424650;border-radius:8px;color:#c0c5cd}
 @media(max-width:1100px) and (min-width:761px){.pm-head{grid-template-columns:minmax(180px,.8fr) minmax(300px,1.2fr)}.pm-head>.control{grid-column:1/-1;flex-direction:row;align-items:center}.pm-head>.control select{flex:1}}
-@media(max-width:760px){.pm-head{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}.pm-calendar-difficulty{padding:11px}.pm-calendar-difficulty__items{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-calendar-difficulty__items.is-single{grid-template-columns:1fr}.pm-calendar-difficulty__tile{min-height:46px}.pm-head>.control{width:100%}}
+@media(max-width:760px){.pm-head{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}.pm-calendar-difficulty{padding:8px 9px}.pm-calendar-difficulty__items{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.pm-calendar-difficulty__items.is-single{grid-template-columns:1fr}.pm-calendar-difficulty__tile{min-height:36px;padding:3px 2px;gap:4px}.pm-calendar-difficulty__crest{width:20px;height:20px;flex-basis:20px;font-size:7px}.pm-calendar-difficulty__venue svg{width:14px;height:14px}.pm-calendar-difficulty__fixture>small{font-size:8px}.pm-head>.control{width:100%}}
 
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
@@ -172,7 +172,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
 <div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
-<script src="./match-preview.js?v=38"></script><script src="./extras.js?v=35"></script><script>
+<script src="./match-preview.js?v=39"></script><script src="./extras.js?v=35"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
