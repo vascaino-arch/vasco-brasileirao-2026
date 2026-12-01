@@ -20,13 +20,17 @@ const teamKey=s=>ALIASES[norm(s)]||norm(s);
 const isScore=m=>Number.isInteger(m?.h)&&Number.isInteger(m?.a);
 const isFinal=m=>m?.status==='complete'&&isScore(m)&&!m.conflict;
 const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pmRaw(m){return m?.kickoff||m?.dateTime||m?.utcDate||m?.date||'';}
+function pmDate(value){return typeof globalThis.portalDateLabel==='function'?globalThis.portalDateLabel(value):String(value||'Data a confirmar');}
+function pmDateHTML(value){return typeof globalThis.portalDateHTML==='function'?globalThis.portalDateHTML(value):esc(pmDate(value));}
 function dateKey(m){
+ if(typeof globalThis.portalDateParts==='function')return globalThis.portalDateParts(pmRaw(m))?.key||'';
  const raw=String(m?.kickoff||m?.utcDate||m?.date||'');
  let x=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);if(x)return x[1]+'-'+x[2]+'-'+x[3];
  x=raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(x)return x[3]+'-'+x[2].padStart(2,'0')+'-'+x[1].padStart(2,'0');
  return '';
 }
-function timeValue(m){const k=dateKey(m);if(!k)return Number(m?.round||m?.r||0)*86400000;const raw=String(m?.kickoff||m?.utcDate||m?.date||'');const hm=raw.match(/(\d{1,2}):(\d{2})/);return Date.parse(k+'T'+(hm?hm[1].padStart(2,'0')+':'+hm[2]:'12:00')+':00-03:00')||Date.parse(k+'T12:00:00Z');}
+function timeValue(m){if(typeof globalThis.portalDateParts==='function'){const p=globalThis.portalDateParts(pmRaw(m));if(p)return p.sort;}const k=dateKey(m);if(!k)return Number(m?.round||m?.r||0)*86400000;const raw=String(m?.kickoff||m?.utcDate||m?.date||'');const hm=raw.match(/(\d{1,2}):(\d{2})/);return Date.parse(k+'T'+(hm?hm[1].padStart(2,'0')+':'+hm[2]:'12:00')+':00-03:00')||Date.parse(k+'T12:00:00Z');}
 function flatSeason(data,year){
  return Object.entries(data?.rounds||{}).flatMap(([r,rd])=>(rd.matches||[]).map(m=>{
   const status=m.status||(isScore(m)?(rd.status==='complete'?'complete':'partial'):'scheduled');
@@ -47,7 +51,7 @@ function chooseFixture(matches,year,activeYear,now=new Date()){
 function formFor(team,matches,cutoff,venue){
  const k=teamKey(team);
  return matches.filter(isFinal).filter(m=>teamKey(m.home)===k||teamKey(m.away)===k).filter(m=>(!venue||(venue==='home'?teamKey(m.home)===k:teamKey(m.away)===k))&&(!cutoff||!dateKey(m)||dateKey(m)<cutoff))
-  .sort((a,b)=>timeValue(a)-timeValue(b)).slice(-10).map(m=>({...resultFor(team,m),date:m.date||m.kickoff,round:m.round??m.r,score:teamKey(m.home)===k?m.h+' × '+m.a:m.a+' × '+m.h}));
+  .sort((a,b)=>timeValue(a)-timeValue(b)).slice(-10).map(m=>({...resultFor(team,m),date:pmRaw(m),round:m.round??m.r,score:teamKey(m.home)===k?m.h+' × '+m.a:m.a+' × '+m.h}));
 }
 function venueRecord(team,venue,matches,cutoff){
  const k=teamKey(team),rows=matches.filter(isFinal).filter(m=>(!cutoff||!dateKey(m)||dateKey(m)<cutoff)&&(venue==='home'?teamKey(m.home)===k:teamKey(m.away)===k));
@@ -100,9 +104,9 @@ function formHTML(items,venue,team){
  const side=venue==='home'?'como mandante':venue==='away'?'como visitante':'no geral (casa e fora)';
  return '<div class="pm-formline">'+items.map(x=>{
   const score=x.home?team+' '+x.gf+' × '+x.ga+' '+x.opponent:x.opponent+' '+x.ga+' × '+x.gf+' '+team;
-  const date=String(x.date||'Data não informada').replace(/^(\d{4})-(\d{2})-(\d{2}).*$/,'$3/$2/$1');
+  const date=pmDate(x.date);
   const detail=(x.round?'R'+x.round+' · ':'')+date+' · '+score+' · '+(x.home?'Em casa':'Fora');
-  return '<button type="button" class="pm-form '+x.code.toLowerCase()+'" data-match-detail="'+esc(detail)+'" aria-label="'+esc((x.code==='V'?'Vitória':x.code==='E'?'Empate':'Derrota')+' · '+detail)+'" aria-pressed="false">'+x.code+'</button>';
+  return '<button type="button" class="pm-form '+x.code.toLowerCase()+'" data-match-detail="'+esc(detail)+'" data-match-date="'+esc(x.date||'')+'" data-date-tooltip="1" data-date-prefix="'+esc(x.round?'R'+x.round+' · ':'')+'" data-date-suffix="'+esc(' · '+score+' · '+(x.home?'Em casa':'Fora'))+'" data-date-aria="'+esc((x.code==='V'?'Vitória':x.code==='E'?'Empate':'Derrota')+' · ')+'" aria-label="'+esc((x.code==='V'?'Vitória':x.code==='E'?'Empate':'Derrota')+' · '+detail)+'" aria-pressed="false">'+x.code+'</button>';
  }).join('')+'</div><div class="pm-form-detail" role="status" aria-live="polite">Toque ou passe o mouse em uma letra para ver o jogo.</div><div class="pm-form-meta"><b>Aproveitamento: '+pct(possible?100*points/possible:NaN)+'</b><span>'+points+'/'+possible+' pts · '+period+' '+side+'</span></div>';
 }
 function bindFormDetails(root){
@@ -170,14 +174,14 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
  const vKey=teamKey('Vasco'),vascoIsHome=teamKey(home)===vKey;
  const matchTitle=historical?'Último jogo selecionado · temporada '+year:done?'Último jogo do Vasco':'Próximo jogo do Vasco';
  const status=live?'<span class="pm-tag live">AO VIVO</span>':done?'<span class="pm-tag">ENCERRADO</span>':'<span class="pm-tag next">PRÓXIMO JOGO</span>';
- const date=fixture.date||fixture.kickoff||'Data a confirmar';
- const h2hList=h2h.rows.length?h2h.rows.map(m=>{const vascoHome=teamKey(m.home)===vKey,vf=vascoHome?m.h:m.a,af=vascoHome?m.a:m.h,code=vf>af?'V':vf===af?'E':'D';return '<div class="pm-h2h-row"><small>'+esc(m.date||m.kickoff||m.season||'—')+' · '+esc(m.season||'')+'</small><span>'+esc(m.home)+'</span><b>'+m.h+' × '+m.a+'</b><span>'+esc(m.away)+'</span><i class="pm-form '+code.toLowerCase()+'">'+code+'</i></div>';}).join(''):'<p class="pm-muted">Nenhum confronto anterior localizado na base histórica.</p>';
+ const date=pmRaw(fixture);
+ const h2hList=h2h.rows.length?h2h.rows.map(m=>{const vascoHome=teamKey(m.home)===vKey,vf=vascoHome?m.h:m.a,af=vascoHome?m.a:m.h,code=vf>af?'V':vf===af?'E':'D';return '<div class="pm-h2h-row"><small>'+(pmRaw(m)?pmDateHTML(pmRaw(m)):esc(m.season||'—'))+' · '+esc(m.season||'')+'</small><span>'+esc(m.home)+'</span><b>'+m.h+' × '+m.a+'</b><span>'+esc(m.away)+'</span><i class="pm-form '+code.toLowerCase()+'">'+code+'</i></div>';}).join(''):'<p class="pm-muted">Nenhum confronto anterior localizado na base histórica.</p>';
  const homeWins=h2h.wins[home]||0,awayWins=h2h.wins[away]||0;
  const homeVenueWins=h2h.homeWins[home]||0,awayVenueWins=h2h.homeWins[away]||0;
  const modelHtml=probability.home==null?'<p class="pm-muted">Ainda não há jogos anteriores suficientes nesta temporada ou na temporada anterior para calcular uma probabilidade própria sem inventar uma base.</p>':'<div class="pm-probline"><span>Vitória '+esc(home)+'</span><b>'+pct(probability.home)+'</b></div><div class="pm-bar"><i style="width:'+probability.home+'%"></i></div><div class="pm-probline"><span>Empate</span><b>'+pct(probability.draw)+'</b></div><div class="pm-bar draw"><i style="width:'+probability.draw+'%"></i></div><div class="pm-probline"><span>Vitória '+esc(away)+'</span><b>'+pct(probability.away)+'</b></div><div class="pm-bar away"><i style="width:'+probability.away+'%"></i></div><small>Gols esperados do modelo: '+probability.lambdaHome.toFixed(2).replace('.',',')+' × '+probability.lambdaAway.toFixed(2).replace('.',',')+' · amostra: '+probability.sampleHome+' jogos em casa / '+probability.sampleAway+' fora; '+probability.priorMatches+' jogos da temporada anterior ponderados.</small>';
  const apiPct=context?.predictions?.percent;
  const apiHtml=apiPct?'<div class="pm-api-prob"><b>Modelo API-Football</b><div class="pm-probline"><span>'+esc(home)+'</span><strong>'+esc(apiPct.home||'—')+'</strong></div><div class="pm-probline"><span>Empate</span><strong>'+esc(apiPct.draw||'—')+'</strong></div><div class="pm-probline"><span>'+esc(away)+'</span><strong>'+esc(apiPct.away||'—')+'</strong></div><small>Previsão própria da API; não são odds de casas de apostas.</small></div>' :'<p class="pm-muted">A previsão externa da API-Football não oferece cobertura confiável desta temporada. A estimativa própria acima usa os jogos disponíveis de 2026 e a amostra histórica; não representa odds.</p>';
- root.innerHTML='<div class="row pm-head"><div><div class="eyebrow">Análise pré-jogo · Campeonato Brasileiro</div><h2>'+esc(matchTitle)+'</h2><p>'+esc(date)+' · '+esc(fixture.round?'Rodada '+fixture.round:'Brasileirão Série A')+' · '+status+'</p></div><label class="control">Selecionar jogo do Vasco<select id="pmFixtureSelect"></select></label></div>'+
+ root.innerHTML='<div class="row pm-head"><div><div class="eyebrow">Análise pré-jogo · Campeonato Brasileiro</div><h2>'+esc(matchTitle)+'</h2><p>'+pmDateHTML(date)+' · '+esc(fixture.round?'Rodada '+fixture.round:'Brasileirão Série A')+' · '+status+'</p></div><label class="control">Selecionar jogo do Vasco<select id="pmFixtureSelect"></select></label></div>'+
  '<div class="pm-scoreline"><div class="pm-side"><b>'+esc(home)+'</b><small>MANDANTE</small>'+formHTML(homeForm,'home',home)+'</div><div class="pm-vs">×</div><div class="pm-side"><b>'+esc(away)+'</b><small>VISITANTE</small>'+formHTML(awayForm,'away',away)+'</div></div>'+
  '<div class="pm-grid">'+
  '<article class="pm-card pm-h2h"><h3>Confrontos diretos · últimos '+h2h.rows.length+'</h3><p class="pm-muted">'+(h2h.rows.length===20?'Últimos 20 encontros pelo Brasileirão':h2h.rows.length+' confrontos localizados; exibindo todos os disponíveis')+'</p><div class="pm-three"><div><strong>'+homeWins+'</strong><small>Vitórias '+esc(home)+'</small></div><div><strong>'+h2h.draws+'</strong><small>Empates</small></div><div><strong>'+awayWins+'</strong><small>Vitórias '+esc(away)+'</small></div></div><div class="pm-h2h-stats"><div><b>'+esc(home)+'</b><span>'+homeVenueWins+' vitórias em casa · '+(homeWins-homeVenueWins)+' fora</span><span>'+h2h.goals[home]+' gols · casa '+h2h.goalsAtHome[home]+' · fora '+h2h.goalsAway[home]+'</span></div><div><b>'+esc(away)+'</b><span>'+awayVenueWins+' vitórias em casa · '+(awayWins-awayVenueWins)+' fora</span><span>'+h2h.goals[away]+' gols · casa '+h2h.goalsAtHome[away]+' · fora '+h2h.goalsAway[away]+'</span></div></div><p class="pm-total-goals">Gols nos confrontos: <b>'+h2h.totalGoals+'</b></p><details open><summary>Ver os '+h2h.rows.length+' confrontos</summary>'+h2hList+'</details></article>'+
@@ -191,7 +195,7 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
  bindFormDetails(root);
  const select=root.querySelector('#pmFixtureSelect');
  const allVasco=seasonMatches.filter(m=>teamKey(m.home)==='vasco'||teamKey(m.away)==='vasco').sort((a,b)=>timeValue(a)-timeValue(b));
- select.innerHTML=allVasco.map((m,i)=>'<option value="'+i+'" '+(m===fixture?'selected':'')+'>R'+(m.round||'—')+' · '+esc(m.home)+' × '+esc(m.away)+' · '+esc(m.date||m.kickoff||'data a confirmar')+'</option>').join('');
+ select.innerHTML=allVasco.map((m,i)=>'<option value="'+i+'" '+(m===fixture?'selected':'')+' data-match-date="'+esc(pmRaw(m))+'" data-date-prefix="'+esc('R'+(m.round||'—')+' · '+m.home+' × '+m.away+' · ')+'">R'+(m.round||'—')+' · '+esc(m.home)+' × '+esc(m.away)+' · '+esc(pmDate(pmRaw(m)))+'</option>').join('');
  select.onchange=async()=>{const next=allVasco[Number(select.value)];if(next){const nextContext=await loadContext(year,activeYear,next);renderFixture(root,data,year,activeYear,seasonMatches,allMatches,next,nextContext);}};
 }
 let archivePromise=null;

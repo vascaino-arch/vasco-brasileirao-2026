@@ -121,7 +121,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <section id="chances" class="panel"><div class="row"><h2>Chances de classificação e cenários de pontos</h2><button id="projectionRun">↻ Recalcular estimativas</button></div><p id="probStatus"></p><div class="grid" id="probCards"></div><h2 class="miniHeader">Quantos pontos precisa conquistar?</h2><div class="grid" id="probMinimum"></div><p class="sub">Os ganhos mínimos observados dependem dos resultados dos adversários. Confira os confrontos na seção <a href="#torcida">Para quem torcer</a>.</p><h2 class="miniHeader">O que acontece com cada pontuação final?</h2><div class="scroll"><table><thead><tr><th>Pontos a conquistar</th><th>Pontos finais</th><th>Limites de posição*</th><th>G4</th><th>G6</th><th>G8</th><th>Z4</th></tr></thead><tbody id="probCases"></tbody></table></div><details><summary>Como calculamos as chances?</summary><p>Modelo exploratório, não calibrado: 20 mil simulações Monte Carlo com distribuição de Poisson independente para gols. Gols esperados do mandante = 1,35 × exp(0,30 × diferença de pontos por jogo); visitante = 1,05 × exp(−0,30 × diferença). Forças estimadas pelos pontos por jogo da última rodada completa; constantes ilustrativas, não estimadas em dados de treino. Resultados confirmados fixos; não considera lesões, escalações ou odds. O mesmo estado gera os mesmos resultados. Desempates por pontos, vitórias e saldo; faixa de estimativa quando outros critérios forem necessários. 0%/100% do modelo não são garantias, salvo quando explicitamente demonstrados pelos limites de pontos ou pelo resultado oficial final. *Limites conservadores baseados nos mínimos e máximos individuais de pontos, sem impor todas as dependências entre jogos; podem incluir posições inalcançáveis. G4/G6/G8 são posições, não vagas garantidas.</p></details></section>
 <aside id="mantra04" class="vasco-mantra vasco-mantra--compact" aria-label="Mensagem vascaína"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">A cada rodada</span><p>“A temporada se mede em pontos. A paixão, em gerações.”</p></div></aside>
 <aside id="mantra05" class="vasco-mantra vasco-mantra--compact" aria-label="Camisas Negras · canto da torcida"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Camisas Negras · canto da torcida</span><p>“Aqui ergui meu templo para vencer.”</p></div></aside>
-<section id="simulador" class="panel"><div class="row"><h2>Simulador da reta final</h2><span class="tag">Cenário hipotético</span></div><p id="simStatus"></p><p>Resultados já confirmados ficam bloqueados. Digite os placares aos poucos: a tabela ao lado muda imediatamente. Jogos sem palpite não somam pontos nem partidas. Nenhum palpite altera a tabela oficial.</p><div class="toolbar"><button id="simDraw">Preencher restantes com 0 × 0</button><button id="simWin" class="primary">Vasco vence os restantes</button><button id="simReset">Limpar palpites</button></div><div class="grid" id="simKpi"></div><p id="simRange"></p><div class="flex sim-layout"><div class="scroll" id="simMatches"></div><div class="sim-table-panel"><h3>Classificação da simulação</h3><p class="sub" id="simTableNote" role="status" aria-live="polite"></p><div class="scroll sim-table-scroll" tabindex="0" aria-label="Tabela da simulação"><table><thead><tr><th>Pos.</th><th class="team">Clube</th><th title="Variação de posição em relação à base">Δ pos.</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>GP</th><th>Aprov.</th></tr></thead><tbody id="simTable"></tbody></table></div></div></div><p class="sub">Desempates: pontos, vitórias, saldo e gols marcados quando disponíveis. Empates restantes são apresentados como faixa de posições; critérios oficiais ainda não resolvidos não são inventados. G-8 é referência, não garantia de vaga.</p></section>
+<section id="simulador" class="panel"><div class="row"><h2>Simulador da reta final</h2><span class="tag">Cenário hipotético</span></div><p id="simStatus"></p><p>Resultados já confirmados ficam bloqueados. Digite os placares aos poucos: a tabela ao lado muda imediatamente. Jogos sem palpite não somam pontos nem partidas. Nenhum palpite altera a tabela oficial.</p><div class="toolbar"><button id="simDraw">Preencher restantes com 0 × 0</button><button id="simWin" class="primary">Vasco vence os restantes</button><button id="simReset">Limpar palpites</button></div><label class="control"><input type="checkbox" id="simAssumeCards"> Hipótese opcional: nenhum cartão novo nos jogos simulados</label><div class="grid" id="simKpi"></div><p id="simRange"></p><div class="flex sim-layout"><div class="scroll" id="simMatches"></div><div class="sim-table-panel"><h3>Classificação da simulação</h3><p class="sub" id="simTableNote" role="status" aria-live="polite"></p><div class="scroll sim-table-scroll" tabindex="0" aria-label="Tabela da simulação"><table><thead><tr><th>Pos.</th><th class="team">Clube</th><th title="Variação de posição em relação à base">Δ pos.</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>GP</th><th>CA</th><th>CV</th><th>Aprov.</th></tr></thead><tbody id="simTable"></tbody></table></div></div></div><p class="sub">Desempates CBF 2026: pontos, vitórias, saldo, gols pró, confronto direto (dois clubes), cartões vermelhos, amarelos e sorteio. * Cartões da base oficial sem cobertura do jogo simulado. Se faltarem dados ou sorteio, mantém faixa de posições. G-8 é referência, não garantia de vaga.</p></section>
 <section id="torcida" class="panel"><div class="row"><h2>Para quem o vascaíno deve torcer?</h2><label class="control">Objetivo<select id="simGoal"><option value="g4">Buscar G-4</option><option value="g6">Buscar G-6</option><option value="g8" selected>Buscar G-8</option><option value="z4">Evitar Z-4</option></select></label></div><p>Compara vitória do mandante por 1 × 0, empate por 0 × 0 e vitória do visitante por 0 × 1, mantendo os outros palpites. Jogos sem palpite são tratados como 0 × 0 somente para esta comparação. Prioriza atingir o objetivo selecionado, depois a diferença de pontos para o limite do grupo e a melhor posição projetada. É uma recomendação condicional, não probabilidade nem garantia.</p><div class="supportLegend" aria-label="Legenda das recomendações"><span class="support-win"><i></i>Vitória de um clube</span><span class="support-draw"><i></i>Somente empate</span><span class="support-multiple"><i></i>Dois resultados favoráveis</span><span class="support-neutral"><i></i>Indiferente</span></div><div id="supportList"></div></section>
 <aside id="mantra06" class="vasco-mantra vasco-mantra--compact" aria-label="Grito tradicional da torcida"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Grito tradicional da torcida</span><p>“Casaca, casaca, a turma é boa!”</p></div></aside>
 <aside id="mantra07" class="vasco-mantra vasco-mantra--compact" aria-label="Na Barreira · canto da arquibancada"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Na Barreira · canto da arquibancada</span><p>“Na Barreira eu vou festejar!”</p></div></aside>
@@ -136,12 +136,12 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <section id="campanha" class="panel"><div class="row"><h2>Campanha do Vasco</h2><button id="csv">↓ Exportar CSV</button></div><p>Histórico de rodadas encerradas dentro do intervalo escolhido no gráfico. A classificação de rodadas sinalizadas com * ainda é provisória. Partidas adiadas permanecem vinculadas à rodada oficial de origem quando essa informação está disponível; a ordem cronológica pode ser diferente. Fontes dos placares do Vasco: <a href="https://dta.ia.br/time/vasco" target="_blank" rel="noopener noreferrer">DTA</a> e <a href="https://www.netvasco.com.br/futebol/brasileiro2026/" target="_blank" rel="noopener noreferrer">NETVASCO</a>.</p><div class="scroll"><table id="history"><thead><tr><th>Rodada</th><th class="team">Adversário</th><th>Mando</th><th>Placar</th><th>V/E/D</th><th>Pts na rodada</th><th>Posição</th><th>Variação</th><th>Pts</th><th>Aprov.</th><th>7º</th><th>G-8 Δ</th><th>Z-4 Δ</th></tr></thead><tbody></tbody></table></div></section>
 <aside id="mantra12" class="vasco-mantra vasco-mantra--compact" aria-label="Mensagem de encerramento"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Até o apito final</span><p>“Em cada rodada, uma batalha. Em cada vascaíno, uma paixão imortal.”</p></div></aside>
 <aside id="mantra13" class="vasco-mantra vasco-mantra--compact" aria-label="O sentimento não pode parar · Guerreiros do Almirante"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O sentimento não pode parar · Guerreiros do Almirante</span><p>“O sentimento não pode parar!”</p></div></aside>
-<section id="classificacao" class="panel"><div class="row"><h2>Classificação completa</h2><label class="control">Rodada<select id="tableRound"></select></label></div><p class="sub" id="standingsStatus" hidden></p><div class="scroll"><table id="standings"><thead><tr><th>Pos.</th><th class="team">Clube</th><th>Δ pos.</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Aprov.</th></tr></thead><tbody></tbody></table></div></section>
+<section id="classificacao" class="panel"><div class="row"><h2>Classificação completa</h2><label class="control">Rodada<select id="tableRound"></select></label></div><p class="sub" id="standingsStatus" hidden></p><div class="scroll"><table id="standings"><thead><tr><th>Pos.</th><th class="team">Clube</th><th>Δ pos.</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>GP</th><th>GC</th><th title="Cartões amarelos; * total anterior">CA</th><th title="Cartões vermelhos; * total anterior">CV</th><th>Aprov.</th></tr></thead><tbody></tbody></table></div><p class="sub">* Cartões: último total oficial disponível, sem presumir cartões da partida em andamento.</p></section>
 <aside id="mantra14" class="vasco-mantra vasco-mantra--compact" aria-label="O time da virada · canto tradicional"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O time da virada · canto tradicional</span><p>“O Vasco é o time da virada!”</p></div></aside>
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
 <div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
-<script src="./match-preview.js?v=36"></script><script src="./extras.js?v=34"></script><script>
+<script src="./match-preview.js?v=37"></script><script src="./extras.js?v=35"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
@@ -182,13 +182,113 @@ async function fetchJsonWithTimeout(url,ms=7000){
 }
 let liveTransportStatus=null,lastLiveSnapshot=null;
 
+/* REC Série A 2026, art. 15: pontos, V, SG, GP, confronto direto (somente dois), CV, CA, sorteio. */
+function cbfRankingMatches(d,until){
+ const matches=[],seen=new Set();
+ for(const [n,r] of Object.entries(d?.rounds||{}).sort((a,b)=>+a[0]-+b[0])){
+  if(+n>until)continue;
+  for(const m of r.matches||[]){
+   const k=m.home+'|'+m.away;if(seen.has(k)||m.conflict||m.home===m.away||!Number.isInteger(m.h)||!Number.isInteger(m.a)||m.h<0||m.a<0)continue;
+   if(r.status!=='complete'&&!['complete','awaiting_confirmation','live','paused'].includes(m.status))continue;
+   seen.add(k);matches.push(m);
+  }
+ }return matches;
+}
+function cbfHeadToHead(a,b,matches){
+ const games=matches.filter(m=>!m.conflict&&Number.isInteger(m.h)&&Number.isInteger(m.a)&&m.h>=0&&m.a>=0&&((m.home===a&&m.away===b)||(m.home===b&&m.away===a)));
+ if(games.length!==2||new Set(games.map(m=>m.home)).size!==2)return null;
+ let p=0,q=0,gd=0;
+ for(const m of games){const h=m.home===a?m.h:m.a,g=m.home===a?m.a:m.h;p+=h>g?3:h===g?1:0;q+=g>h?3:g===h?1:0;gd+=h-g;}
+ return p-q||gd;
+}
+function cbfRank(table,matches,discipline=true){
+ const split=(group,key,asc=false)=>{
+  if(group.blocked||group.rows.length<2)return [group];
+  if(group.rows.some(t=>!Number.isFinite(t[key])))return [{rows:group.rows,blocked:key}];
+  const sorted=[...group.rows].sort((a,b)=>asc?a[key]-b[key]:b[key]-a[key]),out=[];
+  for(const t of sorted){const prev=out.at(-1);if(prev&&prev.rows[0][key]===t[key])prev.rows.push(t);else out.push({rows:[t],blocked:null});}return out;
+ };
+ let groups=[{rows:table,blocked:null}];
+ for(const key of ['points','w','gd','gf'])groups=groups.flatMap(g=>split(g,key));
+ groups=groups.flatMap(g=>{
+  if(g.blocked||g.rows.length!==2)return [g];
+  const [a,b]=g.rows,h=cbfHeadToHead(a.team,b.team,matches);
+  if(h===null)return [{rows:g.rows,blocked:'confronto direto incompleto'}];
+  return h===0?[g]:(h>0?[a,b]:[b,a]).map(t=>({rows:[t],blocked:null}));
+ });
+ if(discipline){
+  groups=groups.flatMap(g=>g.blocked||g.rows.length<2?[g]:g.rows.some(t=>t.cardThrough!==t.j||!Number.isInteger(t.cv)||!Number.isInteger(t.ca))?[{rows:g.rows,blocked:'cartões pendentes'}]:split(g,'cv',true));
+  groups=groups.flatMap(g=>split(g,'ca',true));
+ }
+ let rank=1;const result=[],ties=[];
+ for(const g of groups){const end=rank+g.rows.length-1;if(end>rank)ties.push({from:rank,to:end,teams:g.rows.map(t=>t.team),reason:g.blocked||(discipline?'sorteio pendente':'cartões pendentes')});for(const t of g.rows)result.push({...t,position:rank,positionEnd:end});rank=end+1;}
+ return {table:result,ties};
+}
+function cbfAddCards(t,m,side,assumeZero=false){
+ if(t.cardThrough!==t.j-1||!Number.isInteger(t.ca)||!Number.isInteger(t.cv))return;
+ const c=m?.cards?.[side];
+ if(c?.verified===true&&Number.isInteger(c.ca)&&c.ca>=0&&Number.isInteger(c.cv)&&c.cv>=0){t.ca+=c.ca;t.cv+=c.cv;t.cardThrough=t.j;}
+ else if(assumeZero)t.cardThrough=t.j;
+}
+function cbfCardDisplay(t,k){return Number.isInteger(t[k])?(t.cardThrough===t.j?String(t[k]):String(t[k])+'*'):'—';}
+
+
+const CBF_R37_REFERENCE={round:37,season:2026,source:"https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026?documento=Documentos+Gerais",published:"2026-12-01T11:47:00-03:00",table:[{"team":"Flamengo","position":1,"points":81,"j":37,"w":24,"d":9,"l":4,"gf":76,"ga":33,"gd":43,"ca":74,"cv":7,"cardThrough":37},{"team":"Palmeiras","position":2,"points":74,"j":37,"w":21,"d":11,"l":5,"gf":64,"ga":29,"gd":35,"ca":81,"cv":7,"cardThrough":37},{"team":"Cruzeiro","position":3,"points":69,"j":37,"w":21,"d":6,"l":10,"gf":60,"ga":50,"gd":10,"ca":93,"cv":5,"cardThrough":37},{"team":"Fluminense","position":4,"points":63,"j":37,"w":18,"d":9,"l":10,"gf":57,"ga":43,"gd":14,"ca":98,"cv":5,"cardThrough":37},{"team":"Athletico-PR","position":5,"points":57,"j":37,"w":16,"d":9,"l":12,"gf":56,"ga":50,"gd":6,"ca":85,"cv":4,"cardThrough":37},{"team":"Bahia","position":6,"points":57,"j":37,"w":15,"d":12,"l":10,"gf":52,"ga":47,"gd":5,"ca":90,"cv":5,"cardThrough":37},{"team":"Santos","position":7,"points":53,"j":37,"w":14,"d":11,"l":12,"gf":54,"ga":53,"gd":1,"ca":109,"cv":10,"cardThrough":37},{"team":"Atlético-MG","position":8,"points":52,"j":37,"w":14,"d":10,"l":13,"gf":45,"ga":43,"gd":2,"ca":64,"cv":6,"cardThrough":37},{"team":"Bragantino","position":9,"points":50,"j":37,"w":14,"d":8,"l":15,"gf":46,"ga":42,"gd":4,"ca":99,"cv":6,"cardThrough":37},{"team":"Vasco","position":10,"points":50,"j":37,"w":14,"d":8,"l":15,"gf":49,"ga":52,"gd":-3,"ca":72,"cv":4,"cardThrough":37},{"team":"São Paulo","position":11,"points":48,"j":37,"w":13,"d":9,"l":15,"gf":43,"ga":42,"gd":1,"ca":84,"cv":5,"cardThrough":37},{"team":"Coritiba","position":12,"points":46,"j":37,"w":12,"d":10,"l":15,"gf":43,"ga":54,"gd":-11,"ca":76,"cv":11,"cardThrough":37},{"team":"Vitória","position":13,"points":44,"j":37,"w":12,"d":8,"l":17,"gf":44,"ga":57,"gd":-13,"ca":89,"cv":4,"cardThrough":37},{"team":"Corinthians","position":14,"points":44,"j":37,"w":11,"d":11,"l":15,"gf":44,"ga":44,"gd":0,"ca":102,"cv":9,"cardThrough":37},{"team":"Mirassol","position":15,"points":44,"j":37,"w":11,"d":11,"l":15,"gf":42,"ga":49,"gd":-7,"ca":95,"cv":10,"cardThrough":37},{"team":"Botafogo","position":16,"points":43,"j":37,"w":11,"d":10,"l":16,"gf":48,"ga":60,"gd":-12,"ca":95,"cv":7,"cardThrough":37},{"team":"Internacional","position":17,"points":41,"j":37,"w":10,"d":11,"l":16,"gf":42,"ga":49,"gd":-7,"ca":106,"cv":10,"cardThrough":37},{"team":"Grêmio","position":18,"points":41,"j":37,"w":10,"d":11,"l":16,"gf":41,"ga":50,"gd":-9,"ca":96,"cv":10,"cardThrough":37},{"team":"Remo","position":19,"points":32,"j":37,"w":7,"d":11,"l":19,"gf":42,"ga":64,"gd":-22,"ca":81,"cv":7,"cardThrough":37},{"team":"Chapecoense","position":20,"points":24,"j":37,"w":5,"d":9,"l":23,"gf":37,"ga":74,"gd":-37,"ca":87,"cv":4,"cardThrough":37}]};
+function confirmCbf37(d){
+ if(Number(d?.season)!==2026||!d.rounds?.[37]||d.rounds[37].matches?.length!==10)return d;
+ const r=d.rounds[37],matches=r.matches;
+ if(new Set(matches.flatMap(m=>[m.home,m.away])).size!==20||!matches.every(m=>!m.conflict&&Number.isInteger(m.h)&&m.h>=0&&Number.isInteger(m.a)&&m.a>=0&&(m.status==='complete'||r.status==='complete')))return d;
+ // Cross-check all 370 results; never overwrite a divergent source or newer official round.
+ const trial={...d,rounds:{...d.rounds,37:{...r,status:'partial',table:[]}}};
+ const p=projectRound(trial,37),expected=CBF_R37_REFERENCE.table;
+ if(!p.historicalOK||p.counted!==10||p.table.length!==20||!expected.every(t=>{const x=p.table.find(y=>y.team===t.team);return ['points','j','w','d','l','gf','ga','gd','position'].every(k=>x?.[k]===t[k]);}))return d;
+ if(r.status==='complete'&&r.table?.length===20&&!r.table.every(t=>expected.some(x=>x.team===t.team&&['points','j','w','d','l','gd','position'].every(k=>x[k]===t[k]))))return d;
+ if(r.cbfVerifiedAt===CBF_R37_REFERENCE.published&&r.table?.every(t=>t.cardThrough===37))return d;
+ const result={...d,rounds:{...d.rounds,37:{...r,status:'complete',table:expected.map(t=>({...t})),source:CBF_R37_REFERENCE.source,cbfVerifiedAt:CBF_R37_REFERENCE.published,detail:'Classificação oficial CBF; 370 partidas e 180 indicadores confrontados; cartões até R37.'}},latestComplete:Math.max(37,Number(d.latestComplete)||0)};
+ if(!result.lastVerified||Date.parse(result.lastVerified)<Date.parse(CBF_R37_REFERENCE.published))result.lastVerified=CBF_R37_REFERENCE.published;
+ return result;
+}
+
+
+const portalZone='America/Sao_Paulo';
+function portalDateParts(value){
+ const raw=String(value??'').trim();if(!raw)return null;
+ let m=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::\d{2})?)?$/),y,mo,d,h=null,mi=null;
+ if(m){y=+m[3];mo=+m[2];d=+m[1];if(m[4]!=null){h=+m[4];mi=+m[5];}}
+ else {
+  m=raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/i);
+  if(!m)return null;y=+m[1];mo=+m[2];d=+m[3];
+  if(m[4]!=null){h=+m[4];mi=+m[5];}
+  if(m[6]){const ms=Date.parse(raw);if(!Number.isFinite(ms))return null;const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:portalZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));y=+p.year;mo=+p.month;d=+p.day;h=+p.hour;mi=+p.minute;}
+ }
+ const day=Date.UTC(y,mo-1,d),check=new Date(day);if(check.getUTCFullYear()!==y||check.getUTCMonth()!==mo-1||check.getUTCDate()!==d||h!==null&&(h<0||h>23||mi<0||mi>59))return null;
+ const pad=x=>String(x).padStart(2,'0');return {day,key:y+'-'+pad(mo)+'-'+pad(d),date:pad(d)+'/'+pad(mo)+'/'+y,time:h===null?'':pad(h)+':'+pad(mi),sort:day+(h===null?12*60:h*60+mi)*60000};
+}
+function portalDateLabel(value,now=Date.now()){
+ const raw=String(value??'').trim(),p=portalDateParts(raw);if(!p)return raw||'Data a confirmar';
+ const today=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:portalZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));
+ const days=Math.round((p.day-Date.UTC(+today.year,+today.month-1,+today.day))/86400000);
+ const weekday=new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',weekday:'long'}).format(new Date(p.day));
+ return p.date+' · '+weekday+(p.time?' · '+p.time:'')+' · '+(days===0?'Hoje':days===1?'Em 1 dia':days>1?'Em '+days+' dias':days===-1?'Há 1 dia':'Há '+Math.abs(days)+' dias');
+}
+function portalMatchRaw(m){return m?.kickoff||m?.dateTime||m?.utcDate||m?.date||'';}
+function portalDateHTML(value){return '<span data-match-date="'+esc(String(value??''))+'">'+esc(portalDateLabel(value))+'</span>';}
+function refreshPortalDates(){
+ for(const el of document.querySelectorAll('[data-match-date]')){
+  const text=(el.dataset.datePrefix||'')+portalDateLabel(el.dataset.matchDate)+(el.dataset.dateSuffix||'');
+  if(el.dataset.dateTooltip==='1'){el.dataset.matchDetail=text;el.setAttribute('aria-label',(el.dataset.dateAria||'')+text);}
+  else if(el.textContent!==text)el.textContent=text;
+ }
+}
+
+
 function liveTimestamp(v){const n=Date.parse(v);return Number.isFinite(n)?n:0;}
 function liveOfficialRound(d){return Math.max(0,...Object.entries(d?.rounds||{}).filter(([,r])=>r.status==='complete'&&Array.isArray(r.table)&&r.table.length).map(([n])=>+n).filter(Number.isFinite));}
 function liveValid(d,year,now){return !!d&&Number(d.season)===year&&d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds)&&Object.keys(d.rounds).length>=38&&liveOfficialRound(d)>0&&Object.values(d.rounds).every(r=>Array.isArray(r.matches))&&liveTimestamp(d.updated)>0&&liveTimestamp(d.updated)<=now+60000;}
 function liveObservation(m){return ['live','paused','suspended','interrupted','stale','awaiting_confirmation','complete','conflict'].includes(m?.status)&&(Number.isInteger(m.h)&&Number.isInteger(m.a)&&m.h>=0&&m.a>=0||m.conflict||['stale','suspended','interrupted'].includes(m.status));}
 function liveScoreTime(m,d){return liveTimestamp(m?.lastSeenAt)||((liveObservation(m)&&m.status!=='complete')?liveTimestamp(d?.liveSync?.checkedAt):0);}
 function liveChoose(candidates,year,now=Date.now()){
- const ranked=candidates.filter(c=>liveValid(c.d,year,now));
+ const ranked=candidates.filter(c=>liveValid(c.d,year,now)).map(c=>({...c,d:confirmCbf37(c.d)}));
  if(!ranked.length)throw Error('Nenhuma base válida para '+year);
  const priority={Cloudflare:3,GitHub:2,local:1,previous:0};
  ranked.sort((a,b)=>liveOfficialRound(b.d)-liveOfficialRound(a.d)||liveTimestamp(b.d.updated)-liveTimestamp(a.d.updated)||(priority[b.origin]||0)-(priority[a.origin]||0));
@@ -258,7 +358,7 @@ async function fetchSeason(y,allowWorker=true){
    const d=await fetchJsonWithTimeout(url,7000);
    if(!valid(d))throw Error('JSON recebido, mas a estrutura/temporada não confere.');
    dataOrigin=url===workerUrl?'Cloudflare':url.startsWith('https://raw.')?'GitHub':'local';
-   return d;
+   return y===2026?confirmCbf37(d):d;
   }catch(e){errors.push(url.replace('https://raw.githubusercontent.com/','GitHub: ').replace(workerUrl,'Cloudflare: ')+' — '+(e?.message||String(e)));}
  }
  throw Error('Não foi possível carregar a base '+y+'. '+errors.join(' | '));
@@ -272,10 +372,10 @@ function mergeArchive(target,archive){
 }
 function showPreseason(d){
  document.querySelector('main').classList.add('no-sidebar');
- $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v34</span>';
+ $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v35</span>';
  $('seasonIntro').hidden=false;
  const fixtures=Object.entries(d?.rounds||{}).flatMap(([r,v])=>(v.matches||[]).filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>({...m,r})));
- $('seasonIntro').innerHTML='<div class="eyebrow">Brasileirão Série A · '+selectedSeason+'</div><h2>Temporada '+selectedSeason+'</h2><p>'+(selectedSeason===2027?'Início previsto: 27/01/2027. ':'')+'Aguardando a base oficial da temporada. Nenhum clube, placar ou classificação será inventado.</p><div class="grid">'+stat('Jogos encerrados','—','Aguardando confirmação')+stat('Pontos','—','Sem classificação')+stat('Posição','—','Sem rodada encerrada')+'</div><aside class="vasco-mantra vasco-mantra--compact" aria-label="O espírito da Colina"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O espírito da Colina</span><p>“Enquanto houver um coração infantil, o Vasco será imortal!”</p></div></aside><h3>Agenda do Vasco</h3>'+(fixtures.length?fixtures.map(m=>'<div class="match"><span>R'+esc(m.r)+' · '+esc(m.home)+' × '+esc(m.away)+'</span><span>'+esc(score(m)==='—'?m.date||'Horário a confirmar':score(m))+matchBadge(m)+'</span></div>').join(''):'<p>Calendário ainda não disponível nesta base.</p>')+'<p><a href="'+seasonUrl(2026)+'">Consultar a campanha de 2026</a> · <a href="'+seasonUrl(activeSeason,'historico')+'">Histórico desde 2003</a></p>';
+ $('seasonIntro').innerHTML='<div class="eyebrow">Brasileirão Série A · '+selectedSeason+'</div><h2>Temporada '+selectedSeason+'</h2><p>'+(selectedSeason===2027?'Início previsto: 27/01/2027. ':'')+'Aguardando a base oficial da temporada. Nenhum clube, placar ou classificação será inventado.</p><div class="grid">'+stat('Jogos encerrados','—','Aguardando confirmação')+stat('Pontos','—','Sem classificação')+stat('Posição','—','Sem rodada encerrada')+'</div><aside class="vasco-mantra vasco-mantra--compact" aria-label="O espírito da Colina"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O espírito da Colina</span><p>“Enquanto houver um coração infantil, o Vasco será imortal!”</p></div></aside><h3>Agenda do Vasco</h3>'+(fixtures.length?fixtures.map(m=>'<div class="match"><span>R'+esc(m.r)+' · '+esc(m.home)+' × '+esc(m.away)+'</span><span>'+(score(m)==='—'?portalDateHTML(portalMatchRaw(m)):esc(score(m))+' · '+portalDateHTML(portalMatchRaw(m)))+matchBadge(m)+'</span></div>').join(''):'<p>Calendário ainda não disponível nesta base.</p>')+'<p><a href="'+seasonUrl(2026)+'">Consultar a campanha de 2026</a> · <a href="'+seasonUrl(activeSeason,'historico')+'">Histórico desde 2003</a></p>';
  $('install').onclick=()=>{if(installPrompt)installPrompt.prompt();else $('installHint').hidden=false;};
 }
 function applyPortalView(){
@@ -341,16 +441,14 @@ function projectRound(data,target){
  historicalOK=historicalOK&&table.every(t=>{const v=historical.get(t.team);return ['j','w','d','l','points','gf','ga','gd'].every(k=>t[k]==null||t[k]===(k==='gd'?v.gf-v.ga:v[k]));});
  if(historicalOK)for(const t of table){const h=historical.get(t.team);t.gf=h.gf;t.ga=h.ga;}
  let counted=0,uncertain=0,excluded=0;const seen=new Set(historicalPairs);
- for(let n=baseNo+1;n<=target;n++)for(const m of rounds[n]?.matches||[]){const status=m.status;if(!['complete','awaiting_confirmation','live','paused'].includes(status))continue;const key=m.home+'|'+m.away;if(!valid(m)||m.conflict||seen.has(key)){excluded++;continue;}seen.add(key);counted++;if(status!=='complete'||!(m.consensus>=2)||m.unconfirmed)uncertain++;for(const [name,h,a] of [[m.home,m.h,m.a],[m.away,m.a,m.h]]){const t=rows.get(name);t.j++;t.w+=+(h>a);t.d+=+(h===a);t.l+=+(h<a);t.points+=h>a?3:h===a?1:0;if(Number.isFinite(t.gd))t.gd+=h-a;if(Number.isFinite(t.gf))t.gf+=h;if(Number.isFinite(t.ga))t.ga+=a;}}
- const split=(group,k)=>{if(group.some(t=>!Number.isFinite(t[k])))return [group];const sorted=[...group].sort((a,b)=>b[k]-a[k]),groups=[];for(const t of sorted){const last=groups.at(-1);if(last&&last[0][k]===t[k])last.push(t);else groups.push([t]);}return groups;};
- let groups=[table];for(const k of ['points','w','gd','gf'])groups=groups.flatMap(g=>split(g,k));let rank=1;const ties=[],result=[];for(const group of groups){if(group.length>1)ties.push({from:rank,to:rank+group.length-1,teams:group.map(t=>t.team)});for(const t of group)result.push({...t,position:rank,positionEnd:rank+group.length-1});rank+=group.length;}
- return {table:result,official:false,baseNo,counted,uncertain,excluded,ties,historicalOK};
+ for(let n=baseNo+1;n<=target;n++)for(const m of rounds[n]?.matches||[]){const status=m.status;if(!['complete','awaiting_confirmation','live','paused'].includes(status))continue;const key=m.home+'|'+m.away;if(!valid(m)||m.conflict||seen.has(key)){excluded++;continue;}seen.add(key);counted++;if(status!=='complete'||!(m.consensus>=2)||m.unconfirmed)uncertain++;for(const [name,h,a] of [[m.home,m.h,m.a],[m.away,m.a,m.h]]){const t=rows.get(name);t.j++;t.w+=+(h>a);t.d+=+(h===a);t.l+=+(h<a);t.points+=h>a?3:h===a?1:0;if(Number.isFinite(t.gd))t.gd+=h-a;if(Number.isFinite(t.gf))t.gf+=h;if(Number.isFinite(t.ga))t.ga+=a;cbfAddCards(t,m,name===m.home?'home':'away');}}
+ const ranked=cbfRank(table,cbfRankingMatches(data,target));return {table:ranked.table,official:false,baseNo,counted,uncertain,excluded,ties:ranked.ties,historicalOK};
 }
 function projectionFor(r){return Number(data.season)===2026?projectRound(data,r):{table:rnd(r)?.table||[],official:true,ties:[]};}
 function rankText(t){return t.position+(t.positionEnd>t.position?'º–'+t.positionEnd:'')+'º';}
 function projectedMove(r,t,p){if(p.official)return moving(r,t);if(t.positionEnd>t.position||!rnd(r-1))return null;const prev=projectionFor(r-1).table.find(x=>x.team===t.team);return prev&&!(prev.positionEnd>prev.position)?prev.position-t.position:null;}
 function projectedRound(){return Number(data.season)===2026?Math.max(latest,...Object.keys(data.rounds).map(Number).filter(n=>n>latest&&(rnd(n).matches||[]).some(m=>['complete','awaiting_confirmation','live','paused'].includes(m.status)&&Number.isInteger(m.h)&&Number.isInteger(m.a)&&!m.conflict))):latest;}
-function projectionNote(p,r){if(p.official)return '';if(!p.table.length)return 'Sem base suficiente para reconstruir a classificação.';return 'Classificação provisória · base R'+p.baseNo+' · '+p.counted+' placares incorporados'+(roundDisplayStatus(r)==='complete'?' · jogos encerrados':'')+(p.uncertain?' · '+p.uncertain+' em andamento ou sem dupla confirmação':'')+(p.excluded?' · '+p.excluded+' placares indisponíveis/conflitantes':'')+(p.ties.length?' · empates pendentes dos critérios restantes da CBF':'')+(rnd(r).status==='future'?' · antes do início da rodada '+r:'')+'.';}
+function projectionNote(p,r){if(p.official)return '';if(!p.table.length)return 'Sem base suficiente para reconstruir a classificação.';return 'Classificação provisória · base R'+p.baseNo+' · '+p.counted+' placares incorporados'+(roundDisplayStatus(r)==='complete'?' · jogos encerrados':'')+(p.uncertain?' · '+p.uncertain+' em andamento ou sem dupla confirmação':'')+(p.excluded?' · '+p.excluded+' placares indisponíveis/conflitantes':'')+(p.ties.length?' · '+p.ties.map(t=>t.teams.join(' / ')+': '+(t.reason||'desempate pendente')).join('; '):'')+(rnd(r).status==='future'?' · antes do início da rodada '+r:'')+'.';}
 function displayRoundStatus(round,season,clubCount){
  if(!round)return 'pending';
  if(round.status==='complete')return 'complete';
@@ -396,7 +494,7 @@ function init(){
  complete=Object.keys(data.rounds).map(Number).filter(r=>rnd(r).status==='complete').sort((a,b)=>a-b);latest=complete.at(-1);
  if(!latest)throw Error('Nenhuma rodada encerrada na base.');
  teams=rnd(latest).table.map(t=>t.team);const displayRound=projectedRound(),display=projectionFor(displayRound),v=display.table.find(t=>t.team==='Vasco')||vas(latest),total=totalRounds();$('inicio').querySelector('.eyebrow').textContent=display.official?'Última rodada encerrada':'Classificação provisória · R'+displayRound;
- $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v34 · Base: '+esc(data.updated||'—')+'</div>';
+ $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v35 · Base: '+esc(data.updated||'—')+'</div>';
  $('headline').textContent=rankText(v)+' lugar · '+v.points+' pontos';
  $('summary').textContent=v.w+' vitórias · '+v.d+' empates · '+v.l+' derrotas · '+pct(v)+' de aproveitamento';
  const finished=Object.keys(data.rounds).map(Number).filter(r=>roundDisplayStatus(r)==='complete').length;
@@ -409,7 +507,7 @@ function init(){
  $('sync').textContent=(data.sync||'')+(data.checked?' Última atualização com dados novos: '+data.checked+'.':'')+' Base atualizada em '+data.updated+'.';
  const p=Object.keys(data.rounds).map(Number).filter(r=>rnd(r).status==='partial').sort((a,b)=>b-a)[0];
  const pv=display.official?null:display,vt=pv?.table.find(t=>t.team==='Vasco');$('live').innerHTML=vt?'<span class="pill partial">Rodada '+displayRound+' · '+rnd(displayRound).matches.filter(m=>score(m)!=='—').length+'/10 placares disponíveis</span><h2 style="margin:12px 0 2px">'+rankText(vt)+' · '+vt.points+' pts</h2><p>'+esc(projectionNote(pv,displayRound))+'</p>':'<p>Sem rodada parcial disponível.</p>';
- $('agenda').innerHTML=Object.keys(data.rounds).map(Number).filter(r=>r>latest).map(r=>{let m=rnd(r).matches.find(m=>m.home==='Vasco'||m.away==='Vasco');return '<div class="match"><div><span class="sub">R'+r+' · '+({complete:'encerrada',partial:'em andamento',future:'futura'}[roundDisplayStatus(r)]||'pendente')+'</span><br><b>'+esc(m?m.home+' × '+m.away:'Adversário não confirmado')+'</b></div><div class="sub">'+esc(m?(m.status==='live'?'AO VIVO · '+score(m):score(m)==='—'?m.date||'Horário a confirmar':score(m)):'A confirmar')+'</div></div>'}).join('')||'<p>Não há partidas futuras.</p>';
+ $('agenda').innerHTML=Object.keys(data.rounds).map(Number).filter(r=>r>latest).map(r=>{let m=rnd(r).matches.find(m=>m.home==='Vasco'||m.away==='Vasco');return '<div class="match"><div><span class="sub">R'+r+' · '+({complete:'encerrada',partial:'em andamento',future:'futura'}[roundDisplayStatus(r)]||'pendente')+'</span><br><b>'+esc(m?m.home+' × '+m.away:'Adversário não confirmado')+'</b></div><div class="sub">'+(m?(m.status==='live'?'AO VIVO · '+esc(score(m))+' · ':score(m)==='—'?'':esc(score(m))+' · ')+portalDateHTML(portalMatchRaw(m)):'A confirmar')+'</div></div>'}).join('')||'<p>Não há partidas futuras.</p>';
  $('app').hidden=false;refresh(true);showTable();
 }
 function refresh(reset){
@@ -459,9 +557,9 @@ function draw(canvas,W,H){
 }
 function historyRows(){return validRounds().filter(r=>roundDisplayStatus(r)==='complete').flatMap(r=>{const t=chartClub(r,'Vasco');if(!t)return [];const prev=chartClub(r-1,'Vasco'),m=rnd(r).matches.find(m=>m.home==='Vasco'||m.away==='Vasco'),home=m?.home==='Vasco',g=t.points-(prev?.points||0),z=relegationStart();return [[r,m?(home?m.away:m.home):'—',m?(home?'Casa':'Fora'):'—',m?score(m):'—',g===3?'V':g===1?'E':g===0?'D':'—',g,t.positionEnd>t.position?rankText(t):t.position,chartMovement(r,t),t.points,pct(t),chartPosition(r,7)?.team||'—',chartGap(r,8),chartGap(r,z)]];})}
 function showHistory(){$('history').querySelector('tbody').innerHTML=historyRows().map(row=>'<tr>'+row.map((v,i)=>'<td class="'+(i===1?'team':'')+'">'+(i===7?moveHTML(v):i===6?(typeof v==='number'?v+'º':esc(v)):i>=11?delta(v):i===4?'<span class="'+(v==='V'?'up':v==='D'?'down':'')+'">'+v+'</span>':esc(v))+'</td>').join('')+'</tr>').join('')}
-function showTable(){const r=+$('tableRound').value,round=rnd(r),z=relegationStart(),p=projectionFor(r),note=$('standingsStatus');note.textContent=projectionNote(p,r);note.hidden=!note.textContent;$('standings').querySelector('tbody').innerHTML=p.table.map(t=>'<tr class="'+(t.team==='Vasco'?'vasco ':'')+((t.positionEnd||t.position)<=8?'top8':t.position>=z?'z4':'')+'"><td>'+rankText(t)+'</td><td class="team">'+esc(t.team)+'</td><td>'+moveHTML(projectedMove(r,t,p))+'</td><td><b>'+t.points+'</b></td><td>'+t.j+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+delta(t.gd)+'</td><td>'+pct(t)+'</td></tr>').join('')||'<tr><td colspan="10">Ainda não há classificação desta rodada.</td></tr>';
+function showTable(){const r=+$('tableRound').value,round=rnd(r),z=relegationStart(),p=projectionFor(r),note=$('standingsStatus');note.textContent=projectionNote(p,r);note.hidden=!note.textContent;$('standings').querySelector('tbody').innerHTML=p.table.map(t=>'<tr class="'+(t.team==='Vasco'?'vasco ':'')+((t.positionEnd||t.position)<=8?'top8':t.position>=z?'z4':'')+'"><td>'+rankText(t)+'</td><td class="team">'+esc(t.team)+'</td><td>'+moveHTML(projectedMove(r,t,p))+'</td><td><b>'+t.points+'</b></td><td>'+t.j+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+delta(t.gd)+'</td><td>'+fmt(t.gf)+'</td><td>'+fmt(t.ga)+'</td><td>'+cbfCardDisplay(t,'ca')+'</td><td>'+cbfCardDisplay(t,'cv')+'</td><td>'+pct(t)+'</td></tr>').join('')||'<tr><td colspan="14">Ainda não há classificação desta rodada.</td></tr>';
  renderLiveBanner();
- $('matches').innerHTML='<span class="pill '+esc(roundDisplayStatus(r))+'">'+({complete:'Rodada encerrada',partial:'Rodada parcial',future:'Rodada futura'}[roundDisplayStatus(r)]||'Pendente')+'</span> <span class="sub">'+round.matches.filter(m=>score(m)!=='—').length+' placares disponíveis na base · <a href="'+esc(round.source)+'" target="_blank" rel="noopener noreferrer">fonte</a></span>'+round.matches.map(m=>'<div class="match"><b>'+esc(m.home)+'</b><span class="ball">'+(score(m)==='—'?esc(m.date||'A confirmar'):score(m))+matchBadge(m)+'</span><b>'+esc(m.away)+'</b></div>').join('')+(round.matches.length<10?'<p class="sub warning">A lista de partidas está incompleta; a sincronização tentará preencher as lacunas.</p>':'');
+ $('matches').innerHTML='<span class="pill '+esc(roundDisplayStatus(r))+'">'+({complete:'Rodada encerrada',partial:'Rodada parcial',future:'Rodada futura'}[roundDisplayStatus(r)]||'Pendente')+'</span> <span class="sub">'+round.matches.filter(m=>score(m)!=='—').length+' placares disponíveis na base · <a href="'+esc(round.source)+'" target="_blank" rel="noopener noreferrer">fonte</a></span>'+round.matches.map(m=>'<div class="match"><b>'+esc(m.home)+'</b><span class="ball">'+(score(m)==='—'?portalDateHTML(portalMatchRaw(m)):esc(score(m))+' <small class="sub">'+portalDateHTML(portalMatchRaw(m))+'</small>')+matchBadge(m)+'</span><b>'+esc(m.away)+'</b></div>').join('')+(round.matches.length<10?'<p class="sub warning">A lista de partidas está incompleta; a sincronização tentará preencher as lacunas.</p>':'');
 }
 function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
 $('png').onclick=()=>{const c=document.createElement('canvas');const p=$('format').value==='portrait';draw(c,p?1080:1920,p?1350:1080);dl(c.toDataURL('image/png'),'vasco-'+dashboardYear+'-r'+range().join('-')+'-'+$('metric').value+'.png')};
@@ -573,4 +671,5 @@ async function bootPortal(){
 window.addEventListener('error',event=>{if(event?.message)showBootError(event.message);});
 window.addEventListener('unhandledrejection',event=>showBootError(event?.reason));
 bootPortal().catch(showBootError);
+setInterval(refreshPortalDates,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPortalDates();});
 </script></body></html>
