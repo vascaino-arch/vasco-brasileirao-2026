@@ -1249,6 +1249,46 @@
             "reason": "Joelho",
             "sourceLabel": "GE · pré-jogo 2026-04-01",
             "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Lavega",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Lucas Ronier",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Puma Rodríguez",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Coritiba",
+            "player": "Willian Oliveira",
+            "type": "Dúvida",
+            "reason": "Disputa de vaga com Vini Paulista",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Marino Hinestroza",
+            "type": "Dúvida",
+            "reason": "Disputa de vaga com Adson",
+            "sourceLabel": "GE · pré-jogo 2026-04-01",
+            "sourceUrl": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ]
       },
@@ -1277,7 +1317,8 @@
           "label": "GE · pré-jogo 2026-04-01",
           "url": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/01/coritiba-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
-      ]
+      ],
+      "expectations": "Coritiba buscava reagir após perder o clássico estadual; Vasco chegava invicto havia quatro partidas, com três vitórias desde a chegada de Renato."
     },
     {
       "ok": true,
@@ -1352,6 +1393,46 @@
             "reason": "Lesionado",
             "type": "Desfalque",
             "sourceLabel": "GE · pré-jogo 2026-04-04"
+          },
+          {
+            "team": "Vasco",
+            "player": "Puma Rodríguez",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-04",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/04/04/vasco-x-botafogo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-04",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/04/04/vasco-x-botafogo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Botafogo",
+            "player": "Medina",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-04",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/04/04/vasco-x-botafogo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Dúvida",
+            "reason": "Disputa de vaga com Lucas Piton",
+            "sourceLabel": "GE · pré-jogo 2026-04-04",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/04/04/vasco-x-botafogo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Botafogo",
+            "player": "Santi Rodríguez",
+            "type": "Dúvida",
+            "reason": "Disputa de vaga com Edenilson",
+            "sourceLabel": "GE · pré-jogo 2026-04-04",
+            "sourceUrl": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/04/04/vasco-x-botafogo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ]
       },
@@ -1375,7 +1456,8 @@
           "label": "GE · pré-jogo 2026-04-04",
           "url": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/04/04/vasco-x-botafogo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
-      ]
+      ],
+      "expectations": "Vasco somava três vitórias e dois empates sob Renato; Botafogo vinha de vitória sobre o Mirassol e seria dirigido por Bellão antes da chegada de Franclim Carvalho. Cuiabano, Andrés Gómez e Spinelli retornavam."
     },
     {
       "ok": true,
@@ -1441,6 +1523,54 @@
             "reason": "Joelho",
             "sourceLabel": "GE · pré-jogo 2026-04-11",
             "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "Marllon",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "Diego Hernández",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "João Pedro",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Saldivia",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Remo",
+            "player": "David Braga",
+            "type": "Dúvida",
+            "reason": "Disputa de vaga com Zé Ricardo",
+            "sourceLabel": "GE · pré-jogo 2026-04-11",
+            "sourceUrl": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ]
       },
@@ -1469,7 +1599,8 @@
           "label": "GE · pré-jogo 2026-04-11",
           "url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/04/11/remo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
-      ]
+      ],
+      "expectations": "Ambos estavam há dois jogos sem vencer no Brasileiro. Vasco preservara titulares na Sul-Americana e priorizara a preparação em Belém; Brenner voltava a ficar disponível. Remo recuperava Zé Welison e Zé Ricardo."
     },
     {
       "ok": true,
@@ -1896,8 +2027,113 @@
             "type": "Lesionado",
             "sourceLabel": "GE · pré-jogo 2026-05-03",
             "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Evertton Araújo",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Jorginho",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Samuel Lino",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Alex Sandro",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Cebolinha",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Varela",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Rojas",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Cuiabano",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Flamengo",
+            "player": "Luiz Araújo",
+            "type": "Dúvida",
+            "reason": "Disputa de vaga com De la Cruz",
+            "sourceLabel": "GE · pré-jogo 2026-05-03",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/05/03/flamengo-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
-        ]
+        ],
+        "note": "Cuiabano citado como dúvida no texto e listado no departamento médico na mesma fonte; Piton era o substituto previsto."
       },
       "lineups": {
         "available": true,
@@ -1943,7 +2179,8 @@
           "label": "O Dia · ficha técnica 2026-05-03",
           "url": "https://odia.ig.com.br/esporte/brasileirao/2026/05/7245020-com-dois-gols-no-fim-vasco-arranca-empate-do-flamengo-no-brasileiro.html"
         }
-      ]
+      ],
+      "expectations": "Flamengo buscava reduzir a distância de sete pontos para o líder e estava invicto havia oito jogos. Vasco vinha de três vitórias em quatro partidas e tentava quebrar jejum no clássico pelo Brasileiro desde 2015. Léo Pereira retornava; Rojas, Adson e Spinelli haviam treinado entre os titulares."
     },
     {
       "ok": true,
@@ -3126,6 +3363,102 @@
             "type": "Lesionado",
             "reason": "Quadril",
             "sourceLabel": "GE · pré-jogo 2026-11-14"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Giovanni Augusto",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Rubens",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Colidio",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "type": "Pendurado",
+            "reason": "Dois cartões amarelos, conforme pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Vasco",
+            "player": "Paulo Henrique",
+            "type": "Dúvida",
+            "reason": "Disputa de vaga com Puma Rodríguez",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Bolasie",
+            "type": "Ausência",
+            "reason": "Liberado na reformulação do elenco, segundo pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Bruno Matias",
+            "type": "Ausência",
+            "reason": "Liberado na reformulação do elenco, segundo pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Rafael Thyere",
+            "type": "Ausência",
+            "reason": "Liberado na reformulação do elenco, segundo pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Dudu",
+            "type": "Ausência",
+            "reason": "Liberado na reformulação do elenco, segundo pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          },
+          {
+            "team": "Chapecoense",
+            "player": "Rafael Santos",
+            "type": "Ausência",
+            "reason": "Liberado na reformulação do elenco, segundo pré-jogo",
+            "sourceLabel": "GE · pré-jogo 2026-11-14",
+            "sourceUrl": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ]
       },
@@ -3149,7 +3482,8 @@
           "label": "GE · pré-jogo 2026-11-14",
           "url": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/11/14/chapecoense-x-vasco-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         }
-      ]
+      ],
+      "expectations": "Chapecoense já rebaixada testava jogadores visando 2027, sob comando interino de Rodrigo Chipp. Vasco vinha de eliminação na Copa do Brasil e vitória sobre o Athletico no Brasileiro; precisava reorganizar o meio sem Sosa e Thiago Mendes."
     },
     {
       "ok": true,
