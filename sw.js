@@ -1,4 +1,4 @@
-/* Publicação corrigida: cache v39 com assets versionados para evitar app preso em versão anterior. */
+/* Publicação corrigida: cache v40 com assets versionados para evitar app preso em versão anterior. */
 const CACHE='vascaino1898-v40';const CORE=['./','./index.html','./match-preview.js?v=38','./extras.js?v=35','./manifest.webmanifest','./icon.svg','./sao-januario-aerea.jpg','./data.json','./historical-matches.json','./match-context.json','./match-context-fallback.json','./season-index.json','./temporadas/2027.json','./calendario-2027.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vascaino1898-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
