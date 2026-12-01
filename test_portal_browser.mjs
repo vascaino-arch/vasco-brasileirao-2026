@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {chromium} from 'playwright';
+
+const fixture=JSON.parse(readFileSync('data.json','utf8'));
+const origin='http://127.0.0.1:8765';
+const now=new Date(Math.max(Date.parse(fixture.updated)+60000,Date.parse('2026-12-01T12:00:00Z')));
+const browser=await chromium.launch({headless:true});
+const results=[];
+async function check(name,fn){try{await fn();results.push({name,ok:true});console.log('PASS '+name);}catch(e){results.push({name,ok:false,error:String(e.message||e)});console.error('FAIL '+name+' '+e.message);}}
+const url=origin+'/?ano=2026';
+for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+ const label=viewport.width<500?'mobile':'desktop',context=await browser.newContext({viewport,locale:'pt-BR',timezoneId:'America/Sao_Paulo',serviceWorkers:'block',isMobile:viewport.width<500,hasTouch:viewport.width<500});
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.clock.setFixedTime(now);
+ await page.route('**/*',async route=>{
+  const u=new URL(route.request().url());
+  if(u.origin===origin)return route.continue();
+  if(u.pathname.endsWith('/data.json'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(fixture)});
+  return route.abort();
+ });
+ try{
+  await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.locator('#app').waitFor({state:'visible',timeout:45000});
+  await page.waitForFunction(()=>document.querySelectorAll('#simTable tr').length===20,{},{timeout:45000});
+  await check(label+' initial real standings and simulator',async()=>{
+   assert.equal(await page.locator('#standings tbody tr').count(),20);
+   assert.equal(await page.locator('#simTable tr').count(),20);
+   assert.match(await page.locator('#headline').innerText(),/50 pontos/);
+   assert.match(await page.locator('#simStatus').innerText(),/R37/);
+   assert.equal(await page.locator('#simMatches input:not(:disabled)').count(),20);
+   assert.match(await page.locator('#matches').innerText(),/quarta-feira/);
+  });
+  const h=page.locator('#simMatches input[data-key="38-Vasco"][data-side="0"]'),a=page.locator('#simMatches input[data-key="38-Vasco"][data-side="1"]');
+  await check(label+' partial prediction changes table',async()=>{
+   await h.fill('2');await a.fill('0');
+   assert.match(await page.locator('#simKpi').innerText(),/53/);
+   assert.equal(await page.locator('#simTable tr').count(),20);
+   assert.match(await page.locator('#simTableNote').innerText(),/1\/10/);
+   assert.match(await page.locator('#headline').innerText(),/50 pontos/);
+  });
+  await page.locator('#tableRound').selectOption('35');
+  await page.locator('#start').selectOption('30');
+  await page.locator('#end').selectOption('36');
+  await page.locator('#mode').selectOption('custom');
+  const selectedBefore=await page.locator('#clubs input:checked').evaluateAll(xs=>xs.map(x=>x.dataset.team));
+  await check(label+' live ten fixtures, goal, preferences preserved',async()=>{
+   await page.evaluate(()=>{
+    const fresh=JSON.parse(JSON.stringify(data));
+    fresh.rounds[38].status='partial';
+    for(const m of fresh.rounds[38].matches)Object.assign(m,{status:'live',h:0,a:0,conflict:false,consensus:1,lastSeenAt:new Date().toISOString(),minute:'12'});
+    fresh.rounds[38].matches.find(m=>m.home==='Vasco').h=1;
+    fresh.updated=new Date().toISOString();applyLiveSnapshot(fresh);
+   });
+   assert.match(await page.locator('#headline').innerText(),/53 pontos/);
+   assert.equal(await page.locator('#tableRound').inputValue(),'35');
+   assert.equal(await page.locator('#start').inputValue(),'30');
+   assert.equal(await page.locator('#end').inputValue(),'36');
+   assert.deepEqual(await page.locator('#clubs input:checked').evaluateAll(xs=>xs.map(x=>x.dataset.team)),selectedBefore);
+   assert.equal(await h.inputValue(),'2');assert.equal(await a.inputValue(),'0');
+   assert.equal(await page.locator('#liveBanner .live-banner__item').count(),10);
+   assert.match(await page.locator('#simKpi').innerText(),/53/);
+  });
+  await page.locator('#tableRound').selectOption('38');
+  await check(label+' VAR rollback and interval',async()=>{
+   await page.evaluate(()=>{
+    const fresh=JSON.parse(JSON.stringify(data)),m=fresh.rounds[38].matches.find(m=>m.home==='Vasco');
+    m.h=0;m.status='paused';m.minute='INTERVALO';m.lastSeenAt=new Date().toISOString();applyLiveSnapshot(fresh);
+   });
+   assert.match(await page.locator('#headline').innerText(),/51 pontos/);
+   assert.match(await page.locator('#liveBanner').innerText(),/INTERVALO/);
+   assert.equal(await h.inputValue(),'2');assert.equal(await a.inputValue(),'0');
+   assert.equal(await page.locator('#standings tbody tr').count(),20);
+  });
+  await check(label+' local midnight and scrollable tables',async()=>{
+   const dates=await page.evaluate(()=>[portalDateLabel('02/12/2026 21:30',Date.parse('2026-12-02T02:59:00Z')),portalDateLabel('02/12/2026 21:30',Date.parse('2026-12-02T03:00:00Z'))]);
+   assert.match(dates[0],/Em 1 dia$/);assert.match(dates[1],/Hoje$/);
+   const sizes=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth,table:document.querySelector('.sim-table-scroll').scrollWidth,container:document.querySelector('.sim-table-scroll').clientWidth}));
+   console.log(label+' geometry '+JSON.stringify(sizes));
+   assert.ok(sizes.table>=sizes.container);
+   assert.ok(sizes.document<=sizes.viewport+3,'global horizontal overflow: '+JSON.stringify(sizes));
+  });
+  await check(label+' final ten results, no double counting',async()=>{
+   await page.evaluate(()=>{
+    const fresh=JSON.parse(JSON.stringify(data));
+    for(const m of fresh.rounds[38].matches)Object.assign(m,{status:'complete',h:m.home==='Vasco'?2:0,a:0,conflict:false,consensus:2,minute:'ENCERRADO'});
+    applyLiveSnapshot(fresh);
+   });
+   assert.match(await page.locator('#headline').innerText(),/53 pontos/);
+   assert.equal(await page.locator('#simMatches input:not(:disabled)').count(),0);
+   assert.equal(await page.locator('#simTable tr').count(),20);
+   assert.match(await page.locator('#simStatus').innerText(),/Campeonato encerrado/);
+   assert.equal(await page.locator('#liveBanner').isVisible(),false);
+  });
+  await check(label+' no uncaught JavaScript errors',async()=>assert.deepEqual(errors,[]));
+ }catch(e){results.push({name:label+' boot or interaction',ok:false,error:String(e.message||e)});console.error(e);}
+ finally{await page.screenshot({path:'portal-'+label+'.png',fullPage:false}).catch(()=>{});await context.close();}
+}
+await browser.close();
+console.log(JSON.stringify({passed:results.filter(x=>x.ok).length,total:results.length,results},null,2));
+if(results.some(x=>!x.ok))process.exitCode=1;

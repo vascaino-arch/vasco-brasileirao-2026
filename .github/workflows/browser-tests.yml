@@ -1,0 +1,43 @@
+name: Testar portal em navegador
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'test_portal_browser.mjs'
+      - '.github/workflows/browser-tests.yml'
+      - 'index.html'
+      - 'extras.js'
+      - 'match-preview.js'
+permissions:
+  contents: read
+concurrency:
+  group: portal-browser-tests
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador de teste
+        run: |
+          npm install --no-save --no-package-lock playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Testar desktop e celular com cenários sintéticos
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portal-server.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node test_portal_browser.mjs
+      - name: Guardar capturas do navegador
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: portal-*.png
+          retention-days: 3
+          if-no-files-found: warn
