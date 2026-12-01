@@ -1,0 +1,35 @@
+name: Diagnóstico externo do Worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-diagnostics.yml'
+      - 'diagnose-live.mjs'
+      - 'live-worker.js'
+  schedule:
+    - cron: '13 * * * *'
+    - cron: '*/10 0-3 3 12 *'
+permissions:
+  contents: read
+concurrency:
+  group: live-diagnostics
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar sintaxe
+        run: node --check diagnose-live.mjs
+      - name: DNS, HTTP, CORS, heartbeat e comparação com GitHub
+        run: node diagnose-live.mjs
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: live-diagnostic-report.json
+          retention-days: 3
+          if-no-files-found: warn
