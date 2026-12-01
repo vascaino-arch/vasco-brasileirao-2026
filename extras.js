@@ -30,10 +30,14 @@ function initExtras(){
  $('crestToggle').onchange=()=>draw($('chart'),1920,1080);
  for(const [name,src] of Object.entries(data.crests||{})){if(!/^data:image\/(png|webp|jpeg);base64,/.test(src))continue; const img=new Image(); img.onload=()=>{crestImages[name]=img;if($('crestToggle').checked)draw($('chart'),1920,1080)};img.src=src;}
  initSimulation();renderSplits();renderHistorical();initNewFeatures();
+ renderHealthStats();
+ $('install').onclick=()=>{if(installPrompt){installPrompt.prompt();}else $('installHint').hidden=false;};
+}
+
+function renderHealthStats(){
  $('health').innerHTML=stat('Última atualização com dados novos',localDate(data.checked),'Consulta periódica da base')+stat('Último dado validado',localDate(data.lastVerified),'Fonte e consistência')+stat('Rodada encerrada',extrasBaseRound()+'/'+extrasTotalRounds(),extrasBaseProjection().official?'Histórico preservado':'Jogos encerrados · classificação provisória')+stat('Fontes ativas',(data.providers?.activeCount||0)+'/4','Feeds automáticos disponíveis')+stat('Validação cruzada',data.crossVerifiedThrough?'R'+data.crossVerifiedThrough:'Pendente',data.crossVerifiedThrough?'Rodada com 10 placares cruzados':'Não confirmada');
  renderProviders();
  $('healthDetail').textContent=data.sync||'Sem tentativa registrada.';
- $('install').onclick=()=>{if(installPrompt){installPrompt.prompt();}else $('installHint').hidden=false;};
 }
 
 function renderProviders(){

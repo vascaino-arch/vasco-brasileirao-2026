@@ -141,7 +141,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
 <div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
-<script src="./match-preview.js?v=35"></script><script src="./extras.js?v=33"></script><script>
+<script src="./match-preview.js?v=36"></script><script src="./extras.js?v=34"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
@@ -180,7 +180,74 @@ async function fetchJsonWithTimeout(url,ms=7000){
  try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}
  finally{clearTimeout(timer);}
 }
+let liveTransportStatus=null,lastLiveSnapshot=null;
+
+function liveTimestamp(v){const n=Date.parse(v);return Number.isFinite(n)?n:0;}
+function liveOfficialRound(d){return Math.max(0,...Object.entries(d?.rounds||{}).filter(([,r])=>r.status==='complete'&&Array.isArray(r.table)&&r.table.length).map(([n])=>+n).filter(Number.isFinite));}
+function liveValid(d,year,now){return !!d&&Number(d.season)===year&&d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds)&&Object.keys(d.rounds).length>=38&&liveOfficialRound(d)>0&&Object.values(d.rounds).every(r=>Array.isArray(r.matches))&&liveTimestamp(d.updated)>0&&liveTimestamp(d.updated)<=now+60000;}
+function liveObservation(m){return ['live','paused','suspended','interrupted','stale','awaiting_confirmation','complete','conflict'].includes(m?.status)&&(Number.isInteger(m.h)&&Number.isInteger(m.a)&&m.h>=0&&m.a>=0||m.conflict||['stale','suspended','interrupted'].includes(m.status));}
+function liveScoreTime(m,d){return liveTimestamp(m?.lastSeenAt)||((liveObservation(m)&&m.status!=='complete')?liveTimestamp(d?.liveSync?.checkedAt):0);}
+function liveChoose(candidates,year,now=Date.now()){
+ const ranked=candidates.filter(c=>liveValid(c.d,year,now));
+ if(!ranked.length)throw Error('Nenhuma base válida para '+year);
+ const priority={Cloudflare:3,GitHub:2,local:1,previous:0};
+ ranked.sort((a,b)=>liveOfficialRound(b.d)-liveOfficialRound(a.d)||liveTimestamp(b.d.updated)-liveTimestamp(a.d.updated)||(priority[b.origin]||0)-(priority[a.origin]||0));
+ const winner=ranked[0],d=JSON.parse(JSON.stringify(winner.d)),sources=new Set([winner.origin]);
+ let newest=liveTimestamp(d.updated);
+ for(const c of ranked){
+  if(c===winner)continue;
+  for(const [r,round] of Object.entries(c.d.rounds)){
+   const target=d.rounds[r];if(!target||target.status==='complete')continue;
+   for(const m of round.matches||[]){
+    if(!liveObservation(m))continue;
+    const t=(target.matches||[]).find(x=>x.home===m.home&&x.away===m.away);if(!t)continue;
+    if(t.status==='complete'&&t.consensus>=2&&!t.conflict)continue;
+    if(t.status==='complete'&&['live','paused','scheduled'].includes(m.status)&&!m.conflict)continue;
+    const observed=liveScoreTime(m,c.d),prior=liveScoreTime(t,d);
+    if(!observed||observed>now+60000||now-observed>180000||observed<=prior)continue;
+    Object.assign(t,JSON.parse(JSON.stringify(m)));if(target.status==='future')target.status='partial';
+    newest=Math.max(newest,observed);sources.add(c.origin);
+   }
+  }
+ }
+ if(newest>liveTimestamp(d.updated))d.updated=new Date(newest).toISOString();
+ const worker=ranked.find(c=>c.origin==='Cloudflare'),heartbeat=liveTimestamp(worker?.d?.liveSync?.checkedAt);
+ // Preserve provider health when the Worker reports a fresher heartbeat than the chosen base.
+ if(heartbeat&&heartbeat<=now+60000&&heartbeat>liveTimestamp(d.liveSync?.checkedAt)){
+  d.liveSync=JSON.parse(JSON.stringify(worker.d.liveSync));
+  d.providers={...(d.providers||{}),...(worker.d.providers||{})};
+  d.checked=worker.d.checked||d.checked;
+ }
+ return {d,origin:winner.origin,sources:[...sources],workerReachable:!!worker,workerHeartbeat:heartbeat||null,workerAge:heartbeat?Math.max(0,now-heartbeat):null,checkedAt:now};
+}
+async function liveFetchSources(year,loads,previous,now=Date.now()){
+ const settled=await Promise.all(Object.entries(loads).map(async([origin,load])=>{try{return {origin,d:await load()}}catch{return null}}));
+ const candidates=settled.filter(Boolean);if(previous)candidates.push({origin:'previous',d:previous});
+ return liveChoose(candidates,year,now);
+}
+function liveSignature(d,clocks=false){
+ return JSON.stringify(Object.entries(d?.rounds||{}).map(([r,x])=>[r,x.status,x.table,(x.matches||[]).map(m=>[m.home,m.away,m.h,m.a,m.status,!!m.conflict,m.consensus,!!m.unconfirmed,m.kickoff,m.date,clocks?m.minute:null])]));
+}
+function livePollDelay(d,now=Date.now()){
+ for(const r of Object.values(d?.rounds||{}))for(const m of r.matches||[]){
+  const raw=String(m.kickoff||m.dateTime||m.utcDate||m.date||'');
+  const br=raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/);
+  const t=br?Date.UTC(+br[3],+br[2]-1,+br[1],+br[4]+3,+br[5]):Date.parse(raw);
+  if(Number.isFinite(t)&&now>=t-30*60000&&now<=t+180*60000)return 20000;
+  const observed=liveTimestamp(m.lastSeenAt);
+  if(['live','paused','suspended','interrupted','awaiting_confirmation'].includes(m.status)&&observed&&now>=observed&&now-observed<21600000)return 20000;
+ }return 300000;
+}
+
 async function fetchSeason(y,allowWorker=true){
+ if(y===2026&&allowWorker){
+  const fresh=await liveFetchSources(y,{
+   Cloudflare:()=>fetchJsonWithTimeout(workerUrl+'?season='+y,3000),
+   local:()=>fetchJsonWithTimeout('./data.json',3000),
+   GitHub:()=>fetchJsonWithTimeout('https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/data.json',3500)
+  },lastLiveSnapshot);
+  lastLiveSnapshot=fresh.d;liveTransportStatus=fresh;dataOrigin=fresh.origin;return fresh.d;
+ }
  const valid=d=>d&&Number(d.season)===y&&d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds);
  const path=y===2026?'data.json':'temporadas/'+y+'.json';
  const urls=['./'+path,'https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/'+path];
@@ -205,7 +272,7 @@ function mergeArchive(target,archive){
 }
 function showPreseason(d){
  document.querySelector('main').classList.add('no-sidebar');
- $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v33</span>';
+ $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v34</span>';
  $('seasonIntro').hidden=false;
  const fixtures=Object.entries(d?.rounds||{}).flatMap(([r,v])=>(v.matches||[]).filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>({...m,r})));
  $('seasonIntro').innerHTML='<div class="eyebrow">Brasileirão Série A · '+selectedSeason+'</div><h2>Temporada '+selectedSeason+'</h2><p>'+(selectedSeason===2027?'Início previsto: 27/01/2027. ':'')+'Aguardando a base oficial da temporada. Nenhum clube, placar ou classificação será inventado.</p><div class="grid">'+stat('Jogos encerrados','—','Aguardando confirmação')+stat('Pontos','—','Sem classificação')+stat('Posição','—','Sem rodada encerrada')+'</div><aside class="vasco-mantra vasco-mantra--compact" aria-label="O espírito da Colina"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O espírito da Colina</span><p>“Enquanto houver um coração infantil, o Vasco será imortal!”</p></div></aside><h3>Agenda do Vasco</h3>'+(fixtures.length?fixtures.map(m=>'<div class="match"><span>R'+esc(m.r)+' · '+esc(m.home)+' × '+esc(m.away)+'</span><span>'+esc(score(m)==='—'?m.date||'Horário a confirmar':score(m))+matchBadge(m)+'</span></div>').join(''):'<p>Calendário ainda não disponível nesta base.</p>')+'<p><a href="'+seasonUrl(2026)+'">Consultar a campanha de 2026</a> · <a href="'+seasonUrl(activeSeason,'historico')+'">Histórico desde 2003</a></p>';
@@ -329,7 +396,7 @@ function init(){
  complete=Object.keys(data.rounds).map(Number).filter(r=>rnd(r).status==='complete').sort((a,b)=>a-b);latest=complete.at(-1);
  if(!latest)throw Error('Nenhuma rodada encerrada na base.');
  teams=rnd(latest).table.map(t=>t.team);const displayRound=projectedRound(),display=projectionFor(displayRound),v=display.table.find(t=>t.team==='Vasco')||vas(latest),total=totalRounds();$('inicio').querySelector('.eyebrow').textContent=display.official?'Última rodada encerrada':'Classificação provisória · R'+displayRound;
- $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v33 · Base: '+esc(data.updated||'—')+'</div>';
+ $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v34 · Base: '+esc(data.updated||'—')+'</div>';
  $('headline').textContent=rankText(v)+' lugar · '+v.points+' pontos';
  $('summary').textContent=v.w+' vitórias · '+v.d+' empates · '+v.l+' derrotas · '+pct(v)+' de aproveitamento';
  const finished=Object.keys(data.rounds).map(Number).filter(r=>roundDisplayStatus(r)==='complete').length;
@@ -409,20 +476,66 @@ function reorganizePortal(){
  for(const id of order){const el=$(id);if(el)app.appendChild(el);}
  const footer=app.querySelector('.footer');if(footer)app.appendChild(footer);
 }
-function startAutoRefresh(){
- const current=()=>data?.updated||'';
- let seen=current(),timer;
- async function tick(){
-  if(!portalParams.has('ano')&&automaticSeason()!==activeSeason){location.reload();return;}
-  if(!document.hidden&&portalView==='temporada'&&selectedSeason===activeSeason){
-   try{const fresh=await fetchSeason(selectedSeason);if(fresh&&fresh.updated&&fresh.updated!==seen){sessionStorage.setItem('vasco1898Scroll',String(window.scrollY));location.reload();return;}}catch(e){}
-  }
-  const live=Object.values(data?.rounds||{}).some(r=>(r.matches||[]).some(m=>['live','paused','interrupted'].includes(m.status)));
-  const now=Date.now(),near=Object.values(data?.rounds||{}).some(r=>(r.matches||[]).some(m=>{const raw=m.kickoff||m.dateTime||m.utcDate||m.date||'';const br=String(raw).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/);const t=br?Date.UTC(+br[3],+br[2]-1,+br[1],+br[4]+3,+br[5]):Date.parse(raw);return Number.isFinite(t)&&now>=t-15*60000&&now<=t+150*60000;}));
-  timer=setTimeout(tick,live||near?60000:300000);
- }
- timer=setTimeout(tick,60000);
+
+function showDataOrigin(){
+ const status=$('status');if(!status)return;
+ const existing=$('sourceStatus');if(existing)existing.remove();
+ const info=Number(data?.season)===2026?liveTransportStatus:null;
+ const names={Cloudflare:'Cloudflare Worker',GitHub:'GitHub (contingência)',local:'GitHub Pages',previous:'última base em memória'};
+ let label=info?info.sources.map(s=>names[s]||s).join(' + '):(names[dataOrigin]||dataOrigin);
+ if(info)label+=' · Worker '+(!info.workerReachable?'indisponível':info.workerHeartbeat===null?'sem heartbeat':info.workerAge>360000?'heartbeat atrasado':'heartbeat '+Math.round(info.workerAge/1000)+' s atrás');
+ status.insertAdjacentHTML('beforeend','<div id="sourceStatus" class="sub">Origem: '+esc(label)+'</div>');
 }
+function captureLiveControls(){
+ const get=id=>$(id)?.value;
+ const previousRounds=chartRoundList(),active=document.activeElement;
+ return {start:get('start'),end:get('end'),followEnd:+get('end')===previousRounds.at(-1),table:get('tableRound'),followTable:+get('tableRound')===defaultTableRound(),selected:[...selected],simFields:[...$('simMatches').querySelectorAll('input:not(:disabled)')].map(e=>({key:e.dataset.key,side:e.dataset.side,value:e.value})),focused:active?.matches?.('#simMatches input:not(:disabled)')?{key:active.dataset.key,side:active.dataset.side}:null,previewRound:Number($('pmFixtureSelect')?.selectedOptions?.[0]?.textContent?.match(/^R(\d+)/)?.[1])||null};
+}
+function restoreLiveControls(state){
+ const set=(id,v)=>{if(v!=null&&[...$(id).options].some(o=>o.value===String(v)))$(id).value=String(v);};
+ set('start',state.start);if(!state.followEnd)set('end',state.end);
+ if(!state.followTable)set('tableRound',state.table);
+ if($('mode').value==='custom')selected=new Set(state.selected.filter(n=>teams.includes(n)));
+ refresh($('mode').value!=='custom');showTable();
+}
+function refreshLiveModules(state){
+ initSimulation();
+ const valid=new Set(simGames.filter(m=>!m.final).map(m=>m.key));for(const k of Object.keys(simInputs))if(!valid.has(k))delete simInputs[k];
+ const fields=new Map(state.simFields.map(x=>[x.key+'|'+x.side,x.value]));
+ for(const el of $('simMatches').querySelectorAll('input:not(:disabled)')){
+  const k=el.dataset.key+'|'+el.dataset.side;if(fields.has(k))el.value=fields.get(k);
+  if(state.focused?.key===el.dataset.key&&state.focused?.side===el.dataset.side)el.focus({preventScroll:true});
+ }
+ renderSplits();renderProjection();renderHistorical();renderSeasonCenter();renderRecords();drawSocial();renderHealthStats();
+ if(window.renderMatchPreview)window.renderMatchPreview(data,dashboardYear,activeSeason,state.previewRound).catch(()=>{});
+}
+function applyLiveSnapshot(fresh){
+ if(!data||Number(data.season)!==2026||!latest){data=fresh;showPreseason(data);renderLiveBanner();showDataOrigin();return;}
+ const changed=liveSignature(data)!==liveSignature(fresh),clockChanged=liveSignature(data,true)!==liveSignature(fresh,true);
+ const state=changed?captureLiveControls():null;
+ data=mergeArchive(fresh,data);
+ if(changed){init();restoreLiveControls(state);refreshLiveModules(state);}
+ else if(clockChanged){showTable();renderLiveBanner();}
+ // Preserve historical chart and simulator on heartbeat-only changes.
+ if(!changed)renderHealthStats();
+ showDataOrigin();
+}
+function startAutoRefresh(){
+ let timer,running=false;
+ const schedule=ms=>{clearTimeout(timer);timer=setTimeout(tick,ms);};
+ async function tick(){
+  if(running)return;
+  if(!portalParams.has('ano')&&automaticSeason()!==activeSeason){location.reload();return;}
+  if(document.hidden||portalView!=='temporada'||selectedSeason!==activeSeason){schedule(60000);return;}
+  running=true;
+  try{const fresh=await fetchSeason(selectedSeason);if(fresh){if(selectedSeason===2026)applyLiveSnapshot(fresh);else if(fresh.updated!==data?.updated){sessionStorage.setItem('vasco1898Scroll',String(window.scrollY));location.reload();return;}}}
+  catch(e){const n=$('sourceStatus');if(n)n.textContent='Origem: última base disponível · falha na consulta mais recente';}
+  finally{running=false;schedule(livePollDelay(data));}
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!running)schedule(0);});
+ schedule(livePollDelay(data)===20000?20000:60000);
+}
+
 function setBootStatus(message){
  const el=$('status');if(el)el.innerHTML='<span class="tag">'+esc(message)+'</span>';
 }
@@ -454,7 +567,7 @@ async function bootPortal(){
  setBootStatus('Montando painel e gráficos…');
  renderSeasonNav();init();initExtras();reorganizePortal();applyPortalView();startAutoRefresh();
  if(window.renderMatchPreview)window.renderMatchPreview(data,dashboardYear,activeSeason).catch(e=>{const root=$('preMatch');if(root)root.insertAdjacentHTML('beforeend','<p class="pm-muted">A análise complementar está temporariamente indisponível; a classificação e os resultados já estão carregados.</p>');});
- $('status').insertAdjacentHTML('beforeend','<div class="sub">Origem: '+esc(dataOrigin==='Cloudflare'?'Cloudflare (cache recente)':dataOrigin==='GitHub'?'GitHub (base pública de contingência)':'base publicada no GitHub Pages')+'</div>');
+ showDataOrigin();
  const saved=sessionStorage.getItem('vasco1898Scroll');if(saved!==null){sessionStorage.removeItem('vasco1898Scroll');window.scrollTo(0,Number(saved)||0);}
 }
 window.addEventListener('error',event=>{if(event?.message)showBootError(event.message);});

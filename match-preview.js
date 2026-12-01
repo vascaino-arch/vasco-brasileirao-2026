@@ -219,16 +219,19 @@ async function loadContext(year,activeYear,fixture){
  merged.reason=a?.reason||f?.reason||null;
  return merged;
 }
-async function renderMatchPreview(data,year,activeYear){
+let previewGeneration=0;
+async function renderMatchPreview(data,year,activeYear,preferredRound=null){
+ const generation=++previewGeneration;
  const root=document.getElementById('preMatch');if(!root)return;
  const seasonMatches=flatSeason(data,year),archive=await loadArchive();
  const archiveMatches=(archive?.matches||[]).map(m=>({...m,round:m.round??m.r}));
  const dedupe=new Map();
  for(const m of [...archiveMatches,...seasonMatches]){const k=[m.season||year,m.round||m.r,teamKey(m.home),teamKey(m.away),m.h,m.a].join('|');dedupe.set(k,m);}
  const allMatches=[...dedupe.values()];
- const fixture=chooseFixture(seasonMatches,year,activeYear);
+ const fixture=(preferredRound&&seasonMatches.find(m=>m.round===preferredRound&&(teamKey(m.home)==='vasco'||teamKey(m.away)==='vasco')))||chooseFixture(seasonMatches,year,activeYear);
  if(!fixture){root.innerHTML='<div class="eyebrow">Análise do confronto</div><h2>Próximo jogo do Vasco</h2><p class="pm-muted">Calendário desta temporada ainda não disponível. Assim que houver um adversário confirmado, o raio-X será preenchido automaticamente.</p>';return;}
  const context=await loadContext(year,activeYear,fixture);
+ if(generation!==previewGeneration)return;
  renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixture,context);
 }
 const api={teamKey,dateKey,formFor,venueRecord,headToHead,modelProbabilities,chooseFixture,flatSeason};
