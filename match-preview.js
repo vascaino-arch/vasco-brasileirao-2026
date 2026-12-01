@@ -198,7 +198,8 @@ function calendarDifficultyForMatch(match,data,matches){
  const opponentVenue=calendarVenueRecord(opponent,vascoHome?'away':'home',matches,cutoff);
  const vascoVenuePPG=calendarPPG(vascoVenue),opponentVenuePPG=calendarPPG(opponentVenue);
  let score=50;const reasons=[];
- score+=vascoHome?-10:10;
+ const hasPosition=!!(vascoPosition&&opponentPosition),hasForm=vascoFormPPG!==null&&opponentFormPPG!==null,hasVenue=vascoVenuePPG!==null&&opponentVenuePPG!==null;
+ if(hasPosition||hasForm||hasVenue)score+=vascoHome?-10:10;
  reasons.push(vascoHome?'Vasco como mandante':'Vasco como visitante');
  if(vascoPosition&&opponentPosition){
   score+=calendarClamp((vascoPosition-opponentPosition)*1.5,-15,15);
