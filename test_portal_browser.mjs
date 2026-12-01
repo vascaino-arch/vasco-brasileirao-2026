@@ -24,6 +24,15 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('#app').waitFor({state:'visible',timeout:45000});
   await page.waitForFunction(()=>document.querySelectorAll('#simTable tr').length===20,{},{timeout:45000});
+  await page.locator('#preMatch .pm-calendar-difficulty').waitFor({state:'visible',timeout:15000});
+  await check(label+' five-game difficulty card and venue icon',async()=>{
+   const card=page.locator('#preMatch .pm-calendar-difficulty');
+   assert.match(await card.innerText(),/Dificuldade do calendário/);
+   assert.match(await card.innerText(),/Último jogo da temporada/);
+   assert.equal(await card.locator('.pm-calendar-difficulty__fixture').count(),1);
+   assert.match(await card.locator('.pm-calendar-difficulty__tile').getAttribute('aria-label'),/Vasco em casa/);
+   assert.match(await card.innerText(),/02\/12/);
+  });
   await check(label+' initial real standings and simulator',async()=>{
    assert.equal(await page.locator('#standings tbody tr').count(),20);
    assert.equal(await page.locator('#simTable tr').count(),20);
@@ -94,6 +103,14 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal(await page.locator('#liveBanner').isVisible(),false);
   });
   await check(label+' no uncaught JavaScript errors',async()=>assert.deepEqual(errors,[]));
+  await page.goto(origin+'/?ano=2027',{waitUntil:'domcontentloaded'});
+  await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
+  await page.locator('#seasonIntro .pm-calendar-difficulty').waitFor({state:'visible',timeout:15000});
+  await check(label+' 2027 preseason difficulty placeholder',async()=>{
+   assert.match(await page.locator('#seasonIntro').innerText(),/Calendário de jogos ainda não publicado para 2027/);
+   assert.match(await page.locator('#seasonIntro .pm-calendar-difficulty').innerText(),/Dificuldade do calendário/);
+  });
+  await check(label+' no JavaScript errors after 2027 view',async()=>assert.deepEqual(errors,[]));
  }catch(e){results.push({name:label+' boot or interaction',ok:false,error:String(e.message||e)});console.error(e);}
  finally{await page.screenshot({path:'portal-'+label+'.png',fullPage:false}).catch(()=>{});await context.close();}
 }
