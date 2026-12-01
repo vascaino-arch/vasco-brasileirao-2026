@@ -170,7 +170,7 @@ function calendarTrustedFinal(match){return isFinal(match)&&!match.unconfirmed&&
 function latestValidatedCalendarTable(data){
  const rows=Object.entries(data?.rounds||{}).filter(([,round])=>round?.status==='complete'&&Array.isArray(round.table)&&round.table.length);
  rows.sort((a,b)=>Number(b[0])-Number(a[0]));
- return rows.length?{round:Number(rows[0][0]),table:rows[0][1]}:{round:null,table:[]};
+ return rows.length?{round:Number(rows[0][0]),table:rows[0][1].table}:{round:null,table:[]};
 }
 function calendarFormFor(team,matches,cutoff){
  const key=teamKey(team);
