@@ -232,7 +232,7 @@ function calendarTeamCode(name){
 }
 function calendarVenueSvg(isHome){
  return isHome
- ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 12 4l9 4-9 4-9-4Z"/><path d="M3 8v8l9 4 9-4V8M12 12v8M7 10v4m10-4v4"/></svg>'
+ ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3.5l9 7M5.5 9.5V20h13V9.5M9.5 20v-6h5v6"/></svg>'
  :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.2-7.6L3 10.2 21 3Z"/><path d="m10.6 13.4 4.2-4.2"/></svg>';
 }
 function calendarShortDate(match){
