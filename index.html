@@ -142,6 +142,23 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 @media(max-width:1100px) and (min-width:761px){.pm-head{grid-template-columns:minmax(0,1fr) minmax(0,440px)}}
 @media(max-width:760px){.pm-head{grid-template-columns:minmax(0,1fr);gap:8px}.pm-calendar-difficulty{max-width:440px;padding:6px 8px}.pm-calendar-difficulty__items{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:3px}.pm-calendar-difficulty__tile{min-height:28px;padding:2px;gap:3px}.pm-calendar-difficulty__crest{width:18px;height:18px;flex-basis:18px;font-size:7px}.pm-calendar-difficulty__venue svg{width:12px;height:12px}}
 @media(max-width:360px){.pm-calendar-difficulty__tile{gap:2px;padding:1px}.pm-calendar-difficulty__crest{width:17px;height:17px;flex-basis:17px}.pm-calendar-difficulty__venue svg{width:11px;height:11px}}
+/* Centraliza o card no eixo da área do próximo jogo, com laterais simétricas. */
+.pm-head{grid-template-columns:minmax(0,1fr) minmax(0,min(440px,44%)) minmax(0,1fr)}
+.pm-head>.pm-calendar-difficulty{grid-column:2;grid-row:1;justify-self:center;margin-inline:auto;align-self:center}
+.pm-head>.control{grid-column:3;grid-row:1;justify-self:end;min-width:0;width:100%;max-width:260px}
+.pm-head>.control select{min-width:0;max-width:100%;width:100%}
+.pm-calendar-difficulty__items.is-single{margin-inline:auto;width:100%}
+#seasonIntro .pm-calendar-difficulty{margin-inline:auto}
+@media(max-width:1100px) and (min-width:761px){
+ .pm-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .pm-head>.control{grid-column:2;grid-row:1;flex-direction:column;align-items:stretch}
+ .pm-head>.pm-calendar-difficulty{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:760px){
+ .pm-head{grid-template-columns:minmax(0,1fr)}
+ .pm-head>.pm-calendar-difficulty{grid-column:1;grid-row:auto}
+ .pm-head>.control{grid-column:1;grid-row:auto;justify-self:center;max-width:100%}
+}
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
@@ -420,7 +437,7 @@ function mergeArchive(target,archive){
 }
 function showPreseason(d){
  document.querySelector('main').classList.add('no-sidebar');
- $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v37</span>';
+ $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v38</span>';
  $('seasonIntro').hidden=false;
  const fixtures=Object.entries(d?.rounds||{}).flatMap(([r,v])=>(v.matches||[]).filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>({...m,r})));
  const difficulty=window.VascoMatchPreview?.calendarDifficultyHTML?.(d,selectedSeason)||'';
@@ -543,7 +560,7 @@ function init(){
  complete=Object.keys(data.rounds).map(Number).filter(r=>rnd(r).status==='complete').sort((a,b)=>a-b);latest=complete.at(-1);
  if(!latest)throw Error('Nenhuma rodada encerrada na base.');
  teams=rnd(latest).table.map(t=>t.team);const displayRound=projectedRound(),display=projectionFor(displayRound),v=display.table.find(t=>t.team==='Vasco')||vas(latest),total=totalRounds();$('inicio').querySelector('.eyebrow').textContent=display.official?'Última rodada encerrada':'Classificação provisória · R'+displayRound;
- $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v37 · Base: '+esc(data.updated||'—')+'</div>';
+ $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v38 · Base: '+esc(data.updated||'—')+'</div>';
  $('headline').textContent=rankText(v)+' lugar · '+v.points+' pontos';
  $('summary').textContent=v.w+' vitórias · '+v.d+' empates · '+v.l+' derrotas · '+pct(v)+' de aproveitamento';
  const finished=Object.keys(data.rounds).map(Number).filter(r=>roundDisplayStatus(r)==='complete').length;
