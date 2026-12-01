@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {headToHead,formFor,venueRecord,modelProbabilities,chooseFixture,flatSeason}=require('./match-preview.js');
+const {headToHead,formFor,venueRecord,modelProbabilities,chooseFixture,flatSeason,upcomingVascoFixtures,calendarDifficultyForMatch,calendarDifficultyHTML}=require('./match-preview.js');
 const games=[
  {season:2026,round:1,home:'Atlético-MG',away:'Vasco',h:2,a:1,date:'01/02/2026',status:'complete'},
  {season:2026,round:2,home:'Vasco',away:'Atlético-MG',h:3,a:0,date:'08/02/2026',status:'complete'},
@@ -37,4 +37,60 @@ assert.equal(derived[1].status,'scheduled');
 assert.equal(formFor('Vasco',derived,'2026-02-06').length,1);
 const next=chooseFixture([...games,{season:2026,round:6,home:'Atlético-MG',away:'Vasco',h:null,a:null,date:'01/03/2026 18:00',status:'scheduled'}],2026,2026,new Date('2026-02-27T12:00:00-03:00'));
 assert.equal(next.round,6);
+
+const difficultyData={
+ season:2026,
+ seasonRecords:{2026:{total:38}},
+ rounds:{
+  '1':{status:'complete',table:[{team:'Vasco',position:10},{team:'Vitória',position:13}],matches:[
+   {home:'Vasco',away:'Vitória',h:2,a:0,date:'01/11/2026 18:00',status:'complete'},
+   {home:'Flamengo',away:'Vasco',h:1,a:1,date:'05/11/2026 18:00',status:'complete'},
+   {home:'Vasco',away:'Bahia',h:1,a:0,date:'09/11/2026 18:00',status:'complete'},
+   {home:'Vitória',away:'Fluminense',h:2,a:0,date:'11/11/2026 18:00',status:'complete'},
+   {home:'Botafogo',away:'Vasco',h:0,a:1,date:'15/11/2026 18:00',status:'complete'},
+   {home:'Vitória',away:'Santos',h:2,a:3,date:'29/11/2026 18:00',status:'complete'}
+  ]},
+  '38':{status:'future',matches:[
+   {home:'Vasco',away:'Vitória',h:null,a:null,date:'02/12/2026 21:30',status:'scheduled'},
+   {home:'Flamengo',away:'Vasco',h:null,a:null,date:'05/12/2026 19:00',status:'scheduled'},
+   {home:'Vasco',away:'Santos',h:null,a:null,date:'08/12/2026 19:00',status:'scheduled'},
+   {home:'Fluminense',away:'Vasco',h:null,a:null,date:'11/12/2026 19:00',status:'scheduled'},
+   {home:'Vasco',away:'Bahia',h:null,a:null,date:'14/12/2026 19:00',status:'scheduled'},
+   {home:'Cruzeiro',away:'Vasco',h:null,a:null,date:'17/12/2026 19:00',status:'scheduled'}
+  ]}
+ }
+};
+const difficultyMatches=flatSeason(difficultyData,2026);
+const difficultyNow=new Date('2026-12-01T12:00:00-03:00');
+const nextFive=upcomingVascoFixtures(difficultyMatches,difficultyNow);
+assert.equal(nextFive.length,5);
+assert.equal(nextFive[0].away,'Vitória');
+assert.equal(nextFive[4].away,'Bahia');
+const rating=calendarDifficultyForMatch(nextFive[0],difficultyData,difficultyMatches);
+assert.equal(rating.vascoHome,true);
+assert.equal(rating.tableRound,1);
+assert.ok(Number.isFinite(rating.score)&&rating.score>=0&&rating.score<=100);
+assert.ok(['Difícil','Mais ou menos','Tranquilo'].includes(rating.level));
+const difficultyHtml=calendarDifficultyHTML(difficultyData,2026,difficultyMatches,difficultyNow);
+assert.match(difficultyHtml,/Dificuldade do calendário/);
+assert.match(difficultyHtml,/Próximos 5/);
+assert.match(difficultyHtml,/VIT/);
+assert.match(difficultyHtml,/Jogo em casa/);
+assert.match(difficultyHtml,/02\/12/);
+const lastGameData={season:2026,seasonRecords:{2026:{total:38}},rounds:{
+ '36':{status:'complete',table:[{team:'Vasco',position:10},{team:'Vitória',position:13}],matches:[]},
+ '38':{status:'future',matches:[{home:'Vasco',away:'Vitória',h:null,a:null,date:'02/12/2026 21:30',status:'scheduled'}]}
+}};
+const lastGameHtml=calendarDifficultyHTML(lastGameData,2026,flatSeason(lastGameData,2026),difficultyNow);
+assert.match(lastGameHtml,/Último jogo da temporada/);
+const preseason2027={season:2027,status:'preseason',rounds:{}};
+assert.match(calendarDifficultyHTML(preseason2027,2027),/Calendário de jogos ainda não publicado para 2027/);
+const scheduled2027={season:2027,status:'preseason',rounds:{
+ '1':{status:'future',matches:[{home:'Vasco',away:'Flamengo',h:null,a:null,date:'27/01/2027 19:00',status:'scheduled'}]}
+}};
+const html2027=calendarDifficultyHTML(scheduled2027,2027,flatSeason(scheduled2027,2027),new Date('2026-12-01T12:00:00-03:00'));
+assert.match(html2027,/Próximo jogo/);
+assert.match(html2027,/Flamengo|FLA/);
+assert.match(html2027,/Mais ou menos/);
+
 console.log('match-preview tests passed');
