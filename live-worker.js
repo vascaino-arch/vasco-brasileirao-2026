@@ -1,7 +1,39 @@
-const RAW_BASE = "https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/";
-const rawUrl = year => RAW_BASE + (year===2026?"data.json":"temporadas/"+year+".json");
+const PAGES_BASE = "https://vascaino-arch.github.io/vasco-brasileirao-2026/";
+const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/";
+const rawUrl = (year,base=GITHUB_RAW_BASE) => base + (year===2026?"data.json":"temporadas/"+year+".json");
 const cacheKey = year => "data-"+year+".json";
-const WORKER_VERSION = "live-2026-12-02-v3";
+const WORKER_VERSION = "live-2026-12-02-v4";
+
+async function fetchBaseData(year,now=new Date()){
+  const targets=[
+    {source:"GitHub Pages",url:rawUrl(year,PAGES_BASE)},
+    {source:"GitHub raw",url:rawUrl(year,GITHUB_RAW_BASE)}
+  ];
+  const results=await Promise.all(targets.map(async target=>{
+    try{
+      const response=await fetch(target.url+"?v="+now.getTime(),{
+        headers:{"Accept":"application/json"},
+        cache:"no-store",
+        signal:AbortSignal.timeout(7000)
+      });
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const data=await response.json();
+      if(Number(data.season)!==year)throw new Error("Temporada incompatível");
+      return {source:target.source,data};
+    }catch(error){
+      return {source:target.source,error:String(error.message||error).slice(0,120)};
+    }
+  }));
+  const valid=results.filter(item=>item.data);
+  if(!valid.length)throw new Error("Pages e GitHub raw indisponíveis: "+results.map(x=>x.source+": "+(x.error||"sem resposta")).join("; "));
+  valid.sort((a,b)=>(Date.parse(b.data.updated)||0)-(Date.parse(a.data.updated)||0));
+  return {
+    data:valid[0].data,
+    source:valid[0].source,
+    sources:valid.map(item=>({source:item.source,updated:item.data.updated||null})),
+    errors:results.filter(item=>item.error).map(item=>({source:item.source,error:item.error}))
+  };
+}
 const FAST_SCORE_SECONDS = 10;
 function activeYear(now=new Date()){const p=dateParts(now);return Math.max(2026,+p.year-(+p.month===1&&+p.day<10?1:0));}
 const LIVE = new Set(["live", "paused", "suspended", "interrupted"]);
@@ -369,15 +401,8 @@ async function refresh(env) {
   const now = new Date();
   const nowIso = now.toISOString();
   const year=activeYear(now),kvKey=cacheKey(year);
-  const baseResponse = await fetch(rawUrl(year) + "?v=" + now.getTime(), {
-    headers: { "Accept": "application/json" },
-    cache: "no-store",
-    signal: AbortSignal.timeout(7000)
-  });
-  if (!baseResponse.ok) throw new Error("Não foi possível ler data.json: HTTP " + baseResponse.status);
-  const baseData = await baseResponse.json();
-
-  if(Number(baseData.season)!==year)throw Error("Base de temporada incompatível");
+  const baseInfo=await fetchBaseData(year,now);
+  const baseData=baseInfo.data;
   const cachedText = await env.LIVE_CACHE.get(kvKey, { cacheTtl: 30 });
   const cachedData = cachedText ? JSON.parse(cachedText) : null;
   let data = baseData;
@@ -470,11 +495,14 @@ async function refresh(env) {
   data.checked = nowIso;
 
   if(!inWindow)data.liveSync={provider:"Cloudflare Workers Cron",intervalSeconds:300,checkedAt:nowIso,activeMatches:0};
+  data.liveSync.baseSource=baseInfo.source;
+  data.liveSync.baseUpdatedAt=baseData.updated||null;
+  data.liveSync.baseSources=baseInfo.sources;
   const serialized = JSON.stringify(data);
   if (serialized !== cachedText) {
     await env.LIVE_CACHE.put(kvKey, serialized, { expirationTtl: 60 * 60 * 24 * 30 });
   }
-  console.log("Vascaíno 1898 live refresh", { inWindow, changed, updated: data.updated });
+  console.log("Vascaíno 1898 live refresh", { inWindow, changed, updated: data.updated, baseSource:baseInfo.source, baseUpdatedAt:baseData.updated||null });
 }
 
 // Fast, provisional ESPN observations; never write these to KV.
@@ -550,9 +578,8 @@ export default {
       try {
         let cached = await env.LIVE_CACHE.get(kvKey, { cacheTtl: 30 });
         if (!cached) {
-          const response = await fetch(rawUrl(year) + "?v=" + Date.now(), { cache: "no-store", signal: AbortSignal.timeout(7000) });
-          if (!response.ok) return jsonResponse({ ok: false, error: "Base de dados indisponível" }, 502);
-          cached = await response.text();
+          const baseInfo=await fetchBaseData(year,new Date());
+          cached=JSON.stringify(baseInfo.data);
         }
         if(year===activeYear()&&request.method==='GET'){
           try{cached=await fastSnapshot(cached,request,year,new Date());}catch(error){console.warn('Fast score fallback',String(error.message||error));}
