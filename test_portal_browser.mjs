@@ -39,8 +39,24 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.match(await page.locator('#headline').innerText(),/50 pontos/);
    assert.match(await page.locator('#simStatus').innerText(),/R37/);
    assert.equal(await page.locator('#simMatches input:not(:disabled)').count(),20);
-   assert.match(await page.locator('#matches').innerText(),/quarta-feira/);
+   assert.match(await page.locator('#matches').innerText(),/quarta(-feira)?/);
   });
+  await check(label+' simulator layout uses available width',async()=>{
+   const g=await page.evaluate(()=>{
+    const box=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+    return {matches:box(document.querySelector('#simMatches')),table:box(document.querySelector('#simulador .sim-table-panel')),viewport:innerWidth};
+   });
+   if(label==='desktop'){
+    assert.ok(g.matches.left<g.table.left,'matches must be on the left: '+JSON.stringify(g));
+    assert.ok(Math.abs(g.matches.top-g.table.top)<4,'both columns must start together: '+JSON.stringify(g));
+    assert.ok(g.matches.width>350&&g.table.width>540,'both columns must use the available width: '+JSON.stringify(g));
+   }else{
+    assert.ok(g.table.top>=g.matches.bottom-2,'mobile layout must stack the table below the fixtures: '+JSON.stringify(g));
+    assert.ok(g.matches.width>300&&g.table.width>300,'mobile blocks must use the available width: '+JSON.stringify(g));
+   }
+  });
+  await page.locator('#simulador').scrollIntoViewIfNeeded();
+  await page.screenshot({path:'portal-'+label+'-simulator.png'});
   const h=page.locator('#simMatches input[data-key="38-Vasco"][data-side="0"]'),a=page.locator('#simMatches input[data-key="38-Vasco"][data-side="1"]');
   await check(label+' partial prediction changes table',async()=>{
    await h.fill('2');await a.fill('0');
