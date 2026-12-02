@@ -373,7 +373,22 @@ for r in range(1,last+1):
     except Exception as e:errors.append(f"R{r}: histórico divergente ({e})")
 
 archive_health=dict(configured=True,ok=bool(schedule),matches=sum(len(v) for v in schedule.values()),message="Agenda e arquivo de rodadas disponíveis" if schedule else "Fonte de agenda indisponível")
-cbf_health=dict(configured=True,ok=False,matches=0,message="Tabela oficial CBF ainda não consultada nesta execução")
+cbf_health=dict(configured=True,ok=False,matches=0,message="Tabela oficial CBF aguardando consulta")
+try:
+    current_cbf=read_cbf_table()
+    current_round=max((int(k) for k,v in data["rounds"].items() if v.get("status")=="complete" and len(v.get("table",[]))==20),default=0)
+    cbf_rounds={int(item["j"]) for item in current_cbf}
+    if cbf_rounds=={current_round} and current_round:
+        current_obj=data["rounds"][str(current_round)]
+        current_obj["table"]=current_cbf
+        current_obj["source"]=CBF_TABLE_URL
+        current_obj["tableSource"]="CBF"
+        cbf_health=dict(configured=True,ok=True,matches=20,message=f"Tabela oficial CBF R{current_round} consultada e conferida.")
+    elif len(cbf_rounds)==1:
+        cbf_round=next(iter(cbf_rounds))
+        cbf_health=dict(configured=True,ok=True,matches=20,message=f"CBF publicou R{cbf_round}; portal mantém a última rodada validada R{current_round}.")
+except Exception as e:
+    cbf_health=dict(configured=True,ok=False,matches=0,message=f"Tabela CBF indisponível ou formato alterado: {str(e)[:100]}")
 for r in range(max(1,last+1),39):
     existing=data["rounds"].get(str(r),{"status":"future","table":[],"matches":[]})
     schedule_r=schedule.get(r,{})
@@ -390,9 +405,9 @@ for r in range(max(1,last+1),39):
                 cbf_health=dict(configured=True,ok=True,matches=20,message=f"Classificação oficial CBF da R{r} consultada; tabela validada contra os resultados.")
             else:
                 archive_ok=False;table=existing.get("table",[]);games={};crests={};url=existing.get("source") or base
-                archive_health["roundErrors"]=archive_health.get("roundErrors",0)+1
                 # A página de arquivo da R38 só é publicada após o encerramento da rodada.
                 if not (r==38 and not any(final(m) for m in schedule_r.values())):
+                    archive_health["roundErrors"]=archive_health.get("roundErrors",0)+1
                     errors.append(f"R{r}: arquivo de rodada indisponível ({str(e)[:90]})")
         if crests:
             icons=data.setdefault("crests",{})
