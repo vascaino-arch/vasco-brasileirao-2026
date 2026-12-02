@@ -7379,36 +7379,48 @@
         {
           "label": "KickVio · consulta 02/12/2026",
           "url": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        },
+        {
+          "label": "GE · 28/11 · motivo da suspensão",
+          "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/11/28/colidio-e-saldivia-sao-desfalques-no-vasco-veja-relacionados.ghtml"
+        },
+        {
+          "label": "Atlético-MG · ficha oficial R37",
+          "url": "https://atletico.com.br/galo-sofre-reves-diante-do-vasco/"
+        },
+        {
+          "label": "Terra · pendurados antes da R37",
+          "url": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
         }
       ],
       "expectations": "Vasco, décimo com 50 pontos, precisa vencer e contar com outros resultados para buscar a Libertadores. Vitória, 13º com 44 pontos, garante vaga na Sul-Americana com vitória. Ambos estão livres do rebaixamento.",
       "pendurados": {
         "available": true,
         "complete": false,
-        "note": "Levantamento preliminar após R37: KickVio declara calcular pelas súmulas CBF; conferência individual oficial ainda pendente. Nomes abreviados mantidos como na fonte. Não implica automaticamente suspensão em 2027.",
+        "note": "Levantamento preliminar após R37: KickVio declara calcular pelas súmulas CBF; conferência individual oficial ainda pendente. Nomes abreviados mantidos como na fonte. Não implica automaticamente suspensão em 2027. Cruzamento parcial: GE confirma que Robert Renan cumpriu suspensão por expulsão (não terceiro amarelo). Atlético-MG registra amarelos de Lucas Freitas e Brenner na R37. Terra listava Gabriel Pereira, Cauan Barros, Thiago Mendes, Facundo Colidio, Marino Hinestroza e Andrés Gómez antes da R37. A lista especializada diverge em alguns nomes; não considerar todos os ciclos confirmados.",
         "items": [
           {
             "team": "Vasco",
             "player": "Thiago Mendes",
             "yellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
-            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+            "sourceLabel": "KickVio + Terra (R36) + ficha R37",
+            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
           },
           {
             "team": "Vasco",
-            "player": "Facundo",
+            "player": "Facundo Colidio",
             "yellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
-            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+            "sourceLabel": "KickVio + Terra (R36) + ficha R37",
+            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
           },
           {
             "team": "Vasco",
             "player": "Robert Renan",
             "yellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · ciclo não confirmado; GE: suspensão por vermelho",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
           },
           {
@@ -7416,24 +7428,24 @@
             "player": "Gabriel Santos",
             "yellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · identidade divergente, verificar Gabriel Pereira",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
           },
           {
             "team": "Vasco",
-            "player": "Marino",
+            "player": "Marino Hinestroza",
             "yellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
-            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+            "sourceLabel": "KickVio + Terra (R36) + ficha R37",
+            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
           },
           {
             "team": "Vasco",
-            "player": "Barros",
+            "player": "Cauan Barros",
             "yellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
-            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+            "sourceLabel": "KickVio + Terra (R36) + ficha R37",
+            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
           },
           {
             "team": "Vasco",
@@ -7506,6 +7518,36 @@
             "confidence": "preliminary",
             "sourceLabel": "KickVio · consulta 02/12/2026",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Gabriel Pereira",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "Terra (antes da R37) + ficha R37 sem novo amarelo",
+            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "Terra (antes da R37) + ficha R37 sem novo amarelo",
+            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+          }
+        ],
+        "verificationSources": [
+          {
+            "label": "GE · 28/11 · motivo da suspensão",
+            "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/11/28/colidio-e-saldivia-sao-desfalques-no-vasco-veja-relacionados.ghtml"
+          },
+          {
+            "label": "Atlético-MG · ficha oficial R37",
+            "url": "https://atletico.com.br/galo-sofre-reves-diante-do-vasco/"
+          },
+          {
+            "label": "Terra · pendurados antes da R37",
+            "url": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
           }
         ]
       }
