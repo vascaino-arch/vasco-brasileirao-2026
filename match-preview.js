@@ -125,6 +125,12 @@ function bindFormDetails(root){
  });
 }
 function statsText(s){return s.j+' J · '+s.w+' V · '+s.d+' E · '+s.l+' D · '+s.gf+' GP · '+s.ga+' GC · '+s.points+' pts · Aproveitamento: '+(s.j?(100*s.points/(3*s.j)).toFixed(2).replace('.',',')+'%':'—');}
+function teamPanel(team,body){
+ const k=teamKey(team), colors={vasco:'#f5f5f5',vitoria:'#8b101b',flamengo:'#a51220',fluminense:'#741e38',palmeiras:'#12643c',coritiba:'#17623c',gremio:'#187bb2',cruzeiro:'#1647a6',bahia:'#1753a2',internacional:'#a71926',remo:'#172c60',chapecoense:'#23733e',mirassol:'#e5c32c',santos:'#ededed',corinthians:'#ededed',botafogo:'#333333',atleticomg:'#333333',athleticopr:'#a71926',saopaulo:'#b21d28',bragantino:'#ededed',fortaleza:'#17469a',ceara:'#333333',sport:'#a71926',goias:'#17623c'};
+ const bg=colors[k]||'#42464d',fg=['vasco','santos','corinthians','bragantino','mirassol'].includes(k)?'#111':'#fff';
+ const cross=k==='vasco'?'<svg aria-hidden="true" viewBox="0 0 40 40" width="24" height="24" style="flex:none"><path fill="#c8102e" d="M8 2h24l-8 14 14-8v24l-14-8 8 14H8l8-14-14 8V8l14 8z"/></svg>':'';
+ return '<section style="min-width:0;overflow:hidden;border:1px solid #41454b;border-radius:10px;margin:8px 0;background:repeating-linear-gradient(135deg,#191b1f 0px,#191b1f 12px,#1d2024 13px,#1d2024 24px);color:#f5f5f5"><header style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:'+bg+';color:'+fg+';font-weight:750">'+cross+esc(team)+'</header><div style="padding:10px 12px;overflow-wrap:anywhere">'+body+'</div></section>';
+}
 function coachHTML(label,coach,reason){
  if(!coach?.name)return '<div class="pm-person"><b>'+esc(label)+'</b><span class="pm-muted">'+esc(reason||'Técnico não confirmado pela fonte')+'</span></div>';
  const recent=coach.daysInCharge!=null&&Number(coach.daysInCharge)<=90;
@@ -139,10 +145,10 @@ function injuriesHTML(context,home,away,year,activeYear){
  if(!items.length)return '<p class="pm-muted">A última consulta não listou ausências para esta partida. A fonte pode não cobrir todos os casos.</p>';
  const groups=[home,away].map(team=>{
   const rows=items.filter(x=>teamKey(x.team)===teamKey(team));
-  return '<div><b>'+esc(team)+'</b>'+(rows.map(x=>{
+  return teamPanel(team,(rows.map(x=>{
    const tag=x.confidence==='disputed'?'<i class="pm-tag recent">Divergência entre fontes</i>':x.confidence==='confirmed'?'<i class="pm-tag">Coincidem nas fontes</i>':'<i class="pm-tag">Reportado</i>';
    return '<div class="pm-person"><span>'+esc(x.player||'Jogador não identificado')+'</span><small>'+esc(x.type||'Ausência')+' · '+esc(x.reason||'Motivo não detalhado')+'</small>'+tag+(x.sourceLabel?'<small>'+esc(x.sourceLabel)+'</small>':'')+'</div>';
-  }).join('')||'<small class="pm-muted">Nenhuma ausência listada nas fontes consultadas</small>')+'</div>';
+  }).join('')||'<small class="pm-muted">Nenhuma ausência listada nas fontes consultadas</small>'));
  }).join('');
  return '<div class="pm-absences">'+groups+'</div>'+(context.injuries.note?'<p class="pm-muted pm-note">'+esc(context.injuries.note)+'</p>':'');
 }
@@ -152,9 +158,9 @@ function lineupsHTML(context,home,away,year,activeYear){
  if(!lineups?.available)return '<p class="pm-muted">Escalações prováveis ainda não localizadas. A escalação oficial só será exibida quando houver publicação confiável.</p>';
  const cards=[home,away].map(team=>{
   const item=(lineups.items||[]).find(x=>teamKey(x.team)===teamKey(team));
-  if(!item)return '<div class="pm-lineup-team"><b>'+esc(team)+'</b><span class="pm-muted">Sem provável escalação publicada.</span></div>';
+  if(!item)return teamPanel(team,'<span class="pm-muted">Sem provável escalação publicada.</span>');
   const players=Array.isArray(item.players)?item.players.join(' · '):String(item.players||'');
-  return '<div class="pm-lineup-team"><b>'+esc(team)+'</b><span class="pm-tag next">PROVÁVEL · NÃO OFICIAL</span><p>'+esc(players)+'</p></div>';
+  return teamPanel(team,'<span class="pm-tag next">PROVÁVEL · NÃO OFICIAL</span><p>'+esc(players)+'</p>');
  }).join('');
  const source=lineups.sourceUrl?'<a href="'+esc(lineups.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(lineups.sourceLabel||'Fonte da provável escalação')+'</a>':'';
  return '<div class="pm-lineups">'+cards+'</div><p class="pm-muted">'+esc(lineups.note||'A escalação provável pode mudar até a divulgação oficial.')+(source?' · '+source:'')+'</p>';
@@ -309,7 +315,7 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
  '<article class="pm-card"><h3>Forma recente geral · Brasileirão</h3><div class="pm-form-team"><b>'+esc(home)+' · geral</b>'+formHTML(homeOverall,undefined,home)+'</div><div class="pm-form-team"><b>'+esc(away)+' · geral</b>'+formHTML(awayOverall,undefined,away)+'</div><p class="pm-muted">V = vitória · E = empate · D = derrota. Cada sequência considera os últimos 10 jogos pelo Brasileirão, somando partidas em casa e fora. Toque em uma letra no celular ou passe o mouse no computador para ver adversário, placar e data.</p></article>'+
  '<article class="pm-card"><h3>Campanha por mando · '+year+'</h3><div class="pm-venue"><b>'+esc(home)+' · em casa</b><strong>'+statsText(homeVenue)+'</strong><small>'+(homeVenue.j&&homeVenue.w===0?'Ainda não venceu como mandante.':homeVenue.j?'Desempenho como mandante.':'Sem jogos como mandante nesta temporada.')+'</small></div><div class="pm-venue"><b>'+esc(home)+' · fora</b><strong>'+statsText(homeAwayVenue)+'</strong><small>Desempenho do mandante como visitante.</small></div><div class="pm-venue"><b>'+esc(away)+' · em casa</b><strong>'+statsText(awayHomeVenue)+'</strong><small>Desempenho do visitante como mandante.</small></div><div class="pm-venue"><b>'+esc(away)+' · fora</b><strong>'+statsText(awayVenue)+'</strong><small>'+(awayVenue.j&&awayVenue.w===0?'Ainda não venceu fora de casa nesta amostra.':awayVenue.j?'Desempenho como visitante.':'Sem jogos como visitante nesta temporada.')+'</small></div></article>'+
  '<article class="pm-card"><h3>Probabilidade de resultado</h3><p class="pm-muted">Estimativa própria a partir dos gols pró/contra em casa e fora, com suavização para amostras pequenas.</p>'+modelHtml+apiHtml+'</article>'+
- '<article class="pm-card"><h3>Comissão técnica</h3>'+(historical&&!context?'<p class="pm-muted">Não há registro histórico contemporâneo de técnicos nesta base. Não usamos o treinador atual para descrever temporadas passadas.</p>':coachHTML(home,context?.coaches?.home,context?.reason||context?.coaches?.error)+coachHTML(away,context?.coaches?.away,context?.reason||context?.coaches?.error))+'</article>'+
+ '<article class="pm-card"><h3>Comissão técnica</h3>'+(historical&&!context?'<p class="pm-muted">Não há registro histórico contemporâneo de técnicos nesta base. Não usamos o treinador atual para descrever temporadas passadas.</p>':teamPanel(home,coachHTML(home,context?.coaches?.home,context?.reason||context?.coaches?.error))+teamPanel(away,coachHTML(away,context?.coaches?.away,context?.reason||context?.coaches?.error)))+'</article>'+
  '<article class="pm-card"><h3>Desfalques · lesionados e suspensos</h3>'+injuriesHTML(context,home,away,year,activeYear)+'</article>'+
  '<article class="pm-card"><h3>Escalações prováveis</h3>'+lineupsHTML(context,home,away,year,activeYear)+'</article></div>'+
  '<p class="pm-method">Probabilidade própria: distribuição de Poisson com desempenho ofensivo/defensivo por mando e suavização para amostras pequenas; é uma estimativa, não garantia nem cotação. A <a href="https://www.probabilidadesfutebol.online/" target="_blank" rel="noopener">UFMG</a> publica probabilidades de campanha (título, Libertadores e rebaixamento), não a chance isolada de vitória nesta partida. O <a href="https://ge.globo.com/gato-mestre/" target="_blank" rel="noopener">Gato Mestre/GE</a> usa microdados de finalizações e xG, metodologia mais rica que não estamos replicando. Quando disponível, mostramos também o modelo da <a href="https://www.api-football.com/documentation-v3" target="_blank" rel="noopener">API-Football</a>. Histórico H2H: bases públicas <a href="https://github.com/adaoduque/Brasileirao_Dataset" target="_blank" rel="noopener">Adão Duque</a>, <a href="https://github.com/leeofernandes1980/brasileirao-dataset" target="_blank" rel="noopener">leeofernandes1980</a> e <a href="https://github.com/openfootball/football.json" target="_blank" rel="noopener">openfootball</a>. Técnicos: comunicados dos clubes; prováveis escalações e desfalques: GE/Flashscore, com divergências explicitadas. Dados ausentes são sinalizados, nunca inventados.'+contextSourcesHTML(context)+' '+(data.roundRepair?.note?'Nota de reconstrução histórica: '+esc(data.roundRepair.note)+'. ':'')+(context?.updatedAt?'Última consulta externa: '+esc(new Date(context.updatedAt).toLocaleString('pt-BR'))+'.':'')+'</p>';
