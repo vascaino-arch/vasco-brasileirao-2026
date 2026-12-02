@@ -39,7 +39,7 @@ async function main(){
  let dns;try{const t=performance.now();const records=await lookup(new URL(worker).hostname,{all:true});dns={ok:true,elapsedMs:Math.round(performance.now()-t),records:records.map(r=>r.family)}}catch(e){dns={ok:false,error:e.code||e.message}}
  const q='?season='+year+'&_diagnostic='+now;
  const results=await Promise.all([probe('Worker health',worker+'/health'+q,'health'),probe('Worker data',worker+'/data.json'+q,'data'),probe('Pages data',pages+'/data.json?_diagnostic='+now,'data'),probe('GitHub raw',raw+'/data.json?_diagnostic='+now,'data')]);
- const publicResults=results.map(({json,kind,...r})=>({...r,summary:kind==='health'?{ok:json?.ok??null,updated:json?.updated??null,liveSync:json?.liveSync??null,cache:json?.cache??null}:json?summarize(json):null}));
+ const publicResults=results.map(({json,kind,...r})=>({...r,summary:kind==='health'?{ok:json?.ok??null,version:json?.version??null,checked:json?.checked??null,updated:json?.updated??null,liveSync:json?.liveSync??null,cache:json?.cache??null}:json?summarize(json):null}));
  const findings=assess(results[0],results[1],results[3].ok?results[3].json:local);
  const report={checkedAt:new Date().toISOString(),dns,checkout:summarize(local),results:publicResults,findings,limits:'HTTP response time is not goal-to-screen delay; Cron execution requires heartbeat or Cloudflare logs.'};
  console.log(JSON.stringify(report,null,2));writeFileSync('live-diagnostic-report.json',JSON.stringify(report,null,2)+'\n');

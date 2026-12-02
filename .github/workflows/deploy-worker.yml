@@ -1,0 +1,84 @@
+name: Reparar Worker Cloudflare
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-worker.yml'
+permissions:
+  contents: read
+concurrency:
+  group: vascaino1898-worker-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar módulo
+        run: node --input-type=module --check < live-worker.js
+      - name: Publicar somente código do Worker e conferir Cron
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$CF_TOKEN" || -z "$CF_ACCOUNT" ]]; then
+            echo "::error::Credenciais Cloudflare ausentes no GitHub Actions. Nenhuma publicação remota efetuada."
+            exit 2
+          fi
+          if [[ ! "$CF_ACCOUNT" =~ ^[a-fA-F0-9]{32}$ ]]; then
+            echo "::error::Identificador de conta Cloudflare inválido."
+            exit 2
+          fi
+          base="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/scripts/vascaino1898-live"
+          endpoint="https://vascaino1898-live.juanpatrickmagalhaesazevedo.workers.dev/health"
+          auth=(-H "Authorization: Bearer $CF_TOKEN")
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          # Confirmar que a conta e o Worker existem antes de qualquer alteração.
+          curl -fsS --max-time 20 "${auth[@]}" "$base/schedules" -o "$temp/schedules.json"
+          jq -e '.success == true and (.result.schedules | type == "array")' "$temp/schedules.json" >/dev/null
+          echo "Cron anterior:"
+          jq -c '[.result.schedules[].cron]' "$temp/schedules.json"
+          expected="$(sed -n 's/^const WORKER_VERSION = "\([^"]*\)";$/\1/p' live-worker.js)"
+          test -n "$expected"
+          current="$(curl -fsS --max-time 10 "$endpoint" | jq -r '.version // empty' || true)"
+          if [[ "$current" != "$expected" ]]; then
+            # API oficial de substituição de conteúdo: preserva configuração, bindings e metadados.
+            http="$(curl -sS --max-time 40 -w '%{http_code}' -o "$temp/deploy.json" -X PUT "${auth[@]}" -F 'metadata={"main_module":"live-worker.js"};type=application/json' -F 'live-worker.js=@live-worker.js;type=application/javascript+module' "$base/content")"
+            echo "HTTP publicação: $http"
+            if [[ "$http" != 2* ]] || ! jq -e '.success == true' "$temp/deploy.json" >/dev/null; then
+              jq -c '[.errors[]? | {code}]' "$temp/deploy.json" || true
+              echo "::error::Cloudflare não confirmou a publicação."
+              exit 1
+            fi
+            echo "Código aceito pela API Cloudflare."
+          else
+            echo "Versão esperada já está publicada."
+          fi
+          # Apenas criar o cron se não houver nenhum: nunca remover agendamentos existentes.
+          if jq -e '.result.schedules | length == 0' "$temp/schedules.json" >/dev/null; then
+            curl -fsS --max-time 20 -X PUT "${auth[@]}" -H 'Content-Type: application/json' --data '[{"cron":"* * * * *"}]' "$base/schedules" -o "$temp/new-schedules.json"
+            jq -e '.success == true and any(.result.schedules[]; .cron == "* * * * *")' "$temp/new-schedules.json" >/dev/null
+            echo "Cron de um minuto criado."
+          elif ! jq -e 'any(.result.schedules[]; .cron == "* * * * *" or .cron == "*/1 * * * *")' "$temp/schedules.json" >/dev/null; then
+            echo "::warning::Cron existente não corresponde a cada minuto. Agendamento preservado para revisão."
+          fi
+          # Não confundir publicação do módulo com sincronização efetiva.
+          verified=0
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 10 "$endpoint?verify=$i" -o "$temp/health.json" && jq -e --arg v "$expected" '.ok == true and .version == $v' "$temp/health.json" >/dev/null; then
+              verified=1
+              jq '{ok,version,updated,checked,liveSync,cache}' "$temp/health.json"
+              break
+            fi
+            sleep 5
+          done
+          if [[ "$verified" != 1 ]]; then
+            echo "::error::Versão não confirmada no endpoint público."
+            exit 1
+          fi
+          echo "Versão confirmada. Heartbeat será verificado pelo diagnóstico externo."
