@@ -139,6 +139,7 @@ function coachHTML(label,coach,reason){
  const source=coach.sourceUrl?'<a href="'+esc(coach.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(coach.sourceLabel||'Fonte')+'</a>':'';
  return '<div class="pm-person"><b>'+esc(label)+': '+esc(coach.name)+'</b><span>'+(recent?'<i class="pm-tag recent">Troca recente</i>':'<i class="pm-tag">Comando atual</i>')+'</span><small>'+esc(start)+(source?' · '+source:'')+'</small></div>';
 }
+function playerPositionHTML(item){return '<small class="pm-player-position" style="display:block;color:#b8c4d2;font-weight:650;margin:0 0 3px">'+esc(item?.position||'Posição não confirmada')+'</small>';}
 function injuriesHTML(context,home,away,year,activeYear){
  if(year!==activeYear&&!context)return '<p class="pm-muted">Registros históricos confiáveis de suspensões e lesões não estão disponíveis para esta temporada. Não exibimos nomes sem comprovação contemporânea.</p>';
  if(!context?.injuries?.available)return '<p class="pm-muted">'+esc(context?.reason||context?.injuries?.error||'A fonte ainda não confirmou os desfalques deste confronto. Isso não significa que os elencos estejam completos.')+'</p>';
@@ -148,7 +149,7 @@ function injuriesHTML(context,home,away,year,activeYear){
   const rows=items.filter(x=>teamKey(x.team)===teamKey(team));
   return teamPanel(team,(rows.map(x=>{
    const tag=x.confidence==='disputed'?'<i class="pm-tag recent">Divergência entre fontes</i>':x.confidence==='confirmed'?'<i class="pm-tag">Coincidem nas fontes</i>':'<i class="pm-tag">Reportado</i>';
-   return '<div class="pm-person"><span>'+esc(x.player||'Jogador não identificado')+'</span><small>'+esc(x.type||'Ausência')+' · '+esc(x.reason||'Motivo não detalhado')+'</small>'+tag+(x.sourceLabel?'<small>'+esc(x.sourceLabel)+'</small>':'')+'</div>';
+   return '<div class="pm-person">'+playerPositionHTML(x)+'<span>'+esc(x.player||'Jogador não identificado')+'</span><small>'+esc(x.type||'Ausência')+' · '+esc(x.reason||'Motivo não detalhado')+'</small>'+tag+(x.sourceLabel?'<small>'+esc(x.sourceLabel)+'</small>':'')+'</div>';
   }).join('')||'<small class="pm-muted">Nenhuma ausência listada nas fontes consultadas</small>'));
  }).join('');
  return '<div class="pm-absences">'+groups+'</div>'+(context.injuries.note?'<p class="pm-muted pm-note">'+esc(context.injuries.note)+'</p>':'');
@@ -157,7 +158,7 @@ function lineupDetail(item){
  const players=Array.isArray(item.players)?item.players:[];
  const positions=Array.isArray(item.positions)?item.positions:[];
  const formation=item.formation?'<p><b>Formação: '+esc(item.formation)+'</b></p>':'<p class="pm-muted">Formação ainda não confirmada.</p>';
- const links=(item.formationSources||[]).filter(x=>x.url).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+'</a>').join(' · ');
+ const links=[...(item.formationSources||[]),...(item.positionSources||[])].filter((x,i,a)=>x.url&&a.findIndex(y=>y.url===x.url)===i).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+'</a>').join(' · ');
  return formation+(players.length?players.map((name,i)=>'<div class="pm-person"><small>'+esc(positions[i]||'Posição não confirmada')+'</small><span>'+esc(name)+'</span></div>').join(''):'<p>'+esc(item.players||'')+'</p>')+(item.formationNote?'<p class="pm-muted">'+esc(item.formationNote)+'</p>':'')+(links?'<small>'+links+'</small>':'');
 }
 function lineupCoachFooter(context,team,home){
@@ -179,7 +180,7 @@ function lineupsHTML(context,home,away,year,activeYear){
 }
 function disciplineHTML(context,home,away){
  const d=context?.pendurados;
- return [home,away].map(team=>{const rows=(Array.isArray(d?.items)?d.items:[]).filter(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,rows.length?rows.map(x=>'<div class="pm-person"><span style="color:#facc15" aria-label="Dois cartões amarelos">▮ ▮</span> '+esc(x.player||x.name)+'<small>'+esc((x.confidence==='preliminary'?'Preliminar · ':'')+(x.sourceLabel||'Fonte registrada no acervo'))+'</small></div>').join(''):'<p class="pm-muted">'+esc(d?.available&&d?.complete?'Nenhum pendurado registrado':'Pendurados ainda não confirmados nas fontes.')+'</p>');}).join('')+(d?.note?'<p class="pm-muted">'+esc(d.note)+'</p>':'');
+ return [home,away].map(team=>{const rows=(Array.isArray(d?.items)?d.items:[]).filter(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,rows.length?rows.map(x=>'<div class="pm-person">'+playerPositionHTML(x)+'<span style="color:#facc15" aria-label="Dois cartões amarelos">▮ ▮</span> '+esc(x.player||x.name)+'<small>'+esc((x.confidence==='preliminary'?'Preliminar · ':'')+(x.sourceLabel||'Fonte registrada no acervo'))+'</small></div>').join(''):'<p class="pm-muted">'+esc(d?.available&&d?.complete?'Nenhum pendurado registrado':'Pendurados ainda não confirmados nas fontes.')+'</p>');}).join('')+(d?.note?'<p class="pm-muted">'+esc(d.note)+'</p>':'');
 }
 function officialHTML(context,home,away){
  const d=context?.officialLineups||context?.lineupsOfficial;
