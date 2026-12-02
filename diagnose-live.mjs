@@ -20,7 +20,8 @@ function summarize(d,now=Date.now()){
   live:matches.filter(m=>['live','paused','interrupted'].includes(m.status)).length,
   conflicts:matches.filter(m=>m.conflict).length,
   heartbeat:d?.liveSync?.checkedAt??null,heartbeatAgeSeconds:ageSeconds(d?.liveSync?.checkedAt,now),
-  provider:d?.liveSync?.provider??null,liveSyncPresent:!!d?.liveSync
+  provider:d?.liveSync?.provider??null,liveSyncPresent:!!d?.liveSync,
+  baseSource:d?.liveSync?.baseSource??null,baseUpdatedAt:d?.liveSync?.baseUpdatedAt??null
  };
 }
 async function probeJson(label,url,kind){
@@ -66,6 +67,15 @@ function assess(health,remote,pagesData,rawData,pageConfig,now=Date.now()){
  }
  if(remote.ok&&pagesData.ok&&officialRound(remote.json)<officialRound(pagesData.json))findings.push('Worker está atrás da classificação oficial publicada no Pages');
  if(pagesData.ok&&rawData.ok&&stamp(pagesData.json?.updated)!==null&&stamp(rawData.json?.updated)!==null&&stamp(pagesData.json.updated)<stamp(rawData.json.updated))findings.push('Pages está atrás da base GitHub raw');
+ if(remote.ok&&pagesData.ok){
+  const heartbeatAge=ageSeconds(remote.json?.liveSync?.checkedAt,now);
+  const baseUpdated=stamp(remote.json?.liveSync?.baseUpdatedAt||remote.json?.updated);
+  const pagesUpdated=stamp(pagesData.json?.updated);
+  const interval=Math.max(60,Number(remote.json?.liveSync?.intervalSeconds)||300);
+  const allowedLagSeconds=Math.ceil(interval+120);
+  if(remote.json?.liveSync?.baseSource&&baseUpdated!==null&&pagesUpdated!==null&&Math.max(0,(pagesUpdated-baseUpdated)/1000)>allowedLagSeconds)findings.push('Worker mantém base mais antiga que Pages além da janela permitida');
+  if(!remote.json?.liveSync?.baseSource&&heartbeatAge!==null&&heartbeatAge>360)findings.push('Worker v4 sem origem da base após um ciclo de Cron');
+ }
  if(pageConfig.livePollMs!==5000)findings.push('Polling publicado diferente de 5 segundos');
  if(pageConfig.matchPreviewVersion!==55)findings.push('Versão do módulo match-preview não é a esperada');
  if(pageConfig.extrasVersion!==37)findings.push('Versão do módulo extras não é a esperada');
@@ -91,9 +101,15 @@ async function main(){
  const pageConfig=parsePageConfig(html.text||'',sw.text||'',workerSource.text||'');
  const publicResults=results.map(({json,text,kind,...r})=>({...r,summary:kind==='health'?{ok:json?.ok??null,version:json?.version??null,checked:json?.checked??null,updated:json?.updated??null,liveSync:json?.liveSync??null,cache:json?.cache??null}:json?summarize(json):null}));
  const findings=assess(health,remote,pagesData,rawData,pageConfig,now);
+ const baseSync={
+  source:remote.json?.liveSync?.baseSource??null,
+  baseUpdatedAt:remote.json?.liveSync?.baseUpdatedAt??null,
+  pagesUpdatedAt:pagesData.json?.updated??null,
+  lagSeconds:stamp(pagesData.json?.updated)!==null&&stamp(remote.json?.liveSync?.baseUpdatedAt||remote.json?.updated)!==null?Math.round((stamp(pagesData.json.updated)-stamp(remote.json.liveSync?.baseUpdatedAt||remote.json.updated))/1000):null
+ };
  const report={
   checkedAt:new Date().toISOString(),dns,checkout:summarize(local,now),
-  pageConfig,results:publicResults,findings,
+  pageConfig,baseSync,results:publicResults,findings,
   limits:'HTTP response time measures DNS/endpoint delivery, not source-to-screen or real-goal-to-portal delay. Cron execution requires heartbeat or Cloudflare logs; actual event propagation requires a timestamped real match event.'
  };
  console.log(JSON.stringify(report,null,2));
