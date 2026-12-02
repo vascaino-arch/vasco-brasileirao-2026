@@ -160,18 +160,22 @@ function lineupDetail(item){
  const links=(item.formationSources||[]).filter(x=>x.url).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+'</a>').join(' · ');
  return formation+(players.length?players.map((name,i)=>'<div class="pm-person"><small>'+esc(positions[i]||'Posição não confirmada')+'</small><span>'+esc(name)+'</span></div>').join(''):'<p>'+esc(item.players||'')+'</p>')+(item.formationNote?'<p class="pm-muted">'+esc(item.formationNote)+'</p>':'')+(links?'<small>'+links+'</small>':'');
 }
+function lineupCoachFooter(context,team,home){
+ const coach=context?.coaches?.[teamKey(team)===teamKey(home)?'home':'away'];
+ return '<div class="pm-lineup-coach" style="border-top:1px solid #4b4f56;margin-top:14px;padding-top:10px"><small style="display:block;color:#aeb4be;font-weight:700;margin-bottom:3px">COMISSÃO TÉCNICA</small>'+coachHTML('Treinador',coach,context?.reason||context?.coaches?.error)+'</div>';
+}
 function lineupsHTML(context,home,away,year,activeYear){
  if(year!==activeYear&&!context)return '<p class="pm-muted">Escalações históricas não disponíveis nesta base.</p>';
  const lineups=context?.lineups;
- if(!lineups?.available)return '<p class="pm-muted">Escalações prováveis ainda não localizadas. A escalação oficial só será exibida quando houver publicação confiável.</p>';
+
  const cards=[home,away].map(team=>{
-  const item=(lineups.items||[]).find(x=>teamKey(x.team)===teamKey(team));
-  if(!item)return teamPanel(team,'<span class="pm-muted">Sem provável escalação publicada.</span>');
+  const item=(lineups?.items||[]).find(x=>teamKey(x.team)===teamKey(team));
+  if(!lineups?.available||!item)return teamPanel(team,'<span class="pm-muted">Sem provável escalação publicada.</span>'+lineupCoachFooter(context,team,home));
   const players=Array.isArray(item.players)?item.players.join(' · '):String(item.players||'');
-  return teamPanel(team,'<span class="pm-tag next">PROVÁVEL · NÃO OFICIAL</span>'+lineupDetail(item));
+  return teamPanel(team,'<span class="pm-tag next">PROVÁVEL · NÃO OFICIAL</span>'+lineupDetail(item)+lineupCoachFooter(context,team,home));
  }).join('');
- const source=lineups.sourceUrl?'<a href="'+esc(lineups.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(lineups.sourceLabel||'Fonte da provável escalação')+'</a>':'';
- return '<div class="pm-lineups">'+cards+'</div><p class="pm-muted">'+esc(lineups.note||'A escalação provável pode mudar até a divulgação oficial.')+(source?' · '+source:'')+'</p>';
+ const source=lineups?.sourceUrl?'<a href="'+esc(lineups.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(lineups.sourceLabel||'Fonte da provável escalação')+'</a>':'';
+ return '<div class="pm-lineups">'+cards+'</div><p class="pm-muted">'+esc(lineups?.note||'A escalação provável pode mudar até a divulgação oficial.')+(source?' · '+source:'')+'</p>';
 }
 function disciplineHTML(context,home,away){
  const d=context?.pendurados;
@@ -179,7 +183,7 @@ function disciplineHTML(context,home,away){
 }
 function officialHTML(context,home,away){
  const d=context?.officialLineups||context?.lineupsOfficial;
- return [home,away].map(team=>{const x=(Array.isArray(d?.items)?d.items:[]).find(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,x&&d.available?'<span class="pm-tag next">OFICIAL</span>'+lineupDetail(x):'<p class="pm-muted">Escalação oficial ainda não confirmada.</p>');}).join('')+(d?.sourceUrl?'<a href="'+esc(d.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(d.sourceLabel||'Fonte oficial')+'</a>':'');
+ return [home,away].map(team=>{const x=(Array.isArray(d?.items)?d.items:[]).find(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,x&&d.available?'<span class="pm-tag next">OFICIAL</span>'+lineupDetail(x)+lineupCoachFooter(context,team,home):'<p class="pm-muted">Escalação oficial ainda não confirmada.</p>');}).join('')+(d?.sourceUrl?'<a href="'+esc(d.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(d.sourceLabel||'Fonte oficial')+'</a>':'');
 }
 function contextSourcesHTML(context){
  const rows=(context?.sources||[]).filter(x=>x?.url&&x?.label);
@@ -331,7 +335,6 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
  '<article class="pm-card"><h3>Forma recente geral · Brasileirão</h3><div class="pm-form-team"><b>'+esc(home)+' · geral</b>'+formHTML(homeOverall,undefined,home)+'</div><div class="pm-form-team"><b>'+esc(away)+' · geral</b>'+formHTML(awayOverall,undefined,away)+'</div><p class="pm-muted">V = vitória · E = empate · D = derrota. Cada sequência considera os últimos 10 jogos pelo Brasileirão, somando partidas em casa e fora. Toque em uma letra no celular ou passe o mouse no computador para ver adversário, placar e data.</p></article>'+
  '<article class="pm-card"><h3>Campanha por mando · '+year+'</h3><div class="pm-venue"><b>'+esc(home)+' · em casa</b><strong>'+statsText(homeVenue)+'</strong><small>'+(homeVenue.j&&homeVenue.w===0?'Ainda não venceu como mandante.':homeVenue.j?'Desempenho como mandante.':'Sem jogos como mandante nesta temporada.')+'</small></div><div class="pm-venue"><b>'+esc(home)+' · fora</b><strong>'+statsText(homeAwayVenue)+'</strong><small>Desempenho do mandante como visitante.</small></div><div class="pm-venue"><b>'+esc(away)+' · em casa</b><strong>'+statsText(awayHomeVenue)+'</strong><small>Desempenho do visitante como mandante.</small></div><div class="pm-venue"><b>'+esc(away)+' · fora</b><strong>'+statsText(awayVenue)+'</strong><small>'+(awayVenue.j&&awayVenue.w===0?'Ainda não venceu fora de casa nesta amostra.':awayVenue.j?'Desempenho como visitante.':'Sem jogos como visitante nesta temporada.')+'</small></div></article>'+
  '<article class="pm-card"><h3>Probabilidade de resultado</h3><p class="pm-muted">Estimativa própria a partir dos gols pró/contra em casa e fora, com suavização para amostras pequenas.</p>'+modelHtml+apiHtml+'</article>'+
- '<article class="pm-card"><h3>Comissão técnica</h3>'+(historical&&!context?'<p class="pm-muted">Não há registro histórico contemporâneo de técnicos nesta base. Não usamos o treinador atual para descrever temporadas passadas.</p>':teamPanel(home,coachHTML(home,context?.coaches?.home,context?.reason||context?.coaches?.error))+teamPanel(away,coachHTML(away,context?.coaches?.away,context?.reason||context?.coaches?.error)))+'</article>'+
  '<article class="pm-card"><h3>Desfalques · lesionados e suspensos</h3>'+injuriesHTML(context,home,away,year,activeYear)+'</article>'+
  '<article class="pm-card"><h3>Pendurados · dois cartões amarelos</h3>'+disciplineHTML(context,home,away)+'</article>'+
  '<article class="pm-card"><h3>Escalações prováveis</h3>'+lineupsHTML(context,home,away,year,activeYear)+'</article>'+
