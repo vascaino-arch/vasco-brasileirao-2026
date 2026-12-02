@@ -367,7 +367,7 @@ async function loadContext(year,activeYear,fixture){
  const merged={...(f||{}),...(a||{})};
  merged.fixture=a?.fixture||f?.fixture;
  merged.coaches=(a?.coaches?.home||a?.coaches?.away)?a.coaches:f?.coaches||a?.coaches||null;
- merged.injuries=a?.injuries?.available?a.injuries:f?.injuries||a?.injuries||null;
+ merged.injuries=f?.injuries?.available?f.injuries:a?.injuries||f?.injuries||null;
  merged.lineups=f?.lineups?.available?f.lineups:a?.lineups||f?.lineups||null;
  merged.pendurados=[saved?.pendurados,f?.pendurados,a?.pendurados].find(x=>x?.available&&Array.isArray(x.items))||saved?.pendurados||f?.pendurados||a?.pendurados;
  merged.officialLineups=[a?.officialLineups,f?.officialLineups,saved?.officialLineups].find(x=>x?.available&&x.items?.length)||f?.officialLineups||a?.officialLineups;
