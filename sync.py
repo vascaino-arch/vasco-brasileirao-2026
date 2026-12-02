@@ -46,7 +46,12 @@ def read_archive(r):
             p=int(position.group(1))
             pts,j,w,d,l,gd=map(int,cells[2:])
         except (ValueError,TypeError): continue
-        t=team(cells[1])
+        team_cell=tr.select("td")[1]
+        candidates=[cells[1],team_cell.get_text(" ",strip=True)]
+        candidates.extend(a.get_text(" ",strip=True) for a in team_cell.select("a"))
+        candidates.extend(img.get("alt","") or img.get("title","") for img in team_cell.select("img"))
+        candidates.extend([team_cell.get("title",""),team_cell.get("aria-label","")])
+        t=next((candidate for value in candidates if (candidate:=team(value))),None)
         if not t: continue
         table.append(dict(team=t,position=p,points=pts,j=j,w=w,d=d,l=l,gd=gd))
         image=tr.find("img")
@@ -63,7 +68,9 @@ def read_archive(r):
             h,a=map(int,score.groups())
             games[tuple(links)]=dict(home=links[0],away=links[1],h=h,a=a,date=None,source=url)
     if len(table)!=20 or {t["team"] for t in table}!=teams or {t["position"] for t in table}!=set(range(1,21)):
-        raise ValueError("Tabela incompleta ou formato alterado")
+        missing=sorted(teams-{t["team"] for t in table})
+        positions=sorted(t["position"] for t in table)
+        raise ValueError(f"Tabela incompleta: {len(table)}/20 clubes; ausentes={missing}; posições={positions}")
     return sorted(table,key=lambda t:t["position"]),games,crests,url
 
 def read_schedule():
