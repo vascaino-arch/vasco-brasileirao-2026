@@ -16,7 +16,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.clock.setFixedTime(now);
  await page.route('**/*',async route=>{
   const u=new URL(route.request().url());
-  if(u.origin===origin)return route.continue();
+  if(u.origin===origin||u.hostname==='cdn.jsdelivr.net')return route.continue();
   if(u.pathname.endsWith('/data.json'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(fixture)});
   return route.abort();
  });
@@ -57,8 +57,6 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   });
   await page.locator('#torcida .image-export-actions').waitFor({state:'visible',timeout:15000});
   await check(label+' image export preserves page styling and credits',async()=>{
-   const resources=await page.evaluate(()=>[...document.querySelectorAll('#torcida,#torcida *')].map(el=>({tag:el.tagName,id:el.id,src:el.currentSrc||el.src||'',bg:getComputedStyle(el).backgroundImage,mask:getComputedStyle(el).maskImage})).filter(x=>x.src||x.bg!=='none'||x.mask!=='none'));
-   console.log(label+' export image resources '+JSON.stringify(resources));
    const result=await page.evaluate(async()=>{
     const c=await exportPortalCanvas(['torcida','Para quem devo torcer',['#supportList'],['simGoal']]);
     const p=[...c.getContext('2d').getImageData(5,5,1,1).data].slice(0,3);
