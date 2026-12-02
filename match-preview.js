@@ -165,6 +165,14 @@ function lineupsHTML(context,home,away,year,activeYear){
  const source=lineups.sourceUrl?'<a href="'+esc(lineups.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(lineups.sourceLabel||'Fonte da provável escalação')+'</a>':'';
  return '<div class="pm-lineups">'+cards+'</div><p class="pm-muted">'+esc(lineups.note||'A escalação provável pode mudar até a divulgação oficial.')+(source?' · '+source:'')+'</p>';
 }
+function disciplineHTML(context,home,away){
+ const d=context?.pendurados;
+ return [home,away].map(team=>{const rows=(Array.isArray(d?.items)?d.items:[]).filter(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,rows.length?rows.map(x=>'<div class="pm-person"><span style="color:#facc15" aria-label="Dois cartões amarelos">▮ ▮</span> '+esc(x.player||x.name)+'<small>'+esc(x.sourceLabel||'Fonte registrada no acervo')+'</small></div>').join(''):'<p class="pm-muted">'+esc(d?.available&&d?.complete?'Nenhum pendurado registrado':'Pendurados ainda não confirmados nas fontes.')+'</p>');}).join('')+(d?.note?'<p class="pm-muted">'+esc(d.note)+'</p>':'');
+}
+function officialHTML(context,home,away){
+ const d=context?.officialLineups||context?.lineupsOfficial;
+ return [home,away].map(team=>{const x=(Array.isArray(d?.items)?d.items:[]).find(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,x&&d.available?'<span class="pm-tag next">OFICIAL</span><p>'+esc(Array.isArray(x.players)?x.players.join(' · '):x.players)+'</p>':'<p class="pm-muted">Escalação oficial ainda não confirmada.</p>');}).join('')+(d?.sourceUrl?'<a href="'+esc(d.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(d.sourceLabel||'Fonte oficial')+'</a>':'');
+}
 function contextSourcesHTML(context){
  const rows=(context?.sources||[]).filter(x=>x?.url&&x?.label);
  if(!rows.length)return '';
@@ -317,7 +325,9 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
  '<article class="pm-card"><h3>Probabilidade de resultado</h3><p class="pm-muted">Estimativa própria a partir dos gols pró/contra em casa e fora, com suavização para amostras pequenas.</p>'+modelHtml+apiHtml+'</article>'+
  '<article class="pm-card"><h3>Comissão técnica</h3>'+(historical&&!context?'<p class="pm-muted">Não há registro histórico contemporâneo de técnicos nesta base. Não usamos o treinador atual para descrever temporadas passadas.</p>':teamPanel(home,coachHTML(home,context?.coaches?.home,context?.reason||context?.coaches?.error))+teamPanel(away,coachHTML(away,context?.coaches?.away,context?.reason||context?.coaches?.error)))+'</article>'+
  '<article class="pm-card"><h3>Desfalques · lesionados e suspensos</h3>'+injuriesHTML(context,home,away,year,activeYear)+'</article>'+
- '<article class="pm-card"><h3>Escalações prováveis</h3>'+lineupsHTML(context,home,away,year,activeYear)+'</article></div>'+
+ '<article class="pm-card"><h3>Pendurados · dois cartões amarelos</h3>'+disciplineHTML(context,home,away)+'</article>'+
+ '<article class="pm-card"><h3>Escalações prováveis</h3>'+lineupsHTML(context,home,away,year,activeYear)+'</article>'+
+ '<article class="pm-card"><h3>Escalações oficiais</h3>'+officialHTML(context,home,away)+'</article></div>'+
  '<p class="pm-method">Probabilidade própria: distribuição de Poisson com desempenho ofensivo/defensivo por mando e suavização para amostras pequenas; é uma estimativa, não garantia nem cotação. A <a href="https://www.probabilidadesfutebol.online/" target="_blank" rel="noopener">UFMG</a> publica probabilidades de campanha (título, Libertadores e rebaixamento), não a chance isolada de vitória nesta partida. O <a href="https://ge.globo.com/gato-mestre/" target="_blank" rel="noopener">Gato Mestre/GE</a> usa microdados de finalizações e xG, metodologia mais rica que não estamos replicando. Quando disponível, mostramos também o modelo da <a href="https://www.api-football.com/documentation-v3" target="_blank" rel="noopener">API-Football</a>. Histórico H2H: bases públicas <a href="https://github.com/adaoduque/Brasileirao_Dataset" target="_blank" rel="noopener">Adão Duque</a>, <a href="https://github.com/leeofernandes1980/brasileirao-dataset" target="_blank" rel="noopener">leeofernandes1980</a> e <a href="https://github.com/openfootball/football.json" target="_blank" rel="noopener">openfootball</a>. Técnicos: comunicados dos clubes; prováveis escalações e desfalques: GE/Flashscore, com divergências explicitadas. Dados ausentes são sinalizados, nunca inventados.'+contextSourcesHTML(context)+' '+(data.roundRepair?.note?'Nota de reconstrução histórica: '+esc(data.roundRepair.note)+'. ':'')+(context?.updatedAt?'Última consulta externa: '+esc(new Date(context.updatedAt).toLocaleString('pt-BR'))+'.':'')+'</p>';
  bindFormDetails(root);
  const select=root.querySelector('#pmFixtureSelect');
@@ -345,6 +355,8 @@ async function loadContext(year,activeYear,fixture){
  merged.coaches=(a?.coaches?.home||a?.coaches?.away)?a.coaches:f?.coaches||a?.coaches||null;
  merged.injuries=a?.injuries?.available?a.injuries:f?.injuries||a?.injuries||null;
  merged.lineups=a?.lineups?.available?a.lineups:f?.lineups||a?.lineups||null;
+ merged.pendurados=f?.pendurados||saved?.pendurados||a?.pendurados;
+ merged.officialLineups=a?.officialLineups||f?.officialLineups||saved?.officialLineups;
  merged.sources=[...(f?.sources||[]),...(a?.sources||[])].filter((x,i,all)=>x?.url&&all.findIndex(y=>y.url===x.url)===i);
  merged.available=Boolean(a?.available||f?.available||merged.coaches||merged.injuries?.available||merged.lineups?.available);
  merged.reason=a?.reason||f?.reason||null;
