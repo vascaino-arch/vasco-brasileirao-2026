@@ -130,7 +130,7 @@ function teamPanel(team,body){
  const bg=colors[k]||'#42464d',fg=['vasco','santos','corinthians','bragantino','mirassol','novorizontino'].includes(k)?'#111':'#fff';
  const cross=k==='vasco'?'<svg aria-hidden="true" viewBox="0 0 40 40" width="24" height="24" style="flex:none"><path fill="#c8102e" d="M8 2h24l-8 14 14-8v24l-14-8 8 14H8l8-14-14 8V8l14 8z"/></svg>':'';
  const verifiedCrests={vitoria:'https://upload.wikimedia.org/wikipedia/commons/1/15/Esporte_Clube_Vit%C3%B3ria_%282024%29.svg',fortaleza:'https://a.espncdn.com/i/teamlogos/soccer/500/6272.png',juventude:'https://a.espncdn.com/i/teamlogos/soccer/500/6270.png',vilanova:'https://a.espncdn.com/i/teamlogos/soccer/500/9973.png'}; const crestSrc=(typeof crestImages!=='undefined'&&Object.entries(crestImages).find(([name,img])=>teamKey(name)===k&&img?.src)?.[1]?.src)||verifiedCrests[k]; const opponentCrest=k!=='vasco'&&crestSrc?'<img alt="" width="24" height="24" style="object-fit:contain;flex:none" src="'+esc(crestSrc)+'">':'';
- return '<section style="min-width:0;overflow:hidden;border:1px solid #41454b;border-radius:10px;margin:8px 0;background:repeating-linear-gradient(135deg,#191b1f 0px,#191b1f 12px,#1d2024 13px,#1d2024 24px);color:#f5f5f5"><header style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:'+bg+';color:'+fg+';font-weight:750">'+cross+opponentCrest+esc(team)+'</header><div style="padding:10px 12px;overflow-wrap:anywhere">'+body+'</div></section>';
+ return '<section style="--team-header-bg:'+bg+';--team-header-fg:'+fg+';min-width:0;overflow:hidden;border:1px solid #41454b;border-radius:10px;margin:8px 0;background:repeating-linear-gradient(135deg,#191b1f 0px,#191b1f 12px,#1d2024 13px,#1d2024 24px);color:#f5f5f5"><header style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:'+bg+';color:'+fg+';font-weight:750">'+cross+opponentCrest+esc(team)+'</header><div style="padding:10px 12px;overflow-wrap:anywhere">'+body+'</div></section>';
 }
 function coachHTML(label,coach,reason){
  if(!coach?.name)return '<div class="pm-person"><b>'+esc(label)+'</b><span class="pm-muted">'+esc(reason||'Técnico não confirmado pela fonte')+'</span></div>';
@@ -162,7 +162,7 @@ function lineupDetail(item){
 }
 function lineupCoachFooter(context,team,home){
  const coach=context?.coaches?.[teamKey(team)===teamKey(home)?'home':'away'];
- return '<div class="pm-lineup-coach" style="border-top:1px solid #4b4f56;margin-top:14px;padding-top:10px"><small style="display:block;color:#aeb4be;font-weight:700;margin-bottom:3px">COMISSÃO TÉCNICA</small>'+coachHTML('Treinador',coach,context?.reason||context?.coaches?.error)+'</div>';
+ return '<div class="pm-lineup-coach" style="margin-top:14px"><div style="display:flex;align-items:center;padding:9px 12px;margin:0 -12px 8px;background:var(--team-header-bg,#42464d);color:var(--team-header-fg,#fff);font-weight:750;font-size:13px">Comissão técnica</div>'+coachHTML('Treinador',coach,context?.reason||context?.coaches?.error)+'</div>';
 }
 function lineupsHTML(context,home,away,year,activeYear){
  if(year!==activeYear&&!context)return '<p class="pm-muted">Escalações históricas não disponíveis nesta base.</p>';
