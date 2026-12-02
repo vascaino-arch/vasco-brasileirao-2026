@@ -705,6 +705,111 @@ function showTable(){const r=+$('tableRound').value,round=rnd(r),z=relegationSta
 }
 function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
 
+
+/* Exportação de imagens: tabelas completas, filtros atuais e créditos. */
+function imageExportText(el){
+ if(!el)return '';const clone=el.cloneNode(true),controls=[...el.querySelectorAll('input,select,textarea')];
+ [...clone.querySelectorAll('input,select,textarea')].forEach((n,i)=>{const x=controls[i];n.replaceWith(document.createTextNode(x.tagName==='SELECT'?(x.selectedOptions[0]?.textContent||'—'):x.type==='checkbox'?(x.checked?'Sim':'Não'):(x.value||'—')));});
+ clone.querySelectorAll('button,.image-export-actions,[hidden],script,style').forEach(n=>n.remove());
+ return (clone.textContent||'').replace(/\s+/g,' ').trim();
+}
+function exportBrand(g,W,y){
+ g.fillStyle='#f5f5f5';g.fillRect(28,y-18,36,36);g.fillStyle='#c82036';
+ g.save();g.translate(32,y-14);g.scale(.7,.7);g.beginPath();[[8,2],[32,2],[24,16],[38,8],[38,32],[24,24],[32,38],[8,38],[16,24],[2,32],[2,8],[16,16]].forEach(([x,z],i)=>i?g.lineTo(x,z):g.moveTo(x,z));g.closePath();g.fill();g.restore();
+ g.textAlign='left';g.textBaseline='middle';g.fillStyle='#fff';g.font='800 23px system-ui,sans-serif';g.fillText('VASCAÍNO 1898',76,y-5);
+ g.fillStyle='#b7bec8';g.font='500 13px system-ui,sans-serif';g.fillText('Central de estatísticas · vascaino-arch.github.io/vasco-brasileirao-2026/',76,y+16,W-104);
+}
+const imageExportSpecs=[
+ ['fixtures','Resultados e partidas pendentes',['#matches'],['tableRound','standingsStatus']],
+ ['evolucao','Evolução do campeonato',['#chart'],['mode','metric','start','end']],
+ ['recortes','Ranking por recorte',['#splitTable'],['splitMode','splitNote']],
+ ['chances','Chances de classificação',['#probCards','#probMinimum','#probCases'],['probStatus']],
+ ['simulador','Classificação da simulação',['#simTable'],['simTableNote','simRange']],
+ ['simulador','Resultados da simulação',['#simMatches'],['simStatus','simRange']],
+ ['torcida','Para quem devo torcer',['#supportList'],[]],
+ ['campanha','Campanha do Vasco',['#history'],['start','end']],
+ ['artes','Central de artes',['#socialCanvas'],['socialType','socialFormat']],
+ ['coachPerformance','Desempenho dos treinadores',['table'],[]],
+ ['historico','Campanhas por temporada',['#seasonTable'],['seasonFilter']],
+ ['historico','Comparativo histórico',['#historicalChart','#histTable'],['histView','histYear','histYearA','histYearB','histRound','histMetric']],
+ ['temporadas','Central de temporadas',['#archiveCards','#archiveMatches'],['archiveYear','archiveStatus']],
+ ['recordes','Recordes do Vasco',['#recordCards'],[]],
+ ['pairComparison','Comparação entre temporadas',['#pairRows'],['pairA','pairB','pairRound']],
+ ['liveAgenda','Classificação provisória',['#live'],[]],
+ ['liveAgenda','Agenda do Vasco',['#agenda'],[]],
+ ['inicio','Resumo da campanha',['#stats','#gapStats'],[]]
+];
+function exportBlocks(root,selectors){
+ const blocks=[],seen=new Set();
+ for(const selector of selectors){
+  const candidates=selector==='#stats'||selector==='#gapStats'?[document.querySelector(selector)]:[...root.querySelectorAll(selector)];
+  for(let el of candidates){if(!el||el.hidden)continue;if(el.tagName==='TBODY')el=el.closest('table');if(seen.has(el))continue;seen.add(el);
+   if(el.tagName==='TABLE'){
+    const label=el.closest('#coachPerformance section')?.querySelector('h3');
+    blocks.push({kind:'table',label:label?imageExportText(label):'',rows:[...el.rows].map(r=>({el:r,cells:[...r.cells].map(c=>({text:imageExportText(c),span:c.colSpan||1,el:c}))}))});
+   }else if(el.tagName==='CANVAS'){if(!el.width||!el.height)continue;blocks.push({kind:'chart',canvas:el});}
+   else{const nested=[...el.querySelectorAll('table')];if(nested.length){for(const t of nested)blocks.push({kind:'table',rows:[...t.rows].map(r=>({el:r,cells:[...r.cells].map(c=>({text:imageExportText(c),span:c.colSpan||1,el:c}))}))});continue;}
+    const list=[...el.children].filter(n=>!n.hidden&&!n.matches('button,.image-export-actions'));
+    const rows=(list.length?list:[el]).map(n=>n.children.length?[...n.children].map(imageExportText).filter(Boolean).join(' · '):imageExportText(n)).filter(Boolean);
+    if(rows.length)blocks.push({kind:'list',label:el.id==='probCards'?'Estimativas de classificação':el.id==='probMinimum'?'Pontos necessários':el.id==='archiveCards'?'Resumo da temporada':'',rows});
+   }
+  }
+ }return blocks;
+}
+function exportPortalCanvas(spec){
+ const [section,title,selectors,filterIds]=spec,root=$(section);if(!root)throw Error('Seção indisponível.');
+ const blocks=exportBlocks(root,selectors);if(!blocks.length)throw Error('Não há dados para exportar.');
+ const c=document.createElement('canvas'),g=c.getContext('2d'),pad=32;
+ const font=(sz=18,b=false)=>{g.font=(b?'700 ':'500 ')+sz+'px system-ui,sans-serif';};
+ function wrap(s,max,sz=18,b=false){font(sz,b);const out=[];let line='';for(let word of String(s||'—').split(/\s+/)){while(g.measureText(word).width>max&&word.length>1){let k=word.length;while(k>1&&g.measureText(word.slice(0,k)).width>max)k--;if(line){out.push(line);line='';}out.push(word.slice(0,k));word=word.slice(k);}if(line&&g.measureText(line+' '+word).width>max){out.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)out.push(line);return out.length?out:['—'];}
+ let W=1450;
+ for(const b of blocks.filter(b=>b.kind==='table')){
+  const n=Math.max(1,...b.rows.map(r=>r.cells.reduce((s,x)=>s+x.span,0)));b.widths=Array(n).fill(65);
+  for(const r of b.rows){let i=0;for(const x of r.cells){if(x.span===1){font(18,true);b.widths[i]=Math.max(b.widths[i],Math.min(480,Math.ceil(g.measureText(x.text).width)+24));}i+=x.span;}}
+  W=Math.max(W,b.widths.reduce((s,v)=>s+v,0)+pad*2);
+ }
+ const body=W-pad*2,season=typeof dashboardYear!=='undefined'?dashboardYear:'';
+ const notes=['Brasileirão '+season+(section==='simulador'?' · Cenário hipotético — não oficial':''),...filterIds.map(id=>{const n=$(id);return !n||n.hidden||n.closest('[hidden]')?'':n.tagName==='SELECT'?n.selectedOptions[0]?.textContent:imageExportText(n);})];
+ if(section==='coachPerformance')notes.push(imageExportText(root.querySelector('p')));
+ const noteLines=notes.filter(Boolean).flatMap(s=>wrap(s,body,15));
+ let H=100+noteLines.length*22;
+ for(const b of blocks){let h=b.label?38:0;
+  if(b.kind==='table'){const total=b.widths.reduce((s,v)=>s+v,0);b.widths=b.widths.map(v=>v*body/total);for(const [ri,r] of b.rows.entries()){let i=0;r.layout=r.cells.map(x=>{const w=b.widths.slice(i,i+x.span).reduce((s,v)=>s+v,0);i+=x.span;return {w,el:x.el,lines:wrap(x.text,Math.max(30,w-24),18,ri===0||r.el.classList.contains('vasco'))};});r.h=Math.max(42,...r.layout.map(x=>x.lines.length*23+16));h+=r.h;}}
+  else if(b.kind==='chart'){b.chartH=Math.round(body*b.canvas.height/b.canvas.width);h+=b.chartH;}
+  else{b.lines=b.rows.map(s=>wrap(s,body-28,19));h+=b.lines.reduce((s,l)=>s+l.length*25+16,0);}
+  b.h=h+22;H+=b.h;
+ }H+=88;
+ const scale=Math.min(Math.max(2,2800/W),15000/H,15000/W,Math.sqrt(48000000/(W*H)));if(scale<1)throw Error('Conteúdo extenso demais; exporte uma tabela individual.');
+ c.width=Math.ceil(W*scale);c.height=Math.ceil(H*scale);g.scale(scale,scale);g.fillStyle='#111317';g.fillRect(0,0,W,H);g.fillStyle='#d9273e';g.fillRect(0,0,W,7);
+ const txt=(s,x,y,sz=18,color='#f5f5f5',bold=false)=>{font(sz,bold);g.fillStyle=color;g.textAlign='left';g.textBaseline='middle';g.fillText(s,x,y);};
+ txt(title,pad,38,29,'#fff',true);let y=76;for(const n of noteLines){txt(n,pad,y,15,'#bcc4ce');y+=22;}y+=24;
+ for(const b of blocks){
+  if(b.label){txt(b.label,pad,y+13,20,'#fff',true);y+=38;}
+  if(b.kind==='table'){for(const [ri,r] of b.rows.entries()){const head=r.el.parentElement?.tagName==='THEAD',vasco=r.el.classList.contains('vasco');g.fillStyle=head?'#30343c':vasco?'#45242d':ri%2?'#1d2025':'#181a1f';g.fillRect(pad,y,body,r.h);if(r.el.classList.contains('top8')||r.el.classList.contains('z4')){g.fillStyle=r.el.classList.contains('z4')?'#e05c70':'#52ad84';g.fillRect(pad,y,4,r.h);}let x=pad;for(const a of r.layout){const color=getComputedStyle(a.el.querySelector('.up,.down,.warning')||a.el).color;for(const [i,line] of a.lines.entries())txt(line,x+12,y+15+i*23,18,head?'#d5dbe3':vasco?'#fff':color||'#fff',head||vasco);x+=a.w;}g.fillStyle='#343740';g.fillRect(pad,y+r.h-1,body,1);y+=r.h;}}
+  else if(b.kind==='chart'){g.imageSmoothingQuality='high';g.drawImage(b.canvas,pad,y,body,b.chartH);y+=b.chartH;}
+  else{for(const [i,lines] of b.lines.entries()){const h=lines.length*25+16;g.fillStyle=i%2?'#1d2025':'#191b20';g.fillRect(pad,y,body,h);lines.forEach((line,j)=>txt(line,pad+14,y+18+j*25,19));y+=h;}}
+  y+=22;
+ }
+ exportBrand(g,W,H-43);return c;
+}
+function imageExportActions(host,spec,anchor){
+ if(!host||host.querySelector('[data-image-export="'+spec[1]+'"]'))return;
+ const bar=document.createElement('div');bar.className='image-export-actions';bar.dataset.imageExport=spec[1];bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px';
+ const copy=document.createElement('button'),download=document.createElement('button'),status=document.createElement('span');copy.type=download.type='button';copy.className='primary';copy.textContent='Copiar imagem · '+spec[1];download.textContent='↓ PNG';status.className='sub';status.setAttribute('role','status');bar.append(copy,download,status);
+ const build=()=>exportPortalCanvas(spec);
+ copy.onclick=async()=>{try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada');const c=build();await navigator.clipboard.write([new ClipboardItem({'image/png':standingsPng(c)})]);status.textContent='Copiada · '+c.width+' × '+c.height+' px. Ctrl+V.';}catch(e){status.textContent='Não foi possível copiar. Use PNG. '+(e.message||'');}};
+ download.onclick=async()=>{try{const c=build(),url=URL.createObjectURL(await standingsPng(c));dl(url,'vascaino-1898-'+spec[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='PNG · '+c.width+' × '+c.height+' px.';}catch(e){status.textContent=e.message||'Erro ao gerar imagem.';}};
+ if(anchor)anchor.insertAdjacentElement('beforebegin',bar);else host.prepend(bar);
+}
+function installPortalImageExports(){
+ for(const spec of imageExportSpecs){const host=$(spec[0]);if(!host||host.hidden)continue;let anchor=host.querySelector(spec[2][0]);if(anchor?.tagName==='TBODY')anchor=anchor.closest('.scroll')||anchor.closest('table');else if(anchor?.tagName==='CANVAS')anchor=anchor.closest('.chartwrap,.artpreview')||anchor;
+ if(spec[0]==='coachPerformance')anchor=host.querySelector('section')||host.querySelector('p');
+ if(!anchor&&spec[0]!=='inicio')continue;imageExportActions(host,spec,anchor);
+ }
+ // Individual export for every coach, including historical coach data when added.
+ const coach=$('coachPerformance');if(coach&&!coach.hidden){for(const [i,card] of [...coach.querySelectorAll('section')].entries()){const table=card.querySelector('table');if(!table)continue;table.id='coachExportTable'+i;const title=imageExportText(card.querySelector('h3'))||'Treinador '+(i+1);imageExportActions(card,['coachPerformance',title,['#'+table.id],[]],table.parentElement);}}
+}
+
 function standingsImageCanvas(){
  const table=$('standings'),rows=Array.from(table.rows);
  if(rows.length<2||!rows[1].cells.length||rows[1].cells.length!==rows[0].cells.length)throw Error('A classificação ainda não está disponível.');
@@ -737,7 +842,7 @@ function standingsImageCanvas(){
  }
  ctx.textAlign='left';ctx.font='500 13px system-ui, sans-serif';ctx.fillStyle='#aeb5bf';
  ctx.fillText('* CA/CV: último total oficial disponível. Classificação conforme a rodada selecionada.',outer,y+22,W-2*outer);
- ctx.fillText('Vascaíno 1898 · Central de estatísticas',outer,y+44);return canvas;
+ exportBrand(ctx,W,y+44);return canvas;
 }
 function standingsPng(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Não foi possível gerar o PNG.')),'image/png'));}
 $('copyStandingsImage').onclick=async()=>{
@@ -762,6 +867,7 @@ $('chart').onpointerleave=()=>$('hover').textContent='Passe o mouse sobre uma ro
 $('reload').onclick=()=>location.reload();
 
 let coachArchivePromise;
+function coachFlagHTML(flag){if(!flag)return 'Nacionalidade não verificada';const [code,name]=flag;return '<img src="https://flagcdn.com/'+esc(code)+'.svg" alt="" width="24" height="16" style="display:inline-block;vertical-align:middle;margin:0 5px 0 8px;object-fit:contain"> <span>'+esc(name)+'</span>';}
 async function renderCoachPerformance(){
  const root=document.getElementById('coachPerformance');if(!root||!data)return;
  const year=Number(data.season);
@@ -772,7 +878,7 @@ async function renderCoachPerformance(){
  const matches=Object.entries(data.rounds||{}).flatMap(([r,round])=>(round.matches||[]).filter(m=>(m.home==='Vasco'||m.away==='Vasco')&&Number.isInteger(m.h)&&Number.isInteger(m.a)&&!m.conflict&&(m.status==='complete'||(!m.status&&round.status==='complete'))).map(m=>({r:Number(r),...m})));
  const groups=new Map();let missing=0;
  const blank=()=>({j:0,w:0,d:0,l:0,gf:0,ga:0});
- const flags={'Fernando Diniz':'🇧🇷 Brasil','Bruno Lazaroni':'🇧🇷 Brasil','Renato Gaúcho':'🇧🇷 Brasil','Pedro Emanuel':'🇵🇹 Portugal'};
+ const flags={'Fernando Diniz':['br','Brasil'],'Bruno Lazaroni':['br','Brasil'],'Renato Gaúcho':['br','Brasil'],'Pedro Emanuel':['pt','Portugal']};
  for(const m of matches){
  const home=m.home==='Vasco',ctx=(archive.matches||[]).find(x=>Number(x.season)===year&&Number(x.fixture?.round)===m.r&&x.fixture.home===m.home&&x.fixture.away===m.away);
  const coach=ctx?.coaches?.[home?'home':'away'];if(!coach?.name){missing++;continue}
@@ -782,7 +888,7 @@ async function renderCoachPerformance(){
  if(coach.sourceUrl)g.sources.set(coach.sourceUrl,m.r);
  }
  const cells=s=>[s.j,s.w,s.d,s.l,s.w*3+s.d,s.gf,s.ga,s.gf-s.ga,s.j?((s.w*3+s.d)/(3*s.j)*100).toFixed(1).replace('.',',')+'%':'—'].map(v=>'<td>'+esc(v)+'</td>').join('');
- root.innerHTML='<h2>Desempenho dos treinadores · '+year+'</h2><p class="sub">'+groups.size+' treinador(es) identificados · '+(matches.length-missing)+' de '+matches.length+' jogos encerrados atribuídos · '+missing+' sem treinador documentado. Atribuição pelo acervo pré-jogo; comando efetivo sujeito a conferência das súmulas.</p>'+[...groups.values()].map(g=>'<section style="border:1px solid #454950;border-radius:12px;margin:12px 0;padding:12px"><h3 style="margin:0 0 8px">'+esc(g.name)+' <small class="sub">'+esc(flags[g.name]||'Nacionalidade não verificada')+'</small></h3><div style="overflow-x:auto"><table style="min-width:540px;width:100%"><thead><tr><th>Recorte</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Pts</th><th>GP</th><th>GC</th><th>SG</th><th>Apr.</th></tr></thead><tbody>'+[['Geral',g.total],['Mandante',g.home],['Visitante',g.away]].map(([label,s])=>'<tr><th>'+label+'</th>'+cells(s)+'</tr>').join('')+'</tbody></table></div><details class="sub"><summary>Fontes por partida</summary>'+[...g.sources].map(([url,r])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">R'+r+'</a>').join(' · ')+'</details></section>').join('')+(!groups.size?'<p>Pesquisa histórica de treinadores pendente.</p>':'')+'<p class="sub">Aproveitamento = pontos conquistados / pontos disputados. Somente jogos encerrados do Brasileirão.</p>';
+ root.innerHTML='<h2>Desempenho dos treinadores · '+year+'</h2><p class="sub">'+groups.size+' treinador(es) identificados · '+(matches.length-missing)+' de '+matches.length+' jogos encerrados atribuídos · '+missing+' sem treinador documentado. Atribuição pelo acervo pré-jogo; comando efetivo sujeito a conferência das súmulas.</p>'+[...groups.values()].map(g=>'<section style="border:1px solid #454950;border-radius:12px;margin:12px 0;padding:12px"><h3 style="margin:0 0 8px">'+esc(g.name)+' <small class="sub">'+coachFlagHTML(flags[g.name])+'</small></h3><div style="overflow-x:auto"><table style="min-width:540px;width:100%"><thead><tr><th>Recorte</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Pts</th><th>GP</th><th>GC</th><th>SG</th><th>Apr.</th></tr></thead><tbody>'+[['Geral',g.total],['Mandante',g.home],['Visitante',g.away]].map(([label,s])=>'<tr><th>'+label+'</th>'+cells(s)+'</tr>').join('')+'</tbody></table></div><details class="sub"><summary>Fontes por partida</summary>'+[...g.sources].map(([url,r])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">R'+r+'</a>').join(' · ')+'</details></section>').join('')+(!groups.size?'<p>Pesquisa histórica de treinadores pendente.</p>':'')+'<p class="sub">Aproveitamento = pontos conquistados / pontos disputados. Somente jogos encerrados do Brasileirão.</p>';
  }catch(e){root.textContent='Desempenho dos treinadores: acervo temporariamente indisponível.'}
 }
 
@@ -890,6 +996,6 @@ async function bootPortal(){
 }
 window.addEventListener('error',event=>{if(event?.message)showBootError(event.message);});
 window.addEventListener('unhandledrejection',event=>showBootError(event?.reason));
-bootPortal().catch(showBootError);
+bootPortal().then(()=>{installPortalImageExports();const observer=new MutationObserver(()=>{try{installPortalImageExports();}catch(e){}});observer.observe(document.body,{childList:true,subtree:true});}).catch(showBootError);
 setInterval(refreshPortalDates,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPortalDates();});
 </script></body></html>
