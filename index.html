@@ -365,7 +365,7 @@ function portalDateLabel(value,now=Date.now()){
  const today=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:portalZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));
  const days=Math.round((p.day-Date.UTC(+today.year,+today.month-1,+today.day))/86400000);
  const weekday=new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',weekday:'long'}).format(new Date(p.day));
- return p.date+' · '+weekday+(p.time?' · '+p.time:'')+' · '+(days===0?'Hoje':days===1?'Em 1 dia':days>1?'Em '+days+' dias':days===-1?'Há 1 dia':'Há '+Math.abs(days)+' dias');
+ return p.date+' · '+weekday.replace(/-feira$/,'')+(p.time?' · '+p.time:'')+' · '+(days===0?'Hoje':days===1?'Em 1 dia':days>1?'Em '+days+' dias':days===-1?'Há 1 dia':'Há '+Math.abs(days)+' dias');
 }
 function portalMatchRaw(m){return m?.kickoff||m?.dateTime||m?.utcDate||m?.date||'';}
 function portalDateHTML(value){return '<span data-match-date="'+esc(String(value??''))+'">'+esc(portalDateLabel(value))+'</span>';}
