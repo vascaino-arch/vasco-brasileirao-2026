@@ -89,16 +89,47 @@ function renderSimResults(full){
  $('simRange').textContent='Pontuação final possível nos jogos do Vasco ainda sem escolha: '+v.points+' a '+(v.points+3*vascoRemaining)+' pontos. '+(finished?'Projeção hipotética, não classificação oficial.':'Classificação parcial: os jogos sem placar não foram contabilizados.');
  renderSupport(full);
 }
+function supportMatrix(base,games,goal,inputs={}){
+ const pending=games.filter(m=>!m.final),round=Math.min(...pending.map(m=>m.r)),scope=pending.length<=10?games:games.filter(m=>m.r<=round);
+ const open=scope.filter(m=>!m.final);if(!open.length||open.length>10)return null;
+ const names=base.map(t=>t.team),idx=new Map(names.map((n,i)=>[n,i])),v=idx.get('Vasco'),cutoff=goal==='z4'?names.length-4:({g4:4,g6:6,g8:8}[goal]||8);
+ if(v==null||base.some(t=>!Number.isFinite(t.points)||!Number.isFinite(t.w))||scope.some(m=>!idx.has(m.home)||!idx.has(m.away)))return null;
+ const pts=base.map(t=>t.points),wins=base.map(t=>t.w),picks=Array(open.length).fill(0);
+ const apply=(m,o,sign)=>{const a=idx.get(m.home),b=idx.get(m.away);if(o===0){pts[a]+=3*sign;wins[a]+=sign;}else if(o===2){pts[b]+=3*sign;wins[b]+=sign;}else{pts[a]+=sign;pts[b]+=sign;}};
+ for(const m of scope.filter(m=>m.final))apply(m,m.h>m.a?0:m.h===m.a?1:2,1);
+ const own=open.map((m,i)=>({m,i})).filter(x=>x.m.home==='Vasco'||x.m.away==='Vasco').map(({m,i})=>{const s=inputs[m.key];return {i,wanted:Array.isArray(s)&&s.length===2&&s.every(Number.isInteger)?(s[0]>s[1]?0:s[0]===s[1]?1:2):m.home==='Vasco'?0:2};});
+ const stats=open.map(()=>Array.from({length:3},()=>({n:0,sure:0,possible:0})));
+ const effects=open.map(()=>[new Map(),new Map(),new Map()]);
+ function visit(k){
+  if(k<open.length){for(let o=0;o<3;o++){picks[k]=o;apply(open[k],o,1);visit(k+1);apply(open[k],o,-1);}return;}
+  let better=0,tied=0;for(let i=0;i<names.length;i++){if(i===v)continue;if(pts[i]>pts[v]||pts[i]===pts[v]&&wins[i]>wins[v])better++;else if(pts[i]===pts[v]&&wins[i]===wins[v])tied++;}
+  const sure=better+tied+1<=cutoff,possible=better+1<=cutoff,level=sure?2:possible?1:0;
+  for(let i=0;i<open.length;i++){if(!own.every(o=>o.i===i||picks[o.i]===o.wanted))continue;const s=stats[i][picks[i]];s.n++;s.sure+=+sure;s.possible+=+possible;const key=picks.slice(0,i).join('')+picks.slice(i+1).join('');effects[i][picks[i]].set(key,level);}
+ }
+ visit(0);
+ const result=open.map((m,i)=>{const s=stats[i],e=effects[i],dom=(a,b)=>{let strict=false;for(const [key,val] of e[a]){const other=e[b].get(key);if(other===undefined||val<other)return false;if(val>other)strict=true;}return strict;};const best=[0,1,2].filter(a=>![0,1,2].some(b=>b!==a&&dom(b,a)));const neutral=[1,2].every(a=>e[0].size===e[a].size&&[...e[0]].every(([key,val])=>e[a].get(key)===val));return {m,stats:s,best,neutral};});
+ return {result,scopeRound:scope.at(-1)?.r,seasonComplete:scope.length===games.length,own,cutoff,combinations:3**open.length};
+}
+
+let supportMatrixCache=null;
 function renderSupport(full){
- if(!full){$('supportList').innerHTML='<p>Agenda incompleta; recomendações suspensas.</p>';return;}
- const goal=$('simGoal').value, target=({g4:4,g6:6,g8:8,z4:17})[goal]||8, cutoff=goal==='z4'?16:target, label=goal==='z4'?'Z-4':'G-'+target;
- const margin=x=>x.v.points-x.table[target-1].points;
- const metric=x=>[x.v.high<=cutoff?1:0,margin(x),-x.v.high];
- const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return b[i]-a[i];return 0;};
- const pending=simGames.filter(m=>!m.final);
- $('supportList').innerHTML=pending.map(m=>{const scenarios=[[1,0],[0,0],[0,1]].map((s,i)=>{const x=simulate({[m.key]:s},true);return {s,x,label:i===0?'Vitória de '+m.home:i===1?'Empate':'Vitória de '+m.away,k:metric(x)}}).sort((a,b)=>cmp(a.k,b.k));const best=scenarios[0],same=scenarios.filter(s=>cmp(best.k,s.k)===0);
- const tone=same.length===3?'neutral':same.length===2?'multiple':same[0].s[0]===same[0].s[1]?'draw':'win';
- return '<div class="supportItem support-'+tone+'"><div><span class="sub">R'+m.r+' · '+esc(m.home)+' × '+esc(m.away)+'</span><strong class="supportRecommendation support-'+tone+'"><span class="supportSymbol" aria-hidden="true">'+({win:'✓',draw:'=',multiple:'↔',neutral:'–'})[tone]+'</span> '+esc(same.length===3?'Indiferente neste cenário':same.map(s=>s.label).join(' ou '))+'</strong></div><span class="sub">Vasco: '+best.x.v.display+'º, '+best.x.v.points+' pts · '+esc('dif. '+label)+' '+delta(margin(best.x))+'</span></div>'}).join('')||'<p>Não há mais jogos pendentes.</p>';
+ const root=$('supportList');if(!full){root.innerHTML='<p>Agenda incompleta; recomendações suspensas.</p>';return;}
+ if(!simGames.some(m=>!m.final)){root.innerHTML='<p>Não há mais jogos pendentes.</p>';return;}
+ const goal=$('simGoal').value,ownInputs=Object.fromEntries(simGames.filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>[m.key,simInputs[m.key]]));
+ const key=JSON.stringify([goal,simBase.map(t=>[t.team,t.points,t.w]),simGames.map(m=>[m.key,m.final,m.h,m.a]),ownInputs]);
+ if(supportMatrixCache?.key===key&&root.innerHTML===supportMatrixCache.html)return;
+ const matrix=supportMatrix(simBase,simGames,goal,ownInputs);if(!matrix){root.innerHTML='<p>Dados insuficientes para testar todos os cenários do recorte. Recomendações suspensas.</p>';return;}
+ const target=goal==='z4'?'evitar Z-4':'G-'+matrix.cutoff;
+ const note='<p class="sub">Teste exaustivo: '+matrix.combinations.toLocaleString('pt-BR')+' combinações de vitória, empate e derrota '+(matrix.seasonComplete?'até o fim do campeonato':'até a próxima rodada (R'+matrix.scopeRound+'); não é projeção final')+'. Objetivo: '+esc(target)+'. '+(matrix.own.length?'Outros jogos avaliados considerando o resultado escolhido para o Vasco; sem escolha, vitória do Vasco.':'Resultados encerrados preservados.')+' Empates em pontos e vitórias dependem dos demais critérios da CBF; mostramos possibilidade, não garantia. Contagens não são probabilidades.</p>';
+ const html=note+matrix.result.map(({m,stats,best,neutral})=>{
+ const labels=['Vitória de '+m.home,'Empate','Vitória de '+m.away],isOwn=m.home==='Vasco'||m.away==='Vasco';
+ const impossible=stats.every(s=>s.possible===0),already=stats.every(s=>s.sure===s.n);
+ const tone=neutral?'neutral':best.length>1?'multiple':best[0]===1?'draw':'win';
+ const rec=neutral?(impossible?'Indiferente — objetivo impossível neste recorte':already?'Indiferente — objetivo garantido':'Indiferente para '+target):best.map(i=>labels[i]).join(' ou ');
+ const detail=stats.map((s,i)=>labels[i]+': '+s.sure.toLocaleString('pt-BR')+'/'+s.n.toLocaleString('pt-BR')+' garantidos'+(s.possible>s.sure?' · '+(s.possible-s.sure).toLocaleString('pt-BR')+' dependem de desempate':'')).join(' | ');
+ return '<div class="supportItem support-'+tone+'"><div><span class="sub">R'+m.r+' · '+esc(m.home)+' × '+esc(m.away)+'</span><strong class="supportRecommendation support-'+tone+'"><span class="supportSymbol" aria-hidden="true">'+({win:'✓',draw:'=',multiple:'↔',neutral:'–'})[tone]+'</span> '+esc(rec)+'</strong><small class="sub" style="display:block;margin-top:4px">'+esc(isOwn?'Resultado do próprio Vasco':neutral?'Nenhuma diferença no objetivo entre os três resultados':'Resultados favoráveis na comparação dos demais cenários')+'</small><details class="sub" style="margin-top:5px"><summary>Combinações verificadas</summary><p>'+esc(detail)+'</p></details></div></div>';
+ }).join('');
+ root.innerHTML=html;supportMatrixCache={key,html};
 }
 
 function renderSplits(){
