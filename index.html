@@ -236,7 +236,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 <aside id="mantra14" class="vasco-mantra vasco-mantra--compact" aria-label="O time da virada · canto tradicional"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O time da virada · canto tradicional</span><p>“O Vasco é o time da virada!”</p></div></aside>
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
-<div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
+<section id="coachPerformance" class="panel" style="margin:16px 0"></section><div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
 <script src="./match-preview.js?v=42"></script><script src="./extras.js?v=35"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -666,10 +666,37 @@ $('mode').onchange=()=>refresh(true);$('metric').onchange=()=>refresh(false);$('
 $('chart').onpointermove=e=>{if(!drawState)return;const rect=$('chart').getBoundingClientRect(),x=(e.clientX-rect.left)*drawState.W/rect.width;const r=Math.max(drawState.a,Math.min(drawState.b,Math.round(drawState.a+(x-drawState.left)/(drawState.right-drawState.left)*(drawState.b-drawState.a))));$('hover').textContent='R'+r+' · '+series.map(s=>s.name+': '+fmt(s.values.find(v=>v[0]===r)?.[1])).join(' | ')};
 $('chart').onpointerleave=()=>$('hover').textContent='Passe o mouse sobre uma rodada para ver os valores.';
 $('reload').onclick=()=>location.reload();
+
+let coachArchivePromise;
+async function renderCoachPerformance(){
+ const root=document.getElementById('coachPerformance');if(!root||!data)return;
+ const year=Number(data.season);
+ try{
+ coachArchivePromise=coachArchivePromise||fetch('./match-context-archive.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Acervo indisponível');return r.json()}).catch(e=>{coachArchivePromise=null;throw e});
+ const archive=await coachArchivePromise;
+ if(Number(data.season)!==year)return;
+ const matches=Object.entries(data.rounds||{}).flatMap(([r,round])=>(round.matches||[]).filter(m=>(m.home==='Vasco'||m.away==='Vasco')&&Number.isInteger(m.h)&&Number.isInteger(m.a)&&!m.conflict&&(m.status==='complete'||(!m.status&&round.status==='complete'))).map(m=>({r:Number(r),...m})));
+ const groups=new Map();let missing=0;
+ const blank=()=>({j:0,w:0,d:0,l:0,gf:0,ga:0});
+ const flags={'Fernando Diniz':'🇧🇷 Brasil','Bruno Lazaroni':'🇧🇷 Brasil','Renato Gaúcho':'🇧🇷 Brasil','Pedro Emanuel':'🇵🇹 Portugal'};
+ for(const m of matches){
+ const home=m.home==='Vasco',ctx=(archive.matches||[]).find(x=>Number(x.season)===year&&Number(x.fixture?.round)===m.r&&x.fixture.home===m.home&&x.fixture.away===m.away);
+ const coach=ctx?.coaches?.[home?'home':'away'];if(!coach?.name){missing++;continue}
+ const name=coach.name;if(!groups.has(name))groups.set(name,{name,total:blank(),home:blank(),away:blank(),sources:new Map()});
+ const g=groups.get(name),gf=home?m.h:m.a,ga=home?m.a:m.h;
+ for(const s of [g.total,g[home?'home':'away']]){s.j++;s.gf+=gf;s.ga+=ga;s[gf>ga?'w':gf===ga?'d':'l']++}
+ if(coach.sourceUrl)g.sources.set(coach.sourceUrl,m.r);
+ }
+ const cells=s=>[s.j,s.w,s.d,s.l,s.w*3+s.d,s.gf,s.ga,s.gf-s.ga,s.j?((s.w*3+s.d)/(3*s.j)*100).toFixed(1).replace('.',',')+'%':'—'].map(v=>'<td>'+esc(v)+'</td>').join('');
+ root.innerHTML='<h2>Desempenho dos treinadores · '+year+'</h2><p class="sub">'+groups.size+' treinador(es) identificados · '+(matches.length-missing)+' de '+matches.length+' jogos encerrados atribuídos · '+missing+' sem treinador documentado. Atribuição pelo acervo pré-jogo; comando efetivo sujeito a conferência das súmulas.</p>'+[...groups.values()].map(g=>'<section style="border:1px solid #454950;border-radius:12px;margin:12px 0;padding:12px"><h3 style="margin:0 0 8px">'+esc(g.name)+' <small class="sub">'+esc(flags[g.name]||'Nacionalidade não verificada')+'</small></h3><div style="overflow-x:auto"><table style="min-width:540px;width:100%"><thead><tr><th>Recorte</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Pts</th><th>GP</th><th>GC</th><th>SG</th><th>Apr.</th></tr></thead><tbody>'+[['Geral',g.total],['Mandante',g.home],['Visitante',g.away]].map(([label,s])=>'<tr><th>'+label+'</th>'+cells(s)+'</tr>').join('')+'</tbody></table></div><details class="sub"><summary>Fontes por partida</summary>'+[...g.sources].map(([url,r])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">R'+r+'</a>').join(' · ')+'</details></section>').join('')+(!groups.size?'<p>Pesquisa histórica de treinadores pendente.</p>':'')+'<p class="sub">Aproveitamento = pontos conquistados / pontos disputados. Somente jogos encerrados do Brasileirão.</p>';
+ }catch(e){root.textContent='Desempenho dos treinadores: acervo temporariamente indisponível.'}
+}
+
 function reorganizePortal(){
  const app=$('app');if(!app)return;
  const order=['preMatch','mantra01','classificacao','mantra02','liveBanner','fixtures','mantra03','liveAgenda','mantra04','inicio','mantra05','stats','gapStats','mantra06','evolucao','mantra07','recortes','mantra08','chances','mantra09','simulador','mantra10','torcida','mantra11','campanha','mantra12','temporadas','historico','recordes','artes','mantra13','dados','mantra14'];
  for(const id of order){const el=$(id);if(el)app.appendChild(el);}
+ const coach=$('coachPerformance');if(coach)app.appendChild(coach);
  const footer=app.querySelector('.footer');if(footer)app.appendChild(footer);
 }
 
@@ -702,7 +729,7 @@ function refreshLiveModules(state){
   const k=el.dataset.key+'|'+el.dataset.side;if(fields.has(k))el.value=fields.get(k);
   if(state.focused?.key===el.dataset.key&&state.focused?.side===el.dataset.side)el.focus({preventScroll:true});
  }
- renderSplits();renderProjection();renderHistorical();renderSeasonCenter();renderRecords();drawSocial();renderHealthStats();
+ renderSplits();renderProjection();renderHistorical();renderSeasonCenter();renderRecords();drawSocial();renderHealthStats();if(portalView==='temporada'){coachArchivePromise=null;renderCoachPerformance();}
  if(window.renderMatchPreview)window.renderMatchPreview(data,dashboardYear,activeSeason,state.previewRound).catch(()=>{});
 }
 function applyLiveSnapshot(fresh){
@@ -762,7 +789,7 @@ async function bootPortal(){
  data=mergeArchive(d,archive);for(const old of older)if(old&&Number(old.season)!==Number(d.season))data=mergeArchive(data,old);dashboardYear=Number(data.season);
  if(dashboardYear!==2026){$('campanha').querySelector('p').textContent='Histórico por rodada nominal da temporada '+dashboardYear+'.';}
  setBootStatus('Montando painel e gráficos…');
- renderSeasonNav();init();initExtras();reorganizePortal();applyPortalView();startAutoRefresh();
+ renderSeasonNav();init();initExtras();reorganizePortal();applyPortalView();startAutoRefresh();if(portalView==='temporada')renderCoachPerformance();else $('coachPerformance').hidden=true;
  if(window.renderMatchPreview)window.renderMatchPreview(data,dashboardYear,activeSeason).catch(e=>{const root=$('preMatch');if(root)root.insertAdjacentHTML('beforeend','<p class="pm-muted">A análise complementar está temporariamente indisponível; a classificação e os resultados já estão carregados.</p>');});
  showDataOrigin();
  const saved=sessionStorage.getItem('vasco1898Scroll');if(saved!==null){sessionStorage.removeItem('vasco1898Scroll');window.scrollTo(0,Number(saved)||0);}
