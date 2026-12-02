@@ -235,31 +235,43 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 @media(max-width:760px){.pm-head>.pm-calendar-difficulty{justify-self:center;margin-inline:auto}}
 
 
-/* Simulador compacto: jogos e classificação lado a lado, sem coluna vazia. */
+/* Simulador: partidas e classificação lado a lado, aproveitando a largura disponível. */
 #simulador{padding:16px}
 #simulador .sim-layout{
  display:grid!important;
- grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
- grid-template-areas:"matches standings";
+ grid-template-columns:minmax(360px,.9fr) minmax(560px,1.1fr)!important;
  gap:12px;
  align-items:start;
- direction:ltr;
+ direction:ltr!important;
+ width:100%;
 }
-#simulador #simMatches{
- grid-area:matches;
- grid-column:1;
+#simulador .sim-layout>#simMatches{
+ grid-column:1!important;
+ grid-row:1!important;
  width:100%;
  min-width:0;
  max-height:680px;
- overflow:auto;
+ overflow-y:auto;
+ overflow-x:hidden;
 }
-#simulador .sim-table-panel{
- grid-area:standings;
- grid-column:2;
+#simulador .sim-layout>.sim-table-panel{
+ grid-column:2!important;
+ grid-row:1!important;
  width:100%;
  min-width:0;
  overflow:hidden;
 }
+#simulador .simMatch{
+ grid-template-columns:26px minmax(0,1fr) 84px minmax(0,1fr) minmax(66px,84px);
+ gap:5px;
+ padding:7px 0;
+ font-size:12px;
+}
+#simulador .simMatch>b{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+#simulador .scoreInputs{gap:3px}
+#simulador .scoreInputs input{width:38px;padding:5px 2px}
+#simulador .sim-table-panel h3{font-size:15px;margin:0 0 4px}
+#simulador .sim-table-panel p{margin:0 0 6px}
 #simulador .sim-table-scroll{
  width:100%;
  max-width:100%;
@@ -268,23 +280,18 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 }
 #simulador .sim-table-scroll table{width:100%;min-width:560px}
 #simulador .sim-table-scroll th,
-#simulador .sim-table-scroll td{padding:7px 5px;font-size:12px;white-space:nowrap}
-#simulador .simMatch{
- grid-template-columns:30px minmax(0,1fr) 90px minmax(0,1fr) minmax(72px,95px);
- gap:6px;
- padding:8px 0;
- font-size:13px;
+#simulador .sim-table-scroll td{
+ padding:6px 4px;
+ font-size:11.5px;
+ white-space:nowrap;
+ font-variant-numeric:tabular-nums;
 }
-#simulador .scoreInputs{gap:3px}
-#simulador .scoreInputs input{width:40px;padding:6px 2px}
-#simulador .sim-table-panel h3{margin:0 0 4px}
-#simulador .sim-table-panel p{margin:0 0 6px}
-@media(max-width:1100px){
- #simulador .sim-layout{
-  grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"matches" "standings";
- }
- #simulador #simMatches,#simulador .sim-table-panel{grid-column:1}
+#simulador .sim-table-scroll th{position:sticky;top:0;z-index:2}
+#simulador .sim-gain{font-size:10px;margin-left:3px}
+@media(max-width:1350px){
+ #simulador .sim-layout{grid-template-columns:minmax(0,1fr)!important}
+ #simulador .sim-layout>#simMatches,
+ #simulador .sim-layout>.sim-table-panel{grid-column:1!important;grid-row:auto!important}
  #simulador #simMatches{max-height:540px}
  #simulador .sim-table-scroll{max-height:600px}
 }
@@ -299,7 +306,6 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
  #simulador .scoreInputs input{width:36px;padding:6px 1px}
  #simulador .sim-table-scroll table{min-width:560px}
 }
-
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
