@@ -217,6 +217,23 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 @media(orientation:portrait) and (max-width:1050px){.pm-grid,.flex,#simulador .sim-layout{grid-template-columns:minmax(0,1fr)}.pm-absences,.pm-lineups{grid-template-columns:repeat(2,minmax(0,1fr))}.gap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.pm-head{grid-template-columns:minmax(0,1fr)}.pm-head>.pm-calendar-difficulty,.pm-head>.control{grid-column:1;grid-row:auto}.pm-grid,.flex,.pm-absences,.pm-lineups{grid-template-columns:minmax(0,1fr)}.grid,.gap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-head>.control #pmFixtureSelect{font-size:14px;min-height:44px}.pm-fixture-selected-detail{font-size:12px}.toolbar>*{min-width:0;max-width:100%}.toolbar select{max-width:100%}}
 
+
+/* Calendar difficulty centered on the available content, with room for five fixtures. */
+@media(min-width:1101px) and (orientation:landscape){
+ .pm-head{grid-template-columns:minmax(0,1fr) minmax(0,min(520px,44%)) minmax(0,1fr)}
+ .pm-head>.pm-head__intro{grid-column:1;grid-row:1}
+ .pm-head>.pm-calendar-difficulty{grid-column:2;grid-row:1;justify-self:center;width:100%;max-width:520px;margin-inline:auto}
+ .pm-head>.control{grid-column:1/-1;grid-row:2}
+}
+@media(min-width:761px) and (max-width:1100px), (min-width:761px) and (orientation:portrait){
+ .pm-head{grid-template-columns:minmax(0,1fr)}
+ .pm-head>.pm-head__intro{grid-column:1;grid-row:1}
+ .pm-head>.pm-calendar-difficulty{grid-column:1;grid-row:2;justify-self:center;width:100%;max-width:520px;margin-inline:auto}
+ .pm-head>.control{grid-column:1;grid-row:3}
+}
+.pm-head>.pm-calendar-difficulty .pm-calendar-difficulty__items:not(.is-single){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.pm-head>.pm-calendar-difficulty{justify-self:center;margin-inline:auto}}
+
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
@@ -264,7 +281,7 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
 <section id="coachPerformance" class="panel" style="margin:16px 0"></section><div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
-<script src="./match-preview.js?v=47"></script><script src="./extras.js?v=35"></script><script>
+<script src="./match-preview.js?v=48"></script><script src="./extras.js?v=35"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
