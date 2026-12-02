@@ -152,6 +152,13 @@ function injuriesHTML(context,home,away,year,activeYear){
  }).join('');
  return '<div class="pm-absences">'+groups+'</div>'+(context.injuries.note?'<p class="pm-muted pm-note">'+esc(context.injuries.note)+'</p>':'');
 }
+function lineupDetail(item){
+ const players=Array.isArray(item.players)?item.players:[];
+ const positions=Array.isArray(item.positions)?item.positions:[];
+ const formation=item.formation?'<p><b>Formação: '+esc(item.formation)+'</b></p>':'<p class="pm-muted">Formação ainda não confirmada.</p>';
+ const links=(item.formationSources||[]).filter(x=>x.url).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+'</a>').join(' · ');
+ return formation+(players.length?players.map((name,i)=>'<div class="pm-person"><small>'+esc(positions[i]||'Posição não confirmada')+'</small><span>'+esc(name)+'</span></div>').join(''):'<p>'+esc(item.players||'')+'</p>')+(item.formationNote?'<p class="pm-muted">'+esc(item.formationNote)+'</p>':'')+(links?'<small>'+links+'</small>':'');
+}
 function lineupsHTML(context,home,away,year,activeYear){
  if(year!==activeYear&&!context)return '<p class="pm-muted">Escalações históricas não disponíveis nesta base.</p>';
  const lineups=context?.lineups;
@@ -160,18 +167,18 @@ function lineupsHTML(context,home,away,year,activeYear){
   const item=(lineups.items||[]).find(x=>teamKey(x.team)===teamKey(team));
   if(!item)return teamPanel(team,'<span class="pm-muted">Sem provável escalação publicada.</span>');
   const players=Array.isArray(item.players)?item.players.join(' · '):String(item.players||'');
-  return teamPanel(team,'<span class="pm-tag next">PROVÁVEL · NÃO OFICIAL</span><p>'+esc(players)+'</p>');
+  return teamPanel(team,'<span class="pm-tag next">PROVÁVEL · NÃO OFICIAL</span>'+lineupDetail(item));
  }).join('');
  const source=lineups.sourceUrl?'<a href="'+esc(lineups.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(lineups.sourceLabel||'Fonte da provável escalação')+'</a>':'';
  return '<div class="pm-lineups">'+cards+'</div><p class="pm-muted">'+esc(lineups.note||'A escalação provável pode mudar até a divulgação oficial.')+(source?' · '+source:'')+'</p>';
 }
 function disciplineHTML(context,home,away){
  const d=context?.pendurados;
- return [home,away].map(team=>{const rows=(Array.isArray(d?.items)?d.items:[]).filter(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,rows.length?rows.map(x=>'<div class="pm-person"><span style="color:#facc15" aria-label="Dois cartões amarelos">▮ ▮</span> '+esc(x.player||x.name)+'<small>'+esc(x.sourceLabel||'Fonte registrada no acervo')+'</small></div>').join(''):'<p class="pm-muted">'+esc(d?.available&&d?.complete?'Nenhum pendurado registrado':'Pendurados ainda não confirmados nas fontes.')+'</p>');}).join('')+(d?.note?'<p class="pm-muted">'+esc(d.note)+'</p>':'');
+ return [home,away].map(team=>{const rows=(Array.isArray(d?.items)?d.items:[]).filter(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,rows.length?rows.map(x=>'<div class="pm-person"><span style="color:#facc15" aria-label="Dois cartões amarelos">▮ ▮</span> '+esc(x.player||x.name)+'<small>'+esc((x.confidence==='preliminary'?'Preliminar · ':'')+(x.sourceLabel||'Fonte registrada no acervo'))+'</small></div>').join(''):'<p class="pm-muted">'+esc(d?.available&&d?.complete?'Nenhum pendurado registrado':'Pendurados ainda não confirmados nas fontes.')+'</p>');}).join('')+(d?.note?'<p class="pm-muted">'+esc(d.note)+'</p>':'');
 }
 function officialHTML(context,home,away){
  const d=context?.officialLineups||context?.lineupsOfficial;
- return [home,away].map(team=>{const x=(Array.isArray(d?.items)?d.items:[]).find(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,x&&d.available?'<span class="pm-tag next">OFICIAL</span><p>'+esc(Array.isArray(x.players)?x.players.join(' · '):x.players)+'</p>':'<p class="pm-muted">Escalação oficial ainda não confirmada.</p>');}).join('')+(d?.sourceUrl?'<a href="'+esc(d.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(d.sourceLabel||'Fonte oficial')+'</a>':'');
+ return [home,away].map(team=>{const x=(Array.isArray(d?.items)?d.items:[]).find(x=>teamKey(x.team)===teamKey(team));return teamPanel(team,x&&d.available?'<span class="pm-tag next">OFICIAL</span>'+lineupDetail(x):'<p class="pm-muted">Escalação oficial ainda não confirmada.</p>');}).join('')+(d?.sourceUrl?'<a href="'+esc(d.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(d.sourceLabel||'Fonte oficial')+'</a>':'');
 }
 function contextSourcesHTML(context){
  const rows=(context?.sources||[]).filter(x=>x?.url&&x?.label);
