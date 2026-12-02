@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'live-worker.js'
       - '.github/workflows/deploy-worker.yml'
 permissions:
   contents: read
