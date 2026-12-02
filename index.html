@@ -868,7 +868,7 @@ async function exportPortalCanvas(spec){
  mount.className='portal-image-export-root';
  mount.style.cssText='position:fixed;left:-30000px;top:0;width:'+W+'px;max-width:none;height:auto;overflow:visible;z-index:-1;background:#111317;color:#f8f8f9;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;';
  const css=document.createElement('style');
- css.textContent=[...document.querySelectorAll('style')].map(x=>x.textContent||'').join('\n')+'\n.portal-image-export-root{background:#111317!important;color:#f8f8f9!important}.portal-image-export-root *{box-sizing:border-box}';
+ css.textContent='.portal-image-export-root{background:#111317!important;color:#f8f8f9!important}.portal-image-export-root *{box-sizing:border-box}';
  mount.appendChild(css);
  const top=document.createElement('div');
  top.style.cssText='display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 14px;background:#111317;border-top:6px solid #d9273e;border-bottom:1px solid #303238;color:#f8f8f9;font:800 13px system-ui,sans-serif;letter-spacing:.04em;';
