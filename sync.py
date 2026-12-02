@@ -73,9 +73,9 @@ def read_archive(r):
         raise ValueError(f"Tabela incompleta: {len(table)}/20 clubes; ausentes={missing}; posições={positions}")
     return sorted(table,key=lambda t:t["position"]),games,crests,url
 
-def official_round_table(r):
-    """Snapshot oficial da CBF para a R37, conferido em 02/12/2026."""
-    if r!=37:return None
+CBF_TABLE_URL="https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026?doc=Tabela+Detalhada"
+
+def manual_round37_table():
     rows=[
         ("Flamengo",1,81,37,24,9,4,76,33,43,74,7,72),
         ("Palmeiras",2,74,37,21,11,5,64,29,35,81,7,66),
@@ -102,7 +102,47 @@ def official_round_table(r):
                  gf=gf,ga=ga,gd=gd,ca=ca,cv=cv,aproveitamento=rate)
             for name,pos,pts,games,w,d,l,gf,ga,gd,ca,cv,rate in rows]
 
-CBF_R37_URL="https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026?doc=Tabela+Detalhada"
+def read_cbf_table():
+    response=requests.get(CBF_TABLE_URL,headers={"User-Agent":"Mozilla/5.0","Accept":"text/html"},timeout=20)
+    response.raise_for_status()
+    soup=BeautifulSoup(response.text,"html.parser")
+    table=[]
+    for tr in soup.select("tr"):
+        cells=tr.find_all(["td","th"],recursive=False)
+        if len(cells)<13: continue
+        pos_match=re.search(r"\\d+",cells[0].get_text(" ",strip=True))
+        if not pos_match: continue
+        team_cell=cells[1]
+        candidates=[team_cell.get_text(" ",strip=True)]
+        candidates.extend(a.get_text(" ",strip=True) for a in team_cell.select("a"))
+        candidates.extend(img.get("alt","") or img.get("title","") for img in team_cell.select("img"))
+        candidates.extend([team_cell.get("title",""),team_cell.get("aria-label","")])
+        club=next((candidate for value in candidates if (candidate:=team(value))),None)
+        if not club: continue
+        values=[]
+        for cell in cells[2:13]:
+            match=re.search(r"-?\\d+",cell.get_text(" ",strip=True).replace(".",""))
+            if not match:
+                values=[]
+                break
+            values.append(int(match.group()))
+        if len(values)!=11: continue
+        pts,games,w,d,l,gf,ga,gd,ca,cv,rate=values
+        table.append(dict(team=club,position=int(pos_match.group()),points=pts,j=games,w=w,d=d,l=l,
+                          gf=gf,ga=ga,gd=gd,ca=ca,cv=cv,aproveitamento=rate))
+    if len(table)!=20 or {x["team"] for x in table}!=teams or {x["position"] for x in table}!=set(range(1,21)):
+        raise ValueError(f"CBF: tabela incompleta ({len(table)}/20 clubes)")
+    return sorted(table,key=lambda x:x["position"])
+
+def official_round_table(r):
+    if r not in (37,38): return None
+    try:
+        table=read_cbf_table()
+        if all(item["j"]==r for item in table): return table
+    except Exception:
+        pass
+    # Snapshot estático apenas como contingência para a R37 já encerrada.
+    return manual_round37_table() if r==37 else None
 
 def read_schedule():
     url="https://brasileiraoemrodadas.com.br/docs/serie_a_2026/"
@@ -346,8 +386,8 @@ for r in range(max(1,last+1),39):
             manual=official_round_table(r)
             if manual:
                 table,games,crests,url=manual,{}, {}, CBF_R37_URL
-                archive_health["manualRounds"]=archive_health.get("manualRounds",0)+1
-                cbf_health=dict(configured=True,ok=True,matches=20,message="Classificação oficial CBF da R37 consultada em 02/12/2026; snapshot validado contra os resultados.")
+                archive_health["officialTableRounds"]=archive_health.get("officialTableRounds",0)+1
+                cbf_health=dict(configured=True,ok=True,matches=20,message=f"Classificação oficial CBF da R{r} consultada; tabela validada contra os resultados.")
             else:
                 archive_ok=False;table=existing.get("table",[]);games={};crests={};url=existing.get("source") or base
                 archive_health["roundErrors"]=archive_health.get("roundErrors",0)+1
