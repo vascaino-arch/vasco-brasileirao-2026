@@ -878,7 +878,7 @@ async function exportPortalCanvas(spec){
  clone.style.setProperty('position','static','important');
  clone.style.setProperty('box-sizing','border-box','important');
  const mount=document.createElement('div');
- mount.className='portal-image-export-root';
+ mount.className='portal-image-export-root';mount.id='portal-export-capture';
  mount.style.cssText='position:fixed;left:-30000px;top:0;width:'+W+'px;max-width:none;height:auto;overflow:visible;z-index:-1;background:#111317;color:#f8f8f9;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;';
  const top=document.createElement('div');
  top.style.cssText='display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 14px;background:#111317;border-top:6px solid #d9273e;border-bottom:1px solid #303238;color:#f8f8f9;font:800 13px system-ui,sans-serif;letter-spacing:.04em;';
@@ -909,8 +909,9 @@ async function exportPortalCanvas(spec){
   const bounds=mount.getBoundingClientRect();
   const canvas=await window.html2canvas(mount,{
    backgroundColor:'#111317',scale:scale,useCORS:true,allowTaint:false,logging:false,
-   width:W,height:H,windowWidth:window.innerWidth,windowHeight:Math.max(window.innerHeight,H),
-   scrollX:0,scrollY:0,x:bounds.left,y:bounds.top,imageTimeout:15000
+   width:W,height:H,windowWidth:Math.max(window.innerWidth,W),windowHeight:Math.max(window.innerHeight,H),
+   scrollX:0,scrollY:0,x:0,y:0,imageTimeout:15000,
+   onclone:doc=>{const target=doc.getElementById('portal-export-capture');if(target){target.style.position='absolute';target.style.left='0';target.style.top='0';target.style.zIndex='999999';}}
   });
   return canvas;
  }finally{mount.remove();}
