@@ -268,7 +268,7 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
  font-size:12px;
 }
 #simulador .simMatch>b{min-width:0;overflow-wrap:anywhere;line-height:1.2}
-#simulador .simMatch>span:last-child{font-size:10px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;text-align:right}
+#simulador .simMatch>span:last-child{font-size:10px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-self:stretch;padding-right:8px;max-width:100%}
 #simulador .scoreInputs{gap:3px}
 #simulador .scoreInputs input{width:36px;padding:5px 2px}
 #simulador .sim-table-panel h3{font-size:15px;margin:0 0 4px}
@@ -635,7 +635,7 @@ function mergeArchive(target,archive){
 }
 function showPreseason(d){
  document.querySelector('main').classList.add('no-sidebar');
- $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v41</span>';
+ $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v42</span>';
  $('seasonIntro').hidden=false;
  const fixtures=Object.entries(d?.rounds||{}).flatMap(([r,v])=>(v.matches||[]).filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>({...m,r})));
  const difficulty=window.VascoMatchPreview?.calendarDifficultyHTML?.(d,selectedSeason)||'';
