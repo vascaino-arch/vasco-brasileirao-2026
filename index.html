@@ -313,6 +313,8 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 @media(max-width:760px){
  #simulador .simMatch{padding-right:8px}
 }
+/* Escudos e ações de exportação de alta resolução */
+.portal-club-crest{display:inline-block!important;width:20px;height:20px;object-fit:contain;vertical-align:middle;margin:0 6px 0 0;flex:none}.pm-side .portal-club-crest{width:28px;height:28px}.image-export-actions{min-width:0;max-width:100%}.image-export-actions button{font-size:12px;white-space:normal}.pm-card .image-export-actions{margin:6px 0 10px!important}.portal-image-export-root .portal-club-crest{object-fit:contain}
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
@@ -355,7 +357,7 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 <section id="campanha" class="panel"><div class="row"><h2>Campanha do Vasco</h2><button id="csv">↓ Exportar CSV</button></div><p>Histórico de rodadas encerradas dentro do intervalo escolhido no gráfico. A classificação de rodadas sinalizadas com * ainda é provisória. Partidas adiadas permanecem vinculadas à rodada oficial de origem quando essa informação está disponível; a ordem cronológica pode ser diferente. Fontes dos placares do Vasco: <a href="https://dta.ia.br/time/vasco" target="_blank" rel="noopener noreferrer">DTA</a> e <a href="https://www.netvasco.com.br/futebol/brasileiro2026/" target="_blank" rel="noopener noreferrer">NETVASCO</a>.</p><div class="scroll"><table id="history"><thead><tr><th>Rodada</th><th class="team">Adversário</th><th>Mando</th><th>Placar</th><th>V/E/D</th><th>Pts na rodada</th><th>Posição</th><th>Variação</th><th>Pts</th><th>Aprov.</th><th>7º</th><th>G-8 Δ</th><th>Z-4 Δ</th></tr></thead><tbody></tbody></table></div></section>
 <aside id="mantra12" class="vasco-mantra vasco-mantra--compact" aria-label="Mensagem de encerramento"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">Até o apito final</span><p>“Em cada rodada, uma batalha. Em cada vascaíno, uma paixão imortal.”</p></div></aside>
 <aside id="mantra13" class="vasco-mantra vasco-mantra--compact" aria-label="O sentimento não pode parar · Guerreiros do Almirante"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O sentimento não pode parar · Guerreiros do Almirante</span><p>“O sentimento não pode parar!”</p></div></aside>
-<section id="classificacao" class="panel"><div class="row"><h2>Classificação completa</h2><label class="control">Rodada<select id="tableRound"></select></label></div><div class="table-image-actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px"><button type="button" class="primary" id="copyStandingsImage">Copiar tabela em alta resolução</button><button type="button" id="downloadStandingsImage">↓ Baixar PNG</button><span id="standingsImageStatus" class="sub" role="status" aria-live="polite"></span></div><p class="sub" id="standingsStatus" hidden></p><div class="scroll"><table id="standings"><thead><tr><th>Pos.</th><th class="team">Clube</th><th>Δ pos.</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>GP</th><th>GC</th><th title="Cartões amarelos; * total anterior">CA</th><th title="Cartões vermelhos; * total anterior">CV</th><th>Aprov.</th></tr></thead><tbody></tbody></table></div><p class="sub">* Cartões: último total oficial disponível, sem presumir cartões da partida em andamento.</p></section>
+<section id="classificacao" class="panel"><div class="row"><h2>Classificação completa</h2><label class="control">Rodada<select id="tableRound"></select></label></div><div class="table-image-actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px"><button type="button" class="primary" id="copyStandingsImage">⧉ Copiar tabela em alta resolução</button><button type="button" id="downloadStandingsImage">↓ Baixar PNG</button><span id="standingsImageStatus" class="sub" role="status" aria-live="polite"></span></div><p class="sub" id="standingsStatus" hidden></p><div class="scroll"><table id="standings"><thead><tr><th>Pos.</th><th class="team">Clube</th><th>Δ pos.</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>GP</th><th>GC</th><th title="Cartões amarelos; * total anterior">CA</th><th title="Cartões vermelhos; * total anterior">CV</th><th>Aprov.</th></tr></thead><tbody></tbody></table></div><p class="sub">* Cartões: último total oficial disponível, sem presumir cartões da partida em andamento.</p></section>
 <aside id="mantra14" class="vasco-mantra vasco-mantra--compact" aria-label="O time da virada · canto tradicional"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O time da virada · canto tradicional</span><p>“O Vasco é o time da virada!”</p></div></aside>
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
@@ -890,13 +892,49 @@ function loadPortalHtml2Canvas(){
  });
  return portalHtml2CanvasPromise;
 }
+function portalCrestMap(){
+ const map=new Map();
+ const add=(name,src)=>{if(typeof src==='string'&&/^(https:\/\/|data:image\/|\.\/)/.test(src))map.set(name,src);};
+ for(const [name,src] of Object.entries(window.VERIFIED_CRESTS||{}))add(name,src);
+ if(typeof data!=='undefined')for(const [name,src] of Object.entries(data?.crests||{}))add(name,src);
+ if(typeof crestImages!=='undefined')for(const [name,img] of Object.entries(crestImages))if(img?.complete&&img.naturalWidth)add(name,img.src);
+ return map;
+}
+function decoratePortalCrests(){
+ const map=portalCrestMap();if(!map.size)return;
+ const key=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const normalized=new Map([...map].map(([n,u])=>[key(n),u]));
+ const aliases={'vascodagama':'vasco','vascodagamasaf':'vasco','atleticopr':'athleticopr','redbullbragantino':'bragantino','rbbragantino':'bragantino','atleticomineiro':'atleticomg','gremionovorizontino':'novorizontino'};
+ const names=[...map.keys()].sort((a,b)=>b.length-a.length);
+ const candidates=document.querySelectorAll('tbody td.team,#matches .match>b,#simMatches .simMatch>b,#agenda .match b,#seasonIntro .match>span:first-child,#preMatch .pm-side>b,#preMatch .pm-h2h-row>span,#preMatch .pm-h2h-stats b,#preMatch .pm-form-team>b,#preMatch .pm-venue>b,#preMatch .pm-probline>span,#supportList .supportItem span.sub,#supportList .supportRecommendation');
+ for(const el of candidates){
+  if(el.closest('.portal-image-export-root')||el.querySelector('img,svg')||el.dataset.crestDecorated)continue;
+  const raw=el.textContent.trim(),exact=normalized.get(aliases[key(raw)]||key(raw));
+  const fragments=[];
+  if(exact){fragments.push({name:raw,src:exact,at:0});}
+  else if(!el.matches('tbody td.team')){
+   for(const name of names){let at=raw.indexOf(name);if(at<0)continue;const before=raw[at-1]||'',after=raw[at+name.length]||'';if(/[\p{L}\p{N}]/u.test(before)||/[\p{L}\p{N}]/u.test(after))continue;if(fragments.some(x=>at<x.at+x.name.length&&at+name.length>x.at))continue;fragments.push({name,src:map.get(name),at});}
+  }
+  if(!fragments.length)continue;
+  // Preserve existing children (symbols, links and formatting); modify text nodes only.
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  let changed=false;
+  for(const n of nodes){const value=n.nodeValue;if(!value.trim())continue;const matches=fragments.map(x=>({...x,at:value.indexOf(x.name)})).filter(x=>x.at>=0).sort((a,b)=>a.at-b.at);if(!matches.length)continue;
+   const frag=document.createDocumentFragment();let offset=0;
+   for(const x of matches){if(x.at<offset)continue;frag.append(document.createTextNode(value.slice(offset,x.at)));const img=document.createElement('img');img.className='portal-club-crest';img.alt='';img.width=20;img.height=20;img.decoding='async';img.src=x.src;img.onerror=()=>{img.style.display='none';};frag.append(img,document.createTextNode(x.name));offset=x.at+x.name.length;}
+   frag.append(document.createTextNode(value.slice(offset)));n.replaceWith(frag);changed=true;
+  }
+  if(changed)el.dataset.crestDecorated='1';
+ }
+}
 async function exportPortalCanvas(spec){
- const section=spec[0],source=$(section);
+ const section=spec[0],source=spec[4]||$(section);
  if(!source)throw Error('Seção indisponível.');
  const rect=source.getBoundingClientRect();
  if(!rect.width)throw Error('Abra a seção antes de exportar.');
- let W=Math.ceil(Math.max(rect.width,source.scrollWidth||0));
- W=Math.max(360,Math.min(2400,W));
+ const scrollables=[source,...source.querySelectorAll('*')].filter(n=>n.tagName==='TABLE'||n.classList?.contains('scroll')||n.classList?.contains('calendar-visual')||/auto|scroll/.test(getComputedStyle(n).overflowX));
+ const needed=Math.max(rect.width,source.scrollWidth||0,...scrollables.map(n=>n.scrollWidth+Math.max(0,rect.width-n.getBoundingClientRect().width)));
+ let W=Math.ceil(Math.max(360,needed));if(W>12000)throw Error('A largura integral excede o limite de exportação. Exporte um quadro individual.');
  const clone=source.cloneNode(true);
  const originals=[source,...source.querySelectorAll('*')],copies=[clone,...clone.querySelectorAll('*')];
  for(let i=0;i<Math.min(originals.length,copies.length);i++){
@@ -911,14 +949,24 @@ async function exportPortalCanvas(spec){
   else if(from.tagName==='CANVAS'){
    try{const image=document.createElement('img');image.src=from.toDataURL('image/png');image.width=from.width;image.height=from.height;image.style.cssText=to.style.cssText+';display:block;max-width:100%;height:auto;object-fit:contain;';to.replaceWith(image);}catch(e){to.replaceWith(document.createTextNode('Gráfico indisponível para exportação'));}
   }
-  if(cs.position==='sticky')to.style.setProperty('position','static','important');
+  if(cs.position==='sticky'||cs.position==='fixed')to.style.setProperty('position','static','important');
+  if(from.tagName==='DETAILS')to.open=true;
+  if(from.tagName==='TABLE'){to.style.setProperty('width',Math.max(from.scrollWidth,from.getBoundingClientRect().width)+'px','important');to.style.setProperty('max-width','none','important');}
+  if(from.classList?.contains('sim-table-panel')||from.classList?.contains('pm-card')){to.style.setProperty('height','auto','important');to.style.setProperty('max-height','none','important');}
+  if(cs.display==='grid'&&from.classList?.contains('sim-layout')){to.style.setProperty('grid-template-columns',cs.gridTemplateColumns,'important');}
   if(/auto|scroll/.test(cs.overflowX+' '+cs.overflowY)||from.classList?.contains('scroll')||from.classList?.contains('chartwrap')){
    to.style.setProperty('overflow','visible','important');
    to.style.setProperty('max-height','none','important');
    to.style.setProperty('height','auto','important');
+   to.style.setProperty('max-width','none','important');
+   to.style.setProperty('width',Math.max(from.scrollWidth,from.getBoundingClientRect().width)+'px','important');
   }
  }
  clone.querySelectorAll('.image-export-actions,.table-image-actions,button,script,style').forEach(n=>n.remove());
+ clone.querySelectorAll('details').forEach(n=>{n.open=true;});
+ // Expand nested scroll containers instead of cropping them at the viewport.
+ clone.querySelectorAll('.scroll,.sim-table-scroll,.calendar-visual').forEach(n=>{n.style.setProperty('overflow','visible','important');n.style.setProperty('max-height','none','important');n.style.setProperty('height','auto','important');});
+ clone.querySelectorAll('input').forEach(n=>{if(n.type==='number'){n.setAttribute('value',n.value);}});
  clone.style.setProperty('width','100%','important');
  clone.style.setProperty('max-width','none','important');
  clone.style.setProperty('height','auto','important');
@@ -935,7 +983,10 @@ async function exportPortalCanvas(spec){
  const bottom=document.createElement('div');
  bottom.style.cssText='display:flex;justify-content:flex-start;align-items:center;gap:10px;padding:10px 15px 13px;background:#111317;border-top:1px solid #303238;color:#b7bec8;font:600 11px/1.4 system-ui,sans-serif;';
  bottom.innerHTML='<span style="display:inline-grid;place-items:center;width:34px;height:34px;flex:0 0 34px;background:#fff;color:#c82036;border-radius:3px;font-size:26px;line-height:1">✠</span><span><b style="display:block;color:#fff;font-size:14px;letter-spacing:.04em">VASCAÍNO 1898</b>Central de estatísticas · vascaino-arch.github.io/vasco-brasileirao-2026/</span>';
- mount.append(top,clone,bottom);
+ const heading=document.createElement('div');heading.style.cssText='padding:12px 16px 8px;color:#fff;font:700 18px system-ui,sans-serif;';heading.textContent=spec[1]+(typeof dashboardYear!=='undefined'?' · '+dashboardYear:'');
+ const subtitle=document.createElement('div');subtitle.style.cssText='padding:0 16px 10px;color:#b7bec8;font:500 12px system-ui,sans-serif;';
+ subtitle.textContent=(spec[3]||[]).map(id=>{const n=$(id);return n&&!n.hidden?(n.tagName==='SELECT'?n.selectedOptions[0]?.textContent:n.textContent.trim()):'';}).filter(Boolean).join(' · ');
+ mount.append(top);if(spec[4])mount.append(heading);if(spec[4]&&subtitle.textContent)mount.append(subtitle);mount.append(clone,bottom);
  document.body.appendChild(mount);
  try{
   await loadPortalHtml2Canvas();
@@ -952,9 +1003,11 @@ async function exportPortalCanvas(spec){
    try{if(im.decode)await im.decode();}catch(e){}
   }));
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  // Widen the capture if a descendant still extends beyond its container.
+  const actualW=Math.ceil(Math.max(W,mount.scrollWidth));if(actualW>W){W=actualW;mount.style.width=W+'px';}
   const H=Math.ceil(Math.max(mount.scrollHeight,mount.getBoundingClientRect().height));
-  if(!H||H>15000)throw Error('A imagem ficou extensa demais para exportar em uma única peça.');
-  const scale=Math.max(1,Math.min(3,14000/W,14000/H,Math.sqrt(48000000/(W*H))));
+  if(!H||H>15000||W>15000)throw Error('A imagem ficou extensa demais para exportar em uma única peça.');
+  const scale=Math.min(3,14000/W,14000/H,Math.sqrt(48000000/(W*H)));if(scale<1)throw Error('Quadro muito grande para um único PNG; exporte os blocos individuais.');
   const bounds=mount.getBoundingClientRect();
   const canvas=await window.html2canvas(mount,{
    backgroundColor:'#111317',scale:scale,useCORS:true,allowTaint:false,logging:false,
@@ -968,22 +1021,52 @@ async function exportPortalCanvas(spec){
 function imageExportActions(host,spec,anchor){
  if(!host||host.querySelector('[data-image-export="'+spec[1]+'"]'))return;
  const bar=document.createElement('div');bar.className='image-export-actions';bar.dataset.imageExport=spec[1];bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px';
- const copy=document.createElement('button'),download=document.createElement('button'),status=document.createElement('span');copy.type=download.type='button';copy.className='primary';copy.textContent='Copiar imagem · '+spec[1];download.textContent='↓ PNG';status.className='sub';status.setAttribute('role','status');bar.append(copy,download,status);
+ const copy=document.createElement('button'),download=document.createElement('button'),status=document.createElement('span');copy.type=download.type='button';copy.className='primary';copy.textContent='⧉ Copiar imagem HD · '+spec[1];copy.title='Copiar o quadro inteiro em PNG de alta resolução';download.textContent='↓ PNG';status.className='sub';status.setAttribute('role','status');bar.append(copy,download,status);
  const build=()=>exportPortalCanvas(spec);
- copy.onclick=async()=>{try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada');const c=await build(),blob=await standingsPng(c);await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);status.textContent='Copiada em alta resolução · '+c.width+' × '+c.height+' px. Ctrl+V.';}catch(e){status.textContent='Não foi possível copiar. Use PNG. '+(e.message||'');}};
+ copy.onclick=async()=>{try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada');let c;const pending=build().then(canvas=>{c=canvas;return standingsPng(canvas);});await navigator.clipboard.write([new ClipboardItem({'image/png':pending})]);status.textContent='Copiada em alta resolução · '+c.width+' × '+c.height+' px. Ctrl+V.';}catch(e){status.textContent='Não foi possível copiar. Use PNG. '+(e.message||'');}};
  download.onclick=async()=>{try{const c=await build(),url=URL.createObjectURL(await standingsPng(c));dl(url,'vascaino-1898-'+spec[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='PNG · '+c.width+' × '+c.height+' px.';}catch(e){status.textContent=e.message||'Erro ao gerar imagem.';}};
  if(anchor)anchor.insertAdjacentElement('beforebegin',bar);else host.prepend(bar);
 }
 function installPortalImageExports(){
- for(const spec of imageExportSpecs){const host=$(spec[0]);if(!host||host.hidden)continue;let anchor=host.querySelector(spec[2][0]);if(anchor?.tagName==='TBODY')anchor=anchor.closest('.scroll')||anchor.closest('table');else if(anchor?.tagName==='CANVAS')anchor=anchor.closest('.chartwrap,.artpreview')||anchor;
- if(spec[0]==='coachPerformance')anchor=host.querySelector('section')||host.querySelector('p');
- if(spec[0]==='simulador')anchor=host.querySelector('.sim-layout')||anchor;
- if(!anchor&&spec[0]!=='inicio')continue;imageExportActions(host,spec,anchor);
+ decoratePortalCrests();
+ for(const spec of imageExportSpecs){
+  const host=$(spec[0]);if(!host||host.hidden)continue;
+  let anchor=host.querySelector(spec[2][0]);if(spec[0]==='inicio'){if(!host.querySelector('.image-export-actions'))imageExportActions(host,['inicio','Resumo da campanha',[],[],host],null);continue;}
+  if(!anchor)continue;
+  let target=host,holder=host;
+  if(spec[0]==='liveAgenda'){target=anchor.closest('section')||anchor;holder=target;anchor=target.querySelector('h2')?.nextElementSibling||null;}
+  else if(spec[0]==='historico'){target=anchor.tagName==='TBODY'?anchor.closest('table'):anchor.closest('.chartwrap')||anchor;anchor=target.closest('.scroll')||target;}
+  else if(anchor.tagName==='TBODY')anchor=anchor.closest('.scroll')||anchor.closest('table');
+  else if(anchor.tagName==='CANVAS')anchor=anchor.closest('.chartwrap,.artpreview')||anchor;
+  if(spec[0]==='coachPerformance')anchor=host.querySelector('section')||host.querySelector('p');
+  if(spec[0]==='simulador')anchor=host.querySelector('.sim-layout')||anchor;
+  imageExportActions(holder,[...spec,target],anchor);
  }
- // Individual export for every coach, including historical coach data when added.
- const coach=$('coachPerformance');if(coach&&!coach.hidden){for(const [i,card] of [...coach.querySelectorAll('section')].entries()){const table=card.querySelector('table');if(!table)continue;table.id='coachExportTable'+i;const title=imageExportText(card.querySelector('h3'))||'Treinador '+(i+1);imageExportActions(card,['coachPerformance',title,['#'+table.id],[]],table.parentElement);}}
+ const add=(el,title,anchor=el.firstElementChild,filters=[])=>{
+  if(!el||el.closest('.portal-image-export-root')||el.hidden||!el.getBoundingClientRect().width)return;
+  imageExportActions(el,[el.id||'quadro',title,[],filters,el],anchor);
+ };
+ const pre=$('preMatch');
+ if(pre&&!pre.hidden){
+  add(pre,'Análise pré-jogo completa',pre.querySelector('.pm-scoreline')||pre.firstElementChild,['pmFixtureSelect']);
+  const score=pre.querySelector('.pm-scoreline');if(score){let wrap=score.parentElement.querySelector('[data-image-export="Forma recente por mando"]');if(!wrap)imageExportActions(pre,['preMatch','Forma recente por mando',[],['pmFixtureSelect'],score],score);}
+  for(const card of pre.querySelectorAll('.pm-card'))add(card,card.querySelector('h3')?.textContent||'Análise pré-jogo',card.querySelector('h3')?.nextElementSibling,['pmFixtureSelect']);
+ }
+ for(const id of ['stats','gapStats','calendar2027','seasonIntro','liveBanner','dados']){const el=$(id);if(!el||el.hidden||!el.getBoundingClientRect().width)continue;
+  // A toolbar must not become another cell of an existing grid.
+  if(id==='stats'||id==='gapStats'){const title=id==='stats'?'Resumo estatístico':'Distâncias para os grupos';if(el.previousElementSibling?.dataset.imageExport!==title)imageExportActions(el.parentElement,[id,title,[],[],el],el);}
+  else add(el,el.querySelector('h2')?.textContent||'Informações da temporada');
+ }
+ const coach=$('coachPerformance');if(coach&&!coach.hidden)for(const card of coach.querySelectorAll('section'))if(card.querySelector('table'))add(card,card.querySelector('h3')?.textContent||'Treinador',card.querySelector('h3')?.nextElementSibling);
+ // Export each independent table when the enclosing panel has multiple tables.
+ for(const table of document.querySelectorAll('table')){
+  if(table.closest('.portal-image-export-root,#classificacao,#coachPerformance')||!table.getBoundingClientRect().width)continue;
+  const panel=table.closest('section.panel');if(!panel||panel.hidden||panel.querySelectorAll('table').length<2)continue;
+  const wrap=table.closest('.scroll')||table;
+  const title=(wrap.previousElementSibling?.matches('h2,h3')?wrap.previousElementSibling.textContent:table.querySelector('caption')?.textContent)||((panel.querySelector('h2')?.textContent||'Tabela')+' · '+([...panel.querySelectorAll('table')].indexOf(table)+1));
+  if(!panel.querySelector('[data-image-export="'+title+'"]'))imageExportActions(panel,[panel.id,title,[],[],table],wrap);
+ }
 }
-
 function standingsImageCanvas(){
  const table=$('standings'),rows=Array.from(table.rows);
  if(rows.length<2||!rows[1].cells.length||rows[1].cells.length!==rows[0].cells.length)throw Error('A classificação ainda não está disponível.');
@@ -1023,9 +1106,8 @@ $('copyStandingsImage').onclick=async()=>{
  const status=$('standingsImageStatus');status.textContent='';
  try{
   if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada.');
-  const canvas=await exportPortalCanvas(['classificacao','Classificação completa',['#standings'],['tableRound','standingsStatus']]);
-  const blob=await standingsPng(canvas);
-  await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+  let canvas;const pending=exportPortalCanvas(['classificacao','Classificação completa',['#standings'],['tableRound','standingsStatus']]).then(c=>{canvas=c;return standingsPng(c);});
+  await navigator.clipboard.write([new ClipboardItem({'image/png':pending})]);
   status.textContent='Imagem copiada em alta resolução · '+canvas.width+' × '+canvas.height+' px. Cole com Ctrl+V.';
  }catch(e){status.textContent='Não foi possível copiar. Utilize Baixar PNG. '+(e.message||'');}
 };
@@ -1176,6 +1258,6 @@ async function bootPortal(){
 }
 window.addEventListener('error',event=>{if(event?.message)showBootError(event.message);});
 window.addEventListener('unhandledrejection',event=>showBootError(event?.reason));
-bootPortal().then(()=>{installPortalImageExports();const observer=new MutationObserver(()=>{try{installPortalImageExports();}catch(e){}});observer.observe(document.body,{childList:true,subtree:true});}).catch(showBootError);
+bootPortal().then(()=>{installPortalImageExports();let exportFrame=0;const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('.portal-image-export-root')||[...r.addedNodes,...r.removedNodes].every(n=>n.nodeType===1&&n.classList?.contains('portal-image-export-root'))))return;if(!exportFrame)exportFrame=requestAnimationFrame(()=>{exportFrame=0;try{installPortalImageExports();}catch(e){console.warn('Exportações:',e);}});});observer.observe(document.body,{childList:true,subtree:true});}).catch(showBootError);
 setInterval(refreshPortalDates,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPortalDates();});
 </script></body></html>
