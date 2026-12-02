@@ -2609,9 +2609,9 @@
           "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
         },
         "away": {
-          "name": "Não confirmado — fontes divergentes",
-          "sourceLabel": "GE · pré-jogo 2026-05-24",
-          "sourceUrl": "https://ge.globo.com/google/amp/rj/futebol/brasileirao-serie-a/noticia/2026/05/24/vasco-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          "name": "Vagner Mancini",
+          "sourceLabel": "GE · treino pré-jogo 23/05/2026 17h02",
+          "sourceUrl": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/05/23/bragantino-encerra-preparacao-para-encarar-o-vasco-pelo-brasileirao.ghtml"
         }
       },
       "injuries": {
@@ -2827,9 +2827,17 @@
         {
           "label": "Lance! · pré-jogo 2026-05-24",
           "url": "https://www.lance.com.br/onde-assistir/vasco-x-rb-bragantino-onde-assistir-e-provaveis-escalacoes-do-jogo-pelo-brasileirao.html"
+        },
+        {
+          "label": "GE · treino pré-jogo 23/05/2026 17h02",
+          "url": "https://ge.globo.com/sp/vale-do-paraiba-regiao/futebol/times/bragantino/noticia/2026/05/23/bragantino-encerra-preparacao-para-encarar-o-vasco-pelo-brasileirao.ghtml"
+        },
+        {
+          "label": "UOL/Estadão · pré-jogo 24/05/2026",
+          "url": "https://www.uol.com.br/esporte/ultimas-noticias/agencia/2026/05/24/vasco-tenta-retomar-caminho-das-vitorias-diante-do-red-bull-bragantino-em-sao-januario.amp.htm"
         }
       ],
-      "expectations": "Vasco buscava se afastar do Z-4; Bragantino mirava a zona de Libertadores. GE diverge internamente sobre o técnico visitante (Vagner Mancini no texto e Fernando Seabra no subtítulo)."
+      "expectations": "Vasco buscava se afastar do Z-4; Bragantino mirava a zona de Libertadores. GE diverge internamente sobre o técnico visitante (Vagner Mancini no texto e Fernando Seabra no subtítulo). A reportagem do treino de 23/05 confirma Mancini no comando, corroborada pelo UOL/Estadão de 24/05; a divergência no subtítulo do guia GE foi resolvida por essas fontes."
     },
     {
       "ok": true,
