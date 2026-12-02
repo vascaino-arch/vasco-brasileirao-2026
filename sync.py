@@ -33,7 +33,8 @@ def fixtures_valid(ms):
     return len(ms)==10 and {t for m in ms for t in (m["home"],m["away"])}==teams and len({t for m in ms for t in (m["home"],m["away"])})==20
 def read_archive(r):
     url=f"{base}/rodadas/rodada-{r}.html"
-    soup=BeautifulSoup(get(url),"html.parser")
+    html=get(url)
+    soup=BeautifulSoup(html,"html.parser")
     table=[]; crests={}
     for tr in soup.select("tr"):
         cells=[c.get_text(" ",strip=True) for c in tr.select("td")]
@@ -70,6 +71,15 @@ def read_archive(r):
     if len(table)!=20 or {t["team"] for t in table}!=teams or {t["position"] for t in table}!=set(range(1,21)):
         missing=sorted(teams-{t["team"] for t in table})
         positions=sorted(t["position"] for t in table)
+        if r==38:
+            divs=[]
+            for el in soup.select("div,li"):
+                txt=el.get_text(" ",strip=True)
+                if txt and len(txt)<180 and re.match(r"^\\d+\\s",txt):
+                    divs.append((".".join(el.get("class",[])),txt[:140]))
+                    if len(divs)>=12: break
+            scripts=[x.get("src") for x in soup.find_all("script") if x.get("src")][:8]
+            print("DEBUG arquivo R38",{"title":soup.title.get_text(" ",strip=True) if soup.title else None,"htmlLen":len(html),"tables":len(soup.select("table")),"trs":len(soup.select("tr")),"scripts":scripts,"divCandidates":divs,"prefix":html[:500]})
         raise ValueError(f"Tabela incompleta: {len(table)}/20 clubes; ausentes={missing}; posições={positions}")
     return sorted(table,key=lambda t:t["position"]),games,crests,url
 
@@ -132,6 +142,13 @@ def read_cbf_table():
         table.append(dict(team=club,position=int(pos_match.group()),points=pts,j=games,w=w,d=d,l=l,
                           gf=gf,ga=ga,gd=gd,ca=ca,cv=cv,aproveitamento=rate))
     if len(table)!=20 or {x["team"] for x in table}!=teams or {x["position"] for x in table}!=set(range(1,21)):
+        scripts=[]
+        for item in soup.find_all("script"):
+            body=item.string or item.get_text(" ",strip=True)
+            if body and ("Flamengo" in body or "compet" in body.lower() or "tabela" in body.lower()):
+                scripts.append(body[:700])
+                if len(scripts)>=3: break
+        print("DEBUG CBF",{"title":soup.title.get_text(" ",strip=True) if soup.title else None,"htmlLen":len(html),"tables":len(soup.select("table")),"trs":len(soup.select("tr")),"scripts":[x.get("src") for x in soup.find_all("script") if x.get("src")][:10],"dataScripts":scripts,"prefix":html[:700]})
         raise ValueError(f"CBF: tabela incompleta ({len(table)}/20 clubes)")
     return sorted(table,key=lambda x:x["position"])
 
