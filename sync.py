@@ -148,7 +148,13 @@ def read_cbf_table():
             if body and ("Flamengo" in body or "compet" in body.lower() or "tabela" in body.lower()):
                 scripts.append(body[:700])
                 if len(scripts)>=3: break
-        print("DEBUG CBF",{"title":soup.title.get_text(" ",strip=True) if soup.title else None,"htmlLen":len(html),"tables":len(soup.select("table")),"trs":len(soup.select("tr")),"scripts":[x.get("src") for x in soup.find_all("script") if x.get("src")][:10],"dataScripts":scripts,"prefix":html[:700]})
+        row_samples=[]
+        for row in soup.select("tr"):
+            row_cells=row.find_all(["td","th"])
+            if row_cells:
+                row_samples.append({"count":len(row_cells),"cells":[cell.get_text(" ",strip=True)[:70] for cell in row_cells[:15]],"direct":len(row.find_all(["td","th"],recursive=False))})
+                if len(row_samples)>=8: break
+        print("DEBUG CBF",{"title":soup.title.get_text(" ",strip=True) if soup.title else None,"htmlLen":len(html),"tables":len(soup.select("table")),"trs":len(soup.select("tr")),"rowSamples":row_samples,"scripts":[x.get("src") for x in soup.find_all("script") if x.get("src")][:10],"dataScripts":scripts,"prefix":html[:700]})
         raise ValueError(f"CBF: tabela incompleta ({len(table)}/20 clubes)")
     return sorted(table,key=lambda x:x["position"])
 
