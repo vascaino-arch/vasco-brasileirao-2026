@@ -119,42 +119,27 @@ def read_cbf_table():
     soup=BeautifulSoup(html,"html.parser")
     table=[]
     for tr in soup.select("tr"):
-        cells=tr.find_all(["td","th"],recursive=False)
-        if len(cells)<13: continue
-        pos_match=re.search(r"\\d+",cells[0].get_text(" ",strip=True))
-        if not pos_match: continue
-        team_cell=cells[1]
-        candidates=[team_cell.get_text(" ",strip=True)]
-        candidates.extend(a.get_text(" ",strip=True) for a in team_cell.select("a"))
-        candidates.extend(img.get("alt","") or img.get("title","") for img in team_cell.select("img"))
-        candidates.extend([team_cell.get("title",""),team_cell.get("aria-label","")])
-        club=next((candidate for value in candidates if (candidate:=team(value))),None)
+        cells=tr.find_all(["td","th"])
+        if len(cells)<14: continue
+        # Na CBF, a primeira célula reúne posição, movimento e nome do clube.
+        first=cells[0].get_text(" ",strip=True)
+        position_match=re.match(r"^\\s*(\\d+)\\s+(?:[+-]?\\d+\\s+)?(.+?)\\s*$",first)
+        if not position_match: continue
+        club=team(position_match.group(2))
         if not club: continue
         values=[]
-        for cell in cells[2:13]:
-            match=re.search(r"-?\\d+",cell.get_text(" ",strip=True).replace(".",""))
+        # PTS, J, V, E, D, GP, GC, SG, CA, CV e aproveitamento.
+        for cell in cells[1:12]:
+            match=re.search(r"[+-]?\\d+",cell.get_text(" ",strip=True).replace(".",""))
             if not match:
                 values=[]
                 break
             values.append(int(match.group()))
         if len(values)!=11: continue
         pts,games,w,d,l,gf,ga,gd,ca,cv,rate=values
-        table.append(dict(team=club,position=int(pos_match.group()),points=pts,j=games,w=w,d=d,l=l,
+        table.append(dict(team=club,position=int(position_match.group(1)),points=pts,j=games,w=w,d=d,l=l,
                           gf=gf,ga=ga,gd=gd,ca=ca,cv=cv,aproveitamento=rate))
     if len(table)!=20 or {x["team"] for x in table}!=teams or {x["position"] for x in table}!=set(range(1,21)):
-        scripts=[]
-        for item in soup.find_all("script"):
-            body=item.string or item.get_text(" ",strip=True)
-            if body and ("Flamengo" in body or "compet" in body.lower() or "tabela" in body.lower()):
-                scripts.append(body[:700])
-                if len(scripts)>=3: break
-        row_samples=[]
-        for row in soup.select("tr"):
-            row_cells=row.find_all(["td","th"])
-            if row_cells:
-                row_samples.append({"count":len(row_cells),"cells":[cell.get_text(" ",strip=True)[:70] for cell in row_cells[:15]],"direct":len(row.find_all(["td","th"],recursive=False))})
-                if len(row_samples)>=8: break
-        print("DEBUG CBF",{"title":soup.title.get_text(" ",strip=True) if soup.title else None,"htmlLen":len(html),"tables":len(soup.select("table")),"trs":len(soup.select("tr")),"rowSamples":row_samples,"scripts":[x.get("src") for x in soup.find_all("script") if x.get("src")][:10],"dataScripts":scripts,"prefix":html[:700]})
         raise ValueError(f"CBF: tabela incompleta ({len(table)}/20 clubes)")
     return sorted(table,key=lambda x:x["position"])
 
