@@ -7264,7 +7264,40 @@
               "Marino Hinestroza (Andrés Gómez)",
               "Bruno Duarte (Adson)",
               "Colidio"
-            ]
+            ],
+            "formation": "4-3-3",
+            "positions": [
+              "Goleiro",
+              "Lateral-direito",
+              "Zagueiro",
+              "Zagueiro",
+              "Lateral-esquerdo",
+              "Meio-campista",
+              "Meio-campista",
+              "Meio-campista",
+              "Atacante",
+              "Atacante",
+              "Atacante"
+            ],
+            "formationSources": [
+              {
+                "label": "GE · 02/12/2026",
+                "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+              },
+              {
+                "label": "Gazeta Esportiva · 02/12/2026",
+                "url": "https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a/vasco-x-vitoria-onde-assistir-horario-escalacoes-brasileirao/?amp="
+              },
+              {
+                "label": "Terra/Jogada10 · 01/12/2026",
+                "url": "https://www.terra.com.br/esportes/vasco/vasco-x-vitoria-onde-assistir-escalacoes-e-arbitragem%2Cf8cb1f05e25d747328ca0766d99f45b93rjhqc4t.html"
+              },
+              {
+                "label": "Papo de Bola · 01/12/2026",
+                "url": "https://www.papodebola.com.br/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-da-gama-vitoria"
+              }
+            ],
+            "formationNote": "Projeção por agrupamento das linhas nas três publicações jornalísticas (4-3-3); Papo de Bola diverge (4-2-3-1). Posições por setor conforme a provável escalação GE."
           },
           {
             "team": "Vitória",
@@ -7280,7 +7313,40 @@
               "Erick",
               "Diego Tarzia",
               "Renê"
-            ]
+            ],
+            "formation": "4-3-3",
+            "positions": [
+              "Goleiro",
+              "Lateral-direito",
+              "Zagueiro",
+              "Zagueiro",
+              "Lateral-esquerdo",
+              "Meio-campista",
+              "Meio-campista",
+              "Meio-campista",
+              "Atacante",
+              "Atacante",
+              "Atacante"
+            ],
+            "formationSources": [
+              {
+                "label": "GE · 02/12/2026",
+                "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+              },
+              {
+                "label": "Gazeta Esportiva · 02/12/2026",
+                "url": "https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a/vasco-x-vitoria-onde-assistir-horario-escalacoes-brasileirao/?amp="
+              },
+              {
+                "label": "Terra/Jogada10 · 01/12/2026",
+                "url": "https://www.terra.com.br/esportes/vasco/vasco-x-vitoria-onde-assistir-escalacoes-e-arbitragem%2Cf8cb1f05e25d747328ca0766d99f45b93rjhqc4t.html"
+              },
+              {
+                "label": "Papo de Bola · 01/12/2026",
+                "url": "https://www.papodebola.com.br/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-da-gama-vitoria"
+              }
+            ],
+            "formationNote": "Projeção por agrupamento das linhas nas três publicações jornalísticas (4-3-3); Papo de Bola diverge (4-2-3-1). Posições por setor conforme a provável escalação GE."
           }
         ],
         "note": "Projeção GE, não oficial. Lance! projeta Puma na lateral e Brenner como alternativa a Colidio; GE de 01/12 confirma a projeção do Vitória."
@@ -7297,9 +7363,152 @@
         {
           "label": "Lance! · 01/12/2026",
           "url": "https://www.lance.com.br/onde-assistir/vasco-x-vitoria-onde-assistir-horario-e-escalacoes-2.html"
+        },
+        {
+          "label": "Gazeta Esportiva · 02/12/2026",
+          "url": "https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a/vasco-x-vitoria-onde-assistir-horario-escalacoes-brasileirao/?amp="
+        },
+        {
+          "label": "Terra/Jogada10 · 01/12/2026",
+          "url": "https://www.terra.com.br/esportes/vasco/vasco-x-vitoria-onde-assistir-escalacoes-e-arbitragem%2Cf8cb1f05e25d747328ca0766d99f45b93rjhqc4t.html"
+        },
+        {
+          "label": "Papo de Bola · 01/12/2026",
+          "url": "https://www.papodebola.com.br/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-da-gama-vitoria"
+        },
+        {
+          "label": "KickVio · consulta 02/12/2026",
+          "url": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
         }
       ],
-      "expectations": "Vasco, décimo com 50 pontos, precisa vencer e contar com outros resultados para buscar a Libertadores. Vitória, 13º com 44 pontos, garante vaga na Sul-Americana com vitória. Ambos estão livres do rebaixamento."
+      "expectations": "Vasco, décimo com 50 pontos, precisa vencer e contar com outros resultados para buscar a Libertadores. Vitória, 13º com 44 pontos, garante vaga na Sul-Americana com vitória. Ambos estão livres do rebaixamento.",
+      "pendurados": {
+        "available": true,
+        "complete": false,
+        "note": "Levantamento preliminar após R37: KickVio declara calcular pelas súmulas CBF; conferência individual oficial ainda pendente. Nomes abreviados mantidos como na fonte. Não implica automaticamente suspensão em 2027.",
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Thiago Mendes",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Facundo",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Robert Renan",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Gabriel Santos",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Marino",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Barros",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Brenner",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Erick",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Caique",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Matheuzinho",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Marinho",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Edenilson Nascimento",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Jamerson",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Renato Kayzer",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Lucas",
+            "yellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+          }
+        ]
+      }
     }
   ]
 }
