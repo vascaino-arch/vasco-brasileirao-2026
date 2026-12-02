@@ -797,8 +797,7 @@ const imageExportSpecs=[
  ['evolucao','Evolução do campeonato',['#chart'],['mode','metric','start','end']],
  ['recortes','Ranking por recorte',['#splitTable'],['splitMode','splitNote']],
  ['chances','Chances de classificação',['#probCards','#probMinimum','#probCases'],['probStatus']],
- ['simulador','Classificação da simulação',['#simTable'],['simTableNote','simRange']],
- ['simulador','Resultados da simulação',['#simMatches'],['simStatus','simRange']],
+ ['simulador','Simulador · resultados e classificação',['#simMatches','#simTable'],['simStatus','simRange','simTableNote']],
  ['torcida','Para quem devo torcer',['#supportList'],['simGoal']],
  ['campanha','Campanha do Vasco',['#history'],['start','end']],
  ['artes','Central de artes',['#socialCanvas'],['socialType','socialFormat']],
@@ -829,54 +828,97 @@ function exportBlocks(root,selectors){
   }
  }return blocks;
 }
-function exportPortalCanvas(spec){
- const [section,title,selectors,filterIds]=spec,root=$(section);if(!root)throw Error('Seção indisponível.');
- const blocks=exportBlocks(root,selectors);if(!blocks.length)throw Error('Não há dados para exportar.');
- const c=document.createElement('canvas'),g=c.getContext('2d'),pad=32;
- const font=(sz=18,b=false)=>{g.font=(b?'700 ':'500 ')+sz+'px system-ui,sans-serif';};
- function wrap(s,max,sz=18,b=false){font(sz,b);const out=[];let line='';for(let word of String(s||'—').split(/\s+/)){while(g.measureText(word).width>max&&word.length>1){let k=word.length;while(k>1&&g.measureText(word.slice(0,k)).width>max)k--;if(line){out.push(line);line='';}out.push(word.slice(0,k));word=word.slice(k);}if(line&&g.measureText(line+' '+word).width>max){out.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)out.push(line);return out.length?out:['—'];}
- let W=1450;
- for(const b of blocks.filter(b=>b.kind==='table')){
-  const n=Math.max(1,...b.rows.map(r=>r.cells.reduce((s,x)=>s+x.span,0)));b.widths=Array(n).fill(65);
-  for(const r of b.rows){let i=0;for(const x of r.cells){if(x.span===1){font(18,true);b.widths[i]=Math.max(b.widths[i],Math.min(480,Math.ceil(g.measureText(x.text).width)+24));}i+=x.span;}}
-  W=Math.max(W,b.widths.reduce((s,v)=>s+v,0)+pad*2);
+async function exportPortalCanvas(spec){
+ const section=spec[0],title=spec[1],source=$(section);
+ if(!source)throw Error('Seção indisponível.');
+ const rect=source.getBoundingClientRect();
+ if(!rect.width)throw Error('Abra a seção antes de exportar.');
+ let W=Math.ceil(Math.max(rect.width,source.scrollWidth||0));
+ W=Math.max(360,Math.min(2400,W));
+ const clone=source.cloneNode(true);
+ const originals=[source,...source.querySelectorAll('*')],copies=[clone,...clone.querySelectorAll('*')];
+ for(let i=0;i<Math.min(originals.length,copies.length);i++){
+  const from=originals[i],to=copies[i],cs=getComputedStyle(from);
+  let css='';
+  for(let j=0;j<cs.length;j++){const prop=cs[j],value=cs.getPropertyValue(prop);if(value)css+=prop+':'+value+';';}
+  to.style.cssText=(to.getAttribute('style')||'')+';'+css;
+  if(from.tagName==='INPUT'){to.value=from.value;if(from.type==='checkbox'||from.type==='radio')to.checked=from.checked;}
+  else if(from.tagName==='SELECT')to.selectedIndex=from.selectedIndex;
+  else if(from.tagName==='TEXTAREA'){to.value=from.value;to.textContent=from.value;}
+  else if(from.tagName==='IMG'){to.src=from.currentSrc||from.src;to.loading='eager';}
+  else if(from.tagName==='CANVAS'){
+   try{const image=document.createElement('img');image.src=from.toDataURL('image/png');image.width=from.width;image.height=from.height;image.style.cssText=to.style.cssText+';display:block;max-width:100%;height:auto;object-fit:contain;';to.replaceWith(image);}catch(e){to.replaceWith(document.createTextNode('Gráfico indisponível para exportação'));}
+  }
+  if(cs.position==='sticky')to.style.setProperty('position','static','important');
+  if(/auto|scroll/.test(cs.overflowX+' '+cs.overflowY)||from.classList?.contains('scroll')||from.classList?.contains('chartwrap')){
+   to.style.setProperty('overflow','visible','important');
+   to.style.setProperty('max-height','none','important');
+   to.style.setProperty('height','auto','important');
+  }
  }
- const body=W-pad*2,season=typeof dashboardYear!=='undefined'?dashboardYear:'';
- const notes=['Brasileirão '+season+(section==='simulador'?' · Cenário hipotético — não oficial':''),...filterIds.map(id=>{const n=$(id);return !n||n.hidden||n.closest('[hidden]')?'':n.tagName==='SELECT'?n.selectedOptions[0]?.textContent:imageExportText(n);})];
- if(section==='coachPerformance')notes.push(imageExportText(root.querySelector('p')));
- const noteLines=notes.filter(Boolean).flatMap(s=>wrap(s,body,15));
- let H=100+noteLines.length*22;
- for(const b of blocks){let h=b.label?38:0;
-  if(b.kind==='table'){const total=b.widths.reduce((s,v)=>s+v,0);b.widths=b.widths.map(v=>v*body/total);for(const [ri,r] of b.rows.entries()){let i=0;r.layout=r.cells.map(x=>{const w=b.widths.slice(i,i+x.span).reduce((s,v)=>s+v,0);i+=x.span;return {w,el:x.el,lines:wrap(x.text,Math.max(30,w-24),18,ri===0||r.el.classList.contains('vasco'))};});r.h=Math.max(42,...r.layout.map(x=>x.lines.length*23+16));h+=r.h;}}
-  else if(b.kind==='chart'){b.chartH=Math.round(body*b.canvas.height/b.canvas.width);h+=b.chartH;}
-  else{b.lines=b.rows.map(s=>wrap(s,body-28,19));h+=b.lines.reduce((s,l)=>s+l.length*25+16,0);}
-  b.h=h+22;H+=b.h;
- }H+=88;
- const scale=Math.min(Math.max(2,2800/W),15000/H,15000/W,Math.sqrt(48000000/(W*H)));if(scale<1)throw Error('Conteúdo extenso demais; exporte uma tabela individual.');
- c.width=Math.ceil(W*scale);c.height=Math.ceil(H*scale);g.scale(scale,scale);g.fillStyle='#111317';g.fillRect(0,0,W,H);g.fillStyle='#d9273e';g.fillRect(0,0,W,7);
- const txt=(s,x,y,sz=18,color='#f5f5f5',bold=false)=>{font(sz,bold);g.fillStyle=color;g.textAlign='left';g.textBaseline='middle';g.fillText(s,x,y);};
- txt(title,pad,38,29,'#fff',true);let y=76;for(const n of noteLines){txt(n,pad,y,15,'#bcc4ce');y+=22;}y+=24;
- for(const b of blocks){
-  if(b.label){txt(b.label,pad,y+13,20,'#fff',true);y+=38;}
-  if(b.kind==='table'){for(const [ri,r] of b.rows.entries()){const head=r.el.parentElement?.tagName==='THEAD',vasco=r.el.classList.contains('vasco');g.fillStyle=head?'#30343c':vasco?'#45242d':ri%2?'#1d2025':'#181a1f';g.fillRect(pad,y,body,r.h);if(r.el.classList.contains('top8')||r.el.classList.contains('z4')){g.fillStyle=r.el.classList.contains('z4')?'#e05c70':'#52ad84';g.fillRect(pad,y,4,r.h);}let x=pad;for(const a of r.layout){const color=getComputedStyle(a.el.querySelector('.up,.down,.warning')||a.el).color;for(const [i,line] of a.lines.entries())txt(line,x+12,y+15+i*23,18,head?'#d5dbe3':vasco?'#fff':color||'#fff',head||vasco);x+=a.w;}g.fillStyle='#343740';g.fillRect(pad,y+r.h-1,body,1);y+=r.h;}}
-  else if(b.kind==='chart'){g.imageSmoothingQuality='high';g.drawImage(b.canvas,pad,y,body,b.chartH);y+=b.chartH;}
-  else{for(const [i,lines] of b.lines.entries()){const h=lines.length*25+16;g.fillStyle=i%2?'#1d2025':'#191b20';g.fillRect(pad,y,body,h);lines.forEach((line,j)=>txt(line,pad+14,y+18+j*25,19));y+=h;}}
-  y+=22;
- }
- exportBrand(g,W,H-43);return c;
+ clone.querySelectorAll('.image-export-actions,.table-image-actions,button,script,style').forEach(n=>n.remove());
+ clone.style.setProperty('width','100%','important');
+ clone.style.setProperty('max-width','none','important');
+ clone.style.setProperty('height','auto','important');
+ clone.style.setProperty('max-height','none','important');
+ clone.style.setProperty('overflow','visible','important');
+ clone.style.setProperty('position','static','important');
+ clone.style.setProperty('box-sizing','border-box','important');
+ const mount=document.createElement('div');
+ mount.className='portal-image-export-root';
+ mount.style.cssText='position:fixed;left:-30000px;top:0;width:'+W+'px;max-width:none;height:auto;overflow:visible;z-index:-1;background:#111317;color:#f8f8f9;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;';
+ const css=document.createElement('style');
+ css.textContent=[...document.querySelectorAll('style')].map(x=>x.textContent||'').join('\n')+'\n.portal-image-export-root{background:#111317!important;color:#f8f8f9!important}.portal-image-export-root *{box-sizing:border-box}';
+ mount.appendChild(css);
+ const top=document.createElement('div');
+ top.style.cssText='display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 14px;background:#111317;border-top:6px solid #d9273e;border-bottom:1px solid #303238;color:#f8f8f9;font:800 13px system-ui,sans-serif;letter-spacing:.04em;';
+ top.innerHTML='<span style="display:inline-grid;place-items:center;width:24px;height:24px;background:#fff;color:#c82036;border-radius:4px;font-size:18px;line-height:1">✠</span><span>VASCAÍNO 1898</span>';
+ const bottom=document.createElement('div');
+ bottom.style.cssText='display:flex;justify-content:flex-start;align-items:center;gap:10px;padding:10px 15px 13px;background:#111317;border-top:1px solid #303238;color:#b7bec8;font:600 11px/1.4 system-ui,sans-serif;';
+ bottom.innerHTML='<span style="display:inline-grid;place-items:center;width:34px;height:34px;flex:0 0 34px;background:#fff;color:#c82036;border-radius:3px;font-size:26px;line-height:1">✠</span><span><b style="display:block;color:#fff;font-size:14px;letter-spacing:.04em">VASCAÍNO 1898</b>Central de estatísticas · vascaino-arch.github.io/vasco-brasileirao-2026/</span>';
+ mount.append(top,clone,bottom);
+ document.body.appendChild(mount);
+ try{
+  if(document.fonts?.ready)await document.fonts.ready;
+  await Promise.all([...mount.querySelectorAll('img')].map(async im=>{
+   try{
+    const src=im.src;
+    if(src&&!src.startsWith('data:')&&!src.startsWith('blob:')){
+     const response=await fetch(src,{mode:'cors',credentials:'omit'});
+     if(response.ok){const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});im.src=data;}
+    }
+   }catch(e){}
+   try{if(im.decode)await im.decode();}catch(e){}
+  }));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const H=Math.ceil(Math.max(mount.scrollHeight,mount.getBoundingClientRect().height));
+  if(!H||H>15000)throw Error('A imagem ficou extensa demais para exportar em uma única peça.');
+  const markup=new XMLSerializer().serializeToString(mount);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><foreignObject x="0" y="0" width="100%" height="100%">'+markup+'</foreignObject></svg>';
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),image=new Image();
+  image.decoding='async';image.src=url;
+  try{if(image.decode)await image.decode();else await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;});}
+  catch(e){URL.revokeObjectURL(url);throw Error('O navegador não conseguiu renderizar a captura visual. Atualize o Chrome e tente novamente.');}
+  const scale=Math.max(1,Math.min(3,14000/W,14000/H,Math.sqrt(48000000/(W*H))));
+  const canvas=document.createElement('canvas');canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);
+  const context=canvas.getContext('2d',{alpha:false});context.fillStyle='#111317';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height);
+  URL.revokeObjectURL(url);
+  return canvas;
+ }finally{mount.remove();}
 }
 function imageExportActions(host,spec,anchor){
  if(!host||host.querySelector('[data-image-export="'+spec[1]+'"]'))return;
  const bar=document.createElement('div');bar.className='image-export-actions';bar.dataset.imageExport=spec[1];bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px';
  const copy=document.createElement('button'),download=document.createElement('button'),status=document.createElement('span');copy.type=download.type='button';copy.className='primary';copy.textContent='Copiar imagem · '+spec[1];download.textContent='↓ PNG';status.className='sub';status.setAttribute('role','status');bar.append(copy,download,status);
  const build=()=>exportPortalCanvas(spec);
- copy.onclick=async()=>{try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada');const c=build();await navigator.clipboard.write([new ClipboardItem({'image/png':standingsPng(c)})]);status.textContent='Copiada · '+c.width+' × '+c.height+' px. Ctrl+V.';}catch(e){status.textContent='Não foi possível copiar. Use PNG. '+(e.message||'');}};
- download.onclick=async()=>{try{const c=build(),url=URL.createObjectURL(await standingsPng(c));dl(url,'vascaino-1898-'+spec[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='PNG · '+c.width+' × '+c.height+' px.';}catch(e){status.textContent=e.message||'Erro ao gerar imagem.';}};
+ copy.onclick=async()=>{try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada');const c=await build(),blob=await standingsPng(c);await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);status.textContent='Copiada em alta resolução · '+c.width+' × '+c.height+' px. Ctrl+V.';}catch(e){status.textContent='Não foi possível copiar. Use PNG. '+(e.message||'');}};
+ download.onclick=async()=>{try{const c=await build(),url=URL.createObjectURL(await standingsPng(c));dl(url,'vascaino-1898-'+spec[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='PNG · '+c.width+' × '+c.height+' px.';}catch(e){status.textContent=e.message||'Erro ao gerar imagem.';}};
  if(anchor)anchor.insertAdjacentElement('beforebegin',bar);else host.prepend(bar);
 }
 function installPortalImageExports(){
  for(const spec of imageExportSpecs){const host=$(spec[0]);if(!host||host.hidden)continue;let anchor=host.querySelector(spec[2][0]);if(anchor?.tagName==='TBODY')anchor=anchor.closest('.scroll')||anchor.closest('table');else if(anchor?.tagName==='CANVAS')anchor=anchor.closest('.chartwrap,.artpreview')||anchor;
  if(spec[0]==='coachPerformance')anchor=host.querySelector('section')||host.querySelector('p');
+ if(spec[0]==='simulador')anchor=host.querySelector('.sim-layout')||anchor;
  if(!anchor&&spec[0]!=='inicio')continue;imageExportActions(host,spec,anchor);
  }
  // Individual export for every coach, including historical coach data when added.
@@ -920,18 +962,24 @@ function standingsImageCanvas(){
 function standingsPng(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Não foi possível gerar o PNG.')),'image/png'));}
 $('copyStandingsImage').onclick=async()=>{
  const status=$('standingsImageStatus');status.textContent='';
- try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada.');
- const canvas=standingsImageCanvas();
- await navigator.clipboard.write([new ClipboardItem({'image/png':standingsPng(canvas)})]);
- status.textContent='Imagem copiada · '+canvas.width+' × '+canvas.height+' px. Cole com Ctrl+V.';
- }catch(e){status.textContent='Não foi possível copiar. Utilize Baixar PNG.';}
+ try{
+  if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada.');
+  const canvas=await exportPortalCanvas(['classificacao','Classificação completa',['#standings'],['tableRound','standingsStatus']]);
+  const blob=await standingsPng(canvas);
+  await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+  status.textContent='Imagem copiada em alta resolução · '+canvas.width+' × '+canvas.height+' px. Cole com Ctrl+V.';
+ }catch(e){status.textContent='Não foi possível copiar. Utilize Baixar PNG. '+(e.message||'');}
 };
 $('downloadStandingsImage').onclick=async()=>{
- const status=$('standingsImageStatus');try{const canvas=standingsImageCanvas(),blob=await standingsPng(canvas),url=URL.createObjectURL(blob);
- dl(url,'classificacao-brasileirao-'+dashboardYear+'-r'+$('tableRound').value+'.png');setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='PNG gerado · '+canvas.width+' × '+canvas.height+' px.';
+ const status=$('standingsImageStatus');
+ try{
+  const canvas=await exportPortalCanvas(['classificacao','Classificação completa',['#standings'],['tableRound','standingsStatus']]);
+  const blob=await standingsPng(canvas),url=URL.createObjectURL(blob);
+  dl(url,'classificacao-brasileirao-'+dashboardYear+'-r'+$('tableRound').value+'.png');
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status.textContent='PNG · '+canvas.width+' × '+canvas.height+' px.';
  }catch(e){status.textContent=e.message||'Erro ao gerar imagem.';}
 };
-
 $('png').onclick=()=>{const c=document.createElement('canvas');const p=$('format').value==='portrait';draw(c,p?1080:1920,p?1350:1080);dl(c.toDataURL('image/png'),'vasco-'+dashboardYear+'-r'+range().join('-')+'-'+$('metric').value+'.png')};
 $('csv').onclick=()=>{const headers=['Rodada','Adversário','Mando','Placar','V/E/D','Pts na rodada','Posição','Variação','Pts','Aproveitamento','7º colocado','Dif G8','Dif Z4'];const csv=[headers,...historyRows()].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));dl(u,'vasco-'+dashboardYear+'.csv');setTimeout(()=>URL.revokeObjectURL(u),500)};
 $('mode').onchange=()=>refresh(true);$('metric').onchange=()=>refresh(false);$('start').onchange=()=>refresh(true);$('end').onchange=()=>refresh(true);$('tableRound').onchange=showTable;
