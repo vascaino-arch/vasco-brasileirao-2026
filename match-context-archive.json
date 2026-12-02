@@ -365,9 +365,9 @@
             "team": "Vasco",
             "player": "Hugo Moura",
             "type": "Desfalque",
-            "reason": "Desfalque informado no pré-jogo; motivo não detalhado nesta fonte",
-            "sourceLabel": "GE · pré-jogo 2026-02-11",
-            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/02/11/vasco-x-bahia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+            "reason": "Desconforto na coxa direita",
+            "sourceLabel": "O Dia · pré-jogo 11/02/2026 19h12",
+            "sourceUrl": "https://odia.ig.com.br/esporte/vasco/2026/02/7207137-com-spinelli-vasco-divulga-relacionados-para-enfrentar-o-bahia.html"
           },
           {
             "team": "Bahia",
@@ -480,6 +480,10 @@
         {
           "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/02/10/spinelli-e-inscrito-no-bid-e-sera-relacionado-para-vasco-x-bahia.ghtml",
           "label": "GE · pré-jogo 2026-02-10 19h13"
+        },
+        {
+          "label": "O Dia · pré-jogo 11/02/2026 19h12",
+          "url": "https://odia.ig.com.br/esporte/vasco/2026/02/7207137-com-spinelli-vasco-divulga-relacionados-para-enfrentar-o-bahia.html"
         }
       ],
       "officialLineups": {
@@ -498,7 +502,8 @@
           }
         ]
       },
-      "expectations": "Vasco buscava primeira vitória no campeonato; Spinelli estava regularizado e disponível, Cuiabano não seria relacionado. Bahia chegava invicto na temporada, com titulares preservados no estadual."
+      "expectations": "Vasco buscava primeira vitória no campeonato; Spinelli estava regularizado e disponível, Cuiabano não seria relacionado. Bahia chegava invicto na temporada, com titulares preservados no estadual.",
+      "updatedAt": "2026-12-02T11:02:44Z"
     },
     {
       "ok": true,
