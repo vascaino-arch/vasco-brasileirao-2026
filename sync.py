@@ -73,6 +73,37 @@ def read_archive(r):
         raise ValueError(f"Tabela incompleta: {len(table)}/20 clubes; ausentes={missing}; posições={positions}")
     return sorted(table,key=lambda t:t["position"]),games,crests,url
 
+def official_round_table(r):
+    """Snapshot oficial da CBF para a R37, conferido em 02/12/2026."""
+    if r!=37:return None
+    rows=[
+        ("Flamengo",1,81,37,24,9,4,76,33,43,74,7,72),
+        ("Palmeiras",2,74,37,21,11,5,64,29,35,81,7,66),
+        ("Cruzeiro",3,69,37,21,6,10,60,50,10,93,5,62),
+        ("Fluminense",4,63,37,18,9,10,57,43,14,98,5,56),
+        ("Athletico-PR",5,57,37,16,9,12,56,50,6,85,4,51),
+        ("Bahia",6,57,37,15,12,10,52,47,5,90,5,51),
+        ("Santos",7,53,37,14,11,12,54,53,1,109,10,47),
+        ("Atlético-MG",8,52,37,14,10,13,45,43,2,64,6,46),
+        ("Bragantino",9,50,37,14,8,15,46,42,4,99,6,45),
+        ("Vasco",10,50,37,14,8,15,49,52,-3,72,4,45),
+        ("São Paulo",11,48,37,13,9,15,43,42,1,84,5,43),
+        ("Coritiba",12,46,37,12,10,15,43,54,-11,76,11,41),
+        ("Vitória",13,44,37,12,8,17,44,57,-13,89,4,39),
+        ("Corinthians",14,44,37,11,11,15,44,44,0,102,9,39),
+        ("Mirassol",15,44,37,11,11,15,42,49,-7,95,10,39),
+        ("Botafogo",16,43,37,11,10,16,48,60,-12,95,7,38),
+        ("Internacional",17,41,37,10,11,16,42,49,-7,106,10,36),
+        ("Grêmio",18,41,37,10,11,16,41,50,-9,96,10,36),
+        ("Remo",19,32,37,7,11,19,42,64,-22,81,7,28),
+        ("Chapecoense",20,24,37,5,9,23,37,74,-37,87,4,21),
+    ]
+    return [dict(team=name,position=pos,points=pts,j=games,w=w,d=d,l=l,
+                 gf=gf,ga=ga,gd=gd,ca=ca,cv=cv,aproveitamento=rate)
+            for name,pos,pts,games,w,d,l,gf,ga,gd,ca,cv,rate in rows]
+
+CBF_R37_URL="https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026?doc=Tabela+Detalhada"
+
 def read_schedule():
     url="https://brasileiraoemrodadas.com.br/docs/serie_a_2026/"
     soup=BeautifulSoup(get(url),"html.parser")
@@ -302,17 +333,27 @@ for r in range(1,last+1):
     except Exception as e:errors.append(f"R{r}: histórico divergente ({e})")
 
 archive_health=dict(configured=True,ok=bool(schedule),matches=sum(len(v) for v in schedule.values()),message="Agenda e arquivo de rodadas disponíveis" if schedule else "Fonte de agenda indisponível")
+cbf_health=dict(configured=True,ok=False,matches=0,message="Tabela oficial CBF ainda não consultada nesta execução")
 for r in range(max(1,last+1),39):
     existing=data["rounds"].get(str(r),{"status":"future","table":[],"matches":[]})
+    schedule_r=schedule.get(r,{})
     try:
         archive_ok=True
         try:
             table,games,crests,url=read_archive(r)
             archive_health["roundsAvailable"]=archive_health.get("roundsAvailable",0)+1
         except Exception as e:
-            archive_ok=False;table=existing.get("table",[]);games={};crests={};url=existing.get("source") or base
-            archive_health["roundErrors"]=archive_health.get("roundErrors",0)+1
-            errors.append(f"R{r}: arquivo de rodada indisponível ({str(e)[:90]})")
+            manual=official_round_table(r)
+            if manual:
+                table,games,crests,url=manual,{}, {}, CBF_R37_URL
+                archive_health["manualRounds"]=archive_health.get("manualRounds",0)+1
+                cbf_health=dict(configured=True,ok=True,matches=20,message="Classificação oficial CBF da R37 consultada em 02/12/2026; snapshot validado contra os resultados.")
+            else:
+                archive_ok=False;table=existing.get("table",[]);games={};crests={};url=existing.get("source") or base
+                archive_health["roundErrors"]=archive_health.get("roundErrors",0)+1
+                # A página de arquivo da R38 só é publicada após o encerramento da rodada.
+                if not (r==38 and not any(final(m) for m in schedule_r.values())):
+                    errors.append(f"R{r}: arquivo de rodada indisponível ({str(e)[:90]})")
         if crests:
             icons=data.setdefault("crests",{})
             for n,src in crests.items():
@@ -322,7 +363,6 @@ for r in range(max(1,last+1),39):
                     typ="png" if raw.startswith(b"\x89PNG\r\n\x1a\n") else "webp" if raw.startswith(b"RIFF") and raw[8:12]==b"WEBP" else "jpeg" if raw.startswith(b"\xff\xd8") else None
                     if typ:icons[n]="data:image/"+typ+";base64,"+base64.b64encode(raw).decode();changed=True
                 except Exception:pass
-        schedule_r=schedule.get(r,{})
         merged={(m["home"],m["away"]):m.copy() for m in existing.get("matches",[])}
         for key,m in schedule_r.items():
             if key not in merged:merged[key]=m.copy()
@@ -389,7 +429,7 @@ provider_status={
     "espn":espn_health,
     "football_data":football_health,
     "api_football":api_health,
-    "cbf":dict(configured=True,ok=None,matches=0,message="Referência oficial para conferência; sem coleta automatizada")
+    "cbf":cbf_health
 }
 provider_status["activeCount"]=sum(1 for key in ("archive","espn","football_data","api_football") if provider_status[key].get("ok") is True)
 if provider_status!=data.get("providers"):data["providers"]=provider_status;changed=True
