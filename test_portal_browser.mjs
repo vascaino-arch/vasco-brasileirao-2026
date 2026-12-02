@@ -67,8 +67,26 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.ok(result.width>viewport.width*1.5,'PNG must be rendered in high resolution: '+JSON.stringify(result));
    assert.ok(result.height>400,'PNG must include the full section: '+JSON.stringify(result));
    assert.ok(result.red,'top red brand stripe missing: '+JSON.stringify(result));
-   assert.equal(await page.locator('#simulador .image-export-actions').count(),1,'simulator must have one unified export control');
+   assert.equal(await page.locator('#simulador .image-export-actions').count(),3,'simulator must offer unified and individual image exports');
    await page.locator('#portalExportPreview').screenshot({path:'portal-'+label+'-export.png'});
+  });
+  await check(label+' club crests and individual pre-match export controls',async()=>{
+   await page.waitForFunction(()=>document.querySelectorAll('#standings tbody .portal-club-crest').length===20);
+   assert.equal(await page.locator('#simTable .portal-club-crest').count(),20);
+   assert.ok(await page.locator('#matches .portal-club-crest').count()>=20);
+   const counts=await page.locator('#preMatch .pm-card').evaluateAll(cards=>cards.map(c=>!!c.querySelector('.image-export-actions')));
+   assert.ok(counts.length>=8&&counts.every(Boolean),'every pre-match card must offer export: '+JSON.stringify(counts));
+  });
+  await check(label+' full standings PNG includes scrollable rows',async()=>{
+   const result=await page.evaluate(async()=>{
+    const table=document.querySelector('#standings'),wrap=table.closest('.scroll');
+    const total=table.scrollHeight,visible=wrap.clientHeight,fullWidth=table.scrollWidth;
+    const c=await exportPortalCanvas(['classificacao','Classificação completa',['#standings'],['tableRound','standingsStatus']]);
+    return {height:c.height,width:c.width,total,visible,fullWidth,rows:table.rows.length};
+   });
+   assert.equal(result.rows,21);
+   assert.ok(result.height>result.total*1.5,'entire table height required: '+JSON.stringify(result));
+   assert.ok(result.width>result.fullWidth*1.5,'entire table width required: '+JSON.stringify(result));
   });
   await page.locator('#simulador').scrollIntoViewIfNeeded();
   await page.screenshot({path:'portal-'+label+'-simulator.png'});
