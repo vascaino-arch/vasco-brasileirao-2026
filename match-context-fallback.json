@@ -30,7 +30,10 @@
         "type": "Desfalque",
         "reason": "Opção técnica",
         "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-        "sourceLabel": "GE · 02/12/2026, 03h"
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "position": "Volante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -38,7 +41,10 @@
         "type": "Desfalque",
         "reason": "Indisponível segundo GE",
         "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-        "sourceLabel": "GE · 02/12/2026, 03h"
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "position": "Ponta-esquerda / centroavante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -46,7 +52,10 @@
         "type": "Dúvida",
         "reason": "Tornozelo",
         "sourceUrl": "https://www.lance.com.br/onde-assistir/vasco-x-vitoria-onde-assistir-horario-e-escalacoes-2.html",
-        "sourceLabel": "Lance! · 01/12/2026"
+        "sourceLabel": "Lance! · 01/12/2026",
+        "position": "Ponta-direita / ponta-esquerda",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -54,7 +63,10 @@
         "type": "Dúvida",
         "reason": "Dores no joelho",
         "sourceUrl": "https://www.lance.com.br/onde-assistir/vasco-x-vitoria-onde-assistir-horario-e-escalacoes-2.html",
-        "sourceLabel": "Lance! · 01/12/2026"
+        "sourceLabel": "Lance! · 01/12/2026",
+        "position": "Centroavante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -62,7 +74,10 @@
         "type": "Dúvida",
         "reason": "Dores no joelho; possível retorno",
         "sourceUrl": "https://www.lance.com.br/onde-assistir/vasco-x-vitoria-onde-assistir-horario-e-escalacoes-2.html",
-        "sourceLabel": "Lance! · 01/12/2026"
+        "sourceLabel": "Lance! · 01/12/2026",
+        "position": "Centroavante / ponta-esquerda",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vitória",
@@ -70,7 +85,10 @@
         "type": "Suspenso",
         "reason": "Acúmulo de cartões",
         "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-        "sourceLabel": "GE · 02/12/2026, 03h"
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "position": "Lateral-esquerdo",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -78,7 +96,10 @@
         "type": "Suspenso",
         "reason": "Acúmulo de cartões",
         "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-        "sourceLabel": "GE · 02/12/2026, 03h"
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "position": "Volante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -86,7 +107,10 @@
         "type": "Lesionado",
         "reason": "Em recuperação",
         "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-        "sourceLabel": "GE · 02/12/2026, 03h"
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "position": "Lateral-direito",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -94,7 +118,10 @@
         "type": "Lesionado",
         "reason": "Em recuperação",
         "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-        "sourceLabel": "GE · 02/12/2026, 03h"
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "position": "Lateral-direito",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -102,7 +129,10 @@
         "type": "Lesionado",
         "reason": "Em recuperação",
         "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-        "sourceLabel": "GE · 02/12/2026, 03h"
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "position": "Volante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -110,7 +140,10 @@
         "type": "Lesionado",
         "reason": "Em recuperação",
         "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
-        "sourceLabel": "GE · 02/12/2026, 03h"
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "position": "Ponta-esquerda",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       }
     ],
     "note": "Pendurados dos dois clubes ainda não confirmados. Paulo Henrique e Robert Renan retornam de suspensão; Martínez também retorna. GE aponta Tchê Tchê fora por opção técnica."
@@ -143,12 +176,12 @@
           "Zagueiro",
           "Zagueiro",
           "Lateral-esquerdo",
-          "Meio-campista",
-          "Meio-campista",
-          "Meio-campista",
-          "Atacante",
-          "Atacante",
-          "Atacante"
+          "Volante",
+          "Volante",
+          "Meia",
+          "Ponta-direita",
+          "Centroavante / ponta-direita (Adson)",
+          "Ponta-esquerda / centroavante"
         ],
         "formationSources": [
           {
@@ -168,7 +201,17 @@
             "url": "https://www.papodebola.com.br/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-da-gama-vitoria"
           }
         ],
-        "formationNote": "Projeção por agrupamento das linhas nas três publicações jornalísticas (4-3-3); Papo de Bola diverge (4-2-3-1). Posições por setor conforme a provável escalação GE."
+        "formationNote": "Projeção por agrupamento das linhas nas três publicações jornalísticas (4-3-3); Papo de Bola diverge (4-2-3-1). Funções específicas projetadas a partir das posições de elenco; lados e funções de jogadores polivalentes não são confirmação tática oficial.",
+        "positionSources": [
+          {
+            "label": "VascoStats · posições de elenco",
+            "url": "https://vascostats.com.br/elenco?ano=2026"
+          },
+          {
+            "label": "365Scores · elenco",
+            "url": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
+          }
+        ]
       },
       {
         "team": "Vitória",
@@ -192,12 +235,12 @@
           "Zagueiro",
           "Zagueiro",
           "Lateral-esquerdo",
-          "Meio-campista",
-          "Meio-campista",
-          "Meio-campista",
-          "Atacante",
-          "Atacante",
-          "Atacante"
+          "Volante",
+          "Volante",
+          "Meia",
+          "Ponta-direita",
+          "Ponta-esquerda",
+          "Centroavante"
         ],
         "formationSources": [
           {
@@ -217,7 +260,17 @@
             "url": "https://www.papodebola.com.br/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-da-gama-vitoria"
           }
         ],
-        "formationNote": "Projeção por agrupamento das linhas nas três publicações jornalísticas (4-3-3); Papo de Bola diverge (4-2-3-1). Posições por setor conforme a provável escalação GE."
+        "formationNote": "Projeção por agrupamento das linhas nas três publicações jornalísticas (4-3-3); Papo de Bola diverge (4-2-3-1). Funções específicas projetadas a partir das posições de elenco; lados e funções de jogadores polivalentes não são confirmação tática oficial.",
+        "positionSources": [
+          {
+            "label": "GE · elenco por posição",
+            "url": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
+          },
+          {
+            "label": "GE · laterais e elenco",
+            "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/10/03/entre-lesoes-e-escolhas-de-jair-ventura-lateral-direita-do-vitoria-chega-a-sete-caras-novas-no-ano.ghtml"
+          }
+        ]
       }
     ],
     "note": "Projeção GE, não oficial. Lance! projeta Puma na lateral e Brenner como alternativa a Colidio; GE de 01/12 confirma a projeção do Vitória."
@@ -262,6 +315,22 @@
     {
       "label": "Terra · pendurados antes da R37",
       "url": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+    },
+    {
+      "label": "VascoStats · elenco 2026",
+      "url": "https://vascostats.com.br/elenco?ano=2026"
+    },
+    {
+      "label": "365Scores · elenco Vasco",
+      "url": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
+    },
+    {
+      "label": "GE · elenco Vitória por posição",
+      "url": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
+    },
+    {
+      "label": "GE · funções elenco Vitória",
+      "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/10/03/entre-lesoes-e-escolhas-de-jair-ventura-lateral-direita-do-vitoria-chega-a-sete-caras-novas-no-ano.ghtml"
     }
   ],
   "expectations": "Vasco, décimo com 50 pontos, precisa vencer e contar com outros resultados para buscar a Libertadores. Vitória, 13º com 44 pontos, garante vaga na Sul-Americana com vitória. Ambos estão livres do rebaixamento.",
@@ -276,7 +345,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio + Terra (R36) + ficha R37",
-        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
+        "position": "Volante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -284,7 +356,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio + Terra (R36) + ficha R37",
-        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
+        "position": "Centroavante / ponta-esquerda",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -292,7 +367,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · ciclo não confirmado; GE: suspensão por vermelho",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Zagueiro",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -300,7 +378,9 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · identidade divergente, verificar Gabriel Pereira",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Posição não confirmada",
+        "positionConfidence": "unknown"
       },
       {
         "team": "Vasco",
@@ -308,7 +388,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio + Terra (R36) + ficha R37",
-        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
+        "position": "Ponta-direita",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -316,7 +399,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio + Terra (R36) + ficha R37",
-        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
+        "position": "Volante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -324,7 +410,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Centroavante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vitória",
@@ -332,7 +421,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Ponta-direita",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -340,7 +432,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Volante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -348,7 +443,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Meia",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -356,7 +454,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Ponta-direita",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -364,7 +465,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Zagueiro",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -372,7 +476,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Lateral-esquerdo",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -380,7 +487,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Centroavante",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
       },
       {
         "team": "Vitória",
@@ -388,7 +498,9 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "KickVio · consulta 02/12/2026",
-        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
+        "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+        "position": "Posição não confirmada",
+        "positionConfidence": "unknown"
       },
       {
         "team": "Vasco",
@@ -396,7 +508,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "Terra (antes da R37) + ficha R37 sem novo amarelo",
-        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
+        "position": "Zagueiro",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       },
       {
         "team": "Vasco",
@@ -404,7 +519,10 @@
         "yellowCards": 2,
         "confidence": "preliminary",
         "sourceLabel": "Terra (antes da R37) + ficha R37 sem novo amarelo",
-        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+        "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
+        "position": "Ponta-direita / ponta-esquerda",
+        "positionConfidence": "preliminary",
+        "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
       }
     ],
     "verificationSources": [
