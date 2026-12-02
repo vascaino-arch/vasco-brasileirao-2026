@@ -7137,7 +7137,7 @@
         "date": "2026-12-02",
         "round": 38
       },
-      "updatedAt": "2026-12-02T10:04:00-03:00",
+      "updatedAt": "2026-12-02T17:49:22-03:00",
       "coaches": {
         "home": {
           "name": "Pedro Emanuel",
@@ -7275,7 +7275,7 @@
             "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
           }
         ],
-        "note": "Pendurados dos dois clubes ainda não confirmados. Paulo Henrique e Robert Renan retornam de suspensão; Martínez também retorna. GE aponta Tchê Tchê fora por opção técnica."
+        "note": "Divergência entre publicações: o GE da partida (02/12) aponta Tchê Tchê como opção técnica, David indisponível e Andrés Gómez, Bruno Duarte e Colidio como dúvidas; o GE Cartola (02/12) apresenta uma lista mais ampla de lesionados do Vasco. Terra/Itatiaia também divergem sobre Saldivia e Colidio. Para o Vitória, GE confirma Ramon e Zé Vitor suspensos e Fabiano Souza, Nathan Mendes, Dudu e Lucas Silva lesionados; outras publicações citam Riccieli. Os itens acima refletem as fontes identificadas e não devem ser interpretados como confirmação médica uniforme."
       },
       "lineups": {
         "available": true,
@@ -7330,7 +7330,7 @@
                 "url": "https://www.papodebola.com.br/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-da-gama-vitoria"
               }
             ],
-            "formationNote": "Projeção por agrupamento das linhas nas três publicações jornalísticas (4-3-3); Papo de Bola diverge (4-2-3-1). Funções específicas projetadas a partir das posições de elenco; lados e funções de jogadores polivalentes não são confirmação tática oficial.",
+            "formationNote": "GE e Gazeta Esportiva projetam 4-3-3; Papo de Bola diverge para 4-2-3-1. Outras publicações variam nomes da defesa e do ataque (Puma/Saldivia, Brenner/Colidio). Funções específicas são projeções por elenco, não confirmação oficial.",
             "positionSources": [
               {
                 "label": "VascoStats · posições de elenco",
@@ -7389,7 +7389,7 @@
                 "url": "https://www.papodebola.com.br/futebol/brasileirao-serie-a/jogo/02-12-2026/vasco-da-gama-vitoria"
               }
             ],
-            "formationNote": "Projeção por agrupamento das linhas nas três publicações jornalísticas (4-3-3); Papo de Bola diverge (4-2-3-1). Funções específicas projetadas a partir das posições de elenco; lados e funções de jogadores polivalentes não são confirmação tática oficial.",
+            "formationNote": "GE, Gazeta e outras publicações convergem em 4-3-3. A escalação e as funções ainda são prováveis, não oficiais, e podem mudar até a divulgação dos titulares.",
             "positionSources": [
               {
                 "label": "GE · elenco por posição",
@@ -7402,7 +7402,7 @@
             ]
           }
         ],
-        "note": "Projeção GE, não oficial. Lance! projeta Puma na lateral e Brenner como alternativa a Colidio; GE de 01/12 confirma a projeção do Vitória."
+        "note": "Escalações prováveis, ainda não oficiais. GE e Gazeta projetam Paulo Henrique/Gabriel Pereira e Colidio; Terra, Itatiaia e Lance divergem em nomes como Puma Rodríguez, Saldivia e Brenner. Para o Vitória, há convergência maior em 4-3-3. A formação é uma projeção por agrupamento das publicações, não anúncio tático oficial. A escalação oficial será exibida em campo separado quando confirmada."
       },
       "sources": [
         {
@@ -7460,42 +7460,37 @@
         {
           "label": "GE · funções elenco Vitória",
           "url": "https://ge.globo.com/ba/futebol/times/vitoria/noticia/2026/10/03/entre-lesoes-e-escolhas-de-jair-ventura-lateral-direita-do-vitoria-chega-a-sete-caras-novas-no-ano.ghtml"
+        },
+        {
+          "label": "GE Cartola · rodada 38 · 02/12/2026",
+          "url": "https://ge.globo.com/google/amp/cartola/noticia/2026/12/02/cartola-2026-veja-suspensos-lesionados-e-escalacoes-provaveis-da-rodada-38-do-brasileirao.ghtml"
+        },
+        {
+          "label": "Flashscore · pré-jogo Vasco x Vitória · 02/12/2026",
+          "url": "https://www.flashscore.com.br/noticias/futebol-brasileirao-serie-a-vasco-x-vitoria-onde-assistir-times-e-tudo-sobre-o-jogo-do-brasileirao/bountPo2/"
+        },
+        {
+          "label": "Itatiaia · pré-jogo Vasco x Vitória · 02/12/2026",
+          "url": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/brasileirao-serie-a/sonhando-com-libertadores-vasco-encerra-o-brasileiro-contra-o-vitoria/"
+        },
+        {
+          "label": "CBF · ficha Vasco x Vitória · R38 · 02/12/2026",
+          "url": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/vasco-da-gama-saf-x-vitoria/832262"
         }
       ],
       "expectations": "Vasco, décimo com 50 pontos, precisa vencer e contar com outros resultados para buscar a Libertadores. Vitória, 13º com 44 pontos, garante vaga na Sul-Americana com vitória. Ambos estão livres do rebaixamento.",
       "pendurados": {
         "available": true,
         "complete": false,
-        "note": "Levantamento preliminar após R37: KickVio declara calcular pelas súmulas CBF; conferência individual oficial ainda pendente. Nomes abreviados mantidos como na fonte. Não implica automaticamente suspensão em 2027. Cruzamento parcial: GE confirma que Robert Renan cumpriu suspensão por expulsão (não terceiro amarelo). Atlético-MG registra amarelos de Lucas Freitas e Brenner na R37. Terra listava Gabriel Pereira, Cauan Barros, Thiago Mendes, Facundo Colidio, Marino Hinestroza e Andrés Gómez antes da R37. A lista especializada diverge em alguns nomes; não considerar todos os ciclos confirmados.",
+        "note": "Levantamento atualizado em 02/12/2026. KickVio lista 7 pendurados do Vasco e 8 do Vitória e declara calcular a disciplina pelas súmulas da CBF. yellowCards=2 representa o estado de pendurado no ciclo de três; seasonYellowCards registra o total da temporada exibido pelo painel (2, 5 ou 8), que não deve ser confundido com o ciclo vigente. A conferência individual de todos os ciclos diretamente nas súmulas ainda não foi concluída, portanto os nomes permanecem preliminares. A ficha CBF/Atlético identifica Gabriel Santos #55, divulgado como Gabriel Pereira; foi consolidado em um único registro. Terra/Papo na Colina pré-R37 listavam Andrés Gómez, mas a lista KickVio R38 atual o omite; permanece separado como divergência, não como confirmado. Robert Renan aparece como pendurado na lista KickVio, embora tenha cumprido suspensão por cartão vermelho na R37 — são situações disciplinares distintas. A FERJ confirma os amarelos de Brenner e Lucas Freitas na R37. Não implica suspensão automática em 2027.",
         "items": [
-          {
-            "team": "Vasco",
-            "player": "Thiago Mendes",
-            "yellowCards": 2,
-            "confidence": "preliminary",
-            "sourceLabel": "KickVio + Terra (R36) + ficha R37",
-            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
-            "position": "Volante",
-            "positionConfidence": "preliminary",
-            "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
-          },
-          {
-            "team": "Vasco",
-            "player": "Facundo Colidio",
-            "yellowCards": 2,
-            "confidence": "preliminary",
-            "sourceLabel": "KickVio + Terra (R36) + ficha R37",
-            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
-            "position": "Centroavante / ponta-esquerda",
-            "positionConfidence": "preliminary",
-            "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
-          },
           {
             "team": "Vasco",
             "player": "Robert Renan",
             "yellowCards": 2,
+            "seasonYellowCards": 5,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · ciclo não confirmado; GE: suspensão por vermelho",
+            "sourceLabel": "KickVio · listado como pendurado; 5 amarelos na temporada",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
             "position": "Zagueiro",
             "positionConfidence": "preliminary",
@@ -7503,22 +7498,25 @@
           },
           {
             "team": "Vasco",
-            "player": "Gabriel Santos",
+            "player": "Gabriel Pereira (Gabriel Santos #55)",
             "yellowCards": 2,
+            "seasonYellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · identidade divergente, verificar Gabriel Pereira",
+            "sourceLabel": "KickVio lista Gabriel Santos; ficha CBF/Atlético identifica o camisa 55, divulgado como Gabriel Pereira",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
-            "position": "Posição não confirmada",
-            "positionConfidence": "unknown"
+            "position": "Zagueiro",
+            "positionConfidence": "preliminary",
+            "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
           },
           {
             "team": "Vasco",
-            "player": "Marino Hinestroza",
+            "player": "Thiago Mendes",
             "yellowCards": 2,
+            "seasonYellowCards": 8,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio + Terra (R36) + ficha R37",
-            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
-            "position": "Ponta-direita",
+            "sourceLabel": "KickVio · listado como pendurado; 8 amarelos na temporada",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+            "position": "Volante",
             "positionConfidence": "preliminary",
             "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
           },
@@ -7526,10 +7524,35 @@
             "team": "Vasco",
             "player": "Cauan Barros",
             "yellowCards": 2,
+            "seasonYellowCards": 5,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio + Terra (R36) + ficha R37",
-            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
+            "sourceLabel": "KickVio lista Barros; Terra pré-R37 identifica Cauan Barros · 5 amarelos na temporada",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
             "position": "Volante",
+            "positionConfidence": "preliminary",
+            "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
+          },
+          {
+            "team": "Vasco",
+            "player": "Marino Hinestroza",
+            "yellowCards": 2,
+            "seasonYellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio · listado como pendurado; Terra pré-R37 também o listava",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+            "position": "Ponta-direita",
+            "positionConfidence": "preliminary",
+            "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
+          },
+          {
+            "team": "Vasco",
+            "player": "Facundo Colidio",
+            "yellowCards": 2,
+            "seasonYellowCards": 2,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio lista Facundo; Terra pré-R37 identifica Colidio",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+            "position": "Centroavante / ponta-esquerda",
             "positionConfidence": "preliminary",
             "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
           },
@@ -7537,30 +7560,56 @@
             "team": "Vasco",
             "player": "Brenner",
             "yellowCards": 2,
+            "seasonYellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · listado como pendurado; ficha R37 confirma amarelo contra o Atlético-MG",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
             "position": "Centroavante",
             "positionConfidence": "preliminary",
             "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
           },
           {
-            "team": "Vitória",
-            "player": "Erick",
+            "team": "Vasco",
+            "player": "Andrés Gómez",
             "yellowCards": 2,
+            "confidence": "disputed",
+            "sourceLabel": "Terra/Papo na Colina pré-R37 listavam; KickVio não inclui na lista R38 atual · ciclo não confirmado",
+            "sourceUrl": "https://paponacolina.com.br/vasco-x-vitoria-onde-assistir-escalacoes/",
+            "position": "Ponta-direita / ponta-esquerda",
+            "positionConfidence": "preliminary",
+            "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
+          },
+          {
+            "team": "Vitória",
+            "player": "Jamerson",
+            "yellowCards": 2,
+            "seasonYellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · listado como pendurado; 2 amarelos na temporada",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
-            "position": "Ponta-direita",
+            "position": "Lateral-esquerdo",
             "positionConfidence": "preliminary",
             "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
           },
           {
             "team": "Vitória",
-            "player": "Caique",
+            "player": "Edenilson Nascimento",
             "yellowCards": 2,
+            "seasonYellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · listado como pendurado; 2 amarelos na temporada",
+            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
+            "position": "Zagueiro",
+            "positionConfidence": "preliminary",
+            "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
+          },
+          {
+            "team": "Vitória",
+            "player": "Caíque Gonçalves",
+            "yellowCards": 2,
+            "seasonYellowCards": 5,
+            "confidence": "preliminary",
+            "sourceLabel": "KickVio lista Caíque; GE identifica Caíque Gonçalves · 5 amarelos na temporada",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
             "position": "Volante",
             "positionConfidence": "preliminary",
@@ -7570,8 +7619,9 @@
             "team": "Vitória",
             "player": "Matheuzinho",
             "yellowCards": 2,
+            "seasonYellowCards": 5,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · listado como pendurado; 5 amarelos na temporada",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
             "position": "Meia",
             "positionConfidence": "preliminary",
@@ -7579,10 +7629,11 @@
           },
           {
             "team": "Vitória",
-            "player": "Marinho",
+            "player": "Erick",
             "yellowCards": 2,
+            "seasonYellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · listado como pendurado; 2 amarelos na temporada",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
             "position": "Ponta-direita",
             "positionConfidence": "preliminary",
@@ -7590,23 +7641,13 @@
           },
           {
             "team": "Vitória",
-            "player": "Edenilson Nascimento",
+            "player": "Marinho",
             "yellowCards": 2,
+            "seasonYellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · listado como pendurado; 2 amarelos na temporada",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
-            "position": "Zagueiro",
-            "positionConfidence": "preliminary",
-            "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
-          },
-          {
-            "team": "Vitória",
-            "player": "Jamerson",
-            "yellowCards": 2,
-            "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
-            "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
-            "position": "Lateral-esquerdo",
+            "position": "Ponta-direita",
             "positionConfidence": "preliminary",
             "positionSourceUrl": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/02/16/vitoria-reforca-ataque-com-quatro-jogadores-e-chega-a-14-opcoes-para-2026.ghtml"
           },
@@ -7614,8 +7655,9 @@
             "team": "Vitória",
             "player": "Renato Kayzer",
             "yellowCards": 2,
+            "seasonYellowCards": 5,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · listado como pendurado; 5 amarelos na temporada",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
             "position": "Centroavante",
             "positionConfidence": "preliminary",
@@ -7625,47 +7667,42 @@
             "team": "Vitória",
             "player": "Lucas",
             "yellowCards": 2,
+            "seasonYellowCards": 2,
             "confidence": "preliminary",
-            "sourceLabel": "KickVio · consulta 02/12/2026",
+            "sourceLabel": "KickVio · nome abreviado; identidade e posição não confirmadas",
             "sourceUrl": "https://k7arena.com/cartoes/brasileirao-serie-a-2026",
             "position": "Posição não confirmada",
             "positionConfidence": "unknown"
-          },
-          {
-            "team": "Vasco",
-            "player": "Gabriel Pereira",
-            "yellowCards": 2,
-            "confidence": "preliminary",
-            "sourceLabel": "Terra (antes da R37) + ficha R37 sem novo amarelo",
-            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
-            "position": "Zagueiro",
-            "positionConfidence": "preliminary",
-            "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
-          },
-          {
-            "team": "Vasco",
-            "player": "Andrés Gómez",
-            "yellowCards": 2,
-            "confidence": "preliminary",
-            "sourceLabel": "Terra (antes da R37) + ficha R37 sem novo amarelo",
-            "sourceUrl": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html",
-            "position": "Ponta-direita / ponta-esquerda",
-            "positionConfidence": "preliminary",
-            "positionSourceUrl": "https://www.365scores.com/pt-br/football/team/vasco-da-gama-1227/squad"
           }
         ],
         "verificationSources": [
           {
-            "label": "GE · 28/11 · motivo da suspensão",
-            "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/11/28/colidio-e-saldivia-sao-desfalques-no-vasco-veja-relacionados.ghtml"
+            "label": "KickVio · disciplina R38 · consulta 02/12/2026",
+            "url": "https://k7arena.com/cartoes/brasileirao-serie-a-2026"
           },
           {
-            "label": "Atlético-MG · ficha oficial R37",
-            "url": "https://atletico.com.br/galo-sofre-reves-diante-do-vasco/"
+            "label": "FERJ · lances/cartões Atlético-MG x Vasco · R37 · 29/11/2026",
+            "url": "https://www.fferj.com.br/partidas/6567?aba=lances&lances=cartoes"
           },
           {
-            "label": "Terra · pendurados antes da R37",
-            "url": "https://www.terra.com.br/esportes/vasco/pedro-emanuel-recebe-lista-com-6-jogadores-no-vasco%2C501b5f1c801290fed577368cbd1bba33onnio5d4.html"
+            "label": "CBF · ficha e escalação Atlético-MG x Vasco · R37 · 29/11/2026",
+            "url": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/atletico-mineiro-x-vasco-da-gama-saf/832256?view=escalacao"
+          },
+          {
+            "label": "Atlético-MG · ficha oficial Atlético 0 x 2 Vasco · R37",
+            "url": "https://atletico.com.br/partida/atletico-x-vasco-4/"
+          },
+          {
+            "label": "GE Cartola · suspensos, lesionados e prováveis R38 · 02/12/2026",
+            "url": "https://ge.globo.com/google/amp/cartola/noticia/2026/12/02/cartola-2026-veja-suspensos-lesionados-e-escalacoes-provaveis-da-rodada-38-do-brasileirao.ghtml"
+          },
+          {
+            "label": "Papo na Colina · pendurados pré-R37 · 01/12/2026",
+            "url": "https://paponacolina.com.br/vasco-x-vitoria-onde-assistir-escalacoes/"
+          },
+          {
+            "label": "GE · pré-jogo Vasco x Vitória · 02/12/2026",
+            "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
           }
         ]
       }
