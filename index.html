@@ -399,7 +399,7 @@ async function fetchJsonWithTimeout(url,ms=7000){
  try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}
  finally{clearTimeout(timer);}
 }
-let liveTransportStatus=null,lastLiveSnapshot=null;
+let liveTransportStatus=null,lastLiveSnapshot=null,lastFallbackAttempt=0,lastBaseAuditAt=0;
 
 /* REC Série A 2026, art. 15: pontos, V, SG, GP, confronto direto (somente dois), CV, CA, sorteio. */
 function cbfRankingMatches(d,until){
@@ -547,7 +547,7 @@ async function liveFetchSources(year,loads,previous,now=Date.now()){
 function liveSignature(d,clocks=false){
  return JSON.stringify(Object.entries(d?.rounds||{}).map(([r,x])=>[r,x.status,x.table,(x.matches||[]).map(m=>[m.home,m.away,m.h,m.a,m.status,!!m.conflict,m.consensus,!!m.unconfirmed,m.kickoff,m.date,clocks?m.minute:null])]));
 }
-const LIVE_POLL_MS = 10000;
+const LIVE_POLL_MS = 5000;
 function livePollDelay(d,now=Date.now()){
  for(const r of Object.values(d?.rounds||{}))for(const m of r.matches||[]){
   const raw=String(m.kickoff||m.dateTime||m.utcDate||m.date||'');
@@ -561,12 +561,55 @@ function livePollDelay(d,now=Date.now()){
 
 async function fetchSeason(y,allowWorker=true){
  if(y===2026&&allowWorker){
-  const fresh=await liveFetchSources(y,{
-   Cloudflare:()=>fetchJsonWithTimeout(workerUrl+'?season='+y,4000),
-   local:()=>fetchJsonWithTimeout('./data.json',3000),
-   GitHub:()=>fetchJsonWithTimeout('https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/data.json',3500)
-  },lastLiveSnapshot);
-  lastLiveSnapshot=fresh.d;liveTransportStatus=fresh;dataOrigin=fresh.origin;return fresh.d;
+  const now=Date.now();
+  let workerData=null;
+  try{workerData=await fetchJsonWithTimeout(workerUrl+'?season='+y,2000);}catch(e){}
+  const workerValid=liveValid(workerData,y,now);
+  const heartbeat=liveTimestamp(workerData?.liveSync?.checkedAt||workerData?.checked);
+  const interval=Math.max(60,Number(workerData?.liveSync?.intervalSeconds)||300);
+  const workerFresh=workerValid&&heartbeat>0&&now-heartbeat<=interval*1000+30000;
+  const candidates=[];
+  if(workerValid)candidates.push({origin:'Cloudflare',d:workerData});
+  if(lastLiveSnapshot)candidates.push({origin:'previous',d:lastLiveSnapshot});
+  if(workerFresh){
+   // Auditoria leve da base pública uma vez por minuto; evita 2 chamadas extras em cada ciclo de 5s.
+   if(now-lastBaseAuditAt>=60000){
+    lastBaseAuditAt=now;
+    try{
+     const local=await fetchJsonWithTimeout('./data.json',2500);
+     if(liveValid(local,y,Date.now()))candidates.push({origin:'local',d:local});
+    }catch(e){}
+   }
+   const fresh=liveChoose(candidates,y,Date.now());
+   lastLiveSnapshot=fresh.d;lastFallbackAttempt=0;
+   liveTransportStatus={...fresh,workerReachable:true,workerHeartbeat:heartbeat,workerAge:Math.max(0,Date.now()-heartbeat)};
+   dataOrigin=fresh.origin;return fresh.d;
+  }
+  // Se o Worker estiver degradado, conserva a última fotografia por até 30s antes de consultar fallbacks.
+  if(lastLiveSnapshot&&now-lastFallbackAttempt<30000){
+   const fresh=liveChoose(candidates,y,now);
+   lastLiveSnapshot=fresh.d;
+   liveTransportStatus={...fresh,workerReachable:workerValid,workerHeartbeat:heartbeat||null,workerAge:heartbeat?Math.max(0,now-heartbeat):null};
+   dataOrigin=fresh.origin;return fresh.d;
+  }
+  lastFallbackAttempt=now;
+  let fallback=null,origin='local';
+  try{
+   fallback=await fetchJsonWithTimeout('./data.json',2500);
+   if(!liveValid(fallback,y,Date.now()))fallback=null;
+  }catch(e){}
+  if(!fallback){
+   origin='GitHub';
+   try{
+    fallback=await fetchJsonWithTimeout('https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/data.json',3000);
+    if(!liveValid(fallback,y,Date.now()))fallback=null;
+   }catch(e){}
+  }
+  if(fallback)candidates.push({origin,d:fallback});
+  const fresh=liveChoose(candidates,y,Date.now());
+  lastLiveSnapshot=fresh.d;
+  liveTransportStatus={...fresh,workerReachable:workerValid,workerHeartbeat:heartbeat||null,workerAge:heartbeat?Math.max(0,Date.now()-heartbeat):null};
+  dataOrigin=fresh.origin;return fresh.d;
  }
  const valid=d=>d&&Number(d.season)===y&&d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds);
  const path=y===2026?'data.json':'temporadas/'+y+'.json';
@@ -592,7 +635,7 @@ function mergeArchive(target,archive){
 }
 function showPreseason(d){
  document.querySelector('main').classList.add('no-sidebar');
- $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v39</span>';
+ $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v40</span>';
  $('seasonIntro').hidden=false;
  const fixtures=Object.entries(d?.rounds||{}).flatMap(([r,v])=>(v.matches||[]).filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>({...m,r})));
  const difficulty=window.VascoMatchPreview?.calendarDifficultyHTML?.(d,selectedSeason)||'';
