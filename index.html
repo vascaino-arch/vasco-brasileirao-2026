@@ -439,7 +439,7 @@ function livePollDelay(d,now=Date.now()){
 async function fetchSeason(y,allowWorker=true){
  if(y===2026&&allowWorker){
   const fresh=await liveFetchSources(y,{
-   Cloudflare:()=>fetchJsonWithTimeout(workerUrl+'?season='+y,3000),
+   Cloudflare:()=>fetchJsonWithTimeout(workerUrl+'?season='+y,4000),
    local:()=>fetchJsonWithTimeout('./data.json',3000),
    GitHub:()=>fetchJsonWithTimeout('https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/data.json',3500)
   },lastLiveSnapshot);
@@ -724,9 +724,10 @@ function startAutoRefresh(){
   if(!portalParams.has('ano')&&automaticSeason()!==activeSeason){location.reload();return;}
   if(document.hidden||portalView!=='temporada'||selectedSeason!==activeSeason){schedule(60000);return;}
   running=true;
+  const startedAt=Date.now();
   try{const fresh=await fetchSeason(selectedSeason);if(fresh){if(selectedSeason===2026)applyLiveSnapshot(fresh);else if(fresh.updated!==data?.updated){sessionStorage.setItem('vasco1898Scroll',String(window.scrollY));location.reload();return;}}}
   catch(e){const n=$('sourceStatus');if(n)n.textContent='Origem: última base disponível · falha na consulta mais recente';}
-  finally{running=false;schedule(livePollDelay(data));}
+  finally{running=false;const delay=livePollDelay(data);schedule(delay===LIVE_POLL_MS?Math.max(1000,delay-(Date.now()-startedAt)):delay);}
  }
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!running)schedule(0);});
  schedule(livePollDelay(data)===LIVE_POLL_MS?LIVE_POLL_MS:60000);
