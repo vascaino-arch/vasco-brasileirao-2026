@@ -103,9 +103,10 @@ def manual_round37_table():
             for name,pos,pts,games,w,d,l,gf,ga,gd,ca,cv,rate in rows]
 
 def read_cbf_table():
-    response=requests.get(CBF_TABLE_URL,headers={"User-Agent":"Mozilla/5.0","Accept":"text/html"},timeout=20)
-    response.raise_for_status()
-    soup=BeautifulSoup(response.text,"html.parser")
+    request=urllib.request.Request(CBF_TABLE_URL,headers={"User-Agent":"Mozilla/5.0","Accept":"text/html"})
+    with urllib.request.urlopen(request,timeout=20) as response:
+        html=response.read().decode("utf-8","replace")
+    soup=BeautifulSoup(html,"html.parser")
     table=[]
     for tr in soup.select("tr"):
         cells=tr.find_all(["td","th"],recursive=False)
