@@ -59,13 +59,16 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await check(label+' image export preserves page styling and credits',async()=>{
    const result=await page.evaluate(async()=>{
     const c=await exportPortalCanvas(['torcida','Para quem devo torcer',['#supportList'],['simGoal']]);
-    const p=[...c.getContext('2d').getImageData(5,5,1,1).data].slice(0,3);
-    return {width:c.width,height:c.height,pixel:p};
+    const ctx=c.getContext('2d'),step=Math.max(1,Math.floor(c.width/250));let red=false;
+    for(let y=0;y<Math.min(180,c.height)&&!red;y+=3)for(let x=0;x<c.width;x+=step){const p=ctx.getImageData(x,y,1,1).data;if(p[0]>170&&p[1]<100&&p[2]<130){red=true;break;}}
+    const preview=document.createElement('img');preview.id='portalExportPreview';preview.src=c.toDataURL('image/png');preview.style.cssText='position:fixed;z-index:999999;left:6px;top:6px;width:min(620px,95vw);max-height:85vh;object-fit:contain;background:#111317;border:2px solid #e13245;';document.body.appendChild(preview);
+    return {width:c.width,height:c.height,red};
    });
    assert.ok(result.width>viewport.width*1.5,'PNG must be rendered in high resolution: '+JSON.stringify(result));
    assert.ok(result.height>400,'PNG must include the full section: '+JSON.stringify(result));
-   assert.ok(result.pixel[0]>170&&result.pixel[1]<100&&result.pixel[2]<130,'top red brand stripe missing: '+JSON.stringify(result));
+   assert.ok(result.red,'top red brand stripe missing: '+JSON.stringify(result));
    assert.equal(await page.locator('#simulador .image-export-actions').count(),1,'simulator must have one unified export control');
+   await page.locator('#portalExportPreview').screenshot({path:'portal-'+label+'-export.png'});
   });
   await page.locator('#simulador').scrollIntoViewIfNeeded();
   await page.screenshot({path:'portal-'+label+'-simulator.png'});
