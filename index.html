@@ -314,7 +314,7 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
  #simulador .simMatch{padding-right:8px}
 }
 /* Escudos e ações de exportação de alta resolução */
-.portal-club-crest{display:inline-block!important;width:20px;height:20px;object-fit:contain;vertical-align:middle;margin:0 6px 0 0;flex:none}.pm-side .portal-club-crest{width:28px;height:28px}.image-export-actions{min-width:0;max-width:100%}.image-export-actions button{font-size:12px;white-space:normal}.pm-card .image-export-actions{margin:6px 0 10px!important}.portal-image-export-root .portal-club-crest{object-fit:contain}
+.portal-club-crest{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:middle;margin:0 6px 0 0;flex:none}.pm-side .portal-club-crest{width:28px;height:28px}.image-export-actions{min-width:0;max-width:100%}.image-export-actions button{font-size:12px;white-space:normal}.pm-card .image-export-actions{margin:6px 0 10px!important}.portal-image-export-root .portal-club-crest{object-fit:contain}
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
@@ -887,7 +887,7 @@ function loadPortalHtml2Canvas(){
   script.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
   script.crossOrigin='anonymous';
   script.onload=()=>typeof window.html2canvas==='function'?resolve():reject(Error('Biblioteca de captura não inicializou.'));
-  script.onerror=()=>reject(Error('Não foi possível carregar o renderizador de imagens. Verifique a conexão e tente novamente.'));
+  script.onerror=()=>{portalHtml2CanvasPromise=null;script.remove();reject(Error('Não foi possível carregar o renderizador de imagens. Verifique a conexão e tente novamente.'));};
   document.head.appendChild(script);
  });
  return portalHtml2CanvasPromise;
@@ -952,7 +952,7 @@ async function exportPortalCanvas(spec){
   if(cs.position==='sticky'||cs.position==='fixed')to.style.setProperty('position','static','important');
   if(from.tagName==='DETAILS')to.open=true;
   if(from.tagName==='TABLE'){to.style.setProperty('width',Math.max(from.scrollWidth,from.getBoundingClientRect().width)+'px','important');to.style.setProperty('max-width','none','important');}
-  if(from.classList?.contains('sim-table-panel')||from.classList?.contains('pm-card')){to.style.setProperty('height','auto','important');to.style.setProperty('max-height','none','important');}
+  if(from.classList?.contains('sim-table-panel')||from.classList?.contains('pm-card')||from.querySelector?.('.scroll,.sim-table-scroll,.calendar-visual,details')){to.style.setProperty('height','auto','important');to.style.setProperty('max-height','none','important');if(cs.display==='grid')to.style.setProperty('grid-template-rows','none','important');}
   if(cs.display==='grid'&&from.classList?.contains('sim-layout')){to.style.setProperty('grid-template-columns',cs.gridTemplateColumns,'important');}
   if(/auto|scroll/.test(cs.overflowX+' '+cs.overflowY)||from.classList?.contains('scroll')||from.classList?.contains('chartwrap')){
    to.style.setProperty('overflow','visible','important');
@@ -986,7 +986,7 @@ async function exportPortalCanvas(spec){
  const heading=document.createElement('div');heading.style.cssText='padding:12px 16px 8px;color:#fff;font:700 18px system-ui,sans-serif;';heading.textContent=spec[1]+(typeof dashboardYear!=='undefined'?' · '+dashboardYear:'');
  const subtitle=document.createElement('div');subtitle.style.cssText='padding:0 16px 10px;color:#b7bec8;font:500 12px system-ui,sans-serif;';
  subtitle.textContent=(spec[3]||[]).map(id=>{const n=$(id);return n&&!n.hidden?(n.tagName==='SELECT'?n.selectedOptions[0]?.textContent:n.textContent.trim()):'';}).filter(Boolean).join(' · ');
- mount.append(top);if(spec[4])mount.append(heading);if(spec[4]&&subtitle.textContent)mount.append(subtitle);mount.append(clone,bottom);
+ mount.append(top);if(spec[4]&&!clone.querySelector('h2,h3'))mount.append(heading);if(spec[4]&&subtitle.textContent)mount.append(subtitle);mount.append(clone,bottom);
  document.body.appendChild(mount);
  try{
   await loadPortalHtml2Canvas();
@@ -1019,7 +1019,7 @@ async function exportPortalCanvas(spec){
  }finally{mount.remove();}
 }
 function imageExportActions(host,spec,anchor){
- if(!host||host.querySelector('[data-image-export="'+spec[1]+'"]'))return;
+ if(!host||[...host.querySelectorAll('[data-image-export]')].some(n=>n.dataset.imageExport===spec[1]))return;
  const bar=document.createElement('div');bar.className='image-export-actions';bar.dataset.imageExport=spec[1];bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px';
  const copy=document.createElement('button'),download=document.createElement('button'),status=document.createElement('span');copy.type=download.type='button';copy.className='primary';copy.textContent='⧉ Copiar imagem HD · '+spec[1];copy.title='Copiar o quadro inteiro em PNG de alta resolução';download.textContent='↓ PNG';status.className='sub';status.setAttribute('role','status');bar.append(copy,download,status);
  const build=()=>exportPortalCanvas(spec);
@@ -1057,6 +1057,15 @@ function installPortalImageExports(){
   if(id==='stats'||id==='gapStats'){const title=id==='stats'?'Resumo estatístico':'Distâncias para os grupos';if(el.previousElementSibling?.dataset.imageExport!==title)imageExportActions(el.parentElement,[id,title,[],[],el],el);}
   else add(el,el.querySelector('h2')?.textContent||'Informações da temporada');
  }
+ const sim=$('simulador');if(sim&&!sim.hidden){
+  const matches=$('simMatches'),table=sim.querySelector('.sim-table-panel');
+  // Keep controls outside the scrollable rows, in a full-width strip, without creating a third grid column.
+  const grid=sim.querySelector('.sim-layout');
+  if(grid&&matches&&table){
+   imageExportActions(sim,['simulador','Resultados da simulação',[],['simRange'],matches],grid);
+   imageExportActions(sim,['simulador','Classificação da simulação',[],['simTableNote'],table],grid);
+  }
+ }
  const coach=$('coachPerformance');if(coach&&!coach.hidden)for(const card of coach.querySelectorAll('section'))if(card.querySelector('table'))add(card,card.querySelector('h3')?.textContent||'Treinador',card.querySelector('h3')?.nextElementSibling);
  // Export each independent table when the enclosing panel has multiple tables.
  for(const table of document.querySelectorAll('table')){
@@ -1064,7 +1073,7 @@ function installPortalImageExports(){
   const panel=table.closest('section.panel');if(!panel||panel.hidden||panel.querySelectorAll('table').length<2)continue;
   const wrap=table.closest('.scroll')||table;
   const title=(wrap.previousElementSibling?.matches('h2,h3')?wrap.previousElementSibling.textContent:table.querySelector('caption')?.textContent)||((panel.querySelector('h2')?.textContent||'Tabela')+' · '+([...panel.querySelectorAll('table')].indexOf(table)+1));
-  if(!panel.querySelector('[data-image-export="'+title+'"]'))imageExportActions(panel,[panel.id,title,[],[],table],wrap);
+  imageExportActions(panel,[panel.id,title,[],[],table],wrap);
  }
 }
 function standingsImageCanvas(){
