@@ -234,6 +234,72 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 .pm-head>.pm-calendar-difficulty .pm-calendar-difficulty__items:not(.is-single){grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:760px){.pm-head>.pm-calendar-difficulty{justify-self:center;margin-inline:auto}}
 
+
+/* Simulador compacto: jogos e classificação lado a lado, sem coluna vazia. */
+#simulador{padding:16px}
+#simulador .sim-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+ grid-template-areas:"matches standings";
+ gap:12px;
+ align-items:start;
+ direction:ltr;
+}
+#simulador #simMatches{
+ grid-area:matches;
+ grid-column:1;
+ width:100%;
+ min-width:0;
+ max-height:680px;
+ overflow:auto;
+}
+#simulador .sim-table-panel{
+ grid-area:standings;
+ grid-column:2;
+ width:100%;
+ min-width:0;
+ overflow:hidden;
+}
+#simulador .sim-table-scroll{
+ width:100%;
+ max-width:100%;
+ max-height:680px;
+ overflow:auto;
+}
+#simulador .sim-table-scroll table{width:100%;min-width:560px}
+#simulador .sim-table-scroll th,
+#simulador .sim-table-scroll td{padding:7px 5px;font-size:12px;white-space:nowrap}
+#simulador .simMatch{
+ grid-template-columns:30px minmax(0,1fr) 90px minmax(0,1fr) minmax(72px,95px);
+ gap:6px;
+ padding:8px 0;
+ font-size:13px;
+}
+#simulador .scoreInputs{gap:3px}
+#simulador .scoreInputs input{width:40px;padding:6px 2px}
+#simulador .sim-table-panel h3{margin:0 0 4px}
+#simulador .sim-table-panel p{margin:0 0 6px}
+@media(max-width:1100px){
+ #simulador .sim-layout{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"matches" "standings";
+ }
+ #simulador #simMatches,#simulador .sim-table-panel{grid-column:1}
+ #simulador #simMatches{max-height:540px}
+ #simulador .sim-table-scroll{max-height:600px}
+}
+@media(max-width:760px){
+ #simulador{padding:12px}
+ #simulador #simMatches{max-height:470px}
+ #simulador .simMatch{
+  grid-template-columns:24px minmax(0,1fr) 78px minmax(0,1fr);
+  gap:4px;
+  font-size:12px;
+ }
+ #simulador .scoreInputs input{width:36px;padding:6px 1px}
+ #simulador .sim-table-scroll table{min-width:560px}
+}
+
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
