@@ -1,7 +1,8 @@
 const RAW_BASE = "https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main/";
 const rawUrl = year => RAW_BASE + (year===2026?"data.json":"temporadas/"+year+".json");
 const cacheKey = year => "data-"+year+".json";
-const WORKER_VERSION = "live-2026-12-01-v2";
+const WORKER_VERSION = "live-2026-12-02-v3";
+const FAST_SCORE_SECONDS = 10;
 function activeYear(now=new Date()){const p=dateParts(now);return Math.max(2026,+p.year-(+p.month===1&&+p.day<10?1:0));}
 const LIVE = new Set(["live", "paused", "suspended", "interrupted"]);
 const CORS = {
@@ -91,20 +92,20 @@ function hasMatchWindow(data, now) {
 
 function key(home, away) { return home + "|" + away; }
 
-async function getJson(url, headers) {
+async function getJson(url, headers, timeoutMs=5000) {
   const response = await fetch(url, {
     headers: headers || {},
     cache: "no-store",
-    signal: AbortSignal.timeout(5000)
+    signal: AbortSignal.timeout(timeoutMs)
   });
   if (!response.ok) throw new Error("HTTP " + response.status + " em " + url);
   return await response.json();
 }
 
-async function readEspn(resolve, now) {
+async function readEspn(resolve, now, fast=false) {
   const local = dateParts(now).year + "-" + dateParts(now).month + "-" + dateParts(now).day;
   const utc = now.toISOString().slice(0, 10);
-  const dates = Array.from(new Set([local, utc])).map(value => value.replace(/-/g, ""));
+  const dates = Array.from(new Set(fast?[local]:[local, utc])).map(value => value.replace(/-/g, ""));
   const found = new Map();
   const issues = [];
   let successful = 0;
@@ -112,7 +113,7 @@ async function readEspn(resolve, now) {
   for (const date of dates) {
     const url = "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=" + date;
     try {
-      const feed = await getJson(url, { "Accept": "application/json" });
+      const feed = await getJson(url, { "Accept": "application/json" }, fast?2000:5000);
       successful++;
       for (const event of feed.events || []) {
         for (const competition of event.competitions || []) {
@@ -476,6 +477,56 @@ async function refresh(env) {
   console.log("Vascaíno 1898 live refresh", { inWindow, changed, updated: data.updated });
 }
 
+// Fast, provisional ESPN observations; never write these to KV.
+function fastEligible(round, match, now) {
+  if(round.status==="complete" || match.status==="complete" || match.status==="awaiting_confirmation" || match.conflict)return false;
+  const kickoff=kickoffMillis(match.kickoff||match.date);
+  const time=now.getTime();
+  return !!kickoff && time>=kickoff-15*60000 && time<=kickoff+180*60000;
+}
+
+function applyFastScores(data, packet, now) {
+  const observed=Date.parse(packet.observedAt);
+  if(!packet.ok||!Number.isFinite(observed)||observed>now.getTime()||now.getTime()-observed>FAST_SCORE_SECONDS*1000+2000)return false;
+  const observations=new Map(packet.matches.map(m=>[key(m.home,m.away),m]));
+  let changed=false;
+  for(const round of Object.values(data.rounds||{}))for(const match of round.matches||[]){
+    if(!fastEligible(round,match,now))continue;
+    const item=observations.get(key(match.home,match.away));
+    if(!item||!hasScore(item)||item.h<0||item.a<0||!LIVE.has(item.status)&&item.status!=="complete")continue;
+    if(observed<=Math.max(Date.parse(match.lastSeenAt)||0,Date.parse(data.liveSync?.checkedAt)||0))continue;
+    // A single fast observation must not erase corroboration on unchanged scores.
+    if(match.h===item.h&&match.a===item.a&&match.status===item.status&&match.consensus>=2)continue;
+    const next=reconcile(match,[item],packet.observedAt);
+    Object.assign(match,next);
+    if(round.status==="future")round.status="partial";
+    changed=true;
+  }
+  if(changed && observed>(Date.parse(data.updated)||0))data.updated=packet.observedAt;
+  return changed;
+}
+
+async function fastSnapshot(cached, request, year, now) {
+  const data=JSON.parse(cached);
+  if(Number(data.season)!==year||!Object.values(data.rounds||{}).some(round=>(round.matches||[]).some(match=>fastEligible(round,match,now))))return cached;
+  const cache=caches.default;
+  const local=dateParts(now);
+  const cacheUrl=new URL("/__internal-fast-scores-v3",request.url);
+  cacheUrl.search="?season="+year+"&day="+local.year+local.month+local.day;
+  const cacheRequest=new Request(cacheUrl.toString(),{method:"GET"});
+  let packet;
+  const hit=await cache.match(cacheRequest);
+  if(hit)packet=await hit.json();
+  else{
+    const observedAt=new Date().toISOString();
+    const feed=await readEspn(resolverFor(data),now,true);
+    packet={observedAt,ok:feed.health.ok===true,matches:[...feed.matches.values()]};
+    // Cache the small observation packet, including short error backoff. No shared KV writes.
+    await cache.put(cacheRequest,new Response(JSON.stringify(packet),{headers:{"Content-Type":"application/json","Cache-Control":"public, max-age="+(packet.ok?FAST_SCORE_SECONDS:15)}})).catch(()=>{});
+  }
+  return applyFastScores(data,packet,new Date())?JSON.stringify(data):cached;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -489,7 +540,7 @@ export default {
         const cached = await env.LIVE_CACHE.get(kvKey, { cacheTtl: 30 });
         if (!cached) return jsonResponse({ ok: true, version:WORKER_VERSION, season:year, cache: "empty", message: "Aguardando a primeira execução do agendador" });
         const data = JSON.parse(cached);
-        return jsonResponse({ ok: true, version:WORKER_VERSION, season:year, updated: data.updated || null, checked:data.checked||null, liveSync: data.liveSync || null });
+        return jsonResponse({ ok: true, version:WORKER_VERSION, fastScoreSeconds:FAST_SCORE_SECONDS, season:year, updated: data.updated || null, checked:data.checked||null, liveSync: data.liveSync || null });
       } catch (error) {
         return jsonResponse({ ok: false, error: String(error.message || error) }, 500);
       }
@@ -502,6 +553,9 @@ export default {
           const response = await fetch(rawUrl(year) + "?v=" + Date.now(), { cache: "no-store", signal: AbortSignal.timeout(7000) });
           if (!response.ok) return jsonResponse({ ok: false, error: "Base de dados indisponível" }, 502);
           cached = await response.text();
+        }
+        if(year===activeYear()&&request.method==='GET'){
+          try{cached=await fastSnapshot(cached,request,year,new Date());}catch(error){console.warn('Fast score fallback',String(error.message||error));}
         }
         return new Response(cached, {
           headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" }
