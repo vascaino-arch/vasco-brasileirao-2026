@@ -29,7 +29,17 @@ function initExtras(){
  $('seasonFilter').onchange=()=>{const r=seasonRecords();renderSeasonSummary(r,historicalSeries(r));};
  $('histPng').onclick=()=>dl($('historicalChart').toDataURL('image/png'),'vascaino1898-historico.png');
  $('crestToggle').onchange=()=>draw($('chart'),1920,1080);
- for(const [name,src] of Object.entries(data.crests||{})){if(!/^data:image\/(png|webp|jpeg);base64,/.test(src))continue; const img=new Image(); img.onload=()=>{crestImages[name]=img;if($('crestToggle').checked)draw($('chart'),1920,1080)};img.src=src;}
+ const crestSources={...(window.VERIFIED_CRESTS||{}),...(data.crests||{})};
+ for(const [name,src] of Object.entries(crestSources)){
+  const dataImage=/^data:image\/(png|webp|jpeg);base64,/.test(src);
+  const fotmobImage=/^https:\/\/images\.fotmob\.com\/image_resources\/logo\/teamlogo\/\d+\.png$/.test(src);
+  if(!dataImage&&!fotmobImage)continue;
+  const img=new Image();
+  if(fotmobImage)img.crossOrigin='anonymous';
+  img.onload=()=>{crestImages[name]=img;if($('crestToggle').checked)draw($('chart'),1920,1080)};
+  img.onerror=()=>{};
+  img.src=src;
+ }
  initSimulation();renderSplits();renderHistorical();initNewFeatures();
  renderHealthStats();
  $('install').onclick=()=>{if(installPrompt){installPrompt.prompt();}else $('installHint').hidden=false;};

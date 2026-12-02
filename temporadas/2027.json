@@ -42,5 +42,39 @@
       "https://esportes.r7.com/futebol/brasileirao-2027-veja-os-times-ja-garantidos-na-serie-a-30112026/",
       "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/campeonato-brasileiro-serie-b/fortaleza-e-vila-nova-garantem-acesso-a-serie-a-de-2027"
     ]
+  },
+  "crestStatus": {
+    "asOf": "2026-12-02",
+    "source": "FotMob team pages and image resources; coverage prepared for the 2027 confirmed clubs and pending candidates.",
+    "mappedTeams": [
+      "Athletico-PR",
+      "Atlético-MG",
+      "Bahia",
+      "Coritiba",
+      "Cruzeiro",
+      "Flamengo",
+      "Fluminense",
+      "Palmeiras",
+      "Bragantino",
+      "Santos",
+      "São Paulo",
+      "Vasco",
+      "Vitória",
+      "Fortaleza",
+      "Juventude",
+      "Novorizontino",
+      "Vila Nova",
+      "Corinthians",
+      "Mirassol",
+      "Botafogo",
+      "Internacional",
+      "Grêmio"
+    ],
+    "mappedCount": 22,
+    "coverageComplete": true,
+    "official2027CrestsComplete": false,
+    "notes": {
+      "Novorizontino": "Mantido o escudo atual do Grêmio Novorizontino. A parceria com a FURIA foi anunciada, mas um escudo 2027 oficialmente aprovado/publicado não foi localizado em 02/12/2026. Substituir apenas após divulgação oficial."
+    }
   }
 }

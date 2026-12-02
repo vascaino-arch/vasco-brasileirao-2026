@@ -13,10 +13,41 @@ const ALIASES={
  ecbahia:'bahia',esporteclubebahia:'bahia',ecvitoria:'vitoria',
  santosfc:'santos',cruzeiroec:'cruzeiro',fluminensefc:'fluminense',
  coritibafc:'coritiba',coritibasaf:'coritiba',clubedoremo:'remo',
- mirassolfc:'mirassol',scinternacional:'internacional'
+ mirassolfc:'mirassol',scinternacional:'internacional',
+ novorizontino:'novorizontino',gremionovorizontino:'novorizontino',furianovorizontino:'novorizontino',
+ vilanovafc:'vilanova',fortalezaec:'fortaleza'
 };
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const teamKey=s=>ALIASES[norm(s)]||norm(s);
+const VERIFIED_CRESTS=Object.freeze({
+ "Chapecoense":"https://images.fotmob.com/image_resources/logo/teamlogo/197693.png",
+ "Palmeiras":"https://images.fotmob.com/image_resources/logo/teamlogo/10283.png",
+ "São Paulo":"https://images.fotmob.com/image_resources/logo/teamlogo/10277.png",
+ "Remo":"https://images.fotmob.com/image_resources/logo/teamlogo/1626.png",
+ "Fluminense":"https://images.fotmob.com/image_resources/logo/teamlogo/9863.png",
+ "Cruzeiro":"https://images.fotmob.com/image_resources/logo/teamlogo/9781.png",
+ "Botafogo":"https://images.fotmob.com/image_resources/logo/teamlogo/8517.png",
+ "Bahia":"https://images.fotmob.com/image_resources/logo/teamlogo/7877.png",
+ "Coritiba":"https://images.fotmob.com/image_resources/logo/teamlogo/9767.png",
+ "Flamengo":"https://images.fotmob.com/image_resources/logo/teamlogo/9770.png",
+ "Vitória":"https://images.fotmob.com/image_resources/logo/teamlogo/7733.png",
+ "Santos":"https://images.fotmob.com/image_resources/logo/teamlogo/8514.png",
+ "Corinthians":"https://images.fotmob.com/image_resources/logo/teamlogo/9808.png",
+ "Grêmio":"https://images.fotmob.com/image_resources/logo/teamlogo/9769.png",
+ "Mirassol":"https://images.fotmob.com/image_resources/logo/teamlogo/163782.png",
+ "Athletico-PR":"https://images.fotmob.com/image_resources/logo/teamlogo/10273.png",
+ "Internacional":"https://images.fotmob.com/image_resources/logo/teamlogo/8702.png",
+ "Bragantino":"https://images.fotmob.com/image_resources/logo/teamlogo/109705.png",
+ "Atlético-MG":"https://images.fotmob.com/image_resources/logo/teamlogo/10272.png",
+ "Vasco":"https://images.fotmob.com/image_resources/logo/teamlogo/10276.png",
+ "Fortaleza":"https://images.fotmob.com/image_resources/logo/teamlogo/8287.png",
+ "Juventude":"https://images.fotmob.com/image_resources/logo/teamlogo/10274.png",
+ "Vila Nova":"https://images.fotmob.com/image_resources/logo/teamlogo/109706.png",
+ "Novorizontino":"https://images.fotmob.com/image_resources/logo/teamlogo/581838.png"
+});
+const VERIFIED_CRESTS_BY_KEY=Object.freeze(Object.fromEntries(Object.entries(VERIFIED_CRESTS).map(([name,url])=>[teamKey(name),url])));
+root.VERIFIED_CRESTS=VERIFIED_CRESTS;
+root.VERIFIED_CRESTS_BY_KEY=VERIFIED_CRESTS_BY_KEY;
 const isScore=m=>Number.isInteger(m?.h)&&Number.isInteger(m?.a);
 const isFinal=m=>m?.status==='complete'&&isScore(m)&&!m.conflict;
 const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -129,7 +160,7 @@ function teamPanel(team,body){
  const k=teamKey(team), colors={vasco:'#f5f5f5',vitoria:'#8b101b',flamengo:'#a51220',fluminense:'#741e38',palmeiras:'#12643c',coritiba:'#17623c',gremio:'#187bb2',cruzeiro:'#1647a6',bahia:'#1753a2',internacional:'#a71926',remo:'#172c60',chapecoense:'#23733e',mirassol:'#e5c32c',santos:'#ededed',corinthians:'#ededed',botafogo:'#333333',atleticomg:'#333333',athleticopr:'#a71926',saopaulo:'#b21d28',bragantino:'#ededed',fortaleza:'#17469a',ceara:'#333333',sport:'#a71926',goias:'#17623c',juventude:'#17623c',novorizontino:'#e5c32c',vilanova:'#b21d28'};
  const bg=colors[k]||'#42464d',fg=['vasco','santos','corinthians','bragantino','mirassol','novorizontino'].includes(k)?'#111':'#fff';
  const cross=k==='vasco'?'<svg aria-hidden="true" viewBox="0 0 40 40" width="24" height="24" style="flex:none"><path fill="#c8102e" d="M8 2h24l-8 14 14-8v24l-14-8 8 14H8l8-14-14 8V8l14 8z"/></svg>':'';
- const verifiedCrests={vitoria:'https://upload.wikimedia.org/wikipedia/commons/1/15/Esporte_Clube_Vit%C3%B3ria_%282024%29.svg',fortaleza:'https://a.espncdn.com/i/teamlogos/soccer/500/6272.png',juventude:'https://a.espncdn.com/i/teamlogos/soccer/500/6270.png',vilanova:'https://a.espncdn.com/i/teamlogos/soccer/500/9973.png'}; const crestSrc=(typeof crestImages!=='undefined'&&Object.entries(crestImages).find(([name,img])=>teamKey(name)===k&&img?.src)?.[1]?.src)||verifiedCrests[k]; const opponentCrest=k!=='vasco'&&crestSrc?'<img alt="" width="24" height="24" style="object-fit:contain;flex:none" src="'+esc(crestSrc)+'">':'';
+ const crestSrc=(typeof crestImages!=='undefined'&&Object.entries(crestImages).find(([name,img])=>teamKey(name)===k&&img?.src)?.[1]?.src)||VERIFIED_CRESTS_BY_KEY[k]; const opponentCrest=k!=='vasco'&&crestSrc?'<img alt="" width="24" height="24" style="object-fit:contain;flex:none" src="'+esc(crestSrc)+'">':'';
  return '<section style="--team-header-bg:'+bg+';--team-header-fg:'+fg+';min-width:0;overflow:hidden;border:1px solid #41454b;border-radius:10px;margin:8px 0;background:repeating-linear-gradient(135deg,#191b1f 0px,#191b1f 12px,#1d2024 13px,#1d2024 24px);color:#f5f5f5"><header style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:'+bg+';color:'+fg+';font-weight:750">'+cross+opponentCrest+esc(team)+'</header><div style="padding:10px 12px;overflow-wrap:anywhere">'+body+'</div></section>';
 }
 function coachHTML(label,coach,reason){
