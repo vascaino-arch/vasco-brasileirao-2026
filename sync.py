@@ -38,8 +38,14 @@ def read_archive(r):
     for tr in soup.select("tr"):
         cells=[c.get_text(" ",strip=True) for c in tr.select("td")]
         if len(cells)!=8: continue
-        try: p,pts,j,w,d,l,gd=map(int,[cells[0],*cells[2:]])
-        except ValueError: continue
+        try:
+            # A página de rodadas acrescenta marcadores de movimento à posição
+            # (ex.: "7↑ 2" ou "10•"); aproveitar apenas o número da colocação.
+            position=re.match(r"^\s*(\d+)",cells[0])
+            if not position: continue
+            p=int(position.group(1))
+            pts,j,w,d,l,gd=map(int,cells[2:])
+        except (ValueError,TypeError): continue
         t=team(cells[1])
         if not t: continue
         table.append(dict(team=t,position=p,points=pts,j=j,w=w,d=d,l=l,gd=gd))
