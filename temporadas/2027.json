@@ -7,5 +7,40 @@
   "rounds": {},
   "startDate": "2027-01-27",
   "startDateSource": "Data informada pelo responsável pelo portal; calendário oficial pendente de validação.",
-  "providers": {}
+  "providers": {},
+  "participantStatus": {
+    "asOf": "2026-12-02",
+    "confirmed": [
+      "Athletico-PR",
+      "Atlético-MG",
+      "Bahia",
+      "Coritiba",
+      "Cruzeiro",
+      "Flamengo",
+      "Fluminense",
+      "Palmeiras",
+      "Bragantino",
+      "Santos",
+      "São Paulo",
+      "Vasco",
+      "Vitória",
+      "Fortaleza",
+      "Juventude",
+      "Novorizontino",
+      "Vila Nova"
+    ],
+    "pendingCandidates": [
+      "Corinthians",
+      "Mirassol",
+      "Botafogo",
+      "Internacional",
+      "Grêmio"
+    ],
+    "pendingSlots": 3,
+    "complete": false,
+    "sources": [
+      "https://esportes.r7.com/futebol/brasileirao-2027-veja-os-times-ja-garantidos-na-serie-a-30112026/",
+      "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/campeonato-brasileiro-serie-b/fortaleza-e-vila-nova-garantem-acesso-a-serie-a-de-2027"
+    ]
+  }
 }
