@@ -7141,13 +7141,13 @@
       "coaches": {
         "home": {
           "name": "Pedro Emanuel",
-          "sourceLabel": "GE · 02/12/2026, 03h",
-          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          "sourceLabel": "Vasco · arte oficial",
+          "sourceUrl": "https://x.com/VascodaGama/status/2128270591949988201"
         },
         "away": {
           "name": "Rafael Lacerda",
-          "sourceLabel": "GE · 02/12/2026, 03h",
-          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          "sourceLabel": "Vitória · arte oficial",
+          "sourceUrl": "https://x.com/ECVitoria/status/2128270910071402934"
         }
       },
       "injuries": {
@@ -7703,6 +7703,60 @@
           {
             "label": "GE · pré-jogo Vasco x Vitória · 02/12/2026",
             "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+          }
+        ]
+      },
+      "officialLineups": {
+        "available": true,
+        "status": "oficial",
+        "sourceLabel": "Artes oficiais dos clubes · ACERJ",
+        "sourceUrl": "https://x.com/acerjrio/status/2128273157383508104",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": [
+              "Léo Jardim",
+              "Puma Rodríguez",
+              "Gabriel",
+              "Robert Renan",
+              "Cuiabano",
+              "Sosa",
+              "Thiago Mendes (C)",
+              "Lescano",
+              "Marino",
+              "Brenner",
+              "Bruno Duarte"
+            ],
+            "formationNote": "Reservas: Phillipe Gabriel, Paulo Henrique, Lucas Freitas, Saldivia, Lucas Piton, Mateus Carvalho, Ramon Rique, Jair, Adson, Colidio, Loide Augusto, Andrey Fernandes.",
+            "positionSources": [
+              {
+                "label": "Vasco · publicação oficial",
+                "url": "https://x.com/VascodaGama/status/2128270591949988201"
+              }
+            ]
+          },
+          {
+            "team": "Vitória",
+            "players": [
+              "Lucas Arcanjo",
+              "Mateus Silva",
+              "Cacá",
+              "Brítez",
+              "Jamerson",
+              "Baralhas (C)",
+              "Martínez",
+              "Matheuzinho",
+              "Erick",
+              "Tarzia",
+              "Renê"
+            ],
+            "formationNote": "Reservas: Yuri, Camutanga, Gean, Wanderson, Luan Cândido, Ismael, Caique, Alejandro, Marinho, Osvaldo, Fabri, Kayzer.",
+            "positionSources": [
+              {
+                "label": "Vitória · publicação oficial",
+                "url": "https://x.com/ECVitoria/status/2128270910071402934"
+              }
+            ]
           }
         ]
       }
