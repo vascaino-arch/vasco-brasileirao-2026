@@ -424,14 +424,15 @@ async function liveFetchSources(year,loads,previous,now=Date.now()){
 function liveSignature(d,clocks=false){
  return JSON.stringify(Object.entries(d?.rounds||{}).map(([r,x])=>[r,x.status,x.table,(x.matches||[]).map(m=>[m.home,m.away,m.h,m.a,m.status,!!m.conflict,m.consensus,!!m.unconfirmed,m.kickoff,m.date,clocks?m.minute:null])]));
 }
+const LIVE_POLL_MS = 10000;
 function livePollDelay(d,now=Date.now()){
  for(const r of Object.values(d?.rounds||{}))for(const m of r.matches||[]){
   const raw=String(m.kickoff||m.dateTime||m.utcDate||m.date||'');
   const br=raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/);
   const t=br?Date.UTC(+br[3],+br[2]-1,+br[1],+br[4]+3,+br[5]):Date.parse(raw);
-  if(Number.isFinite(t)&&now>=t-30*60000&&now<=t+180*60000)return 20000;
+  if(Number.isFinite(t)&&now>=t-30*60000&&now<=t+180*60000)return LIVE_POLL_MS;
   const observed=liveTimestamp(m.lastSeenAt);
-  if(['live','paused','suspended','interrupted','awaiting_confirmation'].includes(m.status)&&observed&&now>=observed&&now-observed<21600000)return 20000;
+  if(['live','paused','suspended','interrupted','awaiting_confirmation'].includes(m.status)&&observed&&now>=observed&&now-observed<21600000)return LIVE_POLL_MS;
  }return 300000;
 }
 
@@ -728,7 +729,7 @@ function startAutoRefresh(){
   finally{running=false;schedule(livePollDelay(data));}
  }
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!running)schedule(0);});
- schedule(livePollDelay(data)===20000?20000:60000);
+ schedule(livePollDelay(data)===LIVE_POLL_MS?LIVE_POLL_MS:60000);
 }
 
 function setBootStatus(message){
