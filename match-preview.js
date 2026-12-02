@@ -341,7 +341,8 @@ function renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixtur
  const select=root.querySelector('#pmFixtureSelect');
  const allVasco=seasonMatches.filter(m=>teamKey(m.home)==='vasco'||teamKey(m.away)==='vasco').sort((a,b)=>timeValue(a)-timeValue(b));
  select.innerHTML=allVasco.map((m,i)=>'<option value="'+i+'" '+(m===fixture?'selected':'')+' data-match-date="'+esc(pmRaw(m))+'" data-date-prefix="'+esc('R'+(m.round||'—')+' · '+m.home+' × '+m.away+' · ')+'">R'+(m.round||'—')+' · '+esc(m.home)+' × '+esc(m.away)+' · '+esc(pmDate(pmRaw(m)))+'</option>').join('');
- select.onchange=async()=>{const next=allVasco[Number(select.value)];if(next){const nextContext=await loadContext(year,activeYear,next);renderFixture(root,data,year,activeYear,seasonMatches,allMatches,next,nextContext);}};
+ const selectedDetail=document.createElement('span');selectedDetail.className='pm-fixture-selected-detail';selectedDetail.dataset.matchDate=pmRaw(fixture);selectedDetail.dataset.datePrefix='R'+(fixture.round||'—')+' · '+fixture.home+' × '+fixture.away+' · ';selectedDetail.textContent=selectedDetail.dataset.datePrefix+pmDate(pmRaw(fixture));select.insertAdjacentElement('afterend',selectedDetail);
+ select.onchange=async()=>{const next=allVasco[Number(select.value)];if(next){selectedDetail.dataset.matchDate=pmRaw(next);selectedDetail.dataset.datePrefix='R'+(next.round||'—')+' · '+next.home+' × '+next.away+' · ';selectedDetail.textContent=selectedDetail.dataset.datePrefix+pmDate(pmRaw(next));}if(next){const nextContext=await loadContext(year,activeYear,next);renderFixture(root,data,year,activeYear,seasonMatches,allMatches,next,nextContext);}};
 }
 let archivePromise=null;
 async function loadArchive(){
