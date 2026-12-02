@@ -7126,6 +7126,180 @@
           "url": "https://vasco.com.br/vasco/vasco-empata-com-o-independiente-medellin-na-colombia/"
         }
       ]
+    },
+    {
+      "ok": true,
+      "available": true,
+      "season": 2026,
+      "fixture": {
+        "home": "Vasco",
+        "away": "Vitória",
+        "date": "2026-12-02",
+        "round": 38
+      },
+      "updatedAt": "2026-12-02T10:04:00-03:00",
+      "coaches": {
+        "home": {
+          "name": "Pedro Emanuel",
+          "sourceLabel": "GE · 02/12/2026, 03h",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        "away": {
+          "name": "Rafael Lacerda",
+          "sourceLabel": "GE · 02/12/2026, 03h",
+          "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        }
+      },
+      "injuries": {
+        "available": true,
+        "items": [
+          {
+            "team": "Vasco",
+            "player": "Tchê Tchê",
+            "type": "Desfalque",
+            "reason": "Opção técnica",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · 02/12/2026, 03h"
+          },
+          {
+            "team": "Vasco",
+            "player": "David",
+            "type": "Desfalque",
+            "reason": "Indisponível segundo GE",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · 02/12/2026, 03h"
+          },
+          {
+            "team": "Vasco",
+            "player": "Andrés Gómez",
+            "type": "Dúvida",
+            "reason": "Tornozelo",
+            "sourceUrl": "https://www.lance.com.br/onde-assistir/vasco-x-vitoria-onde-assistir-horario-e-escalacoes-2.html",
+            "sourceLabel": "Lance! · 01/12/2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Bruno Duarte",
+            "type": "Dúvida",
+            "reason": "Dores no joelho",
+            "sourceUrl": "https://www.lance.com.br/onde-assistir/vasco-x-vitoria-onde-assistir-horario-e-escalacoes-2.html",
+            "sourceLabel": "Lance! · 01/12/2026"
+          },
+          {
+            "team": "Vasco",
+            "player": "Colidio",
+            "type": "Dúvida",
+            "reason": "Dores no joelho; possível retorno",
+            "sourceUrl": "https://www.lance.com.br/onde-assistir/vasco-x-vitoria-onde-assistir-horario-e-escalacoes-2.html",
+            "sourceLabel": "Lance! · 01/12/2026"
+          },
+          {
+            "team": "Vitória",
+            "player": "Ramon",
+            "type": "Suspenso",
+            "reason": "Acúmulo de cartões",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · 02/12/2026, 03h"
+          },
+          {
+            "team": "Vitória",
+            "player": "Zé Vitor",
+            "type": "Suspenso",
+            "reason": "Acúmulo de cartões",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · 02/12/2026, 03h"
+          },
+          {
+            "team": "Vitória",
+            "player": "Fabiano Souza",
+            "type": "Lesionado",
+            "reason": "Em recuperação",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · 02/12/2026, 03h"
+          },
+          {
+            "team": "Vitória",
+            "player": "Nathan Mendes",
+            "type": "Lesionado",
+            "reason": "Em recuperação",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · 02/12/2026, 03h"
+          },
+          {
+            "team": "Vitória",
+            "player": "Dudu",
+            "type": "Lesionado",
+            "reason": "Em recuperação",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · 02/12/2026, 03h"
+          },
+          {
+            "team": "Vitória",
+            "player": "Lucas Silva",
+            "type": "Lesionado",
+            "reason": "Em recuperação",
+            "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "sourceLabel": "GE · 02/12/2026, 03h"
+          }
+        ],
+        "note": "Pendurados dos dois clubes ainda não confirmados. Paulo Henrique e Robert Renan retornam de suspensão; Martínez também retorna. GE aponta Tchê Tchê fora por opção técnica."
+      },
+      "lineups": {
+        "available": true,
+        "status": "provável",
+        "sourceLabel": "GE · 02/12/2026, 03h",
+        "sourceUrl": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+        "items": [
+          {
+            "team": "Vasco",
+            "players": [
+              "Léo Jardim",
+              "Paulo Henrique",
+              "Gabriel Pereira",
+              "Robert Renan",
+              "Cuiabano",
+              "Sosa",
+              "Thiago Mendes",
+              "Lescano",
+              "Marino Hinestroza (Andrés Gómez)",
+              "Bruno Duarte (Adson)",
+              "Colidio"
+            ]
+          },
+          {
+            "team": "Vitória",
+            "players": [
+              "Lucas Arcanjo",
+              "Mateus Silva",
+              "Cacá",
+              "Brítez",
+              "Jamerson",
+              "Baralhas",
+              "Martínez",
+              "Matheuzinho",
+              "Erick",
+              "Diego Tarzia",
+              "Renê"
+            ]
+          }
+        ],
+        "note": "Projeção GE, não oficial. Lance! projeta Puma na lateral e Brenner como alternativa a Colidio; GE de 01/12 confirma a projeção do Vitória."
+      },
+      "sources": [
+        {
+          "label": "GE · 02/12/2026, 03h",
+          "url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/12/02/vasco-x-vitoria-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml"
+        },
+        {
+          "label": "GE · treino Vitória 01/12/2026",
+          "url": "https://ge.globo.com/google/amp/ba/futebol/times/vitoria/noticia/2026/12/01/escalacao-do-vitoria-contra-o-vasco-veja-time-provavel-duvidas-e-desfalques-apos-treino.ghtml"
+        },
+        {
+          "label": "Lance! · 01/12/2026",
+          "url": "https://www.lance.com.br/onde-assistir/vasco-x-vitoria-onde-assistir-horario-e-escalacoes-2.html"
+        }
+      ],
+      "expectations": "Vasco, décimo com 50 pontos, precisa vencer e contar com outros resultados para buscar a Libertadores. Vitória, 13º com 44 pontos, garante vaga na Sul-Americana com vitória. Ambos estão livres do rebaixamento."
     }
   ]
 }
