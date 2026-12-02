@@ -307,6 +307,12 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
  #simulador .scoreInputs input{width:36px;padding:6px 1px}
  #simulador .sim-table-scroll table{min-width:560px}
 }
+
+/* Recuo da data/horário no simulador para não encostar na tabela ao lado. */
+#simulador .simMatch{padding-right:18px}
+@media(max-width:760px){
+ #simulador .simMatch{padding-right:8px}
+}
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
