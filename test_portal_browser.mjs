@@ -55,6 +55,18 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
     assert.ok(g.matches.width>300&&g.table.width>300,'mobile blocks must use the available width: '+JSON.stringify(g));
    }
   });
+  await page.locator('#torcida .image-export-actions').waitFor({state:'visible',timeout:15000});
+  await check(label+' image export preserves page styling and credits',async()=>{
+   const result=await page.evaluate(async()=>{
+    const c=await exportPortalCanvas(['torcida','Para quem devo torcer',['#supportList'],['simGoal']]);
+    const p=[...c.getContext('2d').getImageData(5,5,1,1).data].slice(0,3);
+    return {width:c.width,height:c.height,pixel:p};
+   });
+   assert.ok(result.width>viewport.width*1.5,'PNG must be rendered in high resolution: '+JSON.stringify(result));
+   assert.ok(result.height>400,'PNG must include the full section: '+JSON.stringify(result));
+   assert.ok(result.pixel[0]>170&&result.pixel[1]<100&&result.pixel[2]<130,'top red brand stripe missing: '+JSON.stringify(result));
+   assert.equal(await page.locator('#simulador .image-export-actions').count(),1,'simulator must have one unified export control');
+  });
   await page.locator('#simulador').scrollIntoViewIfNeeded();
   await page.screenshot({path:'portal-'+label+'-simulator.png'});
   const h=page.locator('#simMatches input[data-key="38-Vasco"][data-side="0"]'),a=page.locator('#simMatches input[data-key="38-Vasco"][data-side="1"]');
