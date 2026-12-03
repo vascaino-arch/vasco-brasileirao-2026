@@ -75,7 +75,7 @@ def read_archive(r):
             divs=[]
             for el in soup.select("div,li"):
                 txt=el.get_text(" ",strip=True)
-                if txt and len(txt)<180 and re.match(r"^\\d+\\s",txt):
+                if txt and len(txt)<180 and re.match(r"^\d+\s",txt):
                     divs.append((".".join(el.get("class",[])),txt[:140]))
                     if len(divs)>=12: break
             scripts=[x.get("src") for x in soup.find_all("script") if x.get("src")][:8]
@@ -123,14 +123,14 @@ def read_cbf_table():
         if len(cells)<14: continue
         # Na CBF, a primeira célula reúne posição, movimento e nome do clube.
         first=cells[0].get_text(" ",strip=True)
-        position_match=re.match(r"^\\s*(\\d+)\\s+(?:[+-]?\\d+\\s+)?(.+?)\\s*$",first)
+        position_match=re.match(r"^\s*(\d+)\s+(?:[+-]?\d+\s+)?(.+?)\s*$",first)
         if not position_match: continue
         club=team(position_match.group(2))
         if not club: continue
         values=[]
         # PTS, J, V, E, D, GP, GC, SG, CA, CV e aproveitamento.
         for cell in cells[1:12]:
-            match=re.search(r"[+-]?\\d+",cell.get_text(" ",strip=True).replace(".",""))
+            match=re.search(r"[+-]?\d+",cell.get_text(" ",strip=True).replace(".",""))
             if not match:
                 values=[]
                 break
@@ -248,14 +248,18 @@ def read_api_football(schedule):
             match=re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?",str(m.get("date") or ""))
             if not match:continue
             day=dt.date(int(match[3]),int(match[2]),int(match[1]))
-            if day==today:
+            if day in (today, today-dt.timedelta(days=1)):
                 kickoffs.append(dt.datetime(day.year,day.month,day.day,int(match[4] or 20),int(match[5] or 0),tzinfo=tz))
     if not kickoffs:
         return {},dict(configured=True,ok=None,matches=0,message="Sem jogos programados hoje; cota preservada")
-    start=min(kickoffs)-dt.timedelta(minutes=60);end=max(kickoffs)+dt.timedelta(minutes=90)
+    kickoffs=[k for k in kickoffs if k-dt.timedelta(minutes=60)<=now_local<=k+dt.timedelta(hours=6)]
+    if not kickoffs:
+        return {},dict(configured=True,ok=None,matches=0,message="Fora da janela de cobertura; cota preservada")
+    start=min(kickoffs)-dt.timedelta(minutes=60);end=max(kickoffs)+dt.timedelta(hours=6)
+    query_day=max(kickoffs).date()
     if now_local<start or now_local>end or now_local.minute%30>=5:
         return {},dict(configured=True,ok=None,matches=0,message="Fora da janela dos jogos de hoje; aguardando próxima consulta")
-    url=f"https://v3.football.api-sports.io/fixtures?league=71&season=2026&date={today:%Y-%m-%d}&timezone=America%2FSao_Paulo"
+    url=f"https://v3.football.api-sports.io/fixtures?league=71&season=2026&date={query_day:%Y-%m-%d}&timezone=America%2FSao_Paulo"
     payload=json.loads(get(url,headers={"x-apisports-key":token}))
     api_errors=payload.get("errors")
     if api_errors:raise ValueError(str(api_errors)[:180])
@@ -294,6 +298,9 @@ def reconcile_match(base_match, observations):
         if final(result):
             result["conflict"]=True;result["conflictingSources"]=sorted(set(source for source,_ in finals));return result
         result.update(status="conflict",h=None,a=None,conflict=True,conflictingSources=sorted(set(source for source,_ in finals)),sources=sorted(set(source for source,_ in finals)))
+        return result
+    # Nunca deixar um feed atrasado reabrir um resultado final já registrado.
+    if final(result):
         return result
     if active:
         groups={}
@@ -445,8 +452,10 @@ for r in range(max(1,last+1),39):
             result_match=reconcile_match(base_match,observations)
             result_match["home"],result_match["away"]=key
             result_match["date"]=base_match.get("date") or result_match.get("date")
-            result_match["source"]=url
-            if live(result_match) and observations:result_match["lastSeenAt"]=now
+            if not final(result_match) or not result_match.get("sourceUrls"):
+                result_match["source"]=url
+            progressed=any(result_match.get(k)!=base_match.get(k) for k in ("h","a","status","minute"))
+            if live(result_match) and observations and (progressed or not result_match.get("lastSeenAt")):result_match["lastSeenAt"]=now
             elif live(result_match) and result_match.get("lastSeenAt"):
                 try:
                     seen=dt.datetime.fromisoformat(result_match["lastSeenAt"])
