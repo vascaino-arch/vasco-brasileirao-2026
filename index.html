@@ -760,7 +760,7 @@ function init(){
  complete=Object.keys(data.rounds).map(Number).filter(r=>rnd(r).status==='complete').sort((a,b)=>a-b);latest=complete.at(-1);
  if(!latest)throw Error('Nenhuma rodada encerrada na base.');
  teams=rnd(latest).table.map(t=>t.team);const displayRound=projectedRound(),display=projectionFor(displayRound),v=display.table.find(t=>t.team==='Vasco')||vas(latest),total=totalRounds();$('inicio').querySelector('.eyebrow').textContent=display.official?'Última rodada encerrada':'Classificação provisória · R'+displayRound;
- $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v39 · Base: '+esc(data.updated||'—')+'</div>';
+ $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v40 · Base: '+esc(data.updated||'—')+'</div>';
  $('headline').textContent=rankText(v)+' lugar · '+v.points+' pontos';
  $('summary').textContent=v.w+' vitórias · '+v.d+' empates · '+v.l+' derrotas · '+pct(v)+' de aproveitamento';
  const finished=Object.keys(data.rounds).map(Number).filter(r=>roundDisplayStatus(r)==='complete').length;
