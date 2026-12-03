@@ -416,7 +416,7 @@ for r in range(max(1,last+1),39):
         except Exception as e:
             manual=official_round_table(r)
             if manual:
-                table,games,crests,url=manual,{}, {}, CBF_R37_URL
+                table,games,crests,url=manual,{}, {}, CBF_TABLE_URL
                 archive_health["officialTableRounds"]=archive_health.get("officialTableRounds",0)+1
                 cbf_health=dict(configured=True,ok=True,matches=20,message=f"Classificação oficial CBF da R{r} consultada; tabela validada contra os resultados.")
             else:
