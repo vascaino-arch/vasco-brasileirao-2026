@@ -800,25 +800,74 @@ function buildSeries(){
  series.sort((a,b)=>(a.name==='Vasco')-(b.name==='Vasco'));
 }
 function draw(canvas,W,H,pixelScale=1){
- canvas.width=Math.round(W*pixelScale);canvas.height=Math.round(H*pixelScale);const ctx=canvas.getContext('2d');ctx.scale(pixelScale,pixelScale);const metric=$('metric').value,position=metric==='position',portrait=H>W;
- const [a,b]=range(),left=75,right=W-38,top=142,bottom=H-(portrait?250:190),width=right-left,height=bottom-top;
+ canvas.width=Math.round(W*pixelScale);canvas.height=Math.round(H*pixelScale);const ctx=canvas.getContext('2d');ctx.scale(pixelScale,pixelScale);
+ const metric=$('metric').value,position=metric==='position',portrait=H>W,[a,b]=range();
+ const legendCols=portrait?3:5,legendRows=Math.ceil(Math.max(1,series.length)/legendCols),legendRowH=portrait?25:27;
+ const legendHeight=48+legendRows*legendRowH+8;
+ const left=75,right=W-(portrait?190:270),top=142,bottom=H-Math.max(portrait?250:190,legendHeight+70),width=right-left,height=bottom-top;
  const values=series.flatMap(s=>s.values.map(v=>v[1])).filter(v=>v!=null);
  let min=position?1:metric==='gap'?Math.min(-5,Math.floor(Math.min(...values,0)/5)*5):0;
  let max=position?teams.length:metric==='rate'?100:Math.max(5,Math.ceil(Math.max(...values,0)/5)*5);
  const X=r=>left+(b===a?.5:(r-a)/(b-a))*width,Y=v=>top+(position?(v-min)/(max-min):(max-v)/(max-min))*height;
+ const rounded=(x,y,w,h,r)=>{ctx.beginPath();if(typeof ctx.roundRect==='function')ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);};
  ctx.fillStyle='#111317';ctx.fillRect(0,0,W,H);ctx.fillStyle='#db394c';ctx.fillRect(0,0,12,H);
  const text=(s,x,y,size=22,color='#f5f5f5',weight=400,align='left')=>{ctx.fillStyle=color;ctx.font=weight+' '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.fillText(s,x,y)};
  text('VASCO '+dashboardYear+'  /  BRASILEIRÃO SÉRIE A',left,39,18,'#ec6575',800);
  const names={position:'Evolução de posições',points:'Evolução de pontos',rate:'Aproveitamento (%)',gap:'Distância em pontos · G-8 e Z-4'};
- text(names[metric],left,88,portrait?35:43,'#fff',800);const comparison={solo:'Vasco sozinho',g4:'Vasco × G4',g6:'Vasco × G6',g8:'Vasco × G8',z4:'Vasco × Z4',middle:'Vasco × 9º ao 16º',seven:'Vasco × 7º',dynamic:'Vasco × referência de 7º',all:'7º ao 20º + Vasco',mid:'7º ao 14º + Vasco',low:'14º ao 20º + Vasco',custom:'Clubes selecionados'}[$('mode').value]||'';text('Rodadas '+a+' a '+b+' • '+(metric==='gap'?'Diferença para G-8 / Z-4':comparison),left,115,19,'#b6bbc4');
- if(position){const z=relegationStart();ctx.fillStyle='rgba(50,159,104,.12)';ctx.fillRect(left,top,width,Y(8.5)-top);ctx.fillStyle='rgba(223,53,73,.15)';ctx.fillRect(left,Y(z-.5),width,bottom-Y(z-.5));}
- let ticks=position?[...new Set([1,4,8,12,16,20,teams.length])].filter(n=>n<=teams.length):Array.from({length:6},(_,i)=>min+(max-min)*i/5);
+ text(names[metric],left,88,portrait?35:43,'#fff',800);
+ const comparison={solo:'Vasco sozinho',g4:'Vasco × G4',g6:'Vasco × G6',g8:'Vasco × G8',z4:'Vasco × Z4',middle:'Vasco × 9º ao 16º',seven:'Vasco × 7º',dynamic:'Vasco × referência de 7º',all:'7º ao 20º + Vasco',mid:'7º ao 14º + Vasco',low:'14º ao 20º + Vasco',custom:'Clubes selecionados'}[$('mode').value]||'';
+ text('Rodadas '+a+' a '+b+' • '+(metric==='gap'?'Diferença para G-8 / Z-4':comparison),left,115,19,'#b6bbc4');
+ if(position){const z=relegationStart();ctx.fillStyle='rgba(50,159,104,.12)';ctx.fillRect(left,top,width,Math.max(0,Y(8.5)-top));ctx.fillStyle='rgba(223,53,73,.15)';ctx.fillRect(left,Y(z-.5),width,Math.max(0,bottom-Y(z-.5)));}
+ const ticks=position?[...new Set([1,4,8,12,16,20,teams.length])].filter(n=>n<=teams.length):Array.from({length:6},(_,i)=>min+(max-min)*i/5);
  ticks.forEach(v=>{const y=Y(v);ctx.strokeStyle='#343740';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();text(position?v+'º':fmt(v),left-12,y+6,position?18:20,'#b6bbc4',500,'right')});
- if(metric==='gap'&&min<=0&&max>=0){ctx.strokeStyle='#b3b7bd';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(left,Y(0));ctx.lineTo(right,Y(0));ctx.stroke();ctx.setLineDash([])}
- for(let r=a;r<=b;r++){const x=X(r);ctx.strokeStyle='#23262c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();text(r+(rnd(r)&&!chartProjection(r).official?'*':''),x,bottom+27,portrait?14:17,'#b6bbc4',500,'center')}
- for(const s of series){ctx.strokeStyle=s.color;ctx.lineWidth=s.name==='Vasco'?6:3;ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(s.dash?[11,8]:[]);ctx.beginPath();let open=false,prev=null;for(const [r,v] of s.values){if(v==null){open=false;continue}const x=X(r),y=Y(v);if(!open||r!==prev+1)ctx.moveTo(x,y);else ctx.lineTo(x,y);open=true;prev=r}ctx.stroke();ctx.setLineDash([]);for(const [r,v] of s.values){if(v==null)continue;ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(X(r),Y(v),s.name==='Vasco'?4.8:3,0,Math.PI*2);ctx.fill();if($('crestToggle').checked&&teams.includes(s.name)){const img=crestImages[s.name],sz=Math.max(12,Math.min(series.length>8?21:30,width/Math.max(10,b-a+1)*.78));if(img)ctx.drawImage(img,X(r)-sz/2,Y(v)-sz/2,sz,sz);else if(series.length<=5){ctx.fillStyle='#17191d';ctx.fillRect(X(r)-13,Y(v)-7,26,14);text(code(s.name),X(r),Y(v)+4,10,s.color,800,'center');}}if(s.name==='Vasco'&&series.length<=2&&b-a<=37)text(position?v+'º':fmt(v),X(r),Y(v)-($('crestToggle').checked?20:10),portrait?12:15,'#fff',700,'center')}}
- let col=portrait?3:5;series.forEach((s,i)=>{const x=left+(i%col)*width/col,y=bottom+69+Math.floor(i/col)*24;ctx.fillStyle=s.color;ctx.fillRect(x,y-9,22,5);if($('crestToggle').checked&&crestImages[s.name])ctx.drawImage(crestImages[s.name],x,y-17,22,22);text(s.name,x+30,y,portrait?16:18,s.color,s.name==='Vasco'?800:500)});
- text('Fonte: Rodada a Rodada · Base '+data.updated+(chartHasProvisional()?' · * Provisória':''),left,H-19,portrait?15:18,'#9da3ad');
+ if(metric==='gap'&&min<=0&&max>=0){ctx.strokeStyle='#b3b7bd';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(left,Y(0));ctx.lineTo(right,Y(0));ctx.stroke();ctx.setLineDash([]);}
+ for(let r=a;r<=b;r++){const x=X(r);ctx.strokeStyle='#23262c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();text(r+(rnd(r)&&!chartProjection(r).official?'*':''),x,bottom+27,portrait?14:17,'#b6bbc4',500,'center');}
+ for(const s of series){
+  ctx.strokeStyle=s.color;ctx.lineWidth=s.name==='Vasco'?6:3;ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(s.dash?[11,8]:[]);ctx.beginPath();let open=false,prev=null;
+  for(const [r,v] of s.values){if(v==null){open=false;continue;}const x=X(r),y=Y(v);if(!open||r!==prev+1)ctx.moveTo(x,y);else ctx.lineTo(x,y);open=true;prev=r;}
+  ctx.stroke();ctx.setLineDash([]);
+  for(const [r,v] of s.values){
+   if(v==null)continue;ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(X(r),Y(v),s.name==='Vasco'?4.8:3,0,Math.PI*2);ctx.fill();
+   if($('crestToggle').checked&&teams.includes(s.name)){const img=crestImages[s.name],sz=Math.max(12,Math.min(series.length>8?21:30,width/Math.max(10,b-a+1)*.78));if(img)ctx.drawImage(img,X(r)-sz/2,Y(v)-sz/2,sz,sz);else if(series.length<=5){ctx.fillStyle='#17191d';ctx.fillRect(X(r)-13,Y(v)-7,26,14);text(code(s.name),X(r),Y(v)+4,10,s.color,800,'center');}}
+   if(s.name==='Vasco'&&series.length<=2&&b-a<=37)text(position?v+'º':fmt(v),X(r),Y(v)-($('crestToggle').checked?20:10),portrait?12:15,'#fff',700,'center');
+  }
+ }
+ /* Identificação no fim de cada linha: o nome acompanha a posição final do clube. */
+ const labelItems=series.map(s=>{const point=s.values.filter(([r,v])=>r>=a&&r<=b&&v!=null).at(-1);return point?{s,r:point[0],v:point[1],actualY:Y(point[1])}:null;}).filter(Boolean).sort((x,y)=>x.actualY-y.actualY);
+ if(labelItems.length){
+  const labelH=portrait?22:25,firstY=top+labelH/2+2,lastY=bottom-labelH/2-2,gap=Math.min(labelH+5,(lastY-firstY)/Math.max(1,labelItems.length-1));
+  labelItems.forEach((item,i)=>item.labelY=Math.max(item.actualY,i?labelItems[i-1].labelY+gap:firstY));
+  if(labelItems.at(-1).labelY>lastY){labelItems.at(-1).labelY=lastY;for(let i=labelItems.length-2;i>=0;i--)labelItems[i].labelY=Math.min(labelItems[i].labelY,labelItems[i+1].labelY-gap);}
+  const badgeX=right+12,badgeW=W-badgeX-14,badgeH=labelH-2,fontSize=portrait?12:15;
+  for(const item of labelItems){
+   const s=item.s,actualX=X(item.r),actualY=item.actualY,y=item.labelY,img=$('crestToggle').checked?crestImages[s.name]:null;
+   ctx.save();ctx.globalAlpha=.68;ctx.strokeStyle=s.color;ctx.lineWidth=s.name==='Vasco'?2.2:1.4;ctx.beginPath();ctx.moveTo(actualX+4,actualY);ctx.lineTo(badgeX-4,y);ctx.stroke();ctx.restore();
+   ctx.save();ctx.fillStyle=s.name==='Vasco'?'#252a32':'#191c22';ctx.strokeStyle=s.color;ctx.lineWidth=s.name==='Vasco'?2.2:1.2;rounded(badgeX,y-badgeH/2,badgeW,badgeH,8);ctx.fill();ctx.stroke();
+   let tx=badgeX+9;
+   if(img){const size=portrait?16:19;ctx.drawImage(img,badgeX+5,y-size/2,size,size);tx=badgeX+size+11;}
+   else if($('crestToggle').checked&&teams.includes(s.name)){ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(badgeX+14,y,5,0,Math.PI*2);ctx.fill();tx=badgeX+25;}
+   ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=s.name==='Vasco'?'#fff':'#f1f3f6';ctx.font=(s.name==='Vasco'?'800 ':'650 ')+fontSize+'px system-ui,sans-serif';
+   const rank=position?Math.round(item.v)+'º':'',rankWidth=rank?30:8;ctx.fillText(s.name,tx,y,badgeX+badgeW-tx-rankWidth-5);
+   if(rank){ctx.textAlign='right';ctx.fillStyle=s.color;ctx.font='800 '+(fontSize-1)+'px system-ui,sans-serif';ctx.fillText(rank,badgeX+badgeW-7,y);}
+   ctx.restore();
+  }
+ }
+ /* Legenda fixa no rodapé, com escudo, nome e amostra da cor de cada linha. */
+ const legendX=25,legendY=bottom+38,legendW=W-50,legendH=H-32-legendY;
+ ctx.fillStyle='#15181e';ctx.strokeStyle='#59616d';ctx.lineWidth=1.2;rounded(legendX,legendY,legendW,legendH,12);ctx.fill();ctx.stroke();
+ text('Legenda — clubes e linhas',legendX+18,legendY+23,portrait?15:17,'#f5f5f5',800);
+ const cellW=(legendW-34)/legendCols,itemTop=legendY+48;
+ series.forEach((s,i)=>{
+  const col=i%legendCols,row=Math.floor(i/legendCols),x=legendX+17+col*cellW,y=itemTop+row*legendRowH;
+  ctx.strokeStyle=s.color;ctx.lineWidth=s.name==='Vasco'?4:3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+31,y);ctx.stroke();
+  let tx=x+40;const img=$('crestToggle').checked?crestImages[s.name]:null;
+  if(img){const size=portrait?17:19;ctx.drawImage(img,x+39,y-size/2,size,size);tx=x+65;}
+  else if($('crestToggle').checked&&teams.includes(s.name)){ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x+48,y,5,0,Math.PI*2);ctx.fill();tx=x+61;}
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=s.name==='Vasco'?'#fff':s.color;ctx.font=(s.name==='Vasco'?'800 ':'550 ')+(portrait?13:15)+'px system-ui,sans-serif';ctx.fillText(s.name,tx,y,cellW-(tx-x)-8);
+ });
+ const zStart=relegationStart();ctx.fillStyle='rgba(50,159,104,.25)';rounded(legendX+legendW-250,legendY+legendH-31,18,14,3);ctx.fill();ctx.fillStyle='#bfc8d1';ctx.font='500 11px system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('G8',legendX+legendW-226,legendY+legendH-20);
+ ctx.fillStyle='rgba(223,53,73,.28)';rounded(legendX+legendW-172,legendY+legendH-31,18,14,3);ctx.fill();ctx.fillStyle='#bfc8d1';ctx.fillText('Z4',legendX+legendW-148,legendY+legendH-20);
+ text('Fonte: Rodada a Rodada · Base '+data.updated+(chartHasProvisional()?' · * Provisória':''),left,H-10,portrait?12:14,'#9da3ad');
  if(canvas.id==='chart')drawState={a,b,left,right,top,bottom,X,Y,W,H};
 }
 function historyRows(){return validRounds().filter(r=>roundDisplayStatus(r)==='complete').flatMap(r=>{const t=chartClub(r,'Vasco');if(!t)return [];const prev=chartClub(r-1,'Vasco'),m=rnd(r).matches.find(m=>m.home==='Vasco'||m.away==='Vasco'),home=m?.home==='Vasco',g=t.points-(prev?.points||0),z=relegationStart();return [[r,m?(home?m.away:m.home):'—',m?(home?'Casa':'Fora'):'—',m?score(m):'—',g===3?'V':g===1?'E':g===0?'D':'—',g,t.positionEnd>t.position?rankText(t):t.position,chartMovement(r,t),t.points,pct(t),chartPosition(r,7)?.team||'—',chartGap(r,8),chartGap(r,z)]];})}
