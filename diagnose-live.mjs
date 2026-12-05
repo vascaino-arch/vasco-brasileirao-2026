@@ -79,7 +79,7 @@ function assess(health,remote,pagesData,rawData,pageConfig,now=Date.now()){
  if(pageConfig.livePollMs!==5000)findings.push('Polling publicado diferente de 5 segundos');
  if(pageConfig.matchPreviewVersion!==55)findings.push('Versão do módulo match-preview não é a esperada');
  if(pageConfig.extrasVersion!==37)findings.push('Versão do módulo extras não é a esperada');
- if(pageConfig.serviceWorkerCache!=="vascaino1898-v68")findings.push('Cache do PWA não está na versão esperada');
+ if(pageConfig.serviceWorkerCache!=="vascaino1898-v69")findings.push('Cache do PWA não está na versão esperada');
  if(pageConfig.fastScoreSeconds!==10)findings.push('Cache upstream ESPN mudou; revisar cotas antes de aceitar');
  if(pageConfig.workerCodeVersion&&health.ok&&health.json?.version&&pageConfig.workerCodeVersion!==health.json.version)findings.push('Código Worker no GitHub difere da versão informada pelo /health');
  return findings;

@@ -431,7 +431,7 @@ function renderSeasonNav(){
  renderTransferWindow();
  const available=[...new Set([...availableSeasonYears,activeSeason,activeSeason+1])].filter(y=>y<=activeSeason+1).sort((a,b)=>b-a);
  const main=[primarySeason,primarySeason-1];
- $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===primarySeason?' · Principal':' · Anterior')+'</a>').join('')+
+ $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===primarySeason?' · Atual':' · Anterior')+'</a>').join('')+
  '<label class="control">Outras temporadas<select id="seasonPick"><option value="">Escolher ano</option>'+available.filter(y=>!main.includes(y)).map(y=>'<option value="'+y+'" '+(portalView==='temporada'&&selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'+
  ['comparativos','historico'].map(v=>'<a href="'+seasonUrl(activeSeason,v)+'" '+(portalView===v?'aria-current="page"':'')+'>'+(v==='historico'?'Histórico':'Comparativos')+'</a>').join('')+
  '<a href="./contratos.html">Contratos</a>'+

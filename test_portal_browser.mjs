@@ -156,7 +156,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
   await page.locator('#seasonIntro .pm-calendar-difficulty').waitFor({state:'visible',timeout:15000});
   await check(label+' 2027 default season and direct 2026 link',async()=>{
-   assert.match(await page.locator('#seasonNav a[aria-current="page"]').innerText(),/2027.*Principal/);
+   assert.match(await page.locator('#seasonNav a[aria-current="page"]').innerText(),/2027.*Atual/);
    assert.match(await page.locator('#seasonNav a[href="?ano=2026"]').innerText(),/2026/);
   });
   await check(label+' 2027 preseason difficulty placeholder',async()=>{
