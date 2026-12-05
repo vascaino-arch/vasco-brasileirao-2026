@@ -2,7 +2,7 @@
   "schema": 1,
   "season": 2027,
   "checked": "2026-12-05",
-  "coverage": "Base preliminar de contratos (82 registros principais). Vencimentos não integralmente validados no BIRA; posições pesquisadas em fontes esportivas e súmulas, sem equivaler a confirmação do vínculo. Registros com identificação ou posição inconclusiva permanecem sinalizados.",
+  "coverage": "82 registros principais com posições informadas em fontes esportivas; datas de vencimento ainda não integralmente validadas no BIRA. Funções específicas não comprovadas aparecem por setor (defensor, meio-campista, atacante).",
   "sources": {
     "bira": {
       "label": "BIRA FERJ — consulta profissional",
@@ -145,6 +145,19 @@
     "wis": {
       "label": "Transfermarkt — Wisley da Silva Oliveira",
       "url": "https://www.transfermarkt.co.uk/wisley/profil/spieler/1219229"
+    },
+    "walace": {
+      "label": "FERJ — identificação de Wallace Fernandes Alves Falcão",
+      "url": "https://fferj.com.br/partidas/3651"
+    },
+    "walacePos": {
+      "label": "Vasco Social — Walace Fernandes, zagueiro",
+      "url": "https://vasco.social.br/elenco/",
+      "status": "Evidência de posição, não de vigência."
+    },
+    "wany": {
+      "label": "oGol — Wanyson, zagueiro",
+      "url": "https://www.ogol.com.br/jogador/wanyson/974216?epoca_id=155"
     }
   },
   "rows": [
@@ -505,15 +518,21 @@
       "note": ""
     },
     {
-      "name": "Wallace Fernandes",
-      "position": null,
+      "name": "Walace Falcão",
+      "position": "Zagueiro",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "walace",
+        "walacePos"
       ],
-      "note": ""
+      "note": "",
+      "registeredName": "Wallace Fernandes",
+      "positionSources": [
+        "walacePos"
+      ]
     },
     {
       "name": "Wanyson",
@@ -523,11 +542,14 @@
       "status": "referência não verificada",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "wany",
+        "ml20"
       ],
       "note": "",
       "positionSources": [
-        "vs26"
+        "wany",
+        "ml20"
       ],
       "registeredName": "Wanyson Nogueira"
     },
@@ -1568,6 +1590,10 @@
     {
       "date": "2026-12-05",
       "note": "Pesquisa de posições: 57 registros complementados; 1 ainda sem posição comprovada. Nomes esportivos identificados com preservação do nome da relação. Datas e situações contratuais não alteradas."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Identificado Walace Falcão (zagueiro) pela relação FERJ e elenco Vasco Social. 82/82 registros principais com posição informada; algumas funções da base são amplas (defensor, meio-campista, atacante)."
     }
   ]
 }
