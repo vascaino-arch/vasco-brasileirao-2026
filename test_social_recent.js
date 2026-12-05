@@ -23,3 +23,18 @@ assert.equal(ctx.socialRecentPercent(a10.rate),'63,3%');
 const short=ctx.socialRecentStats([{gf:1,ga:1},{gf:2,ga:0}]);assert.equal(short.points,4);assert.equal(short.gf,3);assert.equal(short.ga,1);assert.equal(ctx.socialRecentPercent(short.rate),'66,7%');
 const none=ctx.socialRecentStats([]);assert.equal(none.rate,null);assert.equal(none.gf,null);assert.equal(none.ga,null);assert.equal(ctx.socialRecentPercent(none.rate),'—');
 console.log('Social art indicators: 5/10 real results, partial sample and empty season passed.');
+
+// Campaign summary colors: capture the actual canvas text calls for both formats.
+const summaryCode=extras.split("if(type==='summary'){")[1].split("else if(type==='distance')")[0];
+assert.ok(summaryCode,'Campaign summary renderer exists');
+for(const wide of [false,true]){
+ const calls=[];
+ const render=vm.runInNewContext('(function(){'+summaryCode.slice(0,summaryCode.lastIndexOf('}'))+'})',{wide,W:wide?1920:1080,H:wide?1080:1350,pad:65,v:{w:15,d:8,l:15,points:53},rankText:()=> '9º',pct:()=> '46,5%',txt:(s,x,y,size,color='#fff')=>calls.push({s,color})});
+ render();
+ for(const [label,value,color] of [['VITÓRIAS',15,'#70dca4'],['EMPATES',8,'#ffc876'],['DERROTAS',15,'#ff7888']]){
+  const idx=calls.findIndex(x=>x.s===label);
+  assert.ok(idx>=0);assert.equal(calls[idx].color,color);assert.equal(calls[idx+1].s,value);assert.equal(calls[idx+1].color,color);
+ }
+ assert.equal(calls.find(x=>x.s==='46,5%').color,'#fff');
+}
+console.log('Campaign summary: W/D/L label and value colors verified for portrait and landscape.');
