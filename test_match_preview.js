@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {headToHead,formFor,venueRecord,modelProbabilities,chooseFixture,flatSeason,upcomingVascoFixtures,calendarDifficultyForMatch,calendarDifficultyHTML}=require('./match-preview.js');
+const {analysisCutoffs,headToHead,formFor,venueRecord,modelProbabilities,chooseFixture,flatSeason,upcomingVascoFixtures,calendarDifficultyForMatch,calendarDifficultyHTML}=require('./match-preview.js');
 const games=[
  {season:2026,round:1,home:'Atlético-MG',away:'Vasco',h:2,a:1,date:'01/02/2026',status:'complete'},
  {season:2026,round:2,home:'Vasco',away:'Atlético-MG',h:3,a:0,date:'08/02/2026',status:'complete'},
@@ -94,3 +94,18 @@ assert.match(html2027,/Flamengo|FLA/);
 assert.match(html2027,/Mais ou menos/);
 
 console.log('match-preview tests passed');
+
+// Latest final includes the match in statistics, never in pre-match probabilities.
+const final38={season:2026,round:38,home:'Vasco',away:'Vitória',h:3,a:0,date:'02/12/2026 21:30',status:'complete'};
+const final37={season:2026,round:37,home:'Vasco',away:'Vitória',h:0,a:1,date:'28/11/2026 19:30',status:'complete'};
+const finals=[final37,final38];
+const cuts=analysisCutoffs(final38,finals);
+assert.deepEqual(cuts,{pre:'2026-12-02',stats:'2026-12-03',post:true});
+assert.equal(headToHead('Vasco','Vitória',finals,cuts.stats).wins.Vasco,1);
+assert.equal(headToHead('Vasco','Vitória',finals,cuts.pre).wins.Vasco,0);
+assert.equal(formFor('Vasco',finals,cuts.stats,'home').at(-1).score,'3 × 0');
+assert.equal(formFor('Vitória',finals,cuts.stats,'away').at(-1).code,'D');
+assert.equal(venueRecord('Vasco','home',finals,cuts.stats).j,2);
+assert.equal(analysisCutoffs(final37,finals).post,false);
+assert.equal(analysisCutoffs({...final38,status:'scheduled',h:null,a:null},finals).post,false);
+console.log('Post-match boundaries passed');

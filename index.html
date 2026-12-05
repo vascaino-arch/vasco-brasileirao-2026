@@ -327,7 +327,7 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 .transfer-window small{flex:1 0 100%;font-size:11px;opacity:.82;color:inherit}
 @media(max-width:600px){.transfer-window{padding:13px;gap:9px}.transfer-window strong{padding-left:22px}}
 </style></head><body><main>
-<header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2026</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
+<header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2027</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
 (function(){
  const el=document.getElementById('status');
@@ -373,18 +373,19 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
 <section id="coachPerformance" class="panel" style="margin:16px 0"></section><div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
-<script src="./match-preview.js?v=55"></script><script src="./extras.js?v=37"></script><script>
+<script src="./match-preview.js?v=56"></script><script src="./extras.js?v=37"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
 const PORTAL_BASE_YEAR=2026;
+const PORTAL_PRIMARY_YEAR=2027;
 const KNOWN_SEASONS=[2003,2004,2005,2006,2007,2008,2010,2011,2012,2013,2015,2017,2018,2019,2020,2023,2024,2025,2026,2027];
 let availableSeasonYears=[2026,2027];
 const portalParams=new URLSearchParams(location.search);
 function automaticSeason(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
- return Math.max(PORTAL_BASE_YEAR,+p.year-(+p.month===1&&+p.day<10?1:0));
+ return Math.max(PORTAL_PRIMARY_YEAR,+p.year-(+p.month===1&&+p.day<10?1:0));
 }
 const activeSeason=automaticSeason();
 const explicitYear=Number(portalParams.get('ano'));
@@ -428,8 +429,8 @@ function renderSeasonNav(){
  $('calendar2027').hidden=!(portalView==='temporada'&&selectedSeason===2027);
  renderTransferWindow();
  const available=[...new Set([...availableSeasonYears,activeSeason,activeSeason+1])].filter(y=>y<=activeSeason+1).sort((a,b)=>b-a);
- const main=[activeSeason,activeSeason+1];
- $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===activeSeason?' · Atual':y===activeSeason+1?' · Próxima':'')+'</a>').join('')+
+ const main=[activeSeason,activeSeason-1];
+ $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===activeSeason?' · Principal':' · Anterior')+'</a>').join('')+
  '<label class="control">Outras temporadas<select id="seasonPick"><option value="">Escolher ano</option>'+available.filter(y=>!main.includes(y)).map(y=>'<option value="'+y+'" '+(portalView==='temporada'&&selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'+
  ['comparativos','historico'].map(v=>'<a href="'+seasonUrl(activeSeason,v)+'" '+(portalView===v?'aria-current="page"':'')+'>'+(v==='historico'?'Histórico':'Comparativos')+'</a>').join('')+
  '<a href="./contratos.html">Contratos</a>'+
@@ -1139,7 +1140,7 @@ function installPortalImageExports(){
  };
  const pre=$('preMatch');
  if(pre&&!pre.hidden){
-  add(pre,'Análise pré-jogo completa',pre.querySelector('.pm-scoreline')||pre.firstElementChild,['pmFixtureSelect']);
+  add(pre,pre.dataset.analysisMode==='post'?'Análise pós-jogo completa':'Análise pré-jogo completa',pre.querySelector('.pm-scoreline')||pre.firstElementChild,['pmFixtureSelect']);
   const score=pre.querySelector('.pm-scoreline');if(score){let wrap=score.parentElement.querySelector('[data-image-export="Forma recente por mando"]');if(!wrap)imageExportActions(pre,['preMatch','Forma recente por mando',[],['pmFixtureSelect'],score],score);}
   for(const card of pre.querySelectorAll('.pm-card'))add(card,card.querySelector('h3')?.textContent||'Análise pré-jogo',card.querySelector('h3')?.nextElementSibling,['pmFixtureSelect']);
  }
