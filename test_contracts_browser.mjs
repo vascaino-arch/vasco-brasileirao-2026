@@ -8,6 +8,16 @@ try{
  for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
   const context=await browser.newContext({viewport,acceptDownloads:true,permissions:['clipboard-read','clipboard-write']});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const path of ['?ano=2026','?ano=2027','?aba=historico','?aba=comparativos']){
+   await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'domcontentloaded'});
+   const link=page.locator('#seasonNav a').filter({hasText:/^Contratos$/});
+   await link.waitFor();assert.equal(await link.getAttribute('href'),'./contratos.html');
+  }
+  await page.goto('http://127.0.0.1:8765/?ano=2027#contratos',{waitUntil:'domcontentloaded'});
+  await page.waitForURL('**/contratos.html');
+  await page.goto('http://127.0.0.1:8765/contratos.html?ano=2028');
+  await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
+  assert.equal(await page.locator('.player').count(),expected.rows.length);
   await page.goto('http://127.0.0.1:8765/contratos.html');
   await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
   assert.equal(await page.locator('.player').count(),expected.rows.length);
@@ -15,8 +25,10 @@ try{
   assert.ok(await page.locator('.player').count()<expected.rows.length);
   const size=await page.locator('#art').evaluate(c=>[c.width,c.height]);assert.ok(size[0]>=3000&&size[1]>=3000);
   const [png]=await Promise.all([page.waitForEvent('download'),page.locator('#png').click()]);
+  assert.equal(png.suggestedFilename(),'vascaino-1898-contratos.png');
   await png.saveAs('portal-contratos-'+name+'.png');
   const [xls]=await Promise.all([page.waitForEvent('download'),page.locator('#xlsx').click()]);
+  assert.equal(xls.suggestedFilename(),'vascaino-1898-contratos.xlsx');
   await xls.saveAs('/tmp/contratos-'+name+'.xlsx');
   execFileSync('python3',['-c','import sys,zipfile,xml.etree.ElementTree as E; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; ns={"s":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}; w=E.fromstring(z.read("xl/workbook.xml")); assert len(w.findall(".//s:sheet",ns))==6; s=E.fromstring(z.read("xl/worksheets/sheet1.xml")); assert len(s.findall(".//s:row",ns))==int(sys.argv[2])+1','/tmp/contratos-'+name+'.xlsx',String(expected.rows.length)]);
   await page.locator('#copytext').click();await page.waitForFunction(()=>document.getElementById('message').textContent.includes('copiados'));
