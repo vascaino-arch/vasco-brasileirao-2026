@@ -391,6 +391,7 @@ function renderSeasonNav(){
  $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===activeSeason?' · Atual':y===activeSeason+1?' · Próxima':'')+'</a>').join('')+
  '<label class="control">Outras temporadas<select id="seasonPick"><option value="">Escolher ano</option>'+available.filter(y=>!main.includes(y)).map(y=>'<option value="'+y+'" '+(portalView==='temporada'&&selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'+
  ['historico','comparativos'].map(v=>'<a href="'+seasonUrl(activeSeason,v)+'" '+(portalView===v?'aria-current="page"':'')+'>'+(v==='historico'?'Histórico':'Comparativos')+'</a>').join('')+
+ (portalView==='temporada'&&selectedSeason===2027?'<a href="./contratos.html">CONTRATOS</a>':'')+
  '<span class="season-note">Em destaque: '+activeSeason+'</span>';
  if($('seasonPick'))$('seasonPick').onchange=e=>{if(e.target.value)location.href=seasonUrl(+e.target.value);};
  document.querySelector('header .eyebrow').textContent=portalView==='temporada'?'Brasileirão Série A · Temporada '+selectedSeason:portalView==='historico'?'Histórico · Pontos corridos':'Comparativos · Pontos corridos';
