@@ -38,3 +38,9 @@ for(const wide of [false,true]){
  assert.equal(calls.find(x=>x.s==='46,5%').color,'#fff');
 }
 console.log('Campaign summary: W/D/L label and value colors verified for portrait and landscape.');
+
+// Keep coaches immediately before the final methodology section, followed only by footer.
+const reorder=html.slice(html.indexOf('function reorganizePortal(){'),html.indexOf('function showDataOrigin(){'));
+const order=JSON.parse(reorder.match(/const order=(\[[^\n]+\]);/)[1].replace(/'/g,'"'));
+assert.equal(order.at(-2),'coachPerformance');assert.equal(order.at(-1),'dados');assert.ok(!reorder.includes('app.appendChild(coach)'));
+console.log('Portal section order: coaches immediately before final data and methodology.');

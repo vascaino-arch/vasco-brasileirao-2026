@@ -1297,9 +1297,8 @@ async function renderCoachPerformance(){
 
 function reorganizePortal(){
  const app=$('app');if(!app)return;
- const order=['preMatch','mantra01','classificacao','mantra02','liveBanner','fixtures','mantra03','liveAgenda','mantra04','inicio','mantra05','stats','gapStats','mantra06','evolucao','mantra07','recortes','mantra08','chances','mantra09','simulador','mantra10','torcida','mantra11','campanha','mantra12','temporadas','historico','recordes','artes','mantra13','dados','mantra14'];
+ const order=['preMatch','mantra01','classificacao','mantra02','liveBanner','fixtures','mantra03','liveAgenda','mantra04','inicio','mantra05','stats','gapStats','mantra06','evolucao','mantra07','recortes','mantra08','chances','mantra09','simulador','mantra10','torcida','mantra11','campanha','mantra12','temporadas','historico','recordes','artes','mantra13','mantra14','coachPerformance','dados'];
  for(const id of order){const el=$(id);if(el)app.appendChild(el);}
- const coach=$('coachPerformance');if(coach)app.appendChild(coach);
  const footer=app.querySelector('.footer');if(footer)app.appendChild(footer);
 }
 
