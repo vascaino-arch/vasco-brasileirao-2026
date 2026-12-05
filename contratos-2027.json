@@ -2,7 +2,7 @@
   "schema": 1,
   "season": 2027,
   "checked": "2026-12-05",
-  "coverage": "Base inicial: 82 linhas da imagem, mais observações de retorno/empréstimo; não é certidão nem lista integral confirmada do BIRA. Datas da imagem mantidas, divergências indicadas. Posições ausentes aguardam verificação.",
+  "coverage": "Base preliminar de contratos (82 registros principais). Vencimentos não integralmente validados no BIRA; posições pesquisadas em fontes esportivas e súmulas, sem equivaler a confirmação do vínculo. Registros com identificação ou posição inconclusiva permanecem sinalizados.",
   "sources": {
     "bira": {
       "label": "BIRA FERJ — consulta profissional",
@@ -89,6 +89,62 @@
     "carlos": {
       "label": "GE — pré-contrato Carlos Vinícius, 03/12/2026",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/03/de-saida-do-gremio-carlos-vinicius-e-aguardado-no-vasco-apos-final-da-copa-do-brasil.ghtml"
+    },
+    "ml20": {
+      "label": "MinuteLab — Sub-20 2026, posições a partir de súmulas",
+      "url": "https://minutelab.com.br/clubes/vasco-da-gama-rj/sub-20",
+      "status": "Evidência de posição, não de vigência contratual."
+    },
+    "ml17": {
+      "label": "MinuteLab — Sub-17 2026, posições a partir de súmulas",
+      "url": "https://minutelab.com.br/clubes/vasco-da-gama-rj/sub-17",
+      "status": "Evidência de posição, não de vigência contratual."
+    },
+    "vs26": {
+      "label": "VascoStats — elenco 2026",
+      "url": "https://vascostats.com.br/elenco?ano=2026",
+      "status": "Posições; não confirma vigência."
+    },
+    "cbf20": {
+      "label": "CBF — final do Brasileiro Sub-20",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-sub20/a/palmeiras-x-vasco-campeonato-brasileiro-sub-20",
+      "status": "Escalação e identificação."
+    },
+    "tmCui": {
+      "label": "Transfermarkt — Cuiabano",
+      "url": "https://www.transfermarkt.com.br/cuiabano/profil/spieler/891353"
+    },
+    "zucca": {
+      "label": "Vasco — renovação de Lukas Zuccarello",
+      "url": "https://vasco.com.br/vasco/lukas-zuccarello-renova-com-o-vasco-ate-2028/"
+    },
+    "paulinho": {
+      "label": "O Dia — contratação do lateral Paulinho",
+      "url": "https://odia.ig.com.br/esporte/vasco/2026/07/7276227-vasco-oficializa-a-contratacao-do-lateral-esquerdo-paulinho.html"
+    },
+    "andre": {
+      "label": "GE — André Ricardo",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2024/10/10/com-multa-de-r-360-milhoes-vasco-renova-contrato-de-atacante-de-19-anos.ghtml"
+    },
+    "riq": {
+      "label": "Transfermarkt — Riquelme",
+      "url": "https://www.transfermarkt.com.br/riquelme/profil/spieler/643119"
+    },
+    "lucEdu": {
+      "label": "Vasco Notícias — contratos profissionais da base",
+      "url": "https://vasconoticias.com.br/noticias/vasco-tem-mais-de-40-jovens-com-contratos-profissionais-veja-lista/"
+    },
+    "cadu": {
+      "label": "Vasco — goleiros Marcão e Cadu",
+      "url": "https://vasco.com.br/vasco/vasco-firma-primeiro-contrato-profissional-com-os-goleiros-marcao-e-cadu-do-sub-20/"
+    },
+    "ray": {
+      "label": "Juventude — Ray Breno",
+      "url": "https://www.juventude.com.br/blog/ray-breno-e-reforco-do-juventude-para-2026"
+    },
+    "wis": {
+      "label": "Transfermarkt — Wisley da Silva Oliveira",
+      "url": "https://www.transfermarkt.co.uk/wisley/profil/spieler/1219229"
     }
   },
   "rows": [
@@ -158,15 +214,20 @@
       "note": "Liberado; não será renovado."
     },
     {
-      "name": "Luis Eduardo Soares",
-      "position": null,
+      "name": "Cuiabano",
+      "position": "Lateral-esquerdo",
       "end": "2026-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "tmCui"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "tmCui"
+      ],
+      "registeredName": "Luis Eduardo Soares"
     },
     {
       "name": "Pablo",
@@ -200,80 +261,110 @@
     },
     {
       "name": "Francisco Gomes Neto",
-      "position": null,
+      "position": "Atacante",
       "end": "2027-01-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
-      "name": "Marcos Emanuel",
-      "position": null,
+      "name": "Marcão",
+      "position": "Goleiro",
       "end": "2027-01-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Marcos Emanuel"
     },
     {
       "name": "Wallace Luiz",
-      "position": null,
+      "position": "Atacante",
       "end": "2027-03-18",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
-      "name": "Euder Galdino",
-      "position": null,
+      "name": "Euder",
+      "position": "Volante",
       "end": "2027-03-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ],
+      "registeredName": "Euder Galdino"
     },
     {
       "name": "Gabriel Pereira",
-      "position": null,
+      "position": "Zagueiro",
       "end": "2027-06-30",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ]
     },
     {
       "name": "Davi Gomes",
-      "position": null,
+      "position": "Atacante",
       "end": "2027-07-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Lucas Rafael Antunes",
-      "position": null,
+      "position": "Defensor",
       "end": "2027-11-30",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Benjamín Garré",
@@ -287,15 +378,20 @@
       "note": "Posição conhecida; vínculo requer conferência."
     },
     {
-      "name": "Bernardo Hauschildt",
-      "position": null,
+      "name": "Bernardo Manes",
+      "position": "Meio-campista",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Bernardo Hauschildt"
     },
     {
       "name": "Cauan Barros",
@@ -312,14 +408,18 @@
     },
     {
       "name": "Gustavo Guimarães",
-      "position": null,
+      "position": "Volante",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ]
     },
     {
       "name": "Puma Rodríguez",
@@ -416,26 +516,36 @@
       "note": ""
     },
     {
-      "name": "Wanyson Nogueira",
-      "position": null,
+      "name": "Wanyson",
+      "position": "Zagueiro",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ],
+      "registeredName": "Wanyson Nogueira"
     },
     {
-      "name": "Lucas de Andrade Serra",
-      "position": null,
+      "name": "Lucas de Andrade",
+      "position": "Goleiro",
       "end": "2028-01-28",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Lucas de Andrade Serra"
     },
     {
       "name": "Pablo Fellipe",
@@ -451,113 +561,155 @@
     },
     {
       "name": "Emanuel Ribeiro",
-      "position": null,
+      "position": "Atacante",
       "end": "2028-03-29",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "João Vitor Cardoso",
-      "position": null,
+      "position": "Atacante",
       "end": "2028-04-30",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Cristofer Cauan",
-      "position": null,
+      "position": "Defensor",
       "end": "2028-06-29",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Kaique Ferreira",
-      "position": null,
+      "position": "Defensor",
       "end": "2028-06-29",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
-      "name": "Diego Campos",
-      "position": null,
+      "name": "Diego Minete",
+      "position": "Atacante",
       "end": "2028-07-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Diego Campos"
     },
     {
       "name": "Riquelme Avellar",
-      "position": null,
+      "position": "Lateral-esquerdo",
       "end": "2028-07-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ]
     },
     {
       "name": "Alex Bruno",
-      "position": null,
+      "position": "Atacante",
       "end": "2028-08-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Guilherme Cuquejo",
-      "position": null,
+      "position": "Atacante",
       "end": "2028-09-15",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
-      "name": "Lucas Miranda",
-      "position": null,
+      "name": "Lucas Ovídio",
+      "position": "Atacante",
       "end": "2028-10-12",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Lucas Miranda"
     },
     {
       "name": "Breno Sales",
-      "position": null,
+      "position": "Defensor",
       "end": "2028-11-05",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Adson",
@@ -585,15 +737,20 @@
       "note": "Posição identificada; data ainda não cruzada."
     },
     {
-      "name": "Alisson de Nardi",
-      "position": null,
+      "name": "Alison",
+      "position": "Lateral-esquerdo",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ],
+      "registeredName": "Alisson de Nardi"
     },
     {
       "name": "Claudio Spinelli",
@@ -660,25 +817,33 @@
     },
     {
       "name": "Luiz Carlos Lócio",
-      "position": null,
+      "position": "Atacante",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Lukas Zuccarello",
-      "position": null,
+      "position": "Meia",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "zucca"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "zucca"
+      ]
     },
     {
       "name": "Paulo Henrique",
@@ -694,158 +859,221 @@
       "note": "Divergência: GE indica 2028; ColinaTV indica 2027."
     },
     {
-      "name": "Victor Costa",
-      "position": null,
+      "name": "Victor Alemão",
+      "position": "Goleiro",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Victor Costa"
     },
     {
       "name": "Bruno André",
-      "position": null,
+      "position": "Zagueiro",
       "end": "2029-01-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ]
     },
     {
-      "name": "Leonardo Vilela",
-      "position": null,
+      "name": "Léo Vilela",
+      "position": "Defensor",
       "end": "2029-01-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml17"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml17"
+      ],
+      "registeredName": "Leonardo Vilela"
     },
     {
-      "name": "Lorenzo Gomes",
-      "position": null,
+      "name": "Lorenzzo Gomes",
+      "position": "Defensor",
       "end": "2029-01-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml17"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml17"
+      ],
+      "registeredName": "Lorenzo Gomes"
     },
     {
       "name": "Renan de Sousa",
-      "position": null,
+      "position": "Defensor",
       "end": "2029-01-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Jhonny Maicon",
-      "position": null,
+      "position": "Defensor",
       "end": "2029-05-05",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml17"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml17"
+      ]
     },
     {
-      "name": "Miguel Abrenhosa",
-      "position": null,
+      "name": "Miguel Rodrigues",
+      "position": "Goleiro",
       "end": "2029-05-14",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml17"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml17"
+      ],
+      "registeredName": "Miguel Abrenhosa"
     },
     {
       "name": "Matheus Lopes",
-      "position": null,
+      "position": "Meio-campista",
       "end": "2029-05-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Nathan Andrade",
-      "position": null,
+      "position": "Meio-campista",
       "end": "2029-07-09",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
-      "name": "Anderson Junio",
-      "position": null,
+      "name": "Juninho",
+      "position": "Atacante",
       "end": "2029-07-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Anderson Junio"
     },
     {
-      "name": "Yan Gabriel",
-      "position": null,
+      "name": "Yan Falcão",
+      "position": "Meio-campista",
       "end": "2029-07-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Yan Gabriel"
     },
     {
       "name": "Breno Vereza",
-      "position": null,
+      "position": "Lateral-direito",
       "end": "2029-09-30",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ]
     },
     {
-      "name": "Gianluca Rocha",
-      "position": null,
+      "name": "Gianluca",
+      "position": "Defensor",
       "end": "2029-09-30",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml17"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml17"
+      ],
+      "registeredName": "Gianluca Rocha"
     },
     {
       "name": "Oséias Pessanha",
-      "position": null,
+      "position": "Goleiro",
       "end": "2029-09-30",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml17"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml17"
+      ]
     },
     {
       "name": "Alan Lescano",
@@ -872,14 +1100,18 @@
     },
     {
       "name": "Bruno Lopes",
-      "position": null,
+      "position": "Centroavante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ]
     },
     {
       "name": "Facundo Colidio",
@@ -896,36 +1128,48 @@
     },
     {
       "name": "Gabriel Soares",
-      "position": null,
+      "position": "Atacante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Lucas Melim",
-      "position": null,
+      "position": "Defensor",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Luis Felipe",
-      "position": null,
+      "position": "Meio-campista",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Marino Hinestroza",
@@ -941,36 +1185,49 @@
     },
     {
       "name": "Nicolas Tedesco",
-      "position": null,
+      "position": "Meio-campista",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
-      "name": "Paulo Ricardo",
-      "position": null,
+      "name": "Paulinho",
+      "position": "Lateral-esquerdo",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "paulinho"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "paulinho"
+      ],
+      "registeredName": "Paulo Ricardo"
     },
     {
       "name": "Pedro Augusto",
-      "position": null,
+      "position": "Atacante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ]
     },
     {
       "name": "Santiago Sosa",
@@ -998,25 +1255,34 @@
     },
     {
       "name": "Andrey Fernandes",
-      "position": null,
+      "position": "Centroavante",
       "end": "2030-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "vs26"
+      ]
     },
     {
-      "name": "Leonardo Felix",
-      "position": null,
+      "name": "Léo Félix",
+      "position": "Meio-campista",
       "end": "2030-12-31",
       "type": "vínculo a confirmar",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": ""
+      "note": "",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Leonardo Felix"
     },
     {
       "name": "Ramon Rique",
@@ -1032,16 +1298,21 @@
       "note": "GE informa acordo até fim de 2030; ColinaTV anterior indica 2029."
     },
     {
-      "name": "Samuel de Jesus",
-      "position": null,
+      "name": "Samuel",
+      "position": "Meio-campista",
       "end": "2030-12-31",
       "type": "vínculo a confirmar",
       "status": "cruzamento parcial",
       "sources": [
         "image",
-        "officialBase"
+        "officialBase",
+        "ml20"
       ],
-      "note": "Site do Vasco anuncia Samuel até 31/12/2030; identidade completa a confirmar."
+      "note": "Site do Vasco anuncia Samuel até 31/12/2030; identidade completa a confirmar.",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Samuel de Jesus"
     },
     {
       "name": "Andrés Gómez",
@@ -1061,46 +1332,64 @@
     {
       "name": "André Ricardo",
       "end": "2026-12-31",
-      "position": null,
+      "position": "Atacante",
       "type": "observação de retorno",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "andre"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA."
+      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "positionSources": [
+        "andre"
+      ]
     },
     {
-      "name": "Riquelme de Carvalho",
+      "name": "Riquelme",
       "end": "2026-12-31",
-      "position": null,
+      "position": "Lateral-esquerdo",
       "type": "observação de retorno",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "riq"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA."
+      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "positionSources": [
+        "riq"
+      ],
+      "registeredName": "Riquelme de Carvalho"
     },
     {
       "name": "Lucas Eduardo",
       "end": "2027-01-31",
-      "position": null,
+      "position": "Volante",
       "type": "observação de retorno",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "lucEdu"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA."
+      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "positionSources": [
+        "lucEdu"
+      ]
     },
     {
-      "name": "Ítalo da Silva",
+      "name": "Ítalo Silva",
       "end": "2027-07-31",
-      "position": null,
+      "position": "Atacante",
       "type": "observação de retorno",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ml20"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA."
+      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "positionSources": [
+        "ml20"
+      ],
+      "registeredName": "Ítalo da Silva"
     },
     {
       "name": "Guilherme Estrella",
@@ -1138,30 +1427,39 @@
   ],
   "loans": [
     {
-      "name": "Carlos Eduardo",
+      "name": "Cadu Rodrigues",
       "destination": "Maricá",
       "start": "2026-02-26",
       "end": "2027-01-31",
-      "position": null,
+      "position": "Goleiro",
       "type": "empréstimo indicado",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "cadu"
       ],
-      "note": "Retorno efetivo não confirmado."
+      "note": "Retorno efetivo não confirmado.",
+      "positionSources": [
+        "cadu"
+      ],
+      "registeredName": "Carlos Eduardo"
     },
     {
       "name": "Gabriel Souza",
       "destination": "Portugal",
       "start": "2026-08-01",
       "end": "2027-06-30",
-      "position": null,
+      "position": "Atacante",
       "type": "empréstimo indicado",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "vs26"
       ],
-      "note": "Retorno efetivo não confirmado."
+      "note": "Retorno efetivo não confirmado.",
+      "positionSources": [
+        "vs26"
+      ]
     },
     {
       "name": "Juan Sforza",
@@ -1194,26 +1492,34 @@
       "destination": "Rio Grande do Sul",
       "start": "2025-12-26",
       "end": "2026-11-30",
-      "position": null,
+      "position": "Meia",
       "type": "empréstimo indicado",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "ray"
       ],
-      "note": "Retorno efetivo não confirmado."
+      "note": "Retorno efetivo não confirmado.",
+      "positionSources": [
+        "ray"
+      ]
     },
     {
       "name": "Wisley",
       "destination": "São Paulo",
       "start": "2026-03-02",
       "end": "2027-02-22",
-      "position": null,
+      "position": "Atacante",
       "type": "empréstimo indicado",
       "status": "referência não verificada",
       "sources": [
-        "image"
+        "image",
+        "wis"
       ],
-      "note": "Retorno efetivo não confirmado."
+      "note": "Retorno efetivo não confirmado.",
+      "positionSources": [
+        "wis"
+      ]
     }
   ],
   "movements": [
@@ -1258,6 +1564,10 @@
     {
       "date": "2026-12-05",
       "note": "Base inicial; notícias recentes registradas sem sobrescrever datas não validadas."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Pesquisa de posições: 57 registros complementados; 1 ainda sem posição comprovada. Nomes esportivos identificados com preservação do nome da relação. Datas e situações contratuais não alteradas."
     }
   ]
 }
