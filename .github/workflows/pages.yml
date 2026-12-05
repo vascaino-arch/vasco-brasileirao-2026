@@ -24,12 +24,13 @@ jobs:
           node --check extras.js
           node --check match-preview.js
           node --check sw.js
+          node --check contratos.js
       - name: Preparar arquivos públicos
         run: |
           mkdir -p public
           cp index.html data.json extras.js match-preview.js historical-matches.json match-context.json match-context-fallback.json match-context-archive.json season-index.json manifest.webmanifest icon.svg sw.js public/
           cp sao-januario-aerea.jpg public/
-          cp calendario-2027.svg public/
+          cp calendario-2027.svg contratos.html contratos.js contratos-2027.json public/
           cp -r temporadas public/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
