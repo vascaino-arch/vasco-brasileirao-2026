@@ -11,7 +11,7 @@ function ageAt(birth,day){if(!/^\d{4}-\d{2}-\d{2}$/.test(birth||'')||birth>day)r
 function ageLabel(r,day=ageDay()){const a=ageAt(r.birthDate,day);return a!==null?a+' anos':Number.isInteger(r.reportedAge)&&r.ageAsOf?r.reportedAge+' anos*':'idade a confirmar'}
 function ageEvidence(r){return r.birthDate?'Nascimento: '+fmt(r.birthDate):r.ageAsOf?'Idade informada em '+fmt(r.ageAsOf)+'; nascimento a confirmar':'Idade não confirmada'}
 function birthLabel(r){return ageAt(r.birthDate,ageDay())!==null?fmt(r.birthDate):'A confirmar'}
-function preferredAlias(r){const full=r.fullName||r.registeredName||r.name;const alias=Object.hasOwn(r,'preferredAlias')?r.preferredAlias:(r.aliases||[]).find(a=>a&&norm(a)!==norm(full))||r.name;return alias&&norm(alias)!==norm(full)?alias:''}
+function preferredAlias(r){const full=r.fullName||r.registeredName||r.name;const raw=Object.hasOwn(r,'preferredAlias')?r.preferredAlias:(r.aliases||[]).find(a=>a&&norm(a)!==norm(full))||r.name;const alias=String(raw||'').split(/\s*[\/;|]\s*/)[0].trim();return alias&&norm(alias)!==norm(full)?alias:''}
 function nameLabel(r){const full=r.fullName||r.registeredName||r.name;const alias=preferredAlias(r);return full+(alias?' ('+alias+')':'')}
 function playerLabel(r){return nameLabel(r)+' ('+ageLabel(r)+' – D.N.: '+birthLabel(r)+')'}
 function playerHTML(r){return '<span class="player-names">'+esc(nameLabel(r))+'</span> <span class="player-age" title="'+esc(ageEvidence(r))+'">('+esc(ageLabel(r))+' – <span class="player-birth">D.N.: '+esc(birthLabel(r))+'</span>)</span>'}
