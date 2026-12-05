@@ -42,10 +42,11 @@ try{
   assert.deepEqual(await page.locator('nav a').allTextContents().then(a=>a.slice(-2)),['Histórico','Contratos']);
   await page.locator('#search').fill('Pablo');assert.ok(await page.locator('.player').count()>=1);
   assert.ok(await page.locator('.player').count()<expected.rows.length);
-  const size=await page.locator('#art').evaluate(c=>[c.width,c.height]);assert.ok(size[0]>=3000&&size[1]>=3000);
+  const size=await page.locator('#art').evaluate(c=>[c.width,c.height]);if(name==='desktop')assert.ok(size[0]>=3000&&size[1]>=3000);else assert.ok(size[0]<3000,'Mobile must not allocate high-resolution preview on opening');
   const [png]=await Promise.all([page.waitForEvent('download'),page.locator('#png').click()]);
   assert.equal(png.suggestedFilename(),'vascaino-1898-contratos.png');
   await png.saveAs('portal-contratos-'+name+'.png');
+  const pngBytes=readFileSync('portal-contratos-'+name+'.png');assert.ok(pngBytes.readUInt32BE(16)>=3000&&pngBytes.readUInt32BE(20)>=3000,'High resolution export retained');
   const [xls]=await Promise.all([page.waitForEvent('download'),page.locator('#xlsx').click()]);
   assert.equal(xls.suggestedFilename(),'vascaino-1898-contratos.xlsx');
   await xls.saveAs('/tmp/contratos-'+name+'.xlsx');
