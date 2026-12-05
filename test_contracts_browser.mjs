@@ -23,6 +23,11 @@ try{
   await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
   assert.equal(await page.locator('.player').count(),expected.rows.length);
   assert.equal(await page.locator('.player .player-age').count(),expected.rows.length);
+  assert.equal(await page.locator('.player .player-birth').count(),expected.rows.length);
+  assert.equal(await page.locator('.player .contract-end').count(),expected.rows.length);
+  for(const r of expected.rows){const card=page.locator('.player').filter({has:page.locator('b').filter({hasText:r.name+' ('})});if(await card.count()!==1)continue;assert.equal(await card.locator('.player-birth').textContent(),'D.N.: '+(r.birthDate?r.birthDate.split('-').reverse().join('/'):'A confirmar'));assert.equal(await card.locator('.contract-end').textContent(),'Venc.: '+(r.end?r.end.split('-').reverse().join('/'):'A confirmar'));}
+  assert.equal(await page.locator('#returns .player-birth').count(),expected.returns.length);
+  assert.equal(await page.locator('#loans .player-birth').count(),expected.loans.length);
   assert.deepEqual(await page.evaluate(()=>[ageAt('2003-02-11','2026-02-10'),ageAt('2003-02-11','2026-02-11'),ageAt('2008-02-29','2026-03-01'),ageAt('2008-02-30','2026-12-05')]),[22,23,18,null]);
   assert.deepEqual(await page.locator('nav a').allTextContents().then(a=>a.slice(-2)),['Histórico','Contratos']);
   await page.locator('#search').fill('Pablo');assert.ok(await page.locator('.player').count()>=1);
@@ -36,7 +41,7 @@ try{
   await xls.saveAs('/tmp/contratos-'+name+'.xlsx');
   execFileSync('python3',['-c','import sys,zipfile,xml.etree.ElementTree as E; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; ns={"s":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}; w=E.fromstring(z.read("xl/workbook.xml")); assert len(w.findall(".//s:sheet",ns))==6; s=E.fromstring(z.read("xl/worksheets/sheet1.xml")); assert len(s.findall(".//s:row",ns))==int(sys.argv[2])+1','/tmp/contratos-'+name+'.xlsx',String(expected.rows.length)]);
   await page.locator('#copytext').click();await page.waitForFunction(()=>document.getElementById('message').textContent.includes('copiados'));
-  const copied=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(copied.includes(expected.rows[0].name)&&copied.includes(expected.rows.at(-1).name)&&copied.includes('Idade')&&copied.includes('Data de nascimento'));
+  const copied=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(copied.includes(expected.rows[0].name)&&copied.includes(expected.rows.at(-1).name)&&copied.includes('Idade')&&copied.includes('Data de nascimento (D.N.)')&&copied.includes('Vencimento do contrato / vínculo'));
   await page.locator('#copy').click();await page.waitForFunction(()=>document.getElementById('message').textContent.includes('Imagem integral copiada'));
   assert.deepEqual(errors,[]); console.log(name+': filtros, PNG '+size.join('x')+', XLSX seis abas, cópia integral e ausência de erros: OK');
   await context.close();
