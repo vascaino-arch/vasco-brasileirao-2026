@@ -27,7 +27,7 @@ try{
   const displayed=await page.locator('.player .player-names').allTextContents();
   for(const r of expected.rows){const full=r.fullName||r.name;assert.ok(displayed.includes(full+(r.preferredAlias?' ('+r.preferredAlias+')':'')));}
   assert.ok(displayed.every(t=>!t.includes(' / ')));
-  for(const [name,alias] of [['Cuiabano','Cuiabano'],['Johan Rojas','Rojas'],['Puma Rodríguez','Puma'],['JV Fonseca','Mutano']]){const r=expected.rows.find(x=>x.name===name);assert.ok(r);assert.equal(r.preferredAlias,alias);assert.ok(displayed.includes(r.fullName+' ('+alias+')'));}
+  for(const [name,alias] of [['Cuiabano','Cuiabano'],['Johan Rojas','Rojas'],['Puma Rodríguez','Puma'],['JV Fonseca','Mutano'],['Paulo Henrique','PH']]){const r=expected.rows.find(x=>x.name===name);assert.ok(r);assert.equal(r.preferredAlias,alias);assert.ok(displayed.includes(r.fullName+' ('+alias+')'));}
   await page.locator('#search').fill('Bebanz');assert.equal(await page.locator('.player').count(),1);assert.match(await page.locator('.player .player-names').textContent(),/Puma/);await page.locator('#search').fill('');
   assert.equal(await page.locator('.player .player-birth').count(),expected.rows.length);
   assert.equal(await page.locator('.player .player-age .player-birth').count(),expected.rows.length);
