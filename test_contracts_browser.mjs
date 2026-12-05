@@ -25,7 +25,8 @@ try{
   assert.equal(await page.locator('.player .player-age').count(),expected.rows.length);
   assert.equal(await page.locator('.player .player-names').count(),expected.rows.length);
   const displayed=await page.locator('.player .player-names').allTextContents();
-  for(const r of expected.rows){assert.ok(displayed.some(t=>t.includes(r.fullName||r.name)));for(const alias of r.aliases||[])assert.ok(displayed.some(t=>t.includes(r.fullName||r.name)&&t.includes(alias)));}
+  for(const r of expected.rows){const full=r.fullName||r.name;assert.ok(displayed.includes(full+(r.preferredAlias?' ('+r.preferredAlias+')':'')));}
+  assert.ok(displayed.every(t=>!t.includes(' / ')));
   await page.locator('#search').fill('Bebanz');assert.equal(await page.locator('.player').count(),1);assert.match(await page.locator('.player .player-names').textContent(),/Puma/);await page.locator('#search').fill('');
   assert.equal(await page.locator('.player .player-birth').count(),expected.rows.length);
   assert.equal(await page.locator('.player .player-age .player-birth').count(),expected.rows.length);
@@ -48,7 +49,7 @@ try{
   await xls.saveAs('/tmp/contratos-'+name+'.xlsx');
   execFileSync('python3',['-c','import sys,zipfile,xml.etree.ElementTree as E; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; ns={"s":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}; w=E.fromstring(z.read("xl/workbook.xml")); assert len(w.findall(".//s:sheet",ns))==6; s=E.fromstring(z.read("xl/worksheets/sheet1.xml")); assert len(s.findall(".//s:row",ns))==int(sys.argv[2])+1','/tmp/contratos-'+name+'.xlsx',String(expected.rows.length)]);
   await page.locator('#copytext').click();await page.waitForFunction(()=>document.getElementById('message').textContent.includes('copiados'));
-  const copied=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(copied.includes(expected.rows[0].fullName)&&copied.includes(expected.rows.at(-1).fullName)&&copied.includes('Apelidos / nomes esportivos')&&copied.includes('Idade')&&copied.includes('Data de nascimento (D.N.)')&&copied.includes('Vencimento do contrato / vínculo'));
+  const copied=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(copied.includes(expected.rows[0].fullName)&&copied.includes(expected.rows.at(-1).fullName)&&copied.includes('Nome esportivo / apelido')&&copied.includes('Idade')&&copied.includes('Data de nascimento (D.N.)')&&copied.includes('Vencimento do contrato / vínculo'));
   await page.locator('#copy').click();await page.waitForFunction(()=>document.getElementById('message').textContent.includes('Imagem integral copiada'));
   assert.deepEqual(errors,[]); console.log(name+': filtros, PNG '+size.join('x')+', XLSX seis abas, cópia integral e ausência de erros: OK');
   await context.close();
