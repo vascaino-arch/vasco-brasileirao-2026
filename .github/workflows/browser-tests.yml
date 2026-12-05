@@ -9,6 +9,10 @@ on:
       - 'index.html'
       - 'extras.js'
       - 'match-preview.js'
+      - 'contratos.html'
+      - 'contratos.js'
+      - 'contratos-2027.json'
+      - 'test_contracts_browser.mjs'
 permissions:
   contents: read
 concurrency:
@@ -33,6 +37,7 @@ jobs:
           trap 'kill $! 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node test_portal_browser.mjs
+          node test_contracts_browser.mjs
       - name: Guardar capturas do navegador
         if: always()
         uses: actions/upload-artifact@v4
