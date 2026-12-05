@@ -158,6 +158,141 @@
     "wany": {
       "label": "oGol — Wanyson, zagueiro",
       "url": "https://www.ogol.com.br/jogador/wanyson/974216?epoca_id=155"
+    },
+    "ageFotmob": {
+      "label": "FotMob — elenco e idades",
+      "url": "https://www.fotmob.com/pt-BR/teams/10276/squad/vasco-da-gama",
+      "status": "Idade publicada consultada em 05/12/2026; não equivale à data de nascimento."
+    },
+    "ageNet": {
+      "label": "NETVASCO — elenco atualizado em 04/12/2026",
+      "url": "https://www.netvasco.com.br/futebol/jogadores-elenco-2026.shtml",
+      "status": "Idades publicadas; conferir aniversários."
+    },
+    "ageYouth": {
+      "label": "oGol — elenco Sub-20",
+      "url": "https://www.ogol.com.br/equipe/vasco/27266",
+      "status": "Idades publicadas consultadas em 05/12/2026; verificar data de nascimento e identidade."
+    },
+    "dobDanielFuzato": {
+      "label": "Data de nascimento — Daniel Fuzato",
+      "url": "https://mail.netvasco.com.br/news/noticias16/arquivos/20261104-180848-1-.pdf#page=32",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobPablo": {
+      "label": "Data de nascimento — Pablo",
+      "url": "https://www.transfermarkt.com.br/cr-vasco-da-gama/kadernaechstesaison/verein/978/saison_id/2026",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobMarcao": {
+      "label": "Data de nascimento — Marcão",
+      "url": "https://www.ogol.com.br/jogador/marcao/979731?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobLucasRafaelAntunes": {
+      "label": "Data de nascimento — Lucas Rafael Antunes",
+      "url": "https://www.ogol.com.br/jogador/lucas-rafael/1357583?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobWanyson": {
+      "label": "Data de nascimento — Wanyson",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/sub-20/2026/689923",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobLucasdeAndrade": {
+      "label": "Data de nascimento — Lucas de Andrade",
+      "url": "https://www.ogol.com.br/jogador/lucas-andrade/1361144?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobKaiqueFerreira": {
+      "label": "Data de nascimento — Kaique Ferreira",
+      "url": "https://www.ogol.com.br/jogador/kaique/1072723?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobRiquelmeAvellar": {
+      "label": "Data de nascimento — Riquelme Avellar",
+      "url": "https://www.ogol.com.br/jogador/riquelme-avellar/966425?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobBrenoSales": {
+      "label": "Data de nascimento — Breno Sales",
+      "url": "https://www.ogol.com.br/jogador/breno-sales/1062929?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobAlison": {
+      "label": "Data de nascimento — Alison",
+      "url": "https://www.ogol.com.br/jogador/alison/1045969?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobVictorAlemao": {
+      "label": "Data de nascimento — Victor Alemão",
+      "url": "https://www.ogol.com.br/jogador/victor-alemao/1092956?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobBrunoAndre": {
+      "label": "Data de nascimento — Bruno André",
+      "url": "https://www.ogol.com.br/jogador/bruno-andre/1006497?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobLeoVilela": {
+      "label": "Data de nascimento — Léo Vilela",
+      "url": "https://www.ogol.com.br/jogador/leo-vilela/1171408?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobRenandeSousa": {
+      "label": "Data de nascimento — Renan de Sousa",
+      "url": "https://www.ogol.com.br/jogador/renan-franca/1093248?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobJhonnyMaicon": {
+      "label": "Data de nascimento — Jhonny Maicon",
+      "url": "https://www.ogol.com.br/jogador/jhonny-maicon/1055267?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobNathanAndrade": {
+      "label": "Data de nascimento — Nathan Andrade",
+      "url": "https://www.ogol.com.br/jogador/nathan-andrade/1524819?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobBrenoVereza": {
+      "label": "Data de nascimento — Breno Vereza",
+      "url": "https://www.ogol.com.br/jogador/breno-vereza/1092975?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobGianluca": {
+      "label": "Data de nascimento — Gianluca",
+      "url": "https://www.ogol.com.br/jogador/gianluca/1919435?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobOseiasPessanha": {
+      "label": "Data de nascimento — Oséias Pessanha",
+      "url": "https://www.ogol.com.br/jogador/oseias/1062825?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobAlanLescano": {
+      "label": "Data de nascimento — Alan Lescano",
+      "url": "https://netvasco.com.br/news/noticias16/arquivos/20261024-172003-1-.pdf#page=46",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobFacundoColidio": {
+      "label": "Data de nascimento — Facundo Colidio",
+      "url": "https://www.footballsquads.co.uk/brazil/2026/seriea/vasco.htm",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobLucasMelim": {
+      "label": "Data de nascimento — Lucas Melim",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20/2026/715369",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobSantiagoSosa": {
+      "label": "Data de nascimento — Santiago Sosa",
+      "url": "https://www.footballsquads.co.uk/brazil/2026/seriea/vasco.htm",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobCaduRodrigues": {
+      "label": "Data de nascimento — Cadu Rodrigues",
+      "url": "https://www.ogol.com.br/jogador/cadu-rodrigues/1025865?epoca_id=155",
+      "status": "Consultada em 05/12/2026; não comprova contrato."
     }
   },
   "rows": [
@@ -172,7 +307,12 @@
         "colina",
         "ge"
       ],
-      "note": "Liberação para retorno ao Galatasaray; compra não exercida."
+      "note": "Liberação para retorno ao Galatasaray; compra não exercida.",
+      "reportedAge": 27,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Daniel Fuzato",
@@ -185,7 +325,12 @@
         "ge",
         "pablo"
       ],
-      "note": "Saída definida; não renovará."
+      "note": "Saída definida; não renovará.",
+      "birthDate": "1997-07-04",
+      "ageSources": [
+        "dobDanielFuzato"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Tchê Tchê",
@@ -198,7 +343,12 @@
         "ge",
         "colina"
       ],
-      "note": "Saída definida; não renovará."
+      "note": "Saída definida; não renovará.",
+      "reportedAge": 34,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Jair",
@@ -211,7 +361,12 @@
         "ge",
         "colina"
       ],
-      "note": "Renovação indefinida."
+      "note": "Renovação indefinida.",
+      "reportedAge": 32,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Johan Rojas",
@@ -224,7 +379,12 @@
         "ge",
         "colina"
       ],
-      "note": "Liberado; não será renovado."
+      "note": "Liberado; não será renovado.",
+      "reportedAge": 24,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Cuiabano",
@@ -240,7 +400,12 @@
       "positionSources": [
         "tmCui"
       ],
-      "registeredName": "Luis Eduardo Soares"
+      "registeredName": "Luis Eduardo Soares",
+      "reportedAge": 23,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Pablo",
@@ -256,7 +421,12 @@
       ],
       "note": "Renovação por dois anos noticiada; assinatura/registro pendentes.",
       "proposedEnd": "2028-12",
-      "changeStatus": "renovação encaminhada"
+      "changeStatus": "renovação encaminhada",
+      "birthDate": "2003-02-11",
+      "ageSources": [
+        "dobPablo"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Robert Renan",
@@ -270,7 +440,12 @@
         "ge",
         "colina"
       ],
-      "note": "Compra exercida; definitivo a partir de janeiro/2027; nova data final não confirmada."
+      "note": "Compra exercida; definitivo a partir de janeiro/2027; nova data final não confirmada.",
+      "reportedAge": 23,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Francisco Gomes Neto",
@@ -285,6 +460,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -301,7 +481,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Marcos Emanuel"
+      "registeredName": "Marcos Emanuel",
+      "birthDate": "2006-07-19",
+      "ageSources": [
+        "dobMarcao"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Wallace Luiz",
@@ -316,6 +501,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 17,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -332,7 +522,12 @@
       "positionSources": [
         "vs26"
       ],
-      "registeredName": "Euder Galdino"
+      "registeredName": "Euder Galdino",
+      "reportedAge": 21,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Gabriel Pereira",
@@ -347,6 +542,11 @@
       "note": "",
       "positionSources": [
         "vs26"
+      ],
+      "reportedAge": 26,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
       ]
     },
     {
@@ -362,6 +562,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -377,7 +582,12 @@
       "note": "",
       "positionSources": [
         "ml20"
-      ]
+      ],
+      "birthDate": "2008-05-14",
+      "ageSources": [
+        "dobLucasRafaelAntunes"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Benjamín Garré",
@@ -388,7 +598,12 @@
       "sources": [
         "image"
       ],
-      "note": "Posição conhecida; vínculo requer conferência."
+      "note": "Posição conhecida; vínculo requer conferência.",
+      "reportedAge": 26,
+      "ageAsOf": "2026-12-04",
+      "ageSources": [
+        "ageNet"
+      ]
     },
     {
       "name": "Bernardo Manes",
@@ -404,7 +619,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Bernardo Hauschildt"
+      "registeredName": "Bernardo Hauschildt",
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
+      ]
     },
     {
       "name": "Cauan Barros",
@@ -417,7 +637,12 @@
         "ge2026",
         "colina"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 22,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Gustavo Guimarães",
@@ -432,6 +657,11 @@
       "note": "",
       "positionSources": [
         "vs26"
+      ],
+      "reportedAge": 20,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
       ]
     },
     {
@@ -446,7 +676,12 @@
         "colina",
         "vasco"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 29,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Lucas Freitas",
@@ -459,7 +694,12 @@
         "colina",
         "vasco"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 25,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Mateus Carvalho (Cocão)",
@@ -475,7 +715,12 @@
       ],
       "note": "GE de 03/12 informa acordo até dezembro/2029; dia exato e registro pendentes.",
       "proposedEnd": "2029-12",
-      "changeStatus": "acordo noticiado"
+      "changeStatus": "acordo noticiado",
+      "reportedAge": 24,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Nuno Moreira",
@@ -489,7 +734,12 @@
         "colina",
         "ge"
       ],
-      "note": "Negociável, sem saída confirmada."
+      "note": "Negociável, sem saída confirmada.",
+      "reportedAge": 27,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Phillipe Gabriel",
@@ -502,7 +752,12 @@
         "uol",
         "ge9"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 20,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Thiago Mendes",
@@ -515,7 +770,12 @@
         "colina",
         "vasco"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 34,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Walace Falcão",
@@ -532,6 +792,11 @@
       "registeredName": "Wallace Fernandes",
       "positionSources": [
         "walacePos"
+      ],
+      "reportedAge": 21,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
       ]
     },
     {
@@ -551,7 +816,12 @@
         "wany",
         "ml20"
       ],
-      "registeredName": "Wanyson Nogueira"
+      "registeredName": "Wanyson Nogueira",
+      "birthDate": "2006-02-15",
+      "ageSources": [
+        "dobWanyson"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Lucas de Andrade",
@@ -567,7 +837,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Lucas de Andrade Serra"
+      "registeredName": "Lucas de Andrade Serra",
+      "birthDate": "2008-06-07",
+      "ageSources": [
+        "dobLucasdeAndrade"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Pablo Fellipe",
@@ -579,7 +854,12 @@
         "image",
         "officialBase"
       ],
-      "note": "Site oficial cita Pablo Felipe até 31/01/2028; grafia da imagem a conferir."
+      "note": "Site oficial cita Pablo Felipe até 31/01/2028; grafia da imagem a conferir.",
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
+      ]
     },
     {
       "name": "Emanuel Ribeiro",
@@ -594,6 +874,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -609,6 +894,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -624,6 +914,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -639,7 +934,12 @@
       "note": "",
       "positionSources": [
         "ml20"
-      ]
+      ],
+      "birthDate": "2009-03-04",
+      "ageSources": [
+        "dobKaiqueFerreira"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Diego Minete",
@@ -655,7 +955,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Diego Campos"
+      "registeredName": "Diego Campos",
+      "reportedAge": 17,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Riquelme Avellar",
@@ -670,7 +975,12 @@
       "note": "",
       "positionSources": [
         "vs26"
-      ]
+      ],
+      "birthDate": "2006-03-08",
+      "ageSources": [
+        "dobRiquelmeAvellar"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Alex Bruno",
@@ -685,6 +995,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
       ]
     },
     {
@@ -700,6 +1015,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 17,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -716,7 +1036,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Lucas Miranda"
+      "registeredName": "Lucas Miranda",
+      "reportedAge": 17,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
+      ]
     },
     {
       "name": "Breno Sales",
@@ -731,7 +1056,12 @@
       "note": "",
       "positionSources": [
         "ml20"
-      ]
+      ],
+      "birthDate": "2009-11-06",
+      "ageSources": [
+        "dobBrenoSales"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Adson",
@@ -744,7 +1074,12 @@
         "colina",
         "ge"
       ],
-      "note": "Divergência: ColinaTV indica 2027; imagem indica 2028. Negociável."
+      "note": "Divergência: ColinaTV indica 2027; imagem indica 2028. Negociável.",
+      "reportedAge": 26,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Alan Saldivia",
@@ -756,7 +1091,12 @@
         "image",
         "vasco"
       ],
-      "note": "Posição identificada; data ainda não cruzada."
+      "note": "Posição identificada; data ainda não cruzada.",
+      "reportedAge": 24,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Alison",
@@ -772,7 +1112,12 @@
       "positionSources": [
         "vs26"
       ],
-      "registeredName": "Alisson de Nardi"
+      "registeredName": "Alisson de Nardi",
+      "birthDate": "2007-01-26",
+      "ageSources": [
+        "dobAlison"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Claudio Spinelli",
@@ -785,7 +1130,12 @@
         "tmSpin",
         "colina"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 29,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Bruno Duarte",
@@ -797,7 +1147,12 @@
         "image",
         "colina"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 30,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "David",
@@ -809,7 +1164,12 @@
         "image",
         "colina"
       ],
-      "note": "Divergência: ColinaTV indica 2027; imagem indica 2028."
+      "note": "Divergência: ColinaTV indica 2027; imagem indica 2028.",
+      "reportedAge": 31,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "JV Fonseca",
@@ -822,7 +1182,12 @@
         "tmJV",
         "colina"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 21,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Lucas Piton",
@@ -835,7 +1200,12 @@
         "ge2026",
         "vasco"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 26,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Luiz Carlos Lócio",
@@ -850,6 +1220,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 20,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
       ]
     },
     {
@@ -865,6 +1240,11 @@
       "note": "",
       "positionSources": [
         "zucca"
+      ],
+      "reportedAge": 20,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
       ]
     },
     {
@@ -878,7 +1258,12 @@
         "ge2026",
         "colina"
       ],
-      "note": "Divergência: GE indica 2028; ColinaTV indica 2027."
+      "note": "Divergência: GE indica 2028; ColinaTV indica 2027.",
+      "reportedAge": 30,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Victor Alemão",
@@ -894,7 +1279,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Victor Costa"
+      "registeredName": "Victor Costa",
+      "birthDate": "2007-02-21",
+      "ageSources": [
+        "dobVictorAlemao"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Bruno André",
@@ -909,7 +1299,12 @@
       "note": "",
       "positionSources": [
         "vs26"
-      ]
+      ],
+      "birthDate": "2007-01-02",
+      "ageSources": [
+        "dobBrunoAndre"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Léo Vilela",
@@ -925,7 +1320,12 @@
       "positionSources": [
         "ml17"
       ],
-      "registeredName": "Leonardo Vilela"
+      "registeredName": "Leonardo Vilela",
+      "birthDate": "2009-01-29",
+      "ageSources": [
+        "dobLeoVilela"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Lorenzzo Gomes",
@@ -941,7 +1341,12 @@
       "positionSources": [
         "ml17"
       ],
-      "registeredName": "Lorenzo Gomes"
+      "registeredName": "Lorenzo Gomes",
+      "reportedAge": 17,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
+      ]
     },
     {
       "name": "Renan de Sousa",
@@ -956,7 +1361,12 @@
       "note": "",
       "positionSources": [
         "ml20"
-      ]
+      ],
+      "birthDate": "2008-02-29",
+      "ageSources": [
+        "dobRenandeSousa"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Jhonny Maicon",
@@ -971,7 +1381,12 @@
       "note": "",
       "positionSources": [
         "ml17"
-      ]
+      ],
+      "birthDate": "2009-02-07",
+      "ageSources": [
+        "dobJhonnyMaicon"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Miguel Rodrigues",
@@ -1002,6 +1417,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 17,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -1017,7 +1437,12 @@
       "note": "",
       "positionSources": [
         "ml20"
-      ]
+      ],
+      "birthDate": "2008-06-30",
+      "ageSources": [
+        "dobNathanAndrade"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Juninho",
@@ -1033,7 +1458,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Anderson Junio"
+      "registeredName": "Anderson Junio",
+      "reportedAge": 19,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Yan Falcão",
@@ -1049,7 +1479,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Yan Gabriel"
+      "registeredName": "Yan Gabriel",
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
+      ]
     },
     {
       "name": "Breno Vereza",
@@ -1064,7 +1499,12 @@
       "note": "",
       "positionSources": [
         "vs26"
-      ]
+      ],
+      "birthDate": "2007-09-03",
+      "ageSources": [
+        "dobBrenoVereza"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Gianluca",
@@ -1080,7 +1520,12 @@
       "positionSources": [
         "ml17"
       ],
-      "registeredName": "Gianluca Rocha"
+      "registeredName": "Gianluca Rocha",
+      "birthDate": "2009-06-19",
+      "ageSources": [
+        "dobGianluca"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Oséias Pessanha",
@@ -1095,7 +1540,12 @@
       "note": "",
       "positionSources": [
         "ml17"
-      ]
+      ],
+      "birthDate": "2009-01-27",
+      "ageSources": [
+        "dobOseiasPessanha"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Alan Lescano",
@@ -1106,7 +1556,12 @@
       "sources": [
         "image"
       ],
-      "note": "Posição conhecida; data ainda não cruzada."
+      "note": "Posição conhecida; data ainda não cruzada.",
+      "birthDate": "2001-11-11",
+      "ageSources": [
+        "dobAlanLescano"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Brenner",
@@ -1118,7 +1573,12 @@
         "image",
         "colina"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 26,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Bruno Lopes",
@@ -1133,6 +1593,11 @@
       "note": "",
       "positionSources": [
         "vs26"
+      ],
+      "reportedAge": 19,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
       ]
     },
     {
@@ -1146,7 +1611,12 @@
         "colina",
         "cap"
       ],
-      "note": ""
+      "note": "",
+      "birthDate": "2000-01-04",
+      "ageSources": [
+        "dobFacundoColidio"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Gabriel Soares",
@@ -1176,7 +1646,12 @@
       "note": "",
       "positionSources": [
         "ml20"
-      ]
+      ],
+      "birthDate": "2008-03-03",
+      "ageSources": [
+        "dobLucasMelim"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Luis Felipe",
@@ -1191,6 +1666,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -1203,7 +1683,12 @@
         "image",
         "colina"
       ],
-      "note": ""
+      "note": "",
+      "reportedAge": 24,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Nicolas Tedesco",
@@ -1218,6 +1703,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -1234,7 +1724,12 @@
       "positionSources": [
         "paulinho"
       ],
-      "registeredName": "Paulo Ricardo"
+      "registeredName": "Paulo Ricardo",
+      "reportedAge": 22,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Pedro Augusto",
@@ -1249,6 +1744,11 @@
       "note": "",
       "positionSources": [
         "ml20"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
       ]
     },
     {
@@ -1261,7 +1761,12 @@
         "image",
         "colina"
       ],
-      "note": ""
+      "note": "",
+      "birthDate": "1999-05-03",
+      "ageSources": [
+        "dobSantiagoSosa"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Léo Jardim",
@@ -1273,7 +1778,12 @@
         "image",
         "ge2026"
       ],
-      "note": "GE confirma ano 2030; dia 30/12 da imagem não confirmado."
+      "note": "GE confirma ano 2030; dia 30/12 da imagem não confirmado.",
+      "reportedAge": 31,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Andrey Fernandes",
@@ -1288,6 +1798,11 @@
       "note": "",
       "positionSources": [
         "vs26"
+      ],
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
       ]
     },
     {
@@ -1304,7 +1819,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Leonardo Felix"
+      "registeredName": "Leonardo Felix",
+      "reportedAge": 18,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Ramon Rique",
@@ -1317,7 +1837,12 @@
         "geSept",
         "colina"
       ],
-      "note": "GE informa acordo até fim de 2030; ColinaTV anterior indica 2029."
+      "note": "GE informa acordo até fim de 2030; ColinaTV anterior indica 2029.",
+      "reportedAge": 19,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Samuel",
@@ -1334,7 +1859,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Samuel de Jesus"
+      "registeredName": "Samuel de Jesus",
+      "reportedAge": 20,
+      "ageAsOf": "2026-12-04",
+      "ageSources": [
+        "ageNet"
+      ]
     },
     {
       "name": "Andrés Gómez",
@@ -1347,7 +1877,12 @@
         "colina",
         "cap"
       ],
-      "note": "Divergência: imagem 15/01/2031; ColinaTV e Capology 31/01/2031."
+      "note": "Divergência: imagem 15/01/2031; ColinaTV e Capology 31/01/2031.",
+      "reportedAge": 24,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     }
   ],
   "returns": [
@@ -1380,7 +1915,12 @@
       "positionSources": [
         "riq"
       ],
-      "registeredName": "Riquelme de Carvalho"
+      "registeredName": "Riquelme de Carvalho",
+      "reportedAge": 24,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Lucas Eduardo",
@@ -1411,7 +1951,12 @@
       "positionSources": [
         "ml20"
       ],
-      "registeredName": "Ítalo da Silva"
+      "registeredName": "Ítalo da Silva",
+      "reportedAge": 19,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageYouth"
+      ]
     },
     {
       "name": "Guilherme Estrella",
@@ -1422,7 +1967,12 @@
       "sources": [
         "image"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA."
+      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "reportedAge": 21,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Loide Augusto",
@@ -1433,7 +1983,12 @@
       "sources": [
         "image"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA."
+      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "reportedAge": 26,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Luca Orellano",
@@ -1464,7 +2019,12 @@
       "positionSources": [
         "cadu"
       ],
-      "registeredName": "Carlos Eduardo"
+      "registeredName": "Carlos Eduardo",
+      "birthDate": "2007-02-26",
+      "ageSources": [
+        "dobCaduRodrigues"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Gabriel Souza",
@@ -1567,7 +2127,12 @@
         "colina",
         "ge9"
       ],
-      "note": "Não consta na relação principal enviada; verificar vínculo e eventual compra."
+      "note": "Não consta na relação principal enviada; verificar vínculo e eventual compra.",
+      "reportedAge": 23,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     },
     {
       "name": "Walace Falcão",
@@ -1579,7 +2144,12 @@
         "ge",
         "colina"
       ],
-      "note": "Emprestado ao Bangu para 2027; conferir prazo e identidade antes de vincular aos registros da imagem."
+      "note": "Emprestado ao Bangu para 2027; conferir prazo e identidade antes de vincular aos registros da imagem.",
+      "reportedAge": 21,
+      "ageAsOf": "2026-12-05",
+      "ageSources": [
+        "ageFotmob"
+      ]
     }
   ],
   "changes": [
@@ -1594,6 +2164,11 @@
     {
       "date": "2026-12-05",
       "note": "Identificado Walace Falcão (zagueiro) pela relação FERJ e elenco Vasco Social. 82/82 registros principais com posição informada; algumas funções da base são amplas (defensor, meio-campista, atacante)."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Idades: 23 datas de nascimento documentadas e 57 idades publicadas na relação principal; 2 pendentes. Sem alteração das datas contratuais."
     }
-  ]
+  ],
+  "ageChecked": "2026-12-05"
 }
