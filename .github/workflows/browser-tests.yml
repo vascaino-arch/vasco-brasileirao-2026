@@ -36,8 +36,12 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portal-server.log 2>&1 &
           trap 'kill $! 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          node test_portal_browser.mjs
-          node test_contracts_browser.mjs
+          portal_status=0
+          contracts_status=0
+          node test_portal_browser.mjs || portal_status=$?
+          node test_contracts_browser.mjs || contracts_status=$?
+          echo "PORTAL_STATUS=$portal_status CONTRACTS_STATUS=$contracts_status"
+          test "$portal_status" -eq 0 && test "$contracts_status" -eq 0
       - name: Guardar capturas do navegador
         if: always()
         uses: actions/upload-artifact@v4
