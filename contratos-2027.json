@@ -653,6 +653,81 @@
       "label": "CBF — Loide Augusto",
       "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-c/2026/897082",
       "status": "Data de nascimento consultada em 05/12/2026; não confirma vínculo contratual."
+    },
+    "namesCBFPro": {
+      "label": "CBF — relação de atletas e apelidos Série A 2026",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/60646?tab=atletas",
+      "status": "Identidade esportiva, não vigência contratual."
+    },
+    "namesCBFYouth": {
+      "label": "CBF — relação de atletas e apelidos Sub-20 2026",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/sub-20/2026/60646",
+      "status": "Identidade esportiva, não vigência contratual."
+    },
+    "nameBenjamnGarr": {
+      "label": "Ficha esportiva — Benjamín Garré",
+      "url": "https://www.transfermarkt.com.br/benjamin-garre/profil/spieler/462977",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "namePabloFellipe": {
+      "label": "Ficha esportiva — Pablo Fellipe",
+      "url": "https://www.ogol.com.br/jogador/pablo/1188304",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameNicolasTedesco": {
+      "label": "Ficha esportiva — Nicolas Tedesco",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20/2026/717182",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameAndrRicardo": {
+      "label": "Ficha esportiva — André Ricardo",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/sub-20/2025/60646?tab=atletas",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameRiquelme": {
+      "label": "Ficha esportiva — Riquelme",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/times/copa-do-brasil/sub-20/2021/20012?tab=atletas",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameLucasEduardo": {
+      "label": "Ficha esportiva — Lucas Eduardo",
+      "url": "https://www.transfermarkt.com.br/lucas-eduardo/profil/spieler/1083971",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nametaloSilva": {
+      "label": "Ficha esportiva — Ítalo Silva",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/sub-20/2025/60646?tab=atletas",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameLucaOrellano": {
+      "label": "Ficha esportiva — Luca Orellano",
+      "url": "https://pt.wikipedia.org/wiki/Luca_Orellano",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameGabrielSouza": {
+      "label": "Ficha esportiva — Gabriel Souza",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/60646?tab=atletas",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameJuanSforza": {
+      "label": "Ficha esportiva — Juan Sforza",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2025/60646/20027/20011/60646?tab=atletas",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameLyncon": {
+      "label": "Ficha esportiva — Lyncon",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/sub-20/2025/60646?tab=atletas",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameRayBreno": {
+      "label": "Ficha esportiva — Ray Breno",
+      "url": "https://www.juventude.com.br/blog/ray-breno-e-reforco-do-juventude-para-2026",
+      "status": "Identificação consultada em 05/12/2026."
+    },
+    "nameCarlosVincius": {
+      "label": "Ficha esportiva — Carlos Vinícius",
+      "url": "https://gremio.net/futebol/perfil/922",
+      "status": "Identificação consultada em 05/12/2026."
     }
   },
   "rows": [
@@ -672,7 +747,15 @@
         "dobCarlosCuesta"
       ],
       "birthDate": "1999-03-09",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Carlos Eccehomo Cuesta Figueroa",
+      "aliases": [
+        "Carlos Cuesta",
+        "Cuesta"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Daniel Fuzato",
@@ -690,7 +773,15 @@
       "ageSources": [
         "dobDanielFuzato"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Daniel Cerantola Fuzato",
+      "aliases": [
+        "Daniel Fuzato",
+        "Fuzato"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Tchê Tchê",
@@ -708,7 +799,14 @@
         "dobTcheTche"
       ],
       "birthDate": "1992-08-30",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Danilo das Neves Pinheiro",
+      "aliases": [
+        "Tchê Tchê"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Jair",
@@ -726,7 +824,14 @@
         "dobJair"
       ],
       "birthDate": "1994-08-26",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Jair Rodrigues Junior",
+      "aliases": [
+        "Jair"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Johan Rojas",
@@ -744,7 +849,15 @@
         "dobJohanRojas"
       ],
       "birthDate": "2002-09-20",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Johan Rojas Echavarria",
+      "aliases": [
+        "Johan Rojas",
+        "Rojas"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Cuiabano",
@@ -765,7 +878,15 @@
         "dobCuiabano"
       ],
       "birthDate": "2003-02-16",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Luis Eduardo Soares da Silva",
+      "aliases": [
+        "Cuiabano",
+        "Luis Eduardo Soares"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Pablo",
@@ -786,7 +907,15 @@
       "ageSources": [
         "dobPablo"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Pablo de Paula Cardoso",
+      "aliases": [
+        "Pablo",
+        "Pablo de Paula"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Robert Renan",
@@ -805,7 +934,14 @@
         "dobRobertRenan"
       ],
       "birthDate": "2003-10-11",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Robert Renan Alves Barbosa",
+      "aliases": [
+        "Robert Renan"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Francisco Gomes Neto",
@@ -825,7 +961,15 @@
         "dobFranciscoGomesNeto"
       ],
       "birthDate": "2008-04-21",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Francisco Gomes da Silva Neto",
+      "aliases": [
+        "Francisco Gomes Neto",
+        "Netinho"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Marcão",
@@ -846,7 +990,16 @@
       "ageSources": [
         "dobMarcao"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Marcos Emanuel Soares Cardoso",
+      "aliases": [
+        "Marcão",
+        "Marcos",
+        "Marcos Emanuel"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Wallace Luiz",
@@ -866,7 +1019,15 @@
         "dobWallaceLuiz"
       ],
       "birthDate": "2009-02-22",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Wallace Luiz da Silva",
+      "aliases": [
+        "Wallace Luiz",
+        "Wallace"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Euder",
@@ -887,7 +1048,15 @@
         "dobEuder"
       ],
       "birthDate": "2005-03-18",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Euder Galdino da Silva",
+      "aliases": [
+        "Euder",
+        "Euder Galdino"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Gabriel Pereira",
@@ -907,7 +1076,15 @@
         "dobGabrielPereira"
       ],
       "birthDate": "2000-05-07",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Gabriel Pereira Magalhães dos Santos",
+      "aliases": [
+        "Gabriel Pereira",
+        "Gabriel Santos"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Davi Gomes",
@@ -927,7 +1104,15 @@
         "dobDaviGomes"
       ],
       "birthDate": "2008-02-29",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Davi Gomes de Oliveira",
+      "aliases": [
+        "Davi Gomes",
+        "Davi"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Lucas Rafael Antunes",
@@ -947,7 +1132,14 @@
       "ageSources": [
         "dobLucasRafaelAntunes"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lucas Rafael Antunes",
+      "aliases": [
+        "Lucão"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Benjamín Garré",
@@ -963,7 +1155,15 @@
         "dobBenjaminGarre"
       ],
       "birthDate": "2000-07-11",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Benjamín Antonio Garré",
+      "aliases": [
+        "Benjamín Garré",
+        "Garré"
+      ],
+      "nameSources": [
+        "nameBenjamnGarr"
+      ]
     },
     {
       "name": "Bernardo Manes",
@@ -984,7 +1184,16 @@
         "dobBernardoManes"
       ],
       "birthDate": "2008-09-08",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Bernardo Hauschildt Manes",
+      "aliases": [
+        "Bernardo Manes",
+        "Bernardo",
+        "Bernardo Hauschildt"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Cauan Barros",
@@ -1002,7 +1211,15 @@
         "dobCauanBarros"
       ],
       "birthDate": "2004-05-06",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Cauan Lucas Barros da Luz",
+      "aliases": [
+        "Cauan Barros",
+        "Barros"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Gustavo Guimarães",
@@ -1022,7 +1239,15 @@
         "dobGustavoGuimaraes"
       ],
       "birthDate": "2006-08-30",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Gustavo Guimarães Soares",
+      "aliases": [
+        "Gustavo Guimarães",
+        "Gustavo"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Puma Rodríguez",
@@ -1041,7 +1266,16 @@
         "dobPumaRodriguez"
       ],
       "birthDate": "1997-03-14",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Jose Luis Rodriguez Bebanz",
+      "aliases": [
+        "Puma Rodríguez",
+        "Puma",
+        "Pumita"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Lucas Freitas",
@@ -1059,7 +1293,14 @@
         "dobLucasFreitas"
       ],
       "birthDate": "2001-01-20",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lucas de Freitas Molarinho Chagas",
+      "aliases": [
+        "Lucas Freitas"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Mateus Carvalho (Cocão)",
@@ -1080,7 +1321,15 @@
         "dobMateusCarvalhoCocao"
       ],
       "birthDate": "2002-03-18",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Mateus Carvalho dos Santos",
+      "aliases": [
+        "Mateus Carvalho",
+        "Cocão"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Nuno Moreira",
@@ -1099,7 +1348,15 @@
         "dobNunoMoreira"
       ],
       "birthDate": "1999-06-16",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Nuno Gonçalo Rocha Moreira",
+      "aliases": [
+        "Nuno Moreira",
+        "Nuno"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Phillipe Gabriel",
@@ -1117,7 +1374,14 @@
         "dobPhillipeGabriel"
       ],
       "birthDate": "2006-02-23",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Phillipe Gabriel Pires de Oliveira",
+      "aliases": [
+        "Phillipe Gabriel"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Thiago Mendes",
@@ -1135,7 +1399,14 @@
         "dobThiagoMendes"
       ],
       "birthDate": "1992-03-15",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Thiago Henrique Santos Mendes",
+      "aliases": [
+        "Thiago Mendes"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Walace Falcão",
@@ -1157,7 +1428,16 @@
         "dobWalaceFalcao"
       ],
       "birthDate": "2005-03-07",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Walace Fernandes Alves Falcao",
+      "aliases": [
+        "Walace Falcão",
+        "Walace",
+        "Wallace Fernandes"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Wanyson",
@@ -1181,7 +1461,15 @@
       "ageSources": [
         "dobWanyson"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Wanyson Nogueira de Oliveira",
+      "aliases": [
+        "Wanyson",
+        "Wanyson Nogueira"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Lucas de Andrade",
@@ -1202,7 +1490,14 @@
       "ageSources": [
         "dobLucasdeAndrade"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lucas de Andrade Serra",
+      "aliases": [
+        "Lucas de Andrade"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Pablo Fellipe",
@@ -1219,7 +1514,15 @@
         "dobPabloFellipe"
       ],
       "birthDate": "2008-07-20",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Pablo Fellipe Vieira da Silva",
+      "aliases": [
+        "Pablo Fellipe",
+        "Pablo"
+      ],
+      "nameSources": [
+        "namePabloFellipe"
+      ]
     },
     {
       "name": "Emanuel Ribeiro",
@@ -1239,7 +1542,15 @@
         "dobEmanuelRibeiro"
       ],
       "birthDate": "2008-01-18",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Emanuel Ribeiro Feital Lima",
+      "aliases": [
+        "Emanuel Ribeiro",
+        "Emanuel"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "João Vitor Cardoso",
@@ -1259,7 +1570,15 @@
         "dobJoaoVitorCardoso"
       ],
       "birthDate": "2008-11-12",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Joao Vitor Cardoso Silva",
+      "aliases": [
+        "João Vitor Cardoso",
+        "João Vitor"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Cristofer Cauan",
@@ -1279,7 +1598,15 @@
         "dobCristoferCauan"
       ],
       "birthDate": "2008-07-22",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Cristofer Cauan Bispo Amaral",
+      "aliases": [
+        "Cristofer Cauan",
+        "Cristofer"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Kaique Ferreira",
@@ -1299,7 +1626,15 @@
       "ageSources": [
         "dobKaiqueFerreira"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Kaique Ferreira de Souza",
+      "aliases": [
+        "Kaique Ferreira",
+        "Kaique"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Diego Minete",
@@ -1320,7 +1655,15 @@
         "dobDiegoMinete"
       ],
       "birthDate": "2009-01-27",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Diego Campos Minete",
+      "aliases": [
+        "Diego Minete",
+        "Diego Campos"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Riquelme Avellar",
@@ -1340,7 +1683,15 @@
       "ageSources": [
         "dobRiquelmeAvellar"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Riquelme Avellar da Silva Fortes",
+      "aliases": [
+        "Riquelme Avellar",
+        "Avellar"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Alex Bruno",
@@ -1360,7 +1711,15 @@
         "dobAlexBruno"
       ],
       "birthDate": "2008-01-30",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Alex Bruno Miranda Azevedo",
+      "aliases": [
+        "Alex Bruno",
+        "Alex"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Guilherme Cuquejo",
@@ -1380,7 +1739,15 @@
         "dobGuilhermeCuquejo"
       ],
       "birthDate": "2009-07-02",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Guilherme Cuquejo Melo",
+      "aliases": [
+        "Guilherme Cuquejo",
+        "Guilherme"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Lucas Ovídio",
@@ -1401,7 +1768,15 @@
         "dobLucasOvidio"
       ],
       "birthDate": "2009-09-22",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lucas Miranda Ovídio",
+      "aliases": [
+        "Lucas Ovídio",
+        "Lucas Miranda"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Breno Sales",
@@ -1421,7 +1796,14 @@
       "ageSources": [
         "dobBrenoSales"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Breno Sales do Nascimento",
+      "aliases": [
+        "Breno Sales"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Adson",
@@ -1439,7 +1821,14 @@
         "dobAdson"
       ],
       "birthDate": "2000-10-06",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Adson Ferreira Soares",
+      "aliases": [
+        "Adson"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Alan Saldivia",
@@ -1456,7 +1845,15 @@
         "dobAlanSaldivia"
       ],
       "birthDate": "2002-04-06",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Alan Gabriel Saldivia Vazquez",
+      "aliases": [
+        "Alan Saldivia",
+        "Saldivia"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Alison",
@@ -1477,7 +1874,15 @@
       "ageSources": [
         "dobAlison"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Alison de Nardi Araujo",
+      "aliases": [
+        "Alison",
+        "Alisson de Nardi"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Claudio Spinelli",
@@ -1495,7 +1900,15 @@
         "dobClaudioSpinelli"
       ],
       "birthDate": "1997-01-21",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Claudio Paul Spinelli",
+      "aliases": [
+        "Claudio Spinelli",
+        "Spinelli"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Bruno Duarte",
@@ -1512,7 +1925,14 @@
         "dobBrunoDuarte"
       ],
       "birthDate": "1996-03-24",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Bruno Duarte da Silva",
+      "aliases": [
+        "Bruno Duarte"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "David",
@@ -1529,7 +1949,14 @@
         "dobDavid"
       ],
       "birthDate": "1995-10-17",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "David Correa da Fonseca",
+      "aliases": [
+        "David"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "JV Fonseca",
@@ -1547,7 +1974,15 @@
         "dobJVFonseca"
       ],
       "birthDate": "2005-05-29",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "João Vitor Fonseca da Silva",
+      "aliases": [
+        "JV Fonseca",
+        "João Vitor"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Lucas Piton",
@@ -1565,7 +2000,15 @@
         "dobLucasPiton"
       ],
       "birthDate": "2000-10-09",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lucas Piton Crivellaro",
+      "aliases": [
+        "Lucas Piton",
+        "Piton"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Luiz Carlos Lócio",
@@ -1585,7 +2028,14 @@
         "dobLuizCarlosLocio"
       ],
       "birthDate": "2006-07-05",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Luiz Carlos Locio",
+      "aliases": [
+        "Luiz"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Lukas Zuccarello",
@@ -1605,7 +2055,15 @@
         "dobLukasZuccarello"
       ],
       "birthDate": "2006-12-02",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lukas Rocha Zuccarello",
+      "aliases": [
+        "Lukas Zuccarello",
+        "Lukas"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Paulo Henrique",
@@ -1623,7 +2081,15 @@
         "dobPauloHenrique"
       ],
       "birthDate": "1996-07-25",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Paulo Henrique de Oliveira Alves",
+      "aliases": [
+        "Paulo Henrique",
+        "PH"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Victor Alemão",
@@ -1644,7 +2110,16 @@
       "ageSources": [
         "dobVictorAlemao"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Victor Costa de Albuquerque",
+      "aliases": [
+        "Victor Alemão",
+        "Alemão",
+        "Victor Costa"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Bruno André",
@@ -1664,7 +2139,14 @@
       "ageSources": [
         "dobBrunoAndre"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Bruno Andre Azevedo Ribeiro",
+      "aliases": [
+        "Bruno André"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Léo Vilela",
@@ -1685,7 +2167,16 @@
       "ageSources": [
         "dobLeoVilela"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Leonardo Vilela Sousa",
+      "aliases": [
+        "Léo Vilela",
+        "Leondro",
+        "Leonardo Vilela"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Lorenzzo Gomes",
@@ -1706,7 +2197,16 @@
         "dobLorenzzoGomes"
       ],
       "birthDate": "2009-01-30",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lorenzzo Gomes de Medeiros",
+      "aliases": [
+        "Lorenzzo Gomes",
+        "Lorenzzo",
+        "Lorenzo Gomes"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Renan de Sousa",
@@ -1726,7 +2226,15 @@
       "ageSources": [
         "dobRenandeSousa"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Renan de Sousa França",
+      "aliases": [
+        "Renan de Sousa",
+        "Renan"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Jhonny Maicon",
@@ -1746,7 +2254,15 @@
       "ageSources": [
         "dobJhonnyMaicon"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Jhonny Maicon Rodrigues Marques",
+      "aliases": [
+        "Jhonny Maicon",
+        "Jhonny"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Miguel Rodrigues",
@@ -1767,7 +2283,16 @@
       "ageSources": [
         "dobMiguelRodrigues"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Miguel Abrenhosa Rodrigues",
+      "aliases": [
+        "Miguel Rodrigues",
+        "Miguel",
+        "Miguel Abrenhosa"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Matheus Lopes",
@@ -1787,7 +2312,15 @@
         "dobMatheusLopes"
       ],
       "birthDate": "2009-10-14",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Matheus Lopes Ferreira",
+      "aliases": [
+        "Matheus Lopes",
+        "Matheus"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Nathan Andrade",
@@ -1807,7 +2340,15 @@
       "ageSources": [
         "dobNathanAndrade"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Nathan Andrade Silva",
+      "aliases": [
+        "Nathan Andrade",
+        "Nathan"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Juninho",
@@ -1828,7 +2369,15 @@
         "dobJuninho"
       ],
       "birthDate": "2007-04-24",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Anderson Júnio Felix do Nascimento",
+      "aliases": [
+        "Juninho",
+        "Anderson Junio"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Yan Falcão",
@@ -1849,7 +2398,16 @@
         "dobYanFalcao"
       ],
       "birthDate": "2008-10-02",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Yan Gabriel Falcão Pereira da Costa",
+      "aliases": [
+        "Yan Falcão",
+        "Maranhão",
+        "Yan Gabriel"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Breno Vereza",
@@ -1869,7 +2427,14 @@
       "ageSources": [
         "dobBrenoVereza"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Breno Vereza da Silva",
+      "aliases": [
+        "Breno Vereza"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Gianluca",
@@ -1890,7 +2455,15 @@
       "ageSources": [
         "dobGianluca"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Gianluca Rocha Longo Pontes",
+      "aliases": [
+        "Gianluca",
+        "Gianluca Rocha"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Oséias Pessanha",
@@ -1910,7 +2483,14 @@
       "ageSources": [
         "dobOseiasPessanha"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Oséias Pessanha",
+      "aliases": [
+        "Oséias"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Alan Lescano",
@@ -1926,7 +2506,15 @@
       "ageSources": [
         "dobAlanLescano"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Alan Hernan Lescano",
+      "aliases": [
+        "Alan Lescano",
+        "Lescano"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Brenner",
@@ -1943,7 +2531,14 @@
         "dobBrenner"
       ],
       "birthDate": "2000-01-16",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Brenner Souza da Silva",
+      "aliases": [
+        "Brenner"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Bruno Lopes",
@@ -1963,7 +2558,15 @@
         "dobBrunoLopes"
       ],
       "birthDate": "2007-07-25",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Bruno Lopes Ferreira",
+      "aliases": [
+        "Bruno Lopes",
+        "Bruno"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Facundo Colidio",
@@ -1981,7 +2584,14 @@
       "ageSources": [
         "dobFacundoColidio"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Facundo Colidio",
+      "aliases": [
+        "Facundo"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Gabriel Soares",
@@ -2001,7 +2611,14 @@
       "ageSources": [
         "dobGabrielSoares"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Gabriel Soares da Silva",
+      "aliases": [
+        "Gabriel Soares"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Lucas Melim",
@@ -2021,7 +2638,14 @@
       "ageSources": [
         "dobLucasMelim"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lucas Melim da Costa Pinto",
+      "aliases": [
+        "Lucas Melim"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Luis Felipe",
@@ -2041,7 +2665,14 @@
         "dobLuisFelipe"
       ],
       "birthDate": "2008-06-14",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Luis Felipe dos Santos Silva",
+      "aliases": [
+        "Luis Felipe"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Marino Hinestroza",
@@ -2058,7 +2689,15 @@
         "dobMarinoHinestroza"
       ],
       "birthDate": "2002-07-08",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Marino Hinestroza Angulo",
+      "aliases": [
+        "Marino Hinestroza",
+        "Marino"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Nicolas Tedesco",
@@ -2078,7 +2717,15 @@
         "dobNicolasTedesco"
       ],
       "birthDate": "2008-06-16",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Nicolas Tedesco Borba",
+      "aliases": [
+        "Nicolas Tedesco",
+        "Tedesco"
+      ],
+      "nameSources": [
+        "nameNicolasTedesco"
+      ]
     },
     {
       "name": "Paulinho",
@@ -2099,7 +2746,16 @@
         "dobPaulinho"
       ],
       "birthDate": "2004-06-29",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Paulo Ricardo Alves Ibelli",
+      "aliases": [
+        "Paulinho",
+        "Paulo",
+        "Paulo Ricardo"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Pedro Augusto",
@@ -2119,7 +2775,14 @@
         "dobPedroAugusto"
       ],
       "birthDate": "2008-02-29",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Pedro Augusto Silva Ferreira",
+      "aliases": [
+        "Pedro Augusto"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Santiago Sosa",
@@ -2136,7 +2799,14 @@
       "ageSources": [
         "dobSantiagoSosa"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Santiago Sosa",
+      "aliases": [
+        "Sosa"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Léo Jardim",
@@ -2153,7 +2823,14 @@
         "dobLeoJardim"
       ],
       "birthDate": "1995-03-20",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Leonardo César Jardim",
+      "aliases": [
+        "Léo Jardim"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Andrey Fernandes",
@@ -2173,7 +2850,15 @@
         "dobAndreyFernandes"
       ],
       "birthDate": "2008-02-05",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Andrey Fernandes de Oliveira Nunes",
+      "aliases": [
+        "Andrey Fernandes",
+        "Andrey"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Léo Félix",
@@ -2194,7 +2879,15 @@
         "dobLeoFelix"
       ],
       "birthDate": "2008-04-17",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Leonardo Felix de Souza Junior",
+      "aliases": [
+        "Léo Félix",
+        "Leonardo Felix"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Ramon Rique",
@@ -2212,7 +2905,14 @@
         "dobRamonRique"
       ],
       "birthDate": "2007-10-02",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Ramon Rique Santos de Souza Barros",
+      "aliases": [
+        "Ramon Rique"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Samuel",
@@ -2234,7 +2934,15 @@
         "dobSamuel"
       ],
       "birthDate": "2006-02-14",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Samuel de Jesus dos Santos",
+      "aliases": [
+        "Samuel",
+        "Samuel de Jesus"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Andrés Gómez",
@@ -2252,7 +2960,15 @@
         "dobAndresGomez"
       ],
       "birthDate": "2002-09-12",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Carlos Andrés Gómez Hinestroza",
+      "aliases": [
+        "Andrés Gómez",
+        "Hinestroza"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     }
   ],
   "returns": [
@@ -2274,7 +2990,14 @@
       "ageSources": [
         "dobAndrRicardo"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "André Ricardo Gomes da Silva Delço",
+      "aliases": [
+        "André Ricardo"
+      ],
+      "nameSources": [
+        "nameAndrRicardo"
+      ]
     },
     {
       "name": "Riquelme",
@@ -2295,7 +3018,15 @@
         "dobRiquelme"
       ],
       "birthDate": "2002-08-28",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Riquelme de Carvalho Araujo Viana",
+      "aliases": [
+        "Riquelme",
+        "Riquelme de Carvalho"
+      ],
+      "nameSources": [
+        "nameRiquelme"
+      ]
     },
     {
       "name": "Lucas Eduardo",
@@ -2315,7 +3046,14 @@
       "ageSources": [
         "dobLucasEduardo"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lucas Eduardo de Souza Oliveira",
+      "aliases": [
+        "Lucas Eduardo"
+      ],
+      "nameSources": [
+        "nameLucasEduardo"
+      ]
     },
     {
       "name": "Ítalo Silva",
@@ -2336,7 +3074,16 @@
         "dobItaloSilva"
       ],
       "birthDate": "2007-02-24",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Italo da Silva Sousa",
+      "aliases": [
+        "Ítalo Silva",
+        "Italo",
+        "Ítalo da Silva"
+      ],
+      "nameSources": [
+        "nametaloSilva"
+      ]
     },
     {
       "name": "Guilherme Estrella",
@@ -2352,7 +3099,15 @@
         "dobGuilhermeEstrella"
       ],
       "birthDate": "2005-01-06",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Guilherme Estrella de Paiva",
+      "aliases": [
+        "Guilherme Estrella",
+        "Estrella"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Loide Augusto",
@@ -2368,7 +3123,15 @@
         "dobLoideAugusto"
       ],
       "birthDate": "2000-02-26",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Loide Antonio Augusto",
+      "aliases": [
+        "Loide Augusto",
+        "Loide"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Luca Orellano",
@@ -2384,7 +3147,15 @@
       "ageSources": [
         "dobLucaOrellano"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Luca Nicolás Orellano",
+      "aliases": [
+        "Luca Orellano",
+        "Orellano"
+      ],
+      "nameSources": [
+        "nameLucaOrellano"
+      ]
     }
   ],
   "loans": [
@@ -2409,7 +3180,16 @@
       "ageSources": [
         "dobCaduRodrigues"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Carlos Eduardo Coelho Gonçalves Rodrigues",
+      "aliases": [
+        "Cadu Rodrigues",
+        "Carlos Eduardo",
+        "Cadu"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     },
     {
       "name": "Gabriel Souza",
@@ -2431,7 +3211,15 @@
       "ageSources": [
         "dobGabrielSouza"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Gabriel Souza da Silva",
+      "aliases": [
+        "Gabriel Souza",
+        "GB"
+      ],
+      "nameSources": [
+        "nameGabrielSouza"
+      ]
     },
     {
       "name": "Juan Sforza",
@@ -2449,7 +3237,15 @@
       "ageSources": [
         "dobJuanSforza"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Juan Sebastian Sforza",
+      "aliases": [
+        "Juan Sforza",
+        "Sforza"
+      ],
+      "nameSources": [
+        "nameJuanSforza"
+      ]
     },
     {
       "name": "Lyncon",
@@ -2467,7 +3263,14 @@
       "ageSources": [
         "dobLyncon"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Lyncon Correa Gonçalves",
+      "aliases": [
+        "Lyncon"
+      ],
+      "nameSources": [
+        "nameLyncon"
+      ]
     },
     {
       "name": "Ray Breno",
@@ -2489,7 +3292,14 @@
       "ageSources": [
         "dobRayBreno"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Ray Breno Silva Valentim",
+      "aliases": [
+        "Ray Breno"
+      ],
+      "nameSources": [
+        "nameRayBreno"
+      ]
     },
     {
       "name": "Wisley",
@@ -2511,7 +3321,14 @@
       "ageSources": [
         "dobWisley"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Wisley da Silva Oliveira",
+      "aliases": [
+        "Wisley"
+      ],
+      "nameSources": [
+        "namesCBFYouth"
+      ]
     }
   ],
   "movements": [
@@ -2530,7 +3347,14 @@
       "ageSources": [
         "dobCarlosVincius"
       ],
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Carlos Vinícius Alves Morais",
+      "aliases": [
+        "Carlos Vinícius"
+      ],
+      "nameSources": [
+        "nameCarlosVincius"
+      ]
     },
     {
       "name": "Cuiabano",
@@ -2547,7 +3371,14 @@
         "dobCuiabano"
       ],
       "birthDate": "2003-02-16",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Luis Eduardo Soares da Silva",
+      "aliases": [
+        "Cuiabano"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     },
     {
       "name": "Walace Falcão",
@@ -2564,7 +3395,15 @@
         "dobWalaceFalcao"
       ],
       "birthDate": "2005-03-07",
-      "ageChecked": "2026-12-05"
+      "ageChecked": "2026-12-05",
+      "fullName": "Walace Fernandes Alves Falcao",
+      "aliases": [
+        "Walace Falcão",
+        "Walace"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ]
     }
   ],
   "changes": [
@@ -2599,6 +3438,10 @@
     {
       "date": "2026-12-05",
       "note": "Datas de nascimento completadas por fichas individuais esportivas; vencimentos e status contratuais preservados."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Acrescentados nomes completos e apelidos publicados em fichas esportivas, sem modificar datas contratuais."
     }
   ],
   "ageChecked": "2026-12-05"
