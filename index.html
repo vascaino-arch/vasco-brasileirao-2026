@@ -385,11 +385,12 @@ const portalParams=new URLSearchParams(location.search);
 function automaticSeason(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
- return Math.max(PORTAL_PRIMARY_YEAR,+p.year-(+p.month===1&&+p.day<10?1:0));
+ return Math.max(PORTAL_BASE_YEAR,+p.year-(+p.month===1&&+p.day<10?1:0));
 }
 const activeSeason=automaticSeason();
+const primarySeason=Math.max(PORTAL_PRIMARY_YEAR,activeSeason);
 const explicitYear=Number(portalParams.get('ano'));
-const selectedSeason=Number.isInteger(explicitYear)&&(KNOWN_SEASONS.includes(explicitYear)||explicitYear===activeSeason+1)?explicitYear:activeSeason;
+const selectedSeason=Number.isInteger(explicitYear)&&(KNOWN_SEASONS.includes(explicitYear)||explicitYear===activeSeason+1)?explicitYear:primarySeason;
 const portalView=['historico','comparativos'].includes(portalParams.get('aba'))?portalParams.get('aba'):'temporada';
 let dashboardYear=2026;
 const localSeasonPath=y=>y===2026?'./data.json':'./temporadas/'+y+'.json';
@@ -429,12 +430,12 @@ function renderSeasonNav(){
  $('calendar2027').hidden=!(portalView==='temporada'&&selectedSeason===2027);
  renderTransferWindow();
  const available=[...new Set([...availableSeasonYears,activeSeason,activeSeason+1])].filter(y=>y<=activeSeason+1).sort((a,b)=>b-a);
- const main=[activeSeason,activeSeason-1];
- $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===activeSeason?' · Principal':' · Anterior')+'</a>').join('')+
+ const main=[primarySeason,primarySeason-1];
+ $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===primarySeason?' · Principal':' · Anterior')+'</a>').join('')+
  '<label class="control">Outras temporadas<select id="seasonPick"><option value="">Escolher ano</option>'+available.filter(y=>!main.includes(y)).map(y=>'<option value="'+y+'" '+(portalView==='temporada'&&selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'+
  ['comparativos','historico'].map(v=>'<a href="'+seasonUrl(activeSeason,v)+'" '+(portalView===v?'aria-current="page"':'')+'>'+(v==='historico'?'Histórico':'Comparativos')+'</a>').join('')+
  '<a href="./contratos.html">Contratos</a>'+
- '<span class="season-note">Em destaque: '+activeSeason+'</span>';
+ '<span class="season-note">Em destaque: '+primarySeason+'</span>';
  if($('seasonPick'))$('seasonPick').onchange=e=>{if(e.target.value)location.href=seasonUrl(+e.target.value);};
  document.querySelector('header .eyebrow').textContent=portalView==='temporada'?'Brasileirão Série A · Temporada '+selectedSeason:portalView==='historico'?'Histórico · Pontos corridos':'Comparativos · Pontos corridos';
 }
@@ -1311,8 +1312,8 @@ function startAutoRefresh(){
  const schedule=ms=>{clearTimeout(timer);timer=setTimeout(tick,ms);};
  async function tick(){
   if(running)return;
-  if(!portalParams.has('ano')&&automaticSeason()!==activeSeason){location.reload();return;}
-  if(document.hidden||portalView!=='temporada'||selectedSeason!==activeSeason){schedule(60000);return;}
+  if(!portalParams.has('ano')&&Math.max(PORTAL_PRIMARY_YEAR,automaticSeason())!==primarySeason){location.reload();return;}
+  if(document.hidden||portalView!=='temporada'||(selectedSeason!==activeSeason&&selectedSeason!==primarySeason)){schedule(60000);return;}
   running=true;
   const startedAt=Date.now();
   try{const fresh=await fetchSeason(selectedSeason);if(fresh){if(selectedSeason===2026)applyLiveSnapshot(fresh);else if(fresh.updated!==data?.updated){sessionStorage.setItem('vasco1898Scroll',String(window.scrollY));location.reload();return;}}}

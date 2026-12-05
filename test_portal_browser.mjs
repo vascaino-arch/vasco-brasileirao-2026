@@ -152,9 +152,13 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal(await page.locator('#liveBanner').isVisible(),false);
   });
   await check(label+' no uncaught JavaScript errors',async()=>assert.deepEqual(errors,[]));
-  await page.goto(origin+'/?ano=2027',{waitUntil:'domcontentloaded'});
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
   await page.locator('#seasonIntro .pm-calendar-difficulty').waitFor({state:'visible',timeout:15000});
+  await check(label+' 2027 default season and direct 2026 link',async()=>{
+   assert.match(await page.locator('#seasonNav a[aria-current="page"]').innerText(),/2027.*Principal/);
+   assert.match(await page.locator('#seasonNav a[href="?ano=2026"]').innerText(),/2026/);
+  });
   await check(label+' 2027 preseason difficulty placeholder',async()=>{
    assert.match(await page.locator('#seasonIntro').innerText(),/Calendário de jogos ainda não publicado para 2027/);
    assert.match(await page.locator('#seasonIntro .pm-calendar-difficulty').innerText(),/Dificuldade do calendário/);
