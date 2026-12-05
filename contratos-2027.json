@@ -733,6 +733,16 @@
       "label": "GE — João Victor, conhecido como Mutano",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/01/26/vasco-faz-acordo-com-o-nova-iguacu-e-contrata-joao-victor-em-definitivo.ghtml",
       "status": "Identificação esportiva."
+    },
+    "robertVasco0512": {
+      "label": "Vasco — comunicado indicado pelo usuário em 05/12/2026",
+      "url": "https://vasco.com.br/noticias/1602108",
+      "status": "Link oficial fornecido pelo usuário; conteúdo não acessível nesta consulta. Vencimento de 31/12/2030 informado pelo usuário; conferir publicação e BIRA/BID."
+    },
+    "robertGE0412": {
+      "label": "GE — mercado do Vasco, 04/12/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/04/contratacoes-do-vasco-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
+      "status": "Confirma opção de compra exercida; não informa vencimento."
     }
   },
   "rows": [
@@ -932,16 +942,18 @@
     {
       "name": "Robert Renan",
       "position": "Zagueiro",
-      "end": "2026-12-31",
-      "type": "empréstimo recebido",
+      "end": "2030-12-31",
+      "type": "contrato definitivo a partir de 2027",
       "status": "cruzamento parcial",
       "sources": [
         "image",
         "robert",
         "ge",
-        "colina"
+        "colina",
+        "robertVasco0512",
+        "robertGE0412"
       ],
-      "note": "Compra exercida; definitivo a partir de janeiro/2027; nova data final não confirmada.",
+      "note": "Compra exercida; vínculo definitivo a partir de janeiro/2027. Novo vencimento em 31/12/2030 informado em 05/12/2026 pelo usuário com link do Vasco; data ainda pendente de confirmação direta no comunicado e BIRA/BID. Empréstimo anterior até 31/12/2026.",
       "ageSources": [
         "dobRobertRenan"
       ],
@@ -3560,6 +3572,10 @@
     {
       "date": "2026-12-05",
       "note": "Paulo Henrique passa a ser exibido com o único apelido PH, conforme preferência editorial do usuário."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Robert Renan: vencimento atualizado de 31/12/2026 para 31/12/2030, conforme informação do usuário com link oficial do Vasco; compra confirmada pelo GE; prazo exato pendente de verificação direta. Transferido para grupo 2030, sem duplicação."
     }
   ],
   "ageChecked": "2026-12-05"
