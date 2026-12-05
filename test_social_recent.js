@@ -14,3 +14,12 @@ assert.equal(ctx.socialRecentGames(next,2027,10).map(x=>x.r).join(','),'2,1');
 assert.equal(ctx.socialRecentGames(next,2028,5).length,0);
 assert.equal(ctx.socialRecentGames({season:2028,rounds:{}},2028,10).length,0);
 console.log('Social art chronology: all assertions passed (R21 Chapecoense, R38, 5/10, partial round, future seasons).');
+
+// Indicators use only the selected completed matches, even for an incomplete sample.
+const a5=ctx.socialRecentStats(five),a10=ctx.socialRecentStats(ten);
+assert.equal(a5.points,12);assert.equal(a5.rate,80);assert.equal(a5.gf,9);assert.equal(a5.ga,2);
+assert.equal(a10.points,19);assert.ok(Math.abs(a10.rate-63.33333333333333)<1e-9);assert.equal(a10.gf,16);assert.equal(a10.ga,10);
+assert.equal(ctx.socialRecentPercent(a10.rate),'63,3%');
+const short=ctx.socialRecentStats([{gf:1,ga:1},{gf:2,ga:0}]);assert.equal(short.points,4);assert.equal(short.gf,3);assert.equal(short.ga,1);assert.equal(ctx.socialRecentPercent(short.rate),'66,7%');
+const none=ctx.socialRecentStats([]);assert.equal(none.rate,null);assert.equal(none.gf,null);assert.equal(none.ga,null);assert.equal(ctx.socialRecentPercent(none.rate),'—');
+console.log('Social art indicators: 5/10 real results, partial sample and empty season passed.');
