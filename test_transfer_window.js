@@ -12,3 +12,22 @@ for(const [start,end] of vm.runInContext('TRANSFER_WINDOWS_2027',ctx)){const sho
 assert.ok(html.includes('id="transferWindow2027"'));
 assert.ok(html.includes("el.hidden=!(portalView==='temporada'&&selectedSeason===2027)"));
 console.log('Transfer windows: '+cases.length+' boundary cases passed.');
+
+// FIFA notices: all five event boundaries, in Brasília time, plus overlapping alerts.
+const fifaCode=html.split('/* FIFA_EVENTS_2027_START */')[1]?.split('/* FIFA_EVENTS_2027_END */')[0];
+assert.ok(fifaCode);vm.runInContext(fifaCode,ctx);
+const events=vm.runInContext('FIFA_EVENTS_2027',ctx);
+const day=86400000;
+for(const e of events){const start=Date.parse(e.start+'T03:00:00Z'),end=Date.parse(e.end+'T03:00:00Z');const find=n=>ctx.fifaEventStates(new Date(n)).find(s=>s.title===e.title);
+ assert.equal(find(start-e.lead*day-1),undefined,e.title+' before notice');
+ assert.equal(find(start-e.lead*day).days,e.lead);
+ assert.equal(find(start-1).days,1);
+ assert.equal(find(start).active,true);
+ assert.equal(find(start).days,(end-start)/day+1);
+ assert.equal(find(end+day-1).days,1);
+ assert.equal(find(end+day),undefined,e.title+' after end');
+}
+assert.equal(ctx.fifaEventStates(new Date('2027-06-07T15:00:00Z')).length,2);
+assert.equal(ctx.fifaEventStates(new Date('2026-12-05T22:00:00Z')).length,0);
+assert.ok(html.includes('id="fifaDate2027"')&&html.includes('id="womenWorldCup2027"'));
+console.log('FIFA events: 35 boundary assertions and overlap/visibility checks passed.');

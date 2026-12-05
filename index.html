@@ -316,6 +316,12 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 /* Escudos e ações de exportação de alta resolução */
 .portal-club-crest{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:middle;margin:0 6px 0 0;flex:none}.pm-side .portal-club-crest{width:28px;height:28px}.image-export-actions{min-width:0;max-width:100%}.image-export-actions button{font-size:12px;white-space:normal}.pm-card .image-export-actions{margin:6px 0 10px!important}.portal-image-export-root .portal-club-crest{object-fit:contain}
 /* Transfer windows: only the 2027 season. */
+/* FIFA calendar notices reuse the transfer-window card layout. */
+.transfer-window[data-event="fifa"]{border-color:#376cb0;border-left-color:#60a5fa;background:#142b49;color:#dbeafe}
+.transfer-window[data-event="fifa"] .transfer-window__dot{background:#60a5fa}
+.transfer-window[data-event="women"]{border-color:#a34f83;border-left-color:#f472b6;background:#402039;color:#fce7f3}
+.transfer-window[data-event="women"] .transfer-window__dot{background:#f472b6}
+
 .transfer-window{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;padding:16px 18px;border:1px solid #ae4350;border-left:5px solid #f16a77;border-radius:12px;background:#351c23;color:#ffe7ea}
 .transfer-window[data-state="open"]{border-color:#35895a;border-left-color:#4ade80;background:#133322;color:#dcfce7}
 .transfer-window__body{display:flex;align-items:center;gap:10px;flex:1 1 250px;min-width:0}
@@ -341,7 +347,7 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 })();
 </script>
 <nav class="quicknav" id="quicknav" aria-label="Menu principal" hidden><div class="navBrand">✠ <b>VASCAÍNO 1898</b><small>Central de estatísticas</small></div><a href="#preMatch">Próximo jogo</a><a href="#classificacao">Classificação</a><a href="#fixtures">Jogos e resultados</a><a href="#evolucao">Gráficos</a><a href="#dados">Dados e fontes</a><a href="#recortes">Recortes</a><a href="#chances">Cenários</a><a href="#simulador">Simulador</a><a href="#torcida">Para quem torcer</a><a href="#campanha">Campanha</a><a href="#historico">Histórico</a><a href="#recordes">Recordes</a><a href="#temporadas">Temporadas</a><a href="#artes">Criar artes</a></nav><p id="installHint" class="sub" hidden>No celular, use o menu do navegador → Instalar aplicativo ou, no Safari, Compartilhar → Adicionar à Tela de Início. Disponível após publicação HTTPS; suporte varia por navegador.</p><figure class="stadium-banner" id="stadiumBanner"><img src="./sao-januario-aerea.jpg" width="1179" height="1426" alt="Vista aérea de São Januário, estádio do Vasco da Gama" decoding="async" fetchpriority="high"></figure>
-<nav id="seasonNav" class="season-nav" aria-label="Temporadas e histórico"></nav><section id="transferWindow2027" class="transfer-window" hidden aria-labelledby="transferWindowTitle" data-state="closed"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="transferWindowTitle"></h2><p id="transferWindowPeriod"></p></div></div><strong id="transferWindowCountdown" aria-live="polite"></strong><small>Janelas de registro de atletas · calendário-base CBF 2027</small></section><section id="calendar2027" class="panel calendar2027" hidden aria-labelledby="calendar2027Title"><div class="eyebrow">Temporada 2027 · calendário-base CBF</div><h2 id="calendar2027Title">Calendário do futebol brasileiro 2027</h2><p>Consulte a programação geral das competições profissionais masculinas, as janelas de registro e a pausa prevista para a Copa do Mundo Feminina.</p><div class="calendar-actions"><a href="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Calendario_do_Futebol_do_Brasil_2027_Masculino_Profissional_72d490f3c6.pdf" target="_blank" rel="noopener noreferrer" download>↓ Baixar calendário oficial em PDF</a><a class="secondary" href="https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027" target="_blank" rel="noopener noreferrer">Ver publicação da CBF</a></div><div class="calendar-visual"><img src="./calendario-2027.svg?v=28" alt="Calendário visual do futebol brasileiro masculino profissional de 2027, com competições distribuídas pelos meses do ano e pausa no meio da temporada" width="1280" height="720" loading="lazy" decoding="async"></div><p class="calendar-source">Material visual de acompanhamento baseado no calendário divulgado pela CBF em 09/10/2026. As datas são referências-base e podem receber detalhamento ou ajustes nas tabelas oficiais. No celular, deslize a imagem horizontalmente para ler os detalhes.</p></section><section id="seasonIntro" class="panel season-intro" hidden></section><section id="pairComparison" class="panel" hidden></section><div id="liveBanner" class="live-banner" hidden aria-live="polite"></div><div id="app" hidden>
+<nav id="seasonNav" class="season-nav" aria-label="Temporadas e histórico"></nav><section id="transferWindow2027" class="transfer-window" hidden aria-labelledby="transferWindowTitle" data-state="closed"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="transferWindowTitle"></h2><p id="transferWindowPeriod"></p></div></div><strong id="transferWindowCountdown" aria-live="polite"></strong><small>Janelas de registro de atletas · calendário-base CBF 2027</small></section><section id="fifaDate2027" class="transfer-window" data-event="fifa" hidden aria-labelledby="fifaDate2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="fifaDate2027Title"></h2><p id="fifaDate2027Period"></p></div></div><strong id="fifaDate2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><section id="womenWorldCup2027" class="transfer-window" data-event="women" hidden aria-labelledby="womenWorldCup2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="womenWorldCup2027Title"></h2><p id="womenWorldCup2027Period"></p></div></div><strong id="womenWorldCup2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><section id="calendar2027" class="panel calendar2027" hidden aria-labelledby="calendar2027Title"><div class="eyebrow">Temporada 2027 · calendário-base CBF</div><h2 id="calendar2027Title">Calendário do futebol brasileiro 2027</h2><p>Consulte a programação geral das competições profissionais masculinas, as janelas de registro e a pausa prevista para a Copa do Mundo Feminina.</p><div class="calendar-actions"><a href="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Calendario_do_Futebol_do_Brasil_2027_Masculino_Profissional_72d490f3c6.pdf" target="_blank" rel="noopener noreferrer" download>↓ Baixar calendário oficial em PDF</a><a class="secondary" href="https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027" target="_blank" rel="noopener noreferrer">Ver publicação da CBF</a></div><div class="calendar-visual"><img src="./calendario-2027.svg?v=28" alt="Calendário visual do futebol brasileiro masculino profissional de 2027, com competições distribuídas pelos meses do ano e pausa no meio da temporada" width="1280" height="720" loading="lazy" decoding="async"></div><p class="calendar-source">Material visual de acompanhamento baseado no calendário divulgado pela CBF em 09/10/2026. As datas são referências-base e podem receber detalhamento ou ajustes nas tabelas oficiais. No celular, deslize a imagem horizontalmente para ler os detalhes.</p></section><section id="seasonIntro" class="panel season-intro" hidden></section><section id="pairComparison" class="panel" hidden></section><div id="liveBanner" class="live-banner" hidden aria-live="polite"></div><div id="app" hidden>
 <section id="preMatch" class="panel pre-match"><div class="eyebrow">Análise pré-jogo</div><h2>Próximo jogo do Vasco</h2><p class="pm-muted">Carregando histórico, forma e estatísticas de mando…</p></section>
 <div id="inicio" class="panel hero"><div class="eyebrow">Última rodada encerrada</div><h2 id="headline"></h2><p id="summary"></p><div class="progress"><div id="progress"></div></div><div class="sub" id="progressText"></div></div>
 <div class="grid" id="stats"></div><div class="grid gap-grid" id="gapStats" aria-label="Distâncias para G4, G6, G8 e Z4"></div><aside id="mantra01" class="vasco-mantra vasco-mantra--compact" aria-label="Lema histórico do Vasco"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O espírito da Colina</span><p>“Enquanto houver um coração infantil, o Vasco será imortal!”</p><small>Frase histórica associada a São Januário</small></div></aside>
@@ -426,9 +432,42 @@ function renderTransferWindow(){
  el.dataset.state=state.open?'open':'closed';
  for(const [id,value] of [['transferWindowTitle',state.title],['transferWindowPeriod',state.period],['transferWindowCountdown',state.count]]){const node=$(id);if(node.textContent!==value)node.textContent=value;}
 }
+/* FIFA_EVENTS_2027_START */
+const FIFA_EVENTS_2027=[
+ {title:'Data-FIFA 1/4',start:'2027-03-22',end:'2027-03-30',lead:20,type:'fifa'},
+ {title:'Data-FIFA 2/4',start:'2027-06-07',end:'2027-06-15',lead:20,type:'fifa'},
+ {title:'Data-FIFA 3/4',start:'2027-09-20',end:'2027-10-05',lead:20,type:'fifa'},
+ {title:'Data-FIFA 4/4',start:'2027-11-08',end:'2027-11-16',lead:20,type:'fifa'},
+ {title:'Copa do Mundo Feminina FIFA',start:'2027-06-24',end:'2027-07-25',lead:30,type:'women'}
+];
+function fifaEventStates(now=new Date()){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
+ const today=parts.year+'-'+parts.month+'-'+parts.day;
+ const delta=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/86400000);
+ const fmt=d=>d.split('-').reverse().join('/');
+ return FIFA_EVENTS_2027.flatMap(e=>{
+  const untilStart=delta(e.start,today),untilEnd=delta(e.end,today);
+  if(untilStart>e.lead||untilEnd<0)return [];
+  const active=untilStart<=0,days=active?untilEnd+1:untilStart;
+  return [{...e,active,days,period:'De '+fmt(e.start)+' até '+fmt(e.end),count:active?(days===1?'Resta 1 dia · último dia':'Restam '+days+' dias'):'Início em '+days+(days===1?' dia':' dias')}];
+ });
+}
+/* FIFA_EVENTS_2027_END */
+function renderFifaEvents(){
+ const visible=portalView==='temporada'&&selectedSeason===2027;
+ const states=visible?fifaEventStates():[];
+ for(const [id,type] of [['fifaDate2027','fifa'],['womenWorldCup2027','women']]){
+  const el=$(id),state=states.find(s=>s.type===type);
+  if(!el)continue;
+  el.hidden=!state;
+  if(!state)continue;
+  for(const [suffix,value] of [['Title',state.title],['Period',state.period],['Countdown',state.count]]){const node=$(id+suffix);if(node.textContent!==value)node.textContent=value;}
+ }
+}
 function renderSeasonNav(){
  $('calendar2027').hidden=!(portalView==='temporada'&&selectedSeason===2027);
  renderTransferWindow();
+ renderFifaEvents();
  const available=[...new Set([...availableSeasonYears,activeSeason,activeSeason+1])].filter(y=>y<=activeSeason+1).sort((a,b)=>b-a);
  const main=[primarySeason,primarySeason-1];
  $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===primarySeason?' · Atual':' · Anterior')+'</a>').join('')+
@@ -1361,6 +1400,9 @@ async function bootPortal(){
 window.addEventListener('error',event=>{if(event?.message)showBootError(event.message);});
 window.addEventListener('unhandledrejection',event=>showBootError(event?.reason));
 bootPortal().then(()=>{installPortalImageExports();let exportFrame=0;const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('.portal-image-export-root')||[...r.addedNodes,...r.removedNodes].every(n=>n.nodeType===1&&n.classList?.contains('portal-image-export-root'))))return;if(!exportFrame)exportFrame=requestAnimationFrame(()=>{exportFrame=0;try{installPortalImageExports();}catch(e){console.warn('Exportações:',e);}});});observer.observe(document.body,{childList:true,subtree:true});}).catch(showBootError);
-setInterval(renderTransferWindow,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderTransferWindow();});
+function refreshCalendarNotices(){renderTransferWindow();renderFifaEvents();}
+let calendarNoticeTimer;
+function scheduleCalendarNotices(){clearTimeout(calendarNoticeTimer);refreshCalendarNotices();calendarNoticeTimer=setTimeout(scheduleCalendarNotices,60000-Date.now()%60000+25);}
+scheduleCalendarNotices();document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleCalendarNotices();});
 setInterval(refreshPortalDates,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPortalDates();});
 </script></body></html>
