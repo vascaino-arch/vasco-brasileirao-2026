@@ -293,6 +293,31 @@
       "label": "Data de nascimento — Cadu Rodrigues",
       "url": "https://www.ogol.com.br/jogador/cadu-rodrigues/1025865?epoca_id=155",
       "status": "Consultada em 05/12/2026; não comprova contrato."
+    },
+    "dobMiguelRodrigues": {
+      "label": "Data de nascimento — Miguel Rodrigues",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20/2025/752547",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobGabrielSoares": {
+      "label": "Data de nascimento — Gabriel Soares",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/sub-17/2025/699180",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobLucasEduardo": {
+      "label": "Data de nascimento — Lucas Eduardo",
+      "url": "https://www.transfermarkt.com.br/lucas-eduardo/profil/spieler/1083971",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobLucaOrellano": {
+      "label": "Data de nascimento — Luca Orellano",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/undefined/coritiba-saf-x-vasco-da-gama-saf/823850/793746",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobLyncon": {
+      "label": "Data de nascimento — Lyncon",
+      "url": "https://www.transfermarkt.com.br/lyncon/profil/spieler/1083889",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
     }
   },
   "rows": [
@@ -1402,7 +1427,12 @@
       "positionSources": [
         "ml17"
       ],
-      "registeredName": "Miguel Abrenhosa"
+      "registeredName": "Miguel Abrenhosa",
+      "birthDate": "2009-12-09",
+      "ageSources": [
+        "dobMiguelRodrigues"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Matheus Lopes",
@@ -1631,7 +1661,12 @@
       "note": "",
       "positionSources": [
         "ml20"
-      ]
+      ],
+      "birthDate": "2008-06-19",
+      "ageSources": [
+        "dobGabrielSoares"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Lucas Melim",
@@ -1935,7 +1970,12 @@
       "note": "Sentido e natureza do retorno a conferir no BIRA.",
       "positionSources": [
         "lucEdu"
-      ]
+      ],
+      "birthDate": "2004-01-13",
+      "ageSources": [
+        "dobLucasEduardo"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Ítalo Silva",
@@ -1999,7 +2039,12 @@
       "sources": [
         "image"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA."
+      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "birthDate": "2000-03-22",
+      "ageSources": [
+        "dobLucaOrellano"
+      ],
+      "ageChecked": "2026-12-05"
     }
   ],
   "loans": [
@@ -2067,7 +2112,12 @@
       "sources": [
         "image"
       ],
-      "note": "Retorno efetivo não confirmado."
+      "note": "Retorno efetivo não confirmado.",
+      "birthDate": "2005-05-07",
+      "ageSources": [
+        "dobLyncon"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Ray Breno",
@@ -2168,6 +2218,10 @@
     {
       "date": "2026-12-05",
       "note": "Idades: 23 datas de nascimento documentadas e 57 idades publicadas na relação principal; 2 pendentes. Sem alteração das datas contratuais."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "82/82 registros principais com idade documentada: 25 datas de nascimento e 57 idades publicadas; registros de empréstimo e retorno também pesquisados. Idades com asterisco são referências datadas."
     }
   ],
   "ageChecked": "2026-12-05"
