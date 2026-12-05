@@ -1,7 +1,12 @@
 name: Atualizar rodadas
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # Entressafra 2026/27: retomar em 26/01/2027 às 00h de Brasília (03h UTC).
+    # Cron do GitHub não tem ano. Após a retomada, normalizar para */5 * * * *.
+    - cron: '*/5 3-23 26 1 *'
+    - cron: '*/5 * 27-31 1 *'
+    - cron: '*/5 * * 2-11 *'
+    - cron: '*/5 * 1-4 12 *'
   workflow_dispatch:
   push:
     branches: [main]
