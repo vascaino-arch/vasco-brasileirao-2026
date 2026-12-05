@@ -24,6 +24,7 @@ jobs:
           node --check extras.js
           node --check match-preview.js
           node --check sw.js
+          node test_transfer_window.js
           node --check contratos.js
       - name: Preparar arquivos públicos
         run: bash build_pages.sh

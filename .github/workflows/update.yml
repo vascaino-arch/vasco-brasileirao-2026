@@ -44,6 +44,7 @@ jobs:
           node --check extras.js
           node --check match-preview.js
           node --check sw.js
+          node test_transfer_window.js
           node test_match_preview.js
           python -m py_compile sync.py history.py sync_season.py build_archive.py sync_match_context.py test_build_archive.py
           python -m unittest test_build_archive.py
