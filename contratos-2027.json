@@ -2146,7 +2146,7 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Paulo Henrique"
+      "preferredAlias": "PH"
     },
     {
       "name": "Victor Alemão",
@@ -3556,6 +3556,10 @@
     {
       "date": "2026-12-05",
       "note": "Padronização editorial: apenas um nome esportivo exibido por jogador; Rojas, Puma, Cuiabano, Mutano e demais nomes conhecidos. Nome completo mantido para identificação."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Paulo Henrique passa a ser exibido com o único apelido PH, conforme preferência editorial do usuário."
     }
   ],
   "ageChecked": "2026-12-05"
