@@ -728,6 +728,11 @@
       "label": "Ficha esportiva — Carlos Vinícius",
       "url": "https://gremio.net/futebol/perfil/922",
       "status": "Identificação consultada em 05/12/2026."
+    },
+    "mutanoAlias": {
+      "label": "GE — João Victor, conhecido como Mutano",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/01/26/vasco-faz-acordo-com-o-nova-iguacu-e-contrata-joao-victor-em-definitivo.ghtml",
+      "status": "Identificação esportiva."
     }
   },
   "rows": [
@@ -756,7 +761,7 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Carlos Cuesta"
+      "preferredAlias": "Cuesta"
     },
     {
       "name": "Daniel Fuzato",
@@ -862,7 +867,7 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Johan Rojas"
+      "preferredAlias": "Rojas"
     },
     {
       "name": "Cuiabano",
@@ -1179,7 +1184,7 @@
       "nameSources": [
         "nameBenjamnGarr"
       ],
-      "preferredAlias": "Benjamín Garré"
+      "preferredAlias": "Garré"
     },
     {
       "name": "Bernardo Manes",
@@ -1894,7 +1899,7 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Alan Saldivia"
+      "preferredAlias": "Saldivia"
     },
     {
       "name": "Alison",
@@ -1951,7 +1956,7 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Claudio Spinelli"
+      "preferredAlias": "Spinelli"
     },
     {
       "name": "Bruno Duarte",
@@ -2023,12 +2028,14 @@
       "fullName": "João Vitor Fonseca da Silva",
       "aliases": [
         "JV Fonseca",
-        "João Vitor"
+        "João Vitor",
+        "Mutano"
       ],
       "nameSources": [
-        "namesCBFPro"
+        "namesCBFPro",
+        "mutanoAlias"
       ],
-      "preferredAlias": "JV Fonseca"
+      "preferredAlias": "Mutano"
     },
     {
       "name": "Lucas Piton",
@@ -2579,7 +2586,7 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Alan Lescano"
+      "preferredAlias": "Lescano"
     },
     {
       "name": "Brenner",
@@ -2654,12 +2661,13 @@
       "ageChecked": "2026-12-05",
       "fullName": "Facundo Colidio",
       "aliases": [
-        "Facundo"
+        "Facundo",
+        "Colidio"
       ],
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Facundo"
+      "preferredAlias": "Colidio"
     },
     {
       "name": "Gabriel Soares",
@@ -3244,7 +3252,7 @@
       "nameSources": [
         "nameLucaOrellano"
       ],
-      "preferredAlias": "Luca Orellano"
+      "preferredAlias": "Orellano"
     }
   ],
   "loans": [
@@ -3337,7 +3345,7 @@
       "nameSources": [
         "nameJuanSforza"
       ],
-      "preferredAlias": "Juan Sforza"
+      "preferredAlias": "Sforza"
     },
     {
       "name": "Lyncon",
@@ -3544,6 +3552,10 @@
     {
       "date": "2026-12-05",
       "note": "Exibição simplificada: apenas um nome esportivo por atleta; demais variantes preservadas para busca interna."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Padronização editorial: apenas um nome esportivo exibido por jogador; Rojas, Puma, Cuiabano, Mutano e demais nomes conhecidos. Nome completo mantido para identificação."
     }
   ],
   "ageChecked": "2026-12-05"
