@@ -34,6 +34,13 @@ jobs:
           cp -r temporadas public/
           node build_contracts.mjs public/contratos.html
           test -s public/contratos.html
+          mkdir -p public/contratos
+          node -e 'const fs=require("fs");const html=fs.readFileSync("public/contratos.html","utf8");fs.writeFileSync("public/contratos/index.html",html.replace("<head>","<head><base href=\"/vasco-brasileirao-2026/\">"));'
+          touch public/.nojekyll
+          test -s public/contratos/index.html
+          cat > public/404.html <<'EOF'
+          <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Vascaíno 1898 — Página indisponível</title><style>body{font:16px/1.6 system-ui;background:#111317;color:#fff;padding:28px}a{color:#ff9ca6}</style></head><body><h1>Vascaíno 1898</h1><p>Este endereço está temporariamente indisponível.</p><p><a href="/vasco-brasileirao-2026/contratos/">Abrir Contratos pela rota alternativa</a></p><p><a href="/vasco-brasileirao-2026/">Voltar ao painel</a></p><script>if(/\\/contratos\\.html$/i.test(location.pathname)){location.replace('/vasco-brasileirao-2026/contratos/?recuperacao=1')}</script></body></html>
+          EOF
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -57,4 +64,14 @@ jobs:
           node --check /tmp/contracts-public.js
           curl -fLSs --retry 3 --max-time 20 "$base/contratos-2027.json" -o /tmp/contracts-public.json
           node -e 'const d=require("/tmp/contracts-public.json"); if(!Array.isArray(d.rows)||!d.rows.length)process.exit(1); console.log("Contratos públicos:",d.rows.length)'
-          echo "Página pública e arquivos de Contratos acessíveis."
+          for route in 'contratos.html' 'contratos/'; do
+            for mode in normal fresh; do
+              url="$base/$route"
+              if [ "$mode" = fresh ]; then url="$url?verificacao=$GITHUB_SHA"; fi
+              curl -fLSs --retry 5 --retry-delay 3 --retry-all-errors --max-time 20 -H 'Cache-Control: no-cache' "$url" -o /tmp/contracts-route.html
+              grep -qF 'id="contracts-embedded"' /tmp/contracts-route.html
+              grep -qF 'class="player"' /tmp/contracts-route.html
+              echo "HTTP e conteúdo válidos: $url"
+            done
+          done
+          echo "Página pública e rota alternativa de Contratos acessíveis."
