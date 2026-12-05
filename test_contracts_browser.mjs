@@ -22,7 +22,7 @@ try{
   await page.goto('http://127.0.0.1:8765/contratos.html');
   await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
   assert.equal(await page.locator('.player').count(),expected.rows.length);
-  assert.equal(await page.locator('.player-age').count(),expected.rows.length);
+  assert.equal(await page.locator('.player .player-age').count(),expected.rows.length);
   assert.deepEqual(await page.evaluate(()=>[ageAt('2003-02-11','2026-02-10'),ageAt('2003-02-11','2026-02-11'),ageAt('2008-02-29','2026-03-01'),ageAt('2008-02-30','2026-12-05')]),[22,23,18,null]);
   assert.deepEqual(await page.locator('nav a').allTextContents().then(a=>a.slice(-2)),['Histórico','Contratos']);
   await page.locator('#search').fill('Pablo');assert.ok(await page.locator('.player').count()>=1);
