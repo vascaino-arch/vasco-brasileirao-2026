@@ -348,6 +348,91 @@
       "label": "Data de nascimento — Carlos Vinícius",
       "url": "https://gremio.net/futebol/perfil/922",
       "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobCarlosCuesta": {
+      "label": "Data de nascimento — Carlos Cuesta",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20-b/2026/931642",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobTcheTche": {
+      "label": "Data de nascimento — Tchê Tchê",
+      "url": "https://vasco.com.br/vasco/vasco-acerta-a-contratacao-de-tche-tche/",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobJair": {
+      "label": "Data de nascimento — Jair",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/347809",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobJohanRojas": {
+      "label": "Data de nascimento — Johan Rojas",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/masculino/2026/943562",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobCuiabano": {
+      "label": "Data de nascimento — Cuiabano",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/613238",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobRobertRenan": {
+      "label": "Data de nascimento — Robert Renan",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/612527",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobEuder": {
+      "label": "Data de nascimento — Euder",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/profissional/2025/646427",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobGabrielPereira": {
+      "label": "Data de nascimento — Gabriel Pereira",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-d/2026/641271",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobCauanBarros": {
+      "label": "Data de nascimento — Cauan Barros",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/622485",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobGustavoGuimaraes": {
+      "label": "Data de nascimento — Gustavo Guimarães",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20/2025/646444",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobPumaRodriguez": {
+      "label": "Data de nascimento — Puma Rodríguez",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/793749",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobLucasFreitas": {
+      "label": "Data de nascimento — Lucas Freitas",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/540809",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobMateusCarvalhoCocao": {
+      "label": "Data de nascimento — Mateus Carvalho (Cocão)",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/658643",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobNunoMoreira": {
+      "label": "Data de nascimento — Nuno Moreira",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/896549",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobPhillipeGabriel": {
+      "label": "Data de nascimento — Phillipe Gabriel",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/sub-20/2026/689915",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobThiagoMendes": {
+      "label": "Data de nascimento — Thiago Mendes",
+      "url": "https://www.transfermarkt.com.br/thiago-mendes/profil/spieler/135617",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobWalaceFalcao": {
+      "label": "Data de nascimento — Walace Falcão",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/profissional/2026/732711",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
     }
   },
   "rows": [
@@ -363,11 +448,11 @@
         "ge"
       ],
       "note": "Liberação para retorno ao Galatasaray; compra não exercida.",
-      "reportedAge": 27,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobCarlosCuesta"
+      ],
+      "birthDate": "1999-03-09",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Daniel Fuzato",
@@ -399,11 +484,11 @@
         "colina"
       ],
       "note": "Saída definida; não renovará.",
-      "reportedAge": 34,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobTcheTche"
+      ],
+      "birthDate": "1992-08-30",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Jair",
@@ -417,11 +502,11 @@
         "colina"
       ],
       "note": "Renovação indefinida.",
-      "reportedAge": 32,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobJair"
+      ],
+      "birthDate": "1994-08-26",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Johan Rojas",
@@ -435,11 +520,11 @@
         "colina"
       ],
       "note": "Liberado; não será renovado.",
-      "reportedAge": 24,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobJohanRojas"
+      ],
+      "birthDate": "2002-09-20",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Cuiabano",
@@ -456,11 +541,11 @@
         "tmCui"
       ],
       "registeredName": "Luis Eduardo Soares",
-      "reportedAge": 23,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobCuiabano"
+      ],
+      "birthDate": "2003-02-16",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Pablo",
@@ -496,11 +581,11 @@
         "colina"
       ],
       "note": "Compra exercida; definitivo a partir de janeiro/2027; nova data final não confirmada.",
-      "reportedAge": 23,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobRobertRenan"
+      ],
+      "birthDate": "2003-10-11",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Francisco Gomes Neto",
@@ -578,11 +663,11 @@
         "vs26"
       ],
       "registeredName": "Euder Galdino",
-      "reportedAge": 21,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobEuder"
+      ],
+      "birthDate": "2005-03-18",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Gabriel Pereira",
@@ -598,11 +683,11 @@
       "positionSources": [
         "vs26"
       ],
-      "reportedAge": 26,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobGabrielPereira"
+      ],
+      "birthDate": "2000-05-07",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Davi Gomes",
@@ -693,11 +778,11 @@
         "colina"
       ],
       "note": "",
-      "reportedAge": 22,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobCauanBarros"
+      ],
+      "birthDate": "2004-05-06",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Gustavo Guimarães",
@@ -713,11 +798,11 @@
       "positionSources": [
         "vs26"
       ],
-      "reportedAge": 20,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobGustavoGuimaraes"
+      ],
+      "birthDate": "2006-08-30",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Puma Rodríguez",
@@ -732,11 +817,11 @@
         "vasco"
       ],
       "note": "",
-      "reportedAge": 29,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobPumaRodriguez"
+      ],
+      "birthDate": "1997-03-14",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Lucas Freitas",
@@ -750,11 +835,11 @@
         "vasco"
       ],
       "note": "",
-      "reportedAge": 25,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobLucasFreitas"
+      ],
+      "birthDate": "2001-01-20",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Mateus Carvalho (Cocão)",
@@ -771,11 +856,11 @@
       "note": "GE de 03/12 informa acordo até dezembro/2029; dia exato e registro pendentes.",
       "proposedEnd": "2029-12",
       "changeStatus": "acordo noticiado",
-      "reportedAge": 24,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobMateusCarvalhoCocao"
+      ],
+      "birthDate": "2002-03-18",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Nuno Moreira",
@@ -790,11 +875,11 @@
         "ge"
       ],
       "note": "Negociável, sem saída confirmada.",
-      "reportedAge": 27,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobNunoMoreira"
+      ],
+      "birthDate": "1999-06-16",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Phillipe Gabriel",
@@ -808,11 +893,11 @@
         "ge9"
       ],
       "note": "",
-      "reportedAge": 20,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobPhillipeGabriel"
+      ],
+      "birthDate": "2006-02-23",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Thiago Mendes",
@@ -826,11 +911,11 @@
         "vasco"
       ],
       "note": "",
-      "reportedAge": 34,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobThiagoMendes"
+      ],
+      "birthDate": "1992-03-15",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Walace Falcão",
@@ -848,11 +933,11 @@
       "positionSources": [
         "walacePos"
       ],
-      "reportedAge": 21,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobWalaceFalcao"
+      ],
+      "birthDate": "2005-03-07",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Wanyson",
@@ -2238,11 +2323,11 @@
         "ge9"
       ],
       "note": "Não consta na relação principal enviada; verificar vínculo e eventual compra.",
-      "reportedAge": 23,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobCuiabano"
+      ],
+      "birthDate": "2003-02-16",
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Walace Falcão",
@@ -2255,11 +2340,11 @@
         "colina"
       ],
       "note": "Emprestado ao Bangu para 2027; conferir prazo e identidade antes de vincular aos registros da imagem.",
-      "reportedAge": 21,
-      "ageAsOf": "2026-12-05",
       "ageSources": [
-        "ageFotmob"
-      ]
+        "dobWalaceFalcao"
+      ],
+      "birthDate": "2005-03-07",
+      "ageChecked": "2026-12-05"
     }
   ],
   "changes": [
@@ -2286,6 +2371,10 @@
     {
       "date": "2026-12-05",
       "note": "Todas as seções auxiliares agora também têm idade ou data de nascimento com fonte."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Conferência adicional: 42 datas de nascimento e 40 idades publicadas na relação principal; todos os registros mantidos."
     }
   ],
   "ageChecked": "2026-12-05"
