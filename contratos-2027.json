@@ -743,6 +743,10 @@
       "label": "GE — mercado do Vasco, 04/12/2026",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/04/contratacoes-do-vasco-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
       "status": "Confirma opção de compra exercida; não informa vencimento."
+    },
+    "userDates0512": {
+      "label": "Atualização de vencimentos informada pelo usuário em 05/12/2026",
+      "status": "Datas exatas indicadas pelo usuário; notícias já registradas sustentam os prazos gerais. Assinatura e registro BIRA/BID ainda não verificados diretamente."
     }
   },
   "rows": [
@@ -912,18 +916,18 @@
     {
       "name": "Pablo",
       "position": "Goleiro",
-      "end": "2026-12-31",
-      "type": "vínculo",
+      "end": "2028-12-31",
+      "type": "renovação informada; registro a confirmar",
       "status": "cruzamento parcial",
       "sources": [
         "image",
         "pablo",
         "pablo2",
-        "tmPablo"
+        "tmPablo",
+        "userDates0512"
       ],
-      "note": "Renovação por dois anos noticiada; assinatura/registro pendentes.",
-      "proposedEnd": "2028-12",
-      "changeStatus": "renovação encaminhada",
+      "note": "Renovação por dois anos noticiada. Novo vencimento em 31/12/2028 informado pelo usuário em 05/12/2026; assinatura e registro BIRA/BID pendentes de verificação direta. Vencimento anteriormente informado: 31/12/2026.",
+      "changeStatus": "renovação informada",
       "birthDate": "2003-02-11",
       "ageSources": [
         "dobPablo"
@@ -1343,18 +1347,18 @@
     {
       "name": "Mateus Carvalho (Cocão)",
       "position": "Volante",
-      "end": "2027-12-31",
-      "type": "vínculo a confirmar",
+      "end": "2029-12-31",
+      "type": "renovação informada; registro a confirmar",
       "status": "cruzamento parcial",
       "sources": [
         "image",
         "mateus",
         "ge",
-        "colina"
+        "colina",
+        "userDates0512"
       ],
-      "note": "GE de 03/12 informa acordo até dezembro/2029; dia exato e registro pendentes.",
-      "proposedEnd": "2029-12",
-      "changeStatus": "acordo noticiado",
+      "note": "Acordo de renovação até dezembro/2029 noticiado pelo GE. Novo vencimento em 31/12/2029 informado pelo usuário em 05/12/2026; assinatura e registro BIRA/BID pendentes de verificação direta. Vencimento anteriormente informado: 31/12/2027.",
+      "changeStatus": "renovação informada",
       "ageSources": [
         "dobMateusCarvalhoCocao"
       ],
@@ -3576,6 +3580,14 @@
     {
       "date": "2026-12-05",
       "note": "Robert Renan: vencimento atualizado de 31/12/2026 para 31/12/2030, conforme informação do usuário com link oficial do Vasco; compra confirmada pelo GE; prazo exato pendente de verificação direta. Transferido para grupo 2030, sem duplicação."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Pablo: vencimento atualizado de 31/12/2026 para 31/12/2028 conforme informação do usuário e notícias de renovação já cadastradas; data exata e registro pendentes de verificação direta."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Mateus Carvalho (Cocão): vencimento atualizado de 31/12/2027 para 31/12/2029 conforme informação do usuário e notícias de renovação já cadastradas; data exata e registro pendentes de verificação direta."
     }
   ],
   "ageChecked": "2026-12-05"
