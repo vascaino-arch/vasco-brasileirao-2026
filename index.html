@@ -438,7 +438,7 @@ const FIFA_EVENTS_2027=[
  {title:'Data-FIFA 2/4',start:'2027-06-07',end:'2027-06-15',lead:15,type:'fifa'},
  {title:'Data-FIFA 3/4',start:'2027-09-20',end:'2027-10-05',lead:15,type:'fifa'},
  {title:'Data-FIFA 4/4',start:'2027-11-08',end:'2027-11-16',lead:15,type:'fifa'},
- {title:'Copa do Mundo Feminina FIFA',start:'2027-06-24',end:'2027-07-25',lead:30,type:'women'}
+ {title:'Copa do Mundo Feminina da FIFA 2027™',start:'2027-06-24',end:'2027-07-25',lead:30,type:'women'}
 ];
 function fifaEventStates(now=new Date()){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
