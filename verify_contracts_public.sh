@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base='https://vascaino-arch.github.io/vasco-brasileirao-2026'
+curl -fLSs --retry 5 --retry-delay 3 --retry-all-errors --max-time 20 "$base/contratos.html" -o /tmp/contracts-public.html
+grep -qF 'Contratos · Vascaíno 1898' /tmp/contracts-public.html
+grep -qF 'id="contracts-embedded"' /tmp/contracts-public.html
+grep -qF 'class="player"' /tmp/contracts-public.html
+curl -fLSs --retry 3 --max-time 20 "$base/contratos.js" -o /tmp/contracts-public.js
+node --check /tmp/contracts-public.js
+curl -fLSs --retry 3 --max-time 20 "$base/contratos-2027.json" -o /tmp/contracts-public.json
+node -e 'const d=require("/tmp/contracts-public.json"); if(!Array.isArray(d.rows)||!d.rows.length)process.exit(1); console.log("Contratos públicos:",d.rows.length)'
+for route in 'contratos.html' 'contratos/'; do
+  for mode in normal fresh; do
+    url="$base/$route"
+    if [ "$mode" = fresh ]; then url="$url?verificacao=$GITHUB_SHA"; fi
+    curl -fLSs --retry 5 --retry-delay 3 --retry-all-errors --max-time 20 -H 'Cache-Control: no-cache' "$url" -o /tmp/contracts-route.html
+    grep -qF 'id="contracts-embedded"' /tmp/contracts-route.html
+    grep -qF 'class="player"' /tmp/contracts-route.html
+    echo "HTTP e conteúdo válidos: $url"
+  done
+done
+echo "Página pública e rota alternativa de Contratos acessíveis."

@@ -73,17 +73,19 @@ jobs:
           fi
       - name: Preparar arquivos públicos
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
-        run: |
-          mkdir -p public
-          cp index.html data.json extras.js match-preview.js historical-matches.json match-context.json match-context-fallback.json match-context-archive.json season-index.json manifest.webmanifest icon.svg sw.js public/
-          cp sao-januario-aerea.jpg public/
-          cp -r temporadas public/
+        run: bash build_pages.sh
       - uses: actions/configure-pages@v5
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v3
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           path: public
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/deploy-pages@v4
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verificar abertura pública de Contratos
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: bash verify_contracts_public.sh
