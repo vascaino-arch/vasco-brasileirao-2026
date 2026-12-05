@@ -417,23 +417,51 @@ function renderSeasonCenter(){
  let pts=0;$('archiveMatches').innerHTML=games.map(m=>{const p=matchPoints(m);pts+=p;return '<tr><td>'+m.r+'</td><td class="team">'+esc(m.opponent)+'</td><td>'+portalDateHTML(m.date)+'</td><td>'+(m.home?'Casa':'Fora')+'</td><td>'+m.gf+' × '+m.ga+'</td><td class="'+(p===3?'up':p===0?'down':'')+'">'+(p===3?'V':p===1?'E':'D')+'</td><td>'+pts+'</td></tr>';}).join('')||'<tr><td colspan="7">Placares não disponíveis.</td></tr>';
  $('archiveStatus').textContent=games.length+'/'+t.j+' placares carregados. '+(y===dashboardYear?'Base de rodadas encerradas'+extrasBaseNote()+'.':y===2025?'Fonte: NETVASCO; rodadas nominais.':'Fonte: Brasileirão Dataset; rodadas nominais, não ordem cronológica.')+(games.length!==t.j?' Pontos acumulados da tabela podem estar incompletos.':'');
 }
+/* SOCIAL_RECENT_START */
+function socialRecentGames(base,year,limit){
+ if(Number(base?.season)!==Number(year))return [];
+ const unique=new Map();
+ for(const [r,round] of Object.entries(base.rounds||{})){
+  for(const m of round.matches||[]){
+   const home=m.home==='Vasco',away=m.away==='Vasco';
+   if(!home&&!away||m.conflict||!Number.isInteger(m.h)||!Number.isInteger(m.a)||m.h<0||m.a<0)continue;
+   if(!(m.status==='complete'||(!m.status&&round.status==='complete')))continue;
+   const date=portalMatchRaw(m),p=portalDateParts(date);
+   if(!p)continue;
+   const key=[r,m.home,m.away].join('|');
+   unique.set(key,{r:Number(r),opponent:home?m.away:m.home,home,gf:home?m.h:m.a,ga:home?m.a:m.h,date:p.date,sort:p.sort});
+  }
+ }
+ return [...unique.values()].sort((a,b)=>a.sort-b.sort||a.r-b.r).slice(-limit);
+}
+/* SOCIAL_RECENT_END */
 function drawSocial(){
- const c=$('socialCanvas'),ctx=c.getContext('2d'),wide=$('socialFormat').value==='wide',type=$('socialType').value,v=extrasBaseVasco();const W=wide?1920:1080,H=wide?1080:1350;c.width=W;c.height=H;
+ const c=$('socialCanvas'),ctx=c.getContext('2d'),wide=$('socialFormat').value==='wide',type=$('socialType').value,isForm=type==='form'||type==='form10',limit=type==='form10'?10:5,rows=isForm?socialRecentGames(data,dashboardYear,limit):[],v=isForm?null:extrasBaseVasco();const W=wide?1920:1080,H=wide?1080:1350;c.width=W;c.height=H;
  const img=socialPhoto;ctx.fillStyle='#111317';ctx.fillRect(0,0,W,H);if(img?.complete&&img.naturalWidth){const scale=Math.max(W/img.naturalWidth,H*.46/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H*.46);ctx.clip();ctx.filter="none";ctx.drawImage(img,(W-w)/2,(H*.46-h)*.78,w,h);ctx.filter="none";ctx.restore();}
  const gradient=ctx.createLinearGradient(0,0,0,H*.55);gradient.addColorStop(0,'rgba(8,9,11,.12)');gradient.addColorStop(.7,'rgba(8,9,11,.64)');gradient.addColorStop(1,'#111317');ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H*.55);
  const pad=wide?110:65;const txt=(s,x,y,size,color='#fff',weight=700)=>{ctx.font=weight+' '+size+'px system-ui';ctx.fillStyle=color;ctx.fillText(String(s),x,y);};
  txt('✠  VASCAÍNO 1898',pad,92,wide?44:37,'#fff',800);ctx.fillStyle='#e13245';ctx.fillRect(pad,118,130,7);
- txt('BRASILEIRÃO '+dashboardYear+'  /  R'+extrasBaseRound(),pad,185,wide?42:29,'#ff929e');
+ txt('BRASILEIRÃO '+dashboardYear+(isForm?'  /  FORMA RECENTE':'  /  R'+extrasBaseRound()),pad,185,wide?42:29,'#ff929e');
+ $('socialSample').textContent=isForm?(rows.length?rows.length+' de '+limit+' jogos · ordem cronológica: '+rows.map(m=>'R'+m.r+' '+m.opponent).join(' · '):'Nenhum jogo encerrado com data confirmada nesta temporada.'):'';
  if(type==='summary'){txt(rankText(v)+' LUGAR',pad,H*.36,wide?112:90);txt(v.points+' PONTOS',pad,H*.47,wide?100:82);const vals=[['VITÓRIAS',v.w],['EMPATES',v.d],['DERROTAS',v.l],['APROVEITAMENTO',pct(v)]];vals.forEach(([a,b],i)=>{const x=pad+(i%2)*(W-2*pad)/2,y=H*.59+Math.floor(i/2)*H*.125;txt(a,x,y,wide?30:24,'#b9c0ca',600);txt(b,x,y+H*.06,wide?62:55);});}
  else if(type==='distance'){txt('A DISTÂNCIA DOS GRUPOS',pad,H*.32,wide?82:45);[[4,'G4'],[6,'G6'],[8,'G8'],[extrasRelegationStart(),'Z'+relegatedCount()]].forEach(([p,label],i)=>{const x=extrasBasePosition(p),d=x?v.points-x.points:null,px=pad+(i%2)*(W-pad*2)/2,py=H*.48+Math.floor(i/2)*H*.20;txt(label,px,py,wide?42:36,'#b9c0ca');txt(d==null?'—':delta(d)+' pts',px,py+H*.075,wide?75:62,d==null?'#b9c0ca':d>=0?'#70dca4':'#ffc876');txt(x?x.team+' · '+x.points+' pts':'Posição em validação',px,py+H*.11,wide?27:22,'#b9c0ca',500);});}
- else{txt('ÚLTIMOS 5 RESULTADOS',pad,H*.32,wide?80:54);seasonGames(dashboardYear).slice(-5).forEach((m,i)=>{const y=H*.43+i*H*.09;txt('R'+m.r+' · '+m.opponent,pad,y,wide?38:27,'#e2e5ea',600);txt(m.gf+' × '+m.ga,wide?W*.68:W*.70,y,wide?50:38,m.gf>m.ga?'#70dca4':m.gf<m.ga?'#ff7888':'#ffc876');});}
- txt('Rodadas encerradas'+extrasBaseNote(),pad,H-102,wide?29:22,'#afb6c2',500);txt('Base '+(data.updated||'—'),pad,H-72,wide?29:22,'#afb6c2',500);txt('vascaino-arch.github.io/vasco-brasileirao-2026',pad,H-32,wide?24:19,'#afb6c2',500);
+ else{const dense=limit===10;txt('ÚLTIMOS '+limit+' JOGOS',pad,H*.27,wide?72:54);txt(rows.length+' de '+limit+' jogos encerrados · ordem por data real',pad,H*.32,wide?28:24,'#b9c0ca',500);if(!rows.length)txt('Aguardando jogos encerrados',pad,H*.49,wide?52:39,'#b9c0ca');rows.forEach((m,i)=>{const y=H*(dense?.38:.43)+i*H*(dense?.049:.09),color=m.gf>m.ga?'#70dca4':m.gf<m.ga?'#ff7888':'#ffc876';txt(m.date.slice(0,5)+' · R'+m.r+' · '+m.opponent,pad,y,dense?(wide?29:26):(wide?38:32),'#e2e5ea',600);txt(m.gf+' × '+m.ga,W*.72,y,dense?(wide?34:30):(wide?50:42),color);txt(m.home?'C':'F',W*.88,y,dense?23:28,'#b9c0ca',600);});}
+ txt(isForm?'Placar: Vasco × adversário · C = casa / F = fora':'Rodadas encerradas'+extrasBaseNote(),pad,H-102,wide?29:22,'#afb6c2',500);txt('Base '+(data.updated||'—'),pad,H-72,wide?29:22,'#afb6c2',500);txt('vascaino-arch.github.io/vasco-brasileirao-2026',pad,H-32,wide?24:19,'#afb6c2',500);
 }
 let socialPhoto=null;
 function initNewFeatures(){
  $('projectionRun').onclick=renderProjection;renderProjection();renderRecords();
  $('archiveYear').innerHTML=[...new Set([...Object.keys(seasonRecords()),String(activeSeason),String(activeSeason+1)])].sort((a,b)=>+b-+a).map(y=>'<option value="'+y+'">'+y+(!seasonRecords()[y]?' (aguardando)':'')+'</option>').join('');$('archiveYear').value=String(dashboardYear);
  const historyOptions=[['all','Todas as participações'],['recent','Desde 2023'],['relegations','Rebaixamentos × '+dashboardYear],['custom','Escolha livre · comparar dois anos'],...Object.keys(seasonRecords()).sort((a,b)=>+b-+a).map(y=>[y,y==dashboardYear?y:y+' × '+dashboardYear])];opts($('histYear'),historyOptions);$('archiveYear').onchange=renderSeasonCenter;$('histYearA').onchange=renderHistorical;$('histYearB').onchange=renderHistorical;renderSeasonCenter();renderHistorical();
- socialPhoto=new Image();socialPhoto.onload=drawSocial;socialPhoto.src="./sao-januario-aerea.jpg";
- $('socialType').onchange=drawSocial;$('socialFormat').onchange=drawSocial;$('socialDownload').onclick=()=>{drawSocial();dl($('socialCanvas').toDataURL('image/png'),'vascaino1898-r'+extrasBaseRound()+'-'+$('socialType').value+'.png');};drawSocial();
+ initSocialArts(false);
+}
+
+function initSocialArts(preseason=false){
+ const type=$('socialType');
+ for(const opt of type.options)if(opt.value==='summary'||opt.value==='distance')opt.disabled=preseason;
+ if(preseason&&type.selectedOptions[0]?.disabled)type.value='form';
+ if(!socialPhoto){socialPhoto=new Image();socialPhoto.onload=drawSocial;socialPhoto.src="./sao-januario-aerea.jpg";}
+ type.onchange=drawSocial;$('socialFormat').onchange=drawSocial;
+ $('socialDownload').onclick=()=>{drawSocial();dl($('socialCanvas').toDataURL('image/png'),'vascaino1898-'+dashboardYear+'-'+type.value+'.png');};
+ drawSocial();
 }

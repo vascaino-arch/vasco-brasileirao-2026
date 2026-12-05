@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8'),extras=fs.readFileSync('extras.js','utf8');
+const ctx=vm.createContext({Intl,Date});
+const parser=html.slice(html.indexOf("const portalZone="),html.indexOf("function portalDateLabel"));
+const raw=html.match(/function portalMatchRaw\(m\)\{[^\n]+\}/)[0];
+vm.runInContext(parser+'\n'+raw+'\n'+extras.split('/* SOCIAL_RECENT_START */')[1].split('/* SOCIAL_RECENT_END */')[0],ctx);
+const base=JSON.parse(fs.readFileSync('data.json'));
+const five=ctx.socialRecentGames(base,2026,5),ten=ctx.socialRecentGames(base,2026,10);
+assert.equal(five.length,5);assert.equal(ten.length,10);
+assert.equal(five[0].opponent,'Chapecoense');assert.equal(five[0].r,21);assert.equal(five[0].gf,2);assert.equal(five[0].ga,0);
+assert.equal(five.at(-1).r,38);assert.ok(ten.some(m=>m.r===21));assert.ok(ten.every((m,i)=>!i||m.sort>=ten[i-1].sort));
+const next={season:2027,rounds:{1:{status:'partial',matches:[{home:'Vasco',away:'Bahia',status:'complete',h:2,a:0,date:'2027-02-10'},{home:'Vasco',away:'Santos',status:'live',h:1,a:0,date:'2027-02-11'}]},2:{status:'complete',matches:[{home:'Vasco',away:'Vitória',h:1,a:0,date:'2027-02-01'}]},3:{status:'complete',matches:[{home:'Vasco',away:'Remo',h:1,a:0,date:'',conflict:true}]}}};
+assert.equal(ctx.socialRecentGames(next,2027,10).map(x=>x.r).join(','),'2,1');
+assert.equal(ctx.socialRecentGames(next,2028,5).length,0);
+assert.equal(ctx.socialRecentGames({season:2028,rounds:{}},2028,10).length,0);
+console.log('Social art chronology: all assertions passed (R21 Chapecoense, R38, 5/10, partial round, future seasons).');
