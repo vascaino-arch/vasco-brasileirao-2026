@@ -24,6 +24,9 @@ try{
   assert.equal(await page.locator('.player').count(),expected.rows.length);
   assert.equal(await page.locator('.player .player-age').count(),expected.rows.length);
   assert.equal(await page.locator('.player .player-birth').count(),expected.rows.length);
+  assert.equal(await page.locator('.player .player-age .player-birth').count(),expected.rows.length);
+  assert.equal(expected.rows.filter(r=>!r.birthDate).length,0);
+  assert.ok(await page.locator('.player .player-age').allTextContents().then(a=>a.every(t=>/^\(\d+ anos – D\.N\.: \d{2}\/\d{2}\/\d{4}\)$/.test(t))));
   assert.equal(await page.locator('.player .contract-end').count(),expected.rows.length);
   for(const r of expected.rows){const card=page.locator('.player').filter({has:page.locator('b').filter({hasText:r.name+' ('})});if(await card.count()!==1)continue;assert.equal(await card.locator('.player-birth').textContent(),'D.N.: '+(r.birthDate?r.birthDate.split('-').reverse().join('/'):'A confirmar'));assert.equal(await card.locator('.contract-end').textContent(),'Venc.: '+(r.end?r.end.split('-').reverse().join('/'):'A confirmar'));}
   assert.equal(await page.locator('#returns .player-birth').count(),expected.returns.length);
