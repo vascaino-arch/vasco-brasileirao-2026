@@ -318,6 +318,36 @@
       "label": "Data de nascimento — Lyncon",
       "url": "https://www.transfermarkt.com.br/lyncon/profil/spieler/1083889",
       "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobAndrRicardo": {
+      "label": "Data de nascimento — André Ricardo",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20/2025/633814",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobGabrielSouza": {
+      "label": "Data de nascimento — Gabriel Souza",
+      "url": "https://fortaleza1918.com.br/gb-e-o-novo-atacante-do-fortaleza/",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobJuanSforza": {
+      "label": "Data de nascimento — Juan Sforza",
+      "url": "https://www.juventude.com.br/blog/meio-campista-juan-sforza-e-o-novo-reforco-do-verdao",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobRayBreno": {
+      "label": "Data de nascimento — Ray Breno",
+      "url": "https://www.juventude.com.br/blog/ray-breno-e-reforco-do-juventude-para-2026",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobWisley": {
+      "label": "Data de nascimento — Wisley",
+      "url": "https://www.transfermarkt.co.uk/wisley/profil/spieler/1219229",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
+    },
+    "dobCarlosVincius": {
+      "label": "Data de nascimento — Carlos Vinícius",
+      "url": "https://gremio.net/futebol/perfil/922",
+      "status": "Consultada em 05/12/2026; não confirma contrato."
     }
   },
   "rows": [
@@ -1934,7 +1964,12 @@
       "note": "Sentido e natureza do retorno a conferir no BIRA.",
       "positionSources": [
         "andre"
-      ]
+      ],
+      "birthDate": "2005-07-18",
+      "ageSources": [
+        "dobAndrRicardo"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Riquelme",
@@ -2086,7 +2121,12 @@
       "note": "Retorno efetivo não confirmado.",
       "positionSources": [
         "vs26"
-      ]
+      ],
+      "birthDate": "2005-01-05",
+      "ageSources": [
+        "dobGabrielSouza"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Juan Sforza",
@@ -2099,7 +2139,12 @@
       "sources": [
         "image"
       ],
-      "note": "Retorno efetivo não confirmado."
+      "note": "Retorno efetivo não confirmado.",
+      "birthDate": "2002-02-14",
+      "ageSources": [
+        "dobJuanSforza"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Lyncon",
@@ -2134,7 +2179,12 @@
       "note": "Retorno efetivo não confirmado.",
       "positionSources": [
         "ray"
-      ]
+      ],
+      "birthDate": "2004-08-31",
+      "ageSources": [
+        "dobRayBreno"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Wisley",
@@ -2151,7 +2201,12 @@
       "note": "Retorno efetivo não confirmado.",
       "positionSources": [
         "wis"
-      ]
+      ],
+      "birthDate": "2006-11-16",
+      "ageSources": [
+        "dobWisley"
+      ],
+      "ageChecked": "2026-12-05"
     }
   ],
   "movements": [
@@ -2165,7 +2220,12 @@
         "carlos",
         "ge"
       ],
-      "note": "Chegada prevista em 2027; duração a verificar."
+      "note": "Chegada prevista em 2027; duração a verificar.",
+      "birthDate": "1995-03-25",
+      "ageSources": [
+        "dobCarlosVincius"
+      ],
+      "ageChecked": "2026-12-05"
     },
     {
       "name": "Cuiabano",
@@ -2222,6 +2282,10 @@
     {
       "date": "2026-12-05",
       "note": "82/82 registros principais com idade documentada: 25 datas de nascimento e 57 idades publicadas; registros de empréstimo e retorno também pesquisados. Idades com asterisco são referências datadas."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Todas as seções auxiliares agora também têm idade ou data de nascimento com fonte."
     }
   ],
   "ageChecked": "2026-12-05"
