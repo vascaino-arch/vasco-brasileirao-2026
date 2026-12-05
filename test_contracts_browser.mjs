@@ -23,6 +23,7 @@ try{
   await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
   assert.equal(await page.locator('.player').count(),expected.rows.length);
   assert.equal(await page.locator('.player .player-age').count(),expected.rows.length);
+  for(const width of [320,360,390,1440]){await page.setViewportSize({width,height:844});await page.evaluate(()=>document.fonts.ready);const failures=await page.locator('.player .player-age').evaluateAll(nodes=>nodes.filter(el=>{const r=document.createRange();r.selectNodeContents(el);const rects=[...r.getClientRects()].filter(x=>x.width>0);const box=el.getBoundingClientRect(),card=el.closest('.player').getBoundingClientRect();return getComputedStyle(el).whiteSpace!=='nowrap'||rects.some(x=>Math.abs(x.top-rects[0].top)>2)||box.right>card.right+1||box.left<card.left-1}).map(el=>el.textContent));assert.deepEqual(failures,[], 'idade e D.N. na mesma linha a '+width+'px');}await page.setViewportSize(viewport);
   assert.equal(await page.locator('.player .player-names').count(),expected.rows.length);
   const displayed=await page.locator('.player .player-names').allTextContents();
   for(const r of expected.rows){const full=r.fullName||r.name;assert.ok(displayed.includes(full+(r.preferredAlias?' ('+r.preferredAlias+')':'')));}
