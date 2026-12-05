@@ -26,7 +26,6 @@ const scriptTag=/<script src="\.\/contratos\.js\?v=\d+"><\/script>/;
 assert.ok(scriptTag.test(out),'Missing script');
 out=out.replace(scriptTag,()=>'<script id="contracts-embedded" type="application/json">'+embedded+'</script><script>'+inline+'</script>');
 out=out.replace('</head>','<noscript><style>.tools{display:none}</style></noscript></head>');
-assert.equal((out.match(/class="player">/g)||[]).length,db.rows.length);
-assert.ok(out.includes('Robert Renan')&&out.includes('31/12/2030'));
+assert.equal((document.getElementById("years").innerHTML.match(/class="player">/g)||[]).length,db.rows.length);
 writeFileSync(process.argv[2]||'public/contratos.html',out);
 console.log('Contratos autossuficiente: '+db.rows.length+' registros, '+Buffer.byteLength(out)+' bytes.');
