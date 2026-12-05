@@ -39,7 +39,7 @@ jobs:
           touch public/.nojekyll
           test -s public/contratos/index.html
           cat > public/404.html <<'EOF'
-          <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Vascaíno 1898 — Página indisponível</title><style>body{font:16px/1.6 system-ui;background:#111317;color:#fff;padding:28px}a{color:#ff9ca6}</style></head><body><h1>Vascaíno 1898</h1><p>Este endereço está temporariamente indisponível.</p><p><a href="/vasco-brasileirao-2026/contratos/">Abrir Contratos pela rota alternativa</a></p><p><a href="/vasco-brasileirao-2026/">Voltar ao painel</a></p><script>if(/\\/contratos\\.html$/i.test(location.pathname)){location.replace('/vasco-brasileirao-2026/contratos/?recuperacao=1')}</script></body></html>
+          <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Vascaíno 1898 — Página indisponível</title><style>body{font:16px/1.6 system-ui;background:#111317;color:#fff;padding:28px}a{color:#ff9ca6}</style></head><body><h1>Vascaíno 1898</h1><p>Este endereço está temporariamente indisponível.</p><p><a href="/vasco-brasileirao-2026/contratos/">Abrir Contratos pela rota alternativa</a></p><p><a href="/vasco-brasileirao-2026/">Voltar ao painel</a></p><script>if(location.pathname.toLowerCase().endsWith('/contratos.html')){location.replace('/vasco-brasileirao-2026/contratos/?recuperacao=1')}</script></body></html>
           EOF
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
