@@ -61,6 +61,11 @@ def parse_projection(html):
     marker=soup.find(string=re.compile(r"Página\s+1\s+de"))
     if marker:
         try:
+            api_payload=get("https://api.classificacaogeral.com.br/v1/rankings/cbf/2027").json()
+            print("API_JSON_KEYS",list(api_payload.keys()))
+            print("API_JSON_ROWS_COUNT",len(api_payload.get("rows",[])))
+            print("API_JSON_SAMPLE",json.dumps(api_payload.get("rows",[])[:4],ensure_ascii=False)[:5000])
+            print("API_JSON_VASCO",json.dumps([x for x in api_payload.get("rows",[]) if "vasco" in str(x.get("name","")).lower()],ensure_ascii=False)[:2000])
             chunk=requests.get("https://classificacaogeral.com.br/chunk-QDL5UYE4.js",headers=HEADERS,timeout=20).text
             print("RANKING_CHUNK_STATUS",len(chunk),chunk[:120])
             envchunk=requests.get("https://classificacaogeral.com.br/chunk-3XKUKKK2.js",headers=HEADERS,timeout=20).text
