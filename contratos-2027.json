@@ -787,6 +787,11 @@
       "label": "GE — retorno de atletas emprestados ao fim de 2026, 28/11/2026",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/28/vasco-avalia-futuro-de-quatro-atletas-que-retornam-de-emprestimo-entenda-cada-situacao.ghtml",
       "status": "Garré retorna do Aris ao fim de 2026; contrato com o Vasco até dezembro de 2027."
+    },
+    "orellanoExit": {
+      "label": "FC Cincinnati — transferência de Luca Orellano ao Monterrey, 11/01/2026",
+      "url": "https://www.fccincinnati.com/news/fc-cincinnati-transfer-luca-orellano-to-cf-monterrey",
+      "status": "Confirma transferência definitiva de Orellano ao Monterrey em janeiro de 2026; não possui contrato vigente com o Vasco."
     }
   },
   "rows": [
@@ -3420,7 +3425,9 @@
       "nameSources": [
         "nameAndrRicardo"
       ],
-      "preferredAlias": "André Ricardo"
+      "preferredAlias": "André Ricardo",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Riquelme",
@@ -3450,7 +3457,9 @@
       "nameSources": [
         "nameRiquelme"
       ],
-      "preferredAlias": "Riquelme"
+      "preferredAlias": "Riquelme",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Lucas Eduardo",
@@ -3478,7 +3487,9 @@
       "nameSources": [
         "nameLucasEduardo"
       ],
-      "preferredAlias": "Lucas Eduardo"
+      "preferredAlias": "Lucas Eduardo",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Ítalo Silva",
@@ -3509,7 +3520,9 @@
       "nameSources": [
         "nametaloSilva"
       ],
-      "preferredAlias": "Ítalo Silva"
+      "preferredAlias": "Ítalo Silva",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Guilherme Estrella",
@@ -3534,7 +3547,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Guilherme Estrella"
+      "preferredAlias": "Guilherme Estrella",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Loide Augusto",
@@ -3559,18 +3574,20 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Loide Augusto"
+      "preferredAlias": "Loide Augusto",
+      "nationalityCode": "AO",
+      "nationality": "Angola"
     },
     {
       "name": "Luca Orellano",
-      "end": "2027-12-31",
+      "end": null,
       "position": "Ponta",
-      "type": "observação de retorno",
-      "status": "referência não verificada",
+      "type": "registro histórico de retorno",
+      "status": "não pertence mais ao Vasco",
       "sources": [
-        "image"
+        "orellanoExit"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "note": "Registro desatualizado de retorno: o FC Cincinnati exerceu a opção de compra em dezembro de 2024 e transferiu Orellano ao Monterrey em 11/01/2026. Não integra o elenco nem a contagem de contratos do Vasco.",
       "birthDate": "2000-03-22",
       "ageSources": [
         "dobLucaOrellano"
@@ -3584,7 +3601,9 @@
       "nameSources": [
         "nameLucaOrellano"
       ],
-      "preferredAlias": "Orellano"
+      "preferredAlias": "Orellano",
+      "nationalityCode": "AR",
+      "nationality": "Argentina"
     }
   ],
   "loans": [
@@ -3619,7 +3638,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Cadu Rodrigues"
+      "preferredAlias": "Cadu Rodrigues",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Gabriel Souza",
@@ -3650,7 +3671,9 @@
       "nameSources": [
         "nameGabrielSouza"
       ],
-      "preferredAlias": "GB"
+      "preferredAlias": "GB",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Juan Sforza",
@@ -3677,7 +3700,9 @@
       "nameSources": [
         "nameJuanSforza"
       ],
-      "preferredAlias": "Sforza"
+      "preferredAlias": "Sforza",
+      "nationalityCode": "AR",
+      "nationality": "Argentina"
     },
     {
       "name": "Lyncon",
@@ -3703,7 +3728,9 @@
       "nameSources": [
         "nameLyncon"
       ],
-      "preferredAlias": "Lyncon"
+      "preferredAlias": "Lyncon",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Ray Breno",
@@ -3733,7 +3760,9 @@
       "nameSources": [
         "nameRayBreno"
       ],
-      "preferredAlias": "Ray Breno"
+      "preferredAlias": "Ray Breno",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Wisley",
@@ -3763,7 +3792,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Wisley"
+      "preferredAlias": "Wisley",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     }
   ],
   "movements": [
@@ -3790,7 +3821,9 @@
       "nameSources": [
         "nameCarlosVincius"
       ],
-      "preferredAlias": "Carlos Vinícius"
+      "preferredAlias": "Carlos Vinícius",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Cuiabano",
@@ -3815,7 +3848,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Cuiabano"
+      "preferredAlias": "Cuiabano",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Walace Falcão",
@@ -3841,7 +3876,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Walace Falcão"
+      "preferredAlias": "Walace Falcão",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     }
   ],
   "changes": [
@@ -3908,6 +3945,10 @@
     {
       "date": "2026-12-06",
       "note": "Nacionalidades e bandeiras cadastradas na base de contratos. Incluídos Loide Augusto (vínculo até 31/12/2027) e Juan Sforza (vínculo até 31/12/2028), que retornam de empréstimo e permanecem sob contrato. Garré também foi marcado como retorno de empréstimo. Carlos Cuesta e Johan Rojas identificados como saídas confirmadas ao fim de 2026. Contador de estrangeiros de 2027 considera 12 vínculos após excluir essas duas saídas; base e situação dos empréstimos continuam sujeitas a atualizações."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Bandeiras também aplicadas às tabelas auxiliares de movimentações, retornos e empréstimos. Luca Orellano foi identificado como registro histórico: vendido pelo FC Cincinnati ao Monterrey em janeiro de 2026, portanto não integra a contagem de contratos do Vasco."
     }
   ],
   "ageChecked": "2026-12-06"
