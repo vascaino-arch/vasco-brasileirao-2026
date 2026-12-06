@@ -19,6 +19,13 @@ OUT="ranking-cbf.json"
 NEWS_RSS="https://news.google.com/rss/search?q=Ranking+CBF+2027&hl=pt-BR&gl=BR&ceid=BR:pt-419"
 HEADERS={"User-Agent":"Mozilla/5.0 (compatible; Vascaíno1898RankingBot/1.0)"}
 STATES=set("AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split())
+STATE_OVERRIDES={
+    "santa catarina":"SC","guapore":"RO","ivinhema":"MS","tirol cefat":"CE",
+    "velo clube":"SP","araguaina":"TO","iape":"MA","laguna":"RN",
+    "monte roraima":"RR","piaui":"PI","serra branca":"PB",
+    "abecat ouvidorense":"GO","blumenau":"SC","decisao":"PE",
+    "inhumas":"GO","noroeste":"SP","betim":"MG","bare":"RR","pantanal":"MS"
+}
 
 def get(url):
     r=requests.get(url,headers=HEADERS,timeout=35); r.raise_for_status(); return r
@@ -91,12 +98,16 @@ def parse_projection():
     for row in rows:
         name=str(row.get("name") or "").strip()
         state=str(row.get("federation") or row.get("state") or "").strip().upper()
+        rank=number(row.get("rank") or row.get("position"))
+        points=number(row.get("points"))
         if state not in STATES:
             suffix=re.match(r"^(.*?)(?:\s+|/)([A-Z]{2})$",name)
             if suffix and suffix.group(2) in STATES:
                 name,state=suffix.group(1).strip(),suffix.group(2)
-        rank=number(row.get("rank") or row.get("position"))
-        points=number(row.get("points"))
+        if state not in STATES:
+            state=STATE_OVERRIDES.get(norm(name),"")
+        if norm(name)=="primavera":
+            state="MT" if points==380 else "SP" if points==125 else state
         if not name or not rank or not points:
             continue
         out.append({
