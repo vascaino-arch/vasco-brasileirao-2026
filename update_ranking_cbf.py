@@ -56,6 +56,13 @@ def parse_official_pdf(content):
     return clubs
 
 def parse_projection(html):
+    from bs4 import BeautifulSoup
+    soup=BeautifulSoup(html,"lxml")
+    marker=soup.find(string=re.compile(r"Página\s+1\s+de"))
+    if marker:
+        print("PAGINATION_DEBUG",str(marker.parent.parent)[:5000])
+        print("FORMS_DEBUG",[str(x)[:1500] for x in soup.find_all("form")])
+        print("BUTTONS_DEBUG",[str(x)[:1000] for x in soup.find_all("button") if "próxima" in x.get_text(" ",strip=True).lower() or "proxima" in x.get_text(" ",strip=True).lower()])
     tables=pd.read_html(io.StringIO(html)); chosen=None
     for df in tables:
         cols=[str(c).strip().lower() for c in df.columns]; joined=" ".join(cols)
