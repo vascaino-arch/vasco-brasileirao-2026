@@ -2,7 +2,7 @@
   "schema": 1,
   "season": 2027,
   "checked": "2026-12-06",
-  "coverage": "84 registros de contrato (82 da relação-base + Loide Augusto e Juan Sforza, vínculos complementares identificados em fontes públicas). Nacionalidades cadastradas; vencimentos ainda sujeitos à conferência direta no BIRA/BID. Situações de retorno de empréstimo e possíveis saídas permanecem separadas de saídas confirmadas.",
+  "coverage": "84 registros de contrato (82 da relação-base + Loide Augusto e Juan Sforza, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
       "label": "BIRA FERJ — consulta profissional",
@@ -792,6 +792,11 @@
       "label": "FC Cincinnati — transferência de Luca Orellano ao Monterrey, 11/01/2026",
       "url": "https://www.fccincinnati.com/news/fc-cincinnati-transfer-luca-orellano-to-cf-monterrey",
       "status": "Confirma transferência definitiva de Orellano ao Monterrey em janeiro de 2026; não possui contrato vigente com o Vasco."
+    },
+    "loideReturnGE": {
+      "label": "GE — jogadores emprestados pelo Vasco, 03/10/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/10/03/lyncon-em-alta-sforza-titular-e-mais-veja-como-estao-os-atletas-emprestados-pelo-vasco.ghtml",
+      "status": "Notícia informa que Loide Augusto retornou do empréstimo ao Çaykur Rizespor e aguardava definição de futuro."
     }
   },
   "rows": [
@@ -1208,7 +1213,7 @@
       "sources": [
         "image"
       ],
-      "note": "Posição conhecida; vínculo requer conferência. Emprestado ao Aris até o fim de 2026; retorno previsto. Contrato com o Vasco até dezembro de 2027, conforme GE.",
+      "note": "Emprestado ao Aris Salônica até o fim de 2026. O GE informou em 28/11/2026 que o Vasco contará com seu retorno; a opção de compra ainda não havia sido formalizada. O clube avalia venda definitiva ou novo empréstimo. Incluído na contagem de estrangeiros com contrato para 2027 enquanto não houver saída formal.",
       "ageSources": [
         "dobBenjaminGarre"
       ],
@@ -1229,8 +1234,10 @@
         "garreReturn",
         "foreignersLance"
       ],
-      "contractSituation2027": "Retorno de empréstimo do Aris ao fim de 2026; contrato com o Vasco até 31/12/2027. Destino para 2027 em avaliação.",
-      "loanedOutAt2026": true
+      "contractSituation2027": "Retorna ao Vasco ao fim do empréstimo com o Aris, em dezembro de 2026. Contrato até 31/12/2027. O clube avalia venda definitiva ou novo empréstimo; permanece na contagem de vínculos para 2027 até eventual saída formal.",
+      "loanedOutAt2026": true,
+      "returnFromLoan2027": true,
+      "loanStatus2027": "Retorno ao Vasco previsto no encerramento do empréstimo, ao fim de 2026."
     },
     {
       "name": "Bernardo Manes",
@@ -2158,8 +2165,10 @@
       "birthDate": "2002-02-14",
       "ageChecked": "2026-12-06",
       "loanedOutAt2026": true,
-      "contractSituation2027": "Retorno de empréstimo ao Talleres ao fim de 2026; contrato com o Vasco até 31/12/2028. Clube avalia novo destino, sem saída definitiva confirmada.",
-      "note": "Emprestado ao Talleres até o fim de 2026. O GE informa contrato com o Vasco até dezembro de 2028 e retorno ao fim do empréstimo; permanência ou nova negociação para 2027 ainda em avaliação."
+      "contractSituation2027": "Retorno ao Vasco ao fim do empréstimo com o Talleres, em dezembro de 2026; já estava novamente no Rio em 28/11. Contrato até 31/12/2028. O clube avalia venda definitiva ou novo empréstimo; permanece na contagem de vínculos para 2027 até eventual saída formal.",
+      "note": "Emprestado ao Talleres até o fim de 2026. O GE informou em 28/11/2026 que o jogador já estava novamente no Rio e que o retorno ao Vasco é a tendência. O clube avalia venda definitiva ou novo empréstimo. Incluído na contagem de estrangeiros com contrato para 2027 enquanto não houver saída formal.",
+      "returnFromLoan2027": true,
+      "loanStatus2027": "Retorno ao Vasco previsto no encerramento do empréstimo, ao fim de 2026; já estava novamente no Rio em 28/11/2026."
     },
     {
       "name": "JV Fonseca",
@@ -3555,12 +3564,14 @@
       "name": "Loide Augusto",
       "end": "2027-12-31",
       "position": "Ponta",
-      "type": "observação de retorno",
-      "status": "referência não verificada",
+      "type": "retorno de empréstimo concluído em 2026",
+      "status": "retorno noticiado",
       "sources": [
-        "image"
+        "loideReturnGE",
+        "loideBID",
+        "loideContract"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "note": "O GE informou em 03/10/2026 que Loide Augusto já havia retornado do empréstimo ao Çaykur Rizespor, da Turquia. O jogador não fazia parte dos planos esportivos naquele momento e aguardava definição de futuro. Seu contrato com o Vasco segue até dezembro de 2027.",
       "ageSources": [
         "dobLoideAugusto"
       ],
@@ -3681,12 +3692,14 @@
       "start": "2026-01-01",
       "end": "2026-12-31",
       "position": "Volante",
-      "type": "empréstimo indicado",
-      "status": "referência não verificada",
+      "type": "empréstimo com retorno ao Vasco no fim de 2026",
+      "status": "retorno noticiado; futuro esportivo em avaliação",
       "sources": [
-        "image"
+        "sforzaReturn",
+        "sforzaContract",
+        "sforzaProfile"
       ],
-      "note": "Retorno efetivo não confirmado.",
+      "note": "O GE informou em 28/11/2026 que Sforza já estava novamente no Rio e que o retorno ao Vasco ao fim do empréstimo é a tendência. O clube avalia venda definitiva ou novo empréstimo. O vínculo com o Vasco vai até dezembro de 2028.",
       "birthDate": "2002-02-14",
       "ageSources": [
         "dobJuanSforza"
@@ -3795,6 +3808,28 @@
       "preferredAlias": "Wisley",
       "nationalityCode": "BR",
       "nationality": "Brasil"
+    },
+    {
+      "name": "Benjamín Garré",
+      "destination": "Grécia",
+      "start": null,
+      "end": "2026-12-31",
+      "position": "Atacante",
+      "type": "empréstimo com retorno ao Vasco no fim de 2026",
+      "status": "retorno previsto; futuro esportivo em avaliação",
+      "sources": [
+        "garreReturn",
+        "foreignersLance"
+      ],
+      "note": "Emprestado ao Aris Salônica até o fim de 2026. O GE informou em 28/11/2026 que o Vasco contará com seu retorno; a opção de compra ainda não havia sido formalizada. O clube avalia venda definitiva ou novo empréstimo. O vínculo com o Vasco vai até dezembro de 2027.",
+      "fullName": "Benjamín Garré",
+      "aliases": [
+        "Benjamín Garré",
+        "Garré"
+      ],
+      "preferredAlias": "Garré",
+      "nationalityCode": "AR",
+      "nationality": "Argentina"
     }
   ],
   "movements": [
@@ -3949,6 +3984,10 @@
     {
       "date": "2026-12-06",
       "note": "Bandeiras também aplicadas às tabelas auxiliares de movimentações, retornos e empréstimos. Luca Orellano foi identificado como registro histórico: vendido pelo FC Cincinnati ao Monterrey em janeiro de 2026, portanto não integra a contagem de contratos do Vasco."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Ajuste dos retornos de empréstimo para 2027: Benjamín Garré e Juan Sforza passam a constar explicitamente como retornos ao Vasco, e não como jogadores que permanecerão emprestados. Ambos seguem incluídos nos 12 vínculos estrangeiros para 2027 enquanto não houver venda ou novo empréstimo formalizado. O registro de Sforza na tabela de empréstimos foi corrigido; Garré foi incluído nela. Loide Augusto foi marcado como retorno de empréstimo já concluído em 2026."
     }
   ],
   "ageChecked": "2026-12-06"
