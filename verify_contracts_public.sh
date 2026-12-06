@@ -5,6 +5,12 @@ curl -fLSs --retry 5 --retry-delay 3 --retry-all-errors --max-time 20 "$base/con
 grep -qF 'Contratos · Vascaíno 1898' /tmp/contracts-public.html
 grep -qF 'id="contracts-embedded"' /tmp/contracts-public.html
 grep -qF 'class="player"' /tmp/contracts-public.html
+grep -qF 'id="foreigners-summary"' /tmp/contracts-public.html
+grep -qF '<strong>12</strong>' /tmp/contracts-public.html
+grep -qF 'Estrangeiros com contrato para 2027' /tmp/contracts-public.html
+grep -qF 'Juan Sforza' /tmp/contracts-public.html
+grep -qF 'Loide Augusto' /tmp/contracts-public.html
+grep -qF 'Saídas confirmadas ao fim de 2026' /tmp/contracts-public.html
 curl -fLSs --retry 3 --max-time 20 "$base/contratos.js" -o /tmp/contracts-public.js
 node --check /tmp/contracts-public.js
 curl -fLSs --retry 3 --max-time 20 "$base/contratos-2027.json" -o /tmp/contracts-public.json
