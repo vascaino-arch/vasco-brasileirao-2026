@@ -49,7 +49,7 @@ function parsePageConfig(html,sw,workerSource){
  const fast=workerSource.match(/FAST_SCORE_SECONDS\s*=\s*(\d+)/);
  return {livePollMs:poll?Number(poll[1]):null,matchPreviewVersion:preview?Number(preview[1]):null,extrasVersion:extras?Number(extras[1]):null,serviceWorkerCache:cache?.[1]||null,workerCodeVersion:workerVersion?.[1]||null,fastScoreSeconds:fast?Number(fast[1]):null};
 }
-function assess(health,remote,pagesData,rawData,pageConfig,now=Date.now()){
+function assess(health,remote,pagesData,rawData,pageConfig,expected,now=Date.now()){
  const findings=[];
  if(!health.ok)findings.push('Endpoint /health indisponível');
  if(!remote.ok)findings.push('Endpoint /data.json do Worker indisponível');
@@ -77,9 +77,9 @@ function assess(health,remote,pagesData,rawData,pageConfig,now=Date.now()){
   if(!remote.json?.liveSync?.baseSource&&heartbeatAge!==null&&heartbeatAge>360)findings.push('Worker v4 sem origem da base após um ciclo de Cron');
  }
  if(pageConfig.livePollMs!==5000)findings.push('Polling publicado diferente de 5 segundos');
- if(pageConfig.matchPreviewVersion!==56)findings.push('Versão do módulo match-preview não é a esperada');
- if(pageConfig.extrasVersion!==40)findings.push('Versão do módulo extras não é a esperada');
- if(pageConfig.serviceWorkerCache!=="vascaino1898-v76")findings.push('Cache do PWA não está na versão esperada');
+ if(pageConfig.matchPreviewVersion===null||pageConfig.matchPreviewVersion!==expected.matchPreviewVersion)findings.push('Versão do módulo match-preview não é a esperada');
+ if(pageConfig.extrasVersion===null||pageConfig.extrasVersion!==expected.extrasVersion)findings.push('Versão do módulo extras não é a esperada');
+ if(!pageConfig.serviceWorkerCache||pageConfig.serviceWorkerCache!==expected.serviceWorkerCache)findings.push('Cache do PWA não está na versão esperada');
  if(pageConfig.fastScoreSeconds!==10)findings.push('Cache upstream ESPN mudou; revisar cotas antes de aceitar');
  if(pageConfig.workerCodeVersion&&health.ok&&health.json?.version&&pageConfig.workerCodeVersion!==health.json.version)findings.push('Código Worker no GitHub difere da versão informada pelo /health');
  return findings;
@@ -100,7 +100,8 @@ async function main(){
  const [health,remote,pagesData,rawData,html,sw,workerSource]=results;
  const pageConfig=parsePageConfig(html.text||'',sw.text||'',workerSource.text||'');
  const publicResults=results.map(({json,text,kind,...r})=>({...r,summary:kind==='health'?{ok:json?.ok??null,version:json?.version??null,checked:json?.checked??null,updated:json?.updated??null,liveSync:json?.liveSync??null,cache:json?.cache??null}:json?summarize(json):null}));
- const findings=assess(health,remote,pagesData,rawData,pageConfig,now);
+ const expected=parsePageConfig(readFileSync('index.html','utf8'),readFileSync('sw.js','utf8'),readFileSync('live-worker.js','utf8'));
+ const findings=assess(health,remote,pagesData,rawData,pageConfig,expected,now);
  const baseSync={
   source:remote.json?.liveSync?.baseSource??null,
   baseUpdatedAt:remote.json?.liveSync?.baseUpdatedAt??null,
@@ -109,7 +110,7 @@ async function main(){
  };
  const report={
   checkedAt:new Date().toISOString(),dns,checkout:summarize(local,now),
-  pageConfig,baseSync,results:publicResults,findings,
+  pageConfig,expected,baseSync,results:publicResults,findings,
   limits:'HTTP response time measures DNS/endpoint delivery, not source-to-screen or real-goal-to-portal delay. Cron execution requires heartbeat or Cloudflare logs; actual event propagation requires a timestamped real match event.'
  };
  console.log(JSON.stringify(report,null,2));
