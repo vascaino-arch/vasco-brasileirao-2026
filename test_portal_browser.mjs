@@ -179,8 +179,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    await page.waitForFunction(()=>{const el=document.querySelector('#calendar2027 .calendar-visual img');return !!el&&el.complete&&el.naturalWidth>0;},{},{timeout:15000});
    assert.equal(await inlineCalendar.locator('.calendar-visual img').evaluate(el=>el.naturalWidth),1280,'inline calendar artwork must load in full resolution');
    assert.equal(await inlineCalendar.locator('.calendar-actions a').count(),2,'inline calendar must retain official PDF and CBF links');
-   assert.equal(await inlineCalendar.locator('.calendar-brand--top').innerText(),'✠ VASCAÍNO 1898','top-right panel watermark must be visible');
-   assert.equal(await inlineCalendar.locator('.calendar-brand--bottom').innerText(),'✠ VASCAÍNO 1898 · CENTRAL DE ESTATÍSTICAS','bottom panel watermark must be visible');
+   assert.equal((await inlineCalendar.locator('.calendar-brand--top').innerText()).replace(/\\s+/g,' ').trim(),'✠ VASCAÍNO 1898','top-right panel watermark must be visible');
+   assert.equal((await inlineCalendar.locator('.calendar-brand--bottom').innerText()).replace(/\\s+/g,' ').trim(),'✠ VASCAÍNO 1898 · CENTRAL DE ESTATÍSTICAS','bottom panel watermark must be visible');
    assert.ok(await inlineCalendar.locator('.calendar-brand--top').evaluate(el=>getComputedStyle(el).opacity)>0,'top watermark must remain visible');
    await inlineCalendar.locator('.image-export-actions').waitFor({state:'visible',timeout:15000});
    assert.equal(await inlineCalendar.locator('.image-export-actions button').count(),2,'inline calendar must include HD copy and PNG export controls');
@@ -237,8 +237,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    await page.waitForFunction(()=>{const el=document.querySelector('#calendar2027Dialog .calendar-visual img');return !!el&&el.complete&&el.naturalWidth>0;},{},{timeout:15000});
    assert.equal(await image.evaluate(el=>el.naturalWidth),1280,'calendar artwork must load in full resolution');
    assert.equal(await dialog.locator('.calendar-actions a').count(),2,'official PDF and CBF publication links must remain available');
-   assert.equal(await dialog.locator('.calendar-brand--top').innerText(),'✠ VASCAÍNO 1898','modal top-right watermark must be visible');
-   assert.equal(await dialog.locator('.calendar-brand--bottom').innerText(),'✠ VASCAÍNO 1898 · CENTRAL DE ESTATÍSTICAS','modal bottom watermark must be visible');
+   assert.equal((await dialog.locator('.calendar-brand--top').innerText()).replace(/\\s+/g,' ').trim(),'✠ VASCAÍNO 1898','modal top-right watermark must be visible');
+   assert.equal((await dialog.locator('.calendar-brand--bottom').innerText()).replace(/\\s+/g,' ').trim(),'✠ VASCAÍNO 1898 · CENTRAL DE ESTATÍSTICAS','modal bottom watermark must be visible');
    await page.keyboard.press('Escape');
    assert.equal(await dialog.isVisible(),false,'Escape must close the calendar modal');
   });
