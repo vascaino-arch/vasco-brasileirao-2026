@@ -1,6 +1,6 @@
 {
   "title": "Ranking Nacional de Clubes — projeção 2027",
-  "updatedAt": "2026-12-06T20:41-03:00",
+  "updatedAt": "2026-12-06T20:45-03:00",
   "status": "projecao",
   "totalClubs": 246,
   "loadedClubs": 246,
@@ -8,7 +8,11 @@
     "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf",
     "published": "2025-12-23",
     "source": "CBF",
-    "clubsParsed": 232
+    "clubsParsed": 235,
+    "pdfRowsParsed": 232,
+    "structuredRows": 235,
+    "pdfCrossCheckRows": 232,
+    "pdfMismatches": 0
   },
   "official2027": null,
   "projection2027": {
@@ -301,19 +305,19 @@
   "sourceChecks": {
     "cbf": {
       "url": "https://www.cbf.com.br/futebol-brasileiro/ranking",
-      "checkedAt": "2026-12-06T20:41-03:00",
+      "checkedAt": "2026-12-06T20:45-03:00",
       "httpStatus": 200,
       "title": "CBF - Confederação Brasileira de Futebol",
       "official2027Published": false
     },
     "rankingCbf": {
       "url": "https://www.rankingcbf.com/",
-      "checkedAt": "2026-12-06T20:41-03:00",
+      "checkedAt": "2026-12-06T20:45-03:00",
       "error": "403 Client Error: Forbidden for url: https://www.rankingcbf.com/"
     },
     "classificacaoGeral": {
       "url": "https://classificacaogeral.com.br/ranking-cbf/2027",
-      "checkedAt": "2026-12-06T20:41-03:00",
+      "checkedAt": "2026-12-06T20:45-03:00",
       "httpStatus": 200,
       "title": "Ranking CBF 2027: projeção ao vivo | Classificação Geral",
       "apiUrl": "https://api.classificacaogeral.com.br/v1/rankings/cbf/2027",
@@ -322,7 +326,7 @@
     "googleNews": {
       "google": {
         "url": "https://news.google.com/rss/search?q=Ranking%20CBF%202027&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-        "checkedAt": "2026-12-06T20:41-03:00",
+        "checkedAt": "2026-12-06T20:45-03:00",
         "items": [
           {
             "title": "Ranking da CBF em 2027 traz o Bahia em 8º lugar e seis clubes do Nordeste no Top 30 - Blog de Cassio Zirpoli",
@@ -333,6 +337,11 @@
             "title": "Projeção do ranking da CBF mostra posições de CRB, CSA e ASA para 2027; entenda - ge",
             "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcUZFaEcyTnlGTmtMNm1PS1VCMjhqd3VmNlBDVVBDVGtaMEhCZ1U5X0JyOWxsN1RBMEQwbjQzOGt6TkVlN2gxbkE1NHVBY094NUlFeFJxWDBCNGlvV3hkZHR2ZHlmQVdwWXMzdHhDR2lkUV9mTUg5dkpTYlRuR19DZ3hJX3BQSDdLTXFBeFY4VDMwMGVQalgwTlM4MlVXVEh3NTlNMlluTU1fSVFnWGluZ1BRcW5rWURVUjI3cjNiaDBuLWdy0gHTAUFVX3lxTE1CcEtkekp5d1JBTDZ4VloyVDY3aERiZkRXeGpBaGlvc0ZSWWJMZmFJbzlKQ1ZNbERoZXRIR2haZUtIWHNPS3BCTXFDaExzN003dGdqc0pmUG5oNnlYT0U5UTdWTW54NXhpUnJQbjVUY0NJQzB6QjZNbHpySEdKSWhhV2pEcnJUY1JDMzJLNDZDSWdnZXNJbG40NEh3SEFadmpqQW01bkhCR29BTXpEcGJUSlExZEN4c1ZIVmxIVW1fcER2bmxkV3NiX3Nhb1VSdzZfdGs?oc=5",
             "published": "Thu, 26 Nov 2026 08:00:00 GMT"
+          },
+          {
+            "title": "Ranking da CBF: veja como está a projeção do seu time para 2027 - TNH1",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQLThjX09sa0t5clJ4bmRtb2lrLUticzFkZ20ydnptQi1tWHBzTzFOYmZqbXVzYm50MnhBMVhhREdkUEFHd25tQUlPakFwYlpLZDdUR1YxMGo0Z0VNdndxSEIxcXVqQXNoX1FrcnJOVU9HQ3J6WEJoemZiLU1ZOVFSOEowOWVOMmc3Z2xCLU9XdVkyNWJYQ0c1bDhJWXN1ZHhF0gGbAUFVX3lxTE1xWVc3ZUVGbTU3VF9rN0stdkNtMlozd2VBR3YtOTg3VjcyQVBTTHo1d2V3TE4zdkpZYUNMZ1JxY280NHlFTVJyRTAtdDZxVEtGWC1WRUV6NEpJeDhZbkZSOW5NM0t0cElMOUhMUHd6MXVvMVZwRWVSc0tWc2RzbjdLVnYzcXZpVF9zZF9sd29OaXhGRG15UmNtWEh3?oc=5",
+            "published": "Fri, 27 Nov 2026 08:00:00 GMT"
           },
           {
             "title": "Projeção do Ranking da CBF 2027 põe o Vasco na 6ª posição - NETVASCO",
@@ -380,14 +389,9 @@
             "published": "Tue, 24 Nov 2026 08:00:00 GMT"
           },
           {
-            "title": "Fifa define regras do sorteio da Copa do Mundo Feminina de 2027 - A Tribuna RJ",
-            "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdjNKRVlkZkRueXBtMTAwSU9NOTFWekF3eDNCNDFxWnY0V3NBRXdRU1hBNDVtazdZY1AwTkhUWUtYYWRCWnlsV1poanM1MWgtM25yYmtiOWdQMG9nYWZVMG9KYy1kNE9rYWJQOW5qR1BLczNBVUhZNGsyZk91Q3I0SURIbU5DbUtKd0ZjTnVwM1RPaXVuZF8yc3o3MUgzQQ?oc=5",
-            "published": "Sat, 14 Nov 2026 08:00:00 GMT"
-          },
-          {
-            "title": "Guarany garante vaga na Série D de 2027 pelo ranking da CBF - Jornal Minuano",
-            "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQ25IZW9iRktwSGV2aV95WHNfZ2thSV9wSHB2eWhnM3Y4Y0xIcmVDQ2NZLXVpUjFtVm94a2t6OHF5WlFwRDJtT2Qxc2V4eE5EWHdTa0FrRlZLSHNfaWZ1Qm11SEE3ZkxJNXVmdGh6a25kMGI2ZlVoQVlHQUJZR0gtdDJZYTI2UmhHRWxfeDhxOHdSeWVKYmlSN2Y0TFNhY1p6b2dMS291OGFPSkZCZWw1Xw?oc=5",
-            "published": "Mon, 07 Sep 2026 07:00:00 GMT"
+            "title": "Com o Vasco em 5°, CBF define o ranking dos clubes brasileiros para 2027 - SuperVasco",
+            "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONlhhYWtOYTRiNDh3YkpyaWs5dVJBVGRvRkgyeDBjSjMwcG5kOTJNMVNDQ2lGQld3Z0lTOWtBY1RDZFU0TDU0LVVoeTFObnpkdk9DTzJSTEkweDBUZGRza183S2FnVmgzbXJDLU1FVzd4YVpXdXZyeWU4UEUtYjRoc2xOY2UycW56a1FTRldtOUQ3RktSdWZKdHJoWTJRMTFCYVBUOW1FdkcwZGh1bUxxM3hBV2JDeE9wQU5TZXB3YWrSAcABQVVfeXFMTjZYYWFrTmE0YjQ4d2JKcmlrOXVSQVRkb0ZIMngwY0ozMHBuZDkyTTFTQ0NpRkJXd2dJUzlrQWNUQ2RVNEw1NC1VaHkxTm56ZHZPQ08yUkxJMHgwVGRkc2tfN0thZ1ZoM21yQy1NRVc3eGFaV3V2cnllOFBFLWI0aHNsTmNlMnFuemtRU0ZXbTlEN0ZLUnVmSnRyaFkyUTExQmFQVDltRXZHMGRodW1McTN4QVdiQ3hPcEFOU2Vwd2Fq?oc=5",
+            "published": "Sun, 06 Dec 2026 22:07:55 GMT"
           },
           {
             "title": "Definidos os 20 clubes da Copa do Nordeste de 2027; Bahia segue com ausência forçada - Blog de Cassio Zirpoli",
@@ -395,15 +399,15 @@
             "published": "Fri, 04 Dec 2026 01:52:57 GMT"
           },
           {
-            "title": "CBF divulga calendário do futebol masculino para 2027; confira todas as datas - - PB Esportes",
-            "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUmNfWHF6U2xRQ1VPV2hzUklmVG16NmxaVzhUeUF4eXV1aDRlNUFNME10ZlFuOGkwRG5wNHFwdU4tbjRNR19McGkwaHc5VllYcWdyc2ZINkV6MGplUHo4aWltdFplQnJZaF9zbFJteGZ3bFprSGtNVG5jMTFIOXhaaTV4Z19VSlE1bkNkeUV0YndJRnRFODlnMklGU0tYenh5UTRjOVNjU1U1bHJVTGxudw?oc=5",
-            "published": "Sat, 10 Oct 2026 07:00:00 GMT"
+            "title": "Vasco sobe cinco posições no ranking de projeção da CBF para 2027 - SuperVasco",
+            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYXpVdExtSjd2NUYzRFp3c2thRUdxLUNleWhabW43ZWNsdTd3R2dRWWxSakM0dkdEbHNNWW15eGE3cUNrSkJXTksyWjZHOTRxMFR4c0xGXzFTQ0hBR1pxMi1OUTJKMjBLTGVBdWdGM2lia0tIMFBKcEZDZkQyYmFuemdsbWxNOGxQLXFRdGcybVJYRm9UQkM1MDZtUFJCVktNMnQ2ZXF6ZHhhUjAwc1VVek1ta9IBtgFBVV95cUxQNkVxTXd0cnFVZWFwbzBlMFhwLUk2enVrVjhsZU5KcWdKSk56dVZCM3JJUWRQVkhoSWluWDU3OElKcmlJRnFTNlI4bVVwVDVVNm1WTWVVUXJyYVMwZEY2a3NJZHRVUlFZWlRrcFQ3QklpdmVacGJyQmMwXzVmU3Zoamc2MzdXcG9vS1RtQ2psX09pSlBVdFVFMkVaV042cFBfc2hiMTI5QkM4TGR4azZVdmp2N1RLdw?oc=5",
+            "published": "Fri, 04 Dec 2026 01:05:36 GMT"
           }
         ]
       },
       "ge": {
         "url": "https://news.google.com/rss/search?q=site%3Age.globo.com%20ranking%20CBF%202027&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-        "checkedAt": "2026-12-06T20:41-03:00",
+        "checkedAt": "2026-12-06T20:45-03:00",
         "items": [
           {
             "title": "Copa do Brasil 2027 já tem 125 classificados; restam três vagas - ge",
@@ -441,11 +445,6 @@
             "published": "Thu, 03 Dec 2026 02:31:31 GMT"
           },
           {
-            "title": "Fifa revela mascote da Copa do Mundo Feminina de 2027; conheça a arara Zanara - ge",
-            "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPZnhpdWRUYnhQSnl0TkdueFJNQVhsVzUzUWNBVFkzUkQ3ZzRSMlRodlY3QkxXTnpNdlQ3QjNsREtCdG1RbkhSMFc0aXFnblRJSGRqTGZBYlVVc0x5QkRfcjNLOFgxNmpieDZDNE14Y3QteEdpYWNWWFpYWE5VNFpNVG12cWEtN19ZY2hOOHBZVkdldy1kYUlSYzVpbUQzTTRoMlM2R3FhQnd5MTREc2VZaGszZWpDVVl3N2s2THQ0RVdKSTNQRUprWlVQTF94TGZVVWZGOWVLRXZKZUpiUnVyQW1iT2tMVDBXa0tTOEdEQdIB_gFBVV95cUxPQk1qamtYaTdZY0l3N0JDSHM1dnNMUURUOThYdXM0RG11M2JxRnFwSjM2R09Pc211V1V3WVZOMkJPd2JHaVV2ZDhSUnBERmxPeDNWMmdYUFExMzRiZTBjVWVTdDNaWUlkcEV1eDNuQ3JwODJjOW5XU3kwN2JpUmhYNUdRUFhPWlJUYXh6ZTA1ZHpvaFRic2tXeHBjX2h4UkhNMmlSTkFXc1BLSElNb3I1cTZVUHVHVG1UQXhGQllxdFhfWlE3WU5nUF9vNnA3WFMya0JubjdINXM0Q3JCWW1DNXpzS3BQTXc0V3RuZ0Uxc2ZzOXpFLUZMb0ZVa2dGUQ?oc=5",
-            "published": "Sun, 06 Dec 2026 18:36:29 GMT"
-          },
-          {
             "title": "Corinthians sofre mais seis transfer bans da Fifa e corre risco de perder pontos no Brasileirão - ge",
             "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNNU1MVkQxdmpXSDl5Ui1RSmhGMy1FV0F4dkdqOTU1Q0ZEWFVib2NKcTVxZi1mUkEzZ19FOThNMUdUcW9vTlhkRjUtaGhtX2dJWHJjYllJS3VwOXVLVmRYX2M1OFVvVGxvS1p5b2pCZWhIcG15UWhtdzJoZXg0R2pHbXdrSnNRNzUwTlJaTzJZbnpXQzBuUmd2R2M1T296bWt4Vl9yLTRtS1BiS1lMbDZnODk5Sl9JSjBWcmdXVUFUQXlKdTFhcThmb1FNdTJMZXcwalV2b1dtbm03SXhZTEHSAewBQVVfeXFMTXBIN24xMXJxejhCQWhlQ1ZaaGM0MmVud19sQ2wyTGNYV0w3YmpyQ0JZM2ZKQVlvUzR1OUpkUzFEU0V4OUtpb090TEo3alhPMFpRYUtPVkk0amV0cWNrMmtrV1ROUklOTS1henMzRGJhZ1ZZM0tub05iT3ZzMFFrYl9sblBDTEw4MDNESUZCaF9PMW9oMlBWNlloYUN4RlRWZml4dGUyd1RuTVJTT3BIQ2dZZ1lvZjktM1dRclEzREZDd0xxQURlSzVnS19fdTAwY1FwcU5YX3pEa045dWhGVDZJVlpsRTR6UVhiSXE?oc=5",
             "published": "Tue, 01 Dec 2026 18:02:26 GMT"
@@ -479,12 +478,17 @@
             "title": "Árbitros fazem primeiro teste físico e iniciam preparação para o Barezão 2027 - ge",
             "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQS1pqbFZIOHJFRi1JOGt6MUpHVXZ4ZkY5c1ZJalBuZE9fWE1naVBDQjhpNEliWXdEeUlySFdQU2pCZkUxVzlsNThVWGtEcm1tWXFQRVFMUVRDSlN6LWF5empoV2tEQ3Izdlp2MEUxajJjLTNrZUhzX2xadXY1aGFHRmpzcUlLWXhMT3kwdzlxcy12MjlEeWpJQTc0MUYwNUtDY01BRFdDUmpTUllRdF9QeUluOHRpRjRPd1phMTFtTFU0SWU0V0VVcW1LU0hzWkdOeHR3QUNpUGRHMTRpcmtCLVIwc3RUU3pHdEhGetIB-wFBVV95cUxQWkRIckc4WENmYjM0Nk91ZzJCM1F1UnhkdU1BbmRQcWZVRXNIUUVxNkFnNzk3b1JhdVhxNEJJZGlvbGR3NkNhM2xfbUpCSEp1RVFNLVZsNFFBbEdrWHBrdDJkc0diM3FqV3U0M3ZJMW9xbFF2MEtLeXRMT2dJQW5xaHVRckZBQnE4ei00bk9nMnQ2ajJOQjdSSWJUUjIxdmM0b2pYdnl1aXlTdHJlNU5mNldYNUctMVVZUFZSS0thYmZBamp0TnJ1LXJlOVpoanpwbE1VSDZkX3pDQnJuTWtwSExhbk9vMVJZeVJQYTlEUlp4cThiSVd1bGhnVQ?oc=5",
             "published": "Sat, 05 Dec 2026 01:19:05 GMT"
+          },
+          {
+            "title": "Vila Nova projeta ampliação do OBA e deve iniciar Série A no Estádio Olímpico - ge",
+            "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNdnRfUlFfZWtjdy00TjlYM3hhQlBrRS12NGgzNFJZWENuSXg2TWstd2VwMUJjNXpuZ3diNXI1aG80ZUNjT29pUFBQWFdjaTE3SFQtTlJHWkxUbXVmdU02TFNTSU1zZ2YyUzE2bkh0bm9VVFFKSG4zSnI0TmZuQ2luRjZ4ZlN3bWY0MGcxZFhrSVl2bG9xcDNBZXhzeGFrM2RkYTdhUThhNGdBTHZEWkQ3bnluSE1YdDNsWWtIQXhVZ1M3dlA5aFNQVnBFZlVEMTBxbmtkRk5UWnZ0cjN0M3RIRnlvUzDSAfMBQVVfeXFMTVdTOWE3aE8wbktVUkRTVk9vMWVqZWkzUWZzUkMxN1hQWDlsZGc3eEdWeWpkbDVSRzVWRGtZQXZnMjMwTF9sOTlVNFhWRTUxbldtNExzd2FIeUI3LWtybmlGNmhrUklVU29ndnBIOWxVOTZreWtJSXUyd2JITGxGa2FOQmdHYmtTMHNkdThIZU5TWUUyMGxvNE9kM2I5OE9qcVBOVXB2aDBLbERZdEJPX1BpeFZ5dkxUX202X3VuSTBRLWxCRzdObTVOVXlNQWxKM2RtTWlOQm1GQTltVXZZbWRiaU1jdDFZOEtkMDJRVVl3emhF?oc=5",
+            "published": "Wed, 02 Dec 2026 15:20:08 GMT"
           }
         ]
       },
       "espn": {
         "url": "https://news.google.com/rss/search?q=site%3Aespn.com.br%20ranking%20CBF%202027&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-        "checkedAt": "2026-12-06T20:41-03:00",
+        "checkedAt": "2026-12-06T20:45-03:00",
         "items": [
           {
             "title": "Brasileirão 2027: quais os 20 clubes que disputarão a elite na próxima temporada - ESPN Brasil",
@@ -572,11 +576,6 @@
   },
   "unmatchedOfficial2026": [
     {
-      "name": "Red Bull Bragantino",
-      "state": "SP",
-      "officialRank2026": 15
-    },
-    {
       "name": "Santa Catarina",
       "state": "",
       "officialRank2026": null
@@ -615,11 +614,6 @@
       "name": "Velo Clube",
       "state": "",
       "officialRank2026": null
-    },
-    {
-      "name": "Princesa do Solimões",
-      "state": "AM",
-      "officialRank2026": 125
     },
     {
       "name": "Araguaína",
@@ -900,11 +894,11 @@
       "name": "Red Bull Bragantino",
       "state": "SP",
       "rank2026": 15,
-      "points2026": null,
+      "points2026": 9802,
       "rank2027": 15,
       "points2027": 10248,
       "positionGain": 0,
-      "pointsGain": null,
+      "pointsGain": 446,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/794.png"
     },
@@ -2532,11 +2526,11 @@
       "name": "Princesa do Solimões",
       "state": "AM",
       "rank2026": 125,
-      "points2026": null,
+      "points2026": 448,
       "rank2027": 151,
       "points2027": 317,
       "positionGain": -26,
-      "pointsGain": null,
+      "pointsGain": -131,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/7862.png"
     },
@@ -3455,12 +3449,12 @@
     {
       "name": "Portuguesa Santista",
       "state": "SP",
-      "rank2026": 121,
-      "points2026": 461,
+      "rank2026": 209,
+      "points2026": 100,
       "rank2027": 228,
       "points2027": 75,
-      "positionGain": -107,
-      "pointsGain": -386,
+      "positionGain": -19,
+      "pointsGain": -25,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/10023.png"
     },
