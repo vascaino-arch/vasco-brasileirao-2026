@@ -16,7 +16,7 @@ grep -qF 'foreigner-stat--returns' /tmp/contracts-public.html
 grep -qF 'foreigner-stat--limit' /tmp/contracts-public.html
 grep -qF 'foreigner-stat--over' /tmp/contracts-public.html
 grep -qF 'class="foreigner-year" data-year="2027"' /tmp/contracts-public.html
-grep -qF 'class="foreigner-contract-end"' /tmp/contracts-public.html
+grep -qF 'class="contract-end foreigner-contract-end"' /tmp/contracts-public.html
 grep -qF 'D.N.: 11/07/2000' /tmp/contracts-public.html
 grep -qF 'Venc.: 31/12/2027' /tmp/contracts-public.html
 grep -qF 'Juan Sforza' /tmp/contracts-public.html
