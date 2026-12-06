@@ -1,0 +1,436 @@
+{
+  "title": "Ranking Nacional de Clubes — projeção 2027",
+  "updatedAt": "2026-12-06T21:06:00-03:00",
+  "status": "projecao-parcial",
+  "totalClubs": 246,
+  "loadedClubs": 41,
+  "official2026": {
+    "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf",
+    "published": "2025-12-23"
+  },
+  "projection2027": {
+    "url": "https://classificacaogeral.com.br/ranking-cbf/2027",
+    "lastCalculation": "2026-12-06 21:06",
+    "method": "Projeção baseada nas posições e fases atuais das competições nacionais de 2026; não antecipa resultados futuros."
+  },
+  "corroboratingSource": {
+    "url": "https://www.rankingcbf.com/",
+    "description": "Fonte de projeção acompanhada e confrontada mensalmente; os critérios publicados indicam uso dos dados oficiais da CBF."
+  },
+  "pressSources": [
+    "https://ge.globo.com/",
+    "https://www.espn.com.br/futebol/"
+  ],
+  "clubs": [
+    {
+      "name": "Flamengo",
+      "state": "RJ",
+      "rank2026": 1,
+      "points2026": 16314,
+      "rank2027": 1,
+      "points2027": 15832,
+      "positionGain": 0,
+      "pointsGain": -482
+    },
+    {
+      "name": "Palmeiras",
+      "state": "SP",
+      "rank2026": 3,
+      "points2026": 13860,
+      "rank2027": 2,
+      "points2027": 15480,
+      "positionGain": 1,
+      "pointsGain": 1620
+    },
+    {
+      "name": "Corinthians",
+      "state": "SP",
+      "rank2026": 2,
+      "points2026": 14930,
+      "rank2027": 3,
+      "points2027": 14206,
+      "positionGain": -1,
+      "pointsGain": -724
+    },
+    {
+      "name": "Atlético-MG",
+      "state": "MG",
+      "rank2026": 4,
+      "points2026": 13696,
+      "rank2027": 4,
+      "points2027": 13690,
+      "positionGain": 0,
+      "pointsGain": -6
+    },
+    {
+      "name": "Vasco da Gama",
+      "state": "RJ",
+      "rank2026": 10,
+      "points2026": 11330,
+      "rank2027": 5,
+      "points2027": 12950,
+      "positionGain": 5,
+      "pointsGain": 1620
+    },
+    {
+      "name": "Fluminense",
+      "state": "RJ",
+      "rank2026": 6,
+      "points2026": 13006,
+      "rank2027": 6,
+      "points2027": 12894,
+      "positionGain": 0,
+      "pointsGain": -112
+    },
+    {
+      "name": "Cruzeiro",
+      "state": "MG",
+      "rank2026": 11,
+      "points2026": 11010,
+      "rank2027": 7,
+      "points2027": 12795,
+      "positionGain": 4,
+      "pointsGain": 1785
+    },
+    {
+      "name": "Bahia",
+      "state": "BA",
+      "rank2026": 9,
+      "points2026": 12632,
+      "rank2027": 8,
+      "points2027": 12516,
+      "positionGain": 1,
+      "pointsGain": -116
+    },
+    {
+      "name": "Athletico-PR",
+      "state": "PR",
+      "rank2026": 8,
+      "points2026": 12656,
+      "rank2027": 9,
+      "points2027": 12468,
+      "positionGain": -1,
+      "pointsGain": -188
+    },
+    {
+      "name": "São Paulo",
+      "state": "SP",
+      "rank2026": 5,
+      "points2026": 13556,
+      "rank2027": 10,
+      "points2027": 12442,
+      "positionGain": -5,
+      "pointsGain": -1114
+    },
+    {
+      "name": "Botafogo",
+      "state": "RJ",
+      "rank2026": 7,
+      "points2026": 12834,
+      "rank2027": 11,
+      "points2027": 12264,
+      "positionGain": -4,
+      "pointsGain": -570
+    },
+    {
+      "name": "Grêmio",
+      "state": "RS",
+      "rank2026": 12,
+      "points2026": 10636,
+      "rank2027": 12,
+      "points2027": 11765,
+      "positionGain": 0,
+      "pointsGain": 1129
+    },
+    {
+      "name": "Internacional",
+      "state": "RS",
+      "rank2026": 14,
+      "points2026": 10014,
+      "rank2027": 13,
+      "points2027": 10957,
+      "positionGain": 1,
+      "pointsGain": 943
+    },
+    {
+      "name": "Santos",
+      "state": "SP",
+      "rank2026": 16,
+      "points2026": 8852,
+      "rank2027": 14,
+      "points2027": 10272,
+      "positionGain": 2,
+      "pointsGain": 1420
+    },
+    {
+      "name": "Red Bull Bragantino",
+      "state": "SP",
+      "rank2026": 15,
+      "points2026": 9802,
+      "rank2027": 15,
+      "points2027": 10248,
+      "positionGain": 0,
+      "pointsGain": 446
+    },
+    {
+      "name": "Fortaleza",
+      "state": "CE",
+      "rank2026": 13,
+      "points2026": 10382,
+      "rank2027": 16,
+      "points2027": 9424,
+      "positionGain": -3,
+      "pointsGain": -958
+    },
+    {
+      "name": "Vitória",
+      "state": "BA",
+      "rank2026": 20,
+      "points2026": 7205,
+      "rank2027": 17,
+      "points2027": 9390,
+      "positionGain": 3,
+      "pointsGain": 2185
+    },
+    {
+      "name": "Juventude",
+      "state": "RS",
+      "rank2026": 17,
+      "points2026": 8426,
+      "rank2027": 18,
+      "points2027": 8798,
+      "positionGain": -1,
+      "pointsGain": 372
+    },
+    {
+      "name": "Mirassol",
+      "state": "SP",
+      "rank2026": 28,
+      "points2026": 5537,
+      "rank2027": 19,
+      "points2027": 7854,
+      "positionGain": 9,
+      "pointsGain": 2317
+    },
+    {
+      "name": "Coritiba",
+      "state": "PR",
+      "rank2026": 24,
+      "points2026": 6381,
+      "rank2027": 20,
+      "points2027": 7611,
+      "positionGain": 4,
+      "pointsGain": 1230
+    },
+    {
+      "name": "Atlético-GO",
+      "state": "GO",
+      "rank2026": 18,
+      "points2026": 7476,
+      "rank2027": 21,
+      "points2027": 6996,
+      "positionGain": -3,
+      "pointsGain": -480
+    },
+    {
+      "name": "Ceará",
+      "state": "CE",
+      "rank2026": 21,
+      "points2026": 7122,
+      "rank2027": 22,
+      "points2027": 6784,
+      "positionGain": -1,
+      "pointsGain": -338
+    },
+    {
+      "name": "Goiás",
+      "state": "GO",
+      "rank2026": 23,
+      "points2026": 6463,
+      "rank2027": 23,
+      "points2027": 6508,
+      "positionGain": 0,
+      "pointsGain": 45
+    },
+    {
+      "name": "CRB",
+      "state": "AL",
+      "rank2026": 26,
+      "points2026": 6150,
+      "rank2027": 24,
+      "points2027": 6489,
+      "positionGain": 2,
+      "pointsGain": 339
+    },
+    {
+      "name": "Chapecoense",
+      "state": "SC",
+      "rank2026": 33,
+      "points2026": 4277,
+      "rank2027": 25,
+      "points2027": 6347,
+      "positionGain": 8,
+      "pointsGain": 2070
+    },
+    {
+      "name": "Remo",
+      "state": "PA",
+      "rank2026": 37,
+      "points2026": 3764,
+      "rank2027": 26,
+      "points2027": 6191,
+      "positionGain": 11,
+      "pointsGain": 2427
+    },
+    {
+      "name": "Sport",
+      "state": "PE",
+      "rank2026": 25,
+      "points2026": 6340,
+      "rank2027": 27,
+      "points2027": 6057,
+      "positionGain": -2,
+      "pointsGain": -283
+    },
+    {
+      "name": "América-MG",
+      "state": "MG",
+      "rank2026": 19,
+      "points2026": 7429,
+      "rank2027": 28,
+      "points2027": 5853,
+      "positionGain": -9,
+      "pointsGain": -1576
+    },
+    {
+      "name": "Cuiabá",
+      "state": "MT",
+      "rank2026": 22,
+      "points2026": 6746,
+      "rank2027": 29,
+      "points2027": 5651,
+      "positionGain": -7,
+      "pointsGain": -1095
+    },
+    {
+      "name": "Novorizontino",
+      "state": "SP",
+      "rank2026": 32,
+      "points2026": 4436,
+      "rank2027": 30,
+      "points2027": 5609,
+      "positionGain": 2,
+      "pointsGain": 1173
+    },
+    {
+      "name": "Criciúma",
+      "state": "SC",
+      "rank2026": 27,
+      "points2026": 6090,
+      "rank2027": 31,
+      "points2027": 5542,
+      "positionGain": -4,
+      "pointsGain": -548
+    },
+    {
+      "name": "Operário-PR",
+      "state": "PR",
+      "rank2026": 30,
+      "points2026": 4525,
+      "rank2027": 32,
+      "points2027": 5371,
+      "positionGain": -2,
+      "pointsGain": 846
+    },
+    {
+      "name": "Vila Nova",
+      "state": "GO",
+      "rank2026": 29,
+      "points2026": 4750,
+      "rank2027": 33,
+      "points2027": 5128,
+      "positionGain": -4,
+      "pointsGain": 378
+    },
+    {
+      "name": "Paysandu",
+      "state": "PA",
+      "rank2026": 35,
+      "points2026": 4030,
+      "rank2027": 34,
+      "points2027": 4472,
+      "positionGain": 1,
+      "pointsGain": 442
+    },
+    {
+      "name": "Avaí",
+      "state": "SC",
+      "rank2026": 31,
+      "points2026": 4491,
+      "rank2027": 35,
+      "points2027": 4226,
+      "positionGain": -4,
+      "pointsGain": -265
+    },
+    {
+      "name": "Athletic",
+      "state": "MG",
+      "rank2026": 51,
+      "points2026": 2570,
+      "rank2027": 36,
+      "points2027": 4194,
+      "positionGain": 15,
+      "pointsGain": 1624
+    },
+    {
+      "name": "Botafogo-SP",
+      "state": "SP",
+      "rank2026": 34,
+      "points2026": 4036,
+      "rank2027": 37,
+      "points2027": 4059,
+      "positionGain": -3,
+      "pointsGain": 23
+    },
+    {
+      "name": "Ponte Preta",
+      "state": "SP",
+      "rank2026": 38,
+      "points2026": 3743,
+      "rank2027": 38,
+      "points2027": 4009,
+      "positionGain": 0,
+      "pointsGain": 266
+    },
+    {
+      "name": "Londrina",
+      "state": "PR",
+      "rank2026": 48,
+      "points2026": 2865,
+      "rank2027": 39,
+      "points2027": 3431,
+      "positionGain": 9,
+      "pointsGain": 566
+    },
+    {
+      "name": "Amazonas",
+      "state": "AM",
+      "rank2026": 40,
+      "points2026": 3403,
+      "rank2027": 40,
+      "points2027": 3387,
+      "positionGain": 0,
+      "pointsGain": -16
+    },
+    {
+      "name": "Volta Redonda",
+      "state": "RJ",
+      "rank2026": 43,
+      "points2026": 3210,
+      "rank2027": 41,
+      "points2027": 3270,
+      "positionGain": 2,
+      "pointsGain": 60
+    }
+  ]
+}
