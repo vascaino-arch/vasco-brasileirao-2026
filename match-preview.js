@@ -23,14 +23,14 @@ const PLAYER_NATIONALITIES=Object.freeze({
  santiagososa:"AR",sosa:"AR",alanlescano:"AR",lescano:"AR",facundocolidio:"AR",colidio:"AR",claudiospinelli:"AR",spinelli:"AR",
  marinohinestroza:"CO",hinestroza:"CO",marino:"CO",andresgomez:"CO",johanrojas:"CO",rojas:"CO",carloscuesta:"CO",cuesta:"CO",
  nunomoreira:"PT",nuno:"PT",benjamingarre:"AR",garre:"AR",juansforza:"AR",sforza:"AR",loideaugusto:"AO",loide:"AO",
- emanuelbritez:"AR",britez:"AR",emmanuelmartinez:"AR",martinez:"AR",diegotarzia:"AR",tarzia:"AR",rubenismael:"PT",ismael:"PT"
+ emanuelbritez:"AR",britez:"AR",emmanuelmartinez:"AR",martinez:"AR",diegotarzia:"AR",tarzia:"AR",rubenismael:"PT",ismael:"PT",alejandroalmaraz:"AR",alejandro:"AR",tomaspochettino:"AR",pochettino:"AR",kikesaverio:"EC",kike:"EC",ignaciolaquintana:"UY",laquintana:"UY",nacholaquintana:"UY",aitorcantalapiedra:"ES",aitor:"ES",renzolopez:"UY",renzo:"UY",nicolascelis:"CO",celis:"CO",lucaorellano:"AR",orellano:"AR"
 });
-const COUNTRY_NAMES={BR:"Brasil",AR:"Argentina",CO:"Colômbia",UY:"Uruguai",PT:"Portugal",AO:"Angola",IT:"Itália",HR:"Croácia"};
+const COUNTRY_NAMES={BR:"Brasil",AR:"Argentina",CO:"Colômbia",UY:"Uruguai",PT:"Portugal",AO:"Angola",IT:"Itália",HR:"Croácia",EC:"Equador",ES:"Espanha",PY:"Paraguai"};
 function playerNationalityCode(name,item){
  const explicit=String(item?.nationalityCode||item?.countryCode||"").toUpperCase();
  if(/^[A-Z]{2}$/.test(explicit))return explicit;
  const country=norm(item?.nationality||item?.country||"");
- const countryCodes={brasil:"BR",brazil:"BR",argentina:"AR",colombia:"CO",uruguai:"UY",portugal:"PT",angola:"AO",italia:"IT",croacia:"HR"};
+ const countryCodes={brasil:"BR",brazil:"BR",argentina:"AR",colombia:"CO",uruguai:"UY",portugal:"PT",angola:"AO",italia:"IT",croacia:"HR",equador:"EC",espana:"ES",paraguai:"PY"};
  if(countryCodes[country])return countryCodes[country];
  const primary=String(name||"").split(/\s*\(/)[0].trim();
  return PLAYER_NATIONALITIES[norm(primary)]||PLAYER_NATIONALITIES[norm(name)]||"BR";
@@ -48,7 +48,7 @@ function playerNameHTML(value,item){
 }
 function decoratePlayerMentions(value){
  let html=esc(value||"");
- const aliases=["Puma Rodríguez","Saldivia","Sosa","Lescano","Colidio","Spinelli","Marino Hinestroza","Andrés Gómez","Nuno Moreira","Loide Augusto","Garré","Sforza","Brítez","Martínez","Tarzia","Ismael","Johan Rojas","Carlos Cuesta"].sort((a,b)=>b.length-a.length);
+ const aliases=["Puma Rodríguez","Puma","Saldivia","Sosa","Lescano","Colidio","Spinelli","Marino Hinestroza","Andrés Gómez","Nuno Moreira","Loide Augusto","Garré","Sforza","Brítez","Martínez","Tarzia","Ismael","Alejandro","Pochettino","Kike Saverio","Laquintana","Aitor","Renzo López","Nicolás Celis","Orellano","Johan Rojas","Carlos Cuesta"].sort((a,b)=>b.length-a.length);
  for(const alias of aliases){
   const re=new RegExp("(^|[^A-Za-zÀ-ÿ0-9])("+alias+")(?=$|[^A-Za-zÀ-ÿ0-9])","gi");
   html=html.replace(re,(full,prefix,name)=>prefix+playerNameHTML(name));
