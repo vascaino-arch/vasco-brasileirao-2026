@@ -69,7 +69,12 @@ def parse_projection(html):
             mainjs=requests.get("https://classificacaogeral.com.br/main-YN4F4AAX.js",headers=HEADERS,timeout=20).text
             print("RANKING_ENV_CHUNK_STATUS",len(envchunk),envchunk[:3000],envchunk[-1600:])
             print("RANKING_CONFIG_CHUNK_STATUS",len(configchunk),configchunk[:1800],configchunk[-800:])
-            print("RANKING_API_CHUNK_STATUS",len(apichunk),apichunk[:1000],apichunk[-1000:])
+            print("RANKING_API_CHUNK_STATUS",len(apichunk),apichunk[-4500:])
+            for host in ("https://api.classificacaogeral.com.br","https://api.classificacaogeral.com","https://football-api.classificacaogeral.com.br","https://api.football.classificacaogeral.com.br","https://footballapi.classificacaogeral.com.br","https://api-sports.classificacaogeral.com.br"):
+                try:
+                    response=requests.get(host+"/v1/rankings/cbf/2027",headers=HEADERS,timeout=8)
+                    print("API_HOST_PROBE",host,response.status_code,response.url,response.text[:180])
+                except Exception as exc: print("API_HOST_PROBE",host,str(exc)[:180])
             for token in ("footballApiUrl","apiUrl","https://","http://","baseUrl"):
                 positions=[m.start() for m in re.finditer(re.escape(token),apichunk,re.I)]
                 for p in positions[:40]:
