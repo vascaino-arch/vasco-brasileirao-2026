@@ -63,6 +63,14 @@ def parse_projection(html):
         print("PAGINATION_DEBUG",str(marker.parent.parent)[:5000])
         print("FORMS_DEBUG",[str(x)[:1500] for x in soup.find_all("form")])
         print("BUTTONS_DEBUG",[str(x)[:1000] for x in soup.find_all("button") if "próxima" in x.get_text(" ",strip=True).lower() or "proxima" in x.get_text(" ",strip=True).lower()])
+        scripts=[x.get("src") for x in soup.find_all("script") if x.get("src")]
+        print("SCRIPTS_DEBUG",scripts[-15:])
+        for src in scripts[-5:]:
+            try:
+                js=requests.get(requests.compat.urljoin(PROJECTION_URL,src),headers=HEADERS,timeout=15).text
+                matches=re.findall(r'["\']([^"\']*(?:/api/|ranking|clubes|clubs)[^"\']*)["\']',js,re.I)
+                print("JS_ENDPOINT_DEBUG",src,matches[:100])
+            except Exception as exc: print("JS_FETCH_DEBUG",src,str(exc))
     tables=pd.read_html(io.StringIO(html)); chosen=None
     for df in tables:
         cols=[str(c).strip().lower() for c in df.columns]; joined=" ".join(cols)
