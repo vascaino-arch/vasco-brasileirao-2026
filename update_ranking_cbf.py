@@ -58,6 +58,28 @@ def parse_official_pdf(content):
     if len(clubs)<200: raise RuntimeError(f"PDF oficial incompleto: {len(clubs)} clubes")
     return clubs
 
+def parse_official_api():
+    url="https://api.classificacaogeral.com.br/v1/rankings/cbf/2026"
+    payload=get(url).json()
+    rows=payload.get("rows")
+    if not isinstance(rows,list) or len(rows)<230:
+        raise RuntimeError(f"Transcrição estruturada do RNC 2026 incompleta: {len(rows) if isinstance(rows,list) else 'sem rows'} clubes")
+    clubs={}
+    for row in rows:
+        name=str(row.get("name") or "").strip()
+        state=str(row.get("federation") or row.get("state") or "").strip().upper()
+        if state not in STATES:
+            suffix=re.match(r"^(.*?)(?:\\s+|/)([A-Z]{2})$",name)
+            if suffix and suffix.group(2) in STATES:
+                name,state=suffix.group(1).strip(),suffix.group(2)
+        rank=number(row.get("rank") or row.get("position"))
+        points=number(row.get("points"))
+        if name and rank and points:
+            clubs[(norm(name),state)]={"rank":rank,"points":points,"name":name,"state":state}
+    if len(clubs)<230:
+        raise RuntimeError(f"RNC 2026 estruturado incompleto após normalização: {len(clubs)} clubes")
+    return clubs,payload
+
 def parse_projection():
     response=get(PROJECTION_API_URL)
     payload=response.json()
@@ -117,7 +139,12 @@ def collect_google_news(now):
 
 def main():
     projection,projection_meta=parse_projection()
-    official=parse_official_pdf(get(OFFICIAL_PDF).content)
+    pdf_official=parse_official_pdf(get(OFFICIAL_PDF).content)
+    official,official_meta=parse_official_api()
+    common=set(pdf_official)&set(official)
+    pdf_mismatches=[{"name":pdf_official[k]["name"],"state":k[1],"pdfRank":pdf_official[k]["rank"],"apiRank":official[k]["rank"],"pdfPoints":pdf_official[k]["points"],"apiPoints":official[k]["points"]} for k in common if pdf_official[k]["rank"]!=official[k]["rank"] or pdf_official[k]["points"]!=official[k]["points"]]
+    if pdf_mismatches:
+        raise RuntimeError("Divergência entre o PDF oficial CBF 2026 e a transcrição estruturada: "+json.dumps(pdf_mismatches[:5],ensure_ascii=False))
     now=datetime.now(ZoneInfo("America/Sao_Paulo"))
     news=collect_google_news(now)
     def safe_page(url):
@@ -174,7 +201,7 @@ def main():
       "status":"projecao",
       "totalClubs":len(clubs),
       "loadedClubs":len(clubs),
-      "official2026":{"url":OFFICIAL_PDF,"published":"2025-12-23","source":"CBF","clubsParsed":len(official)},
+      "official2026":{"url":OFFICIAL_PDF,"published":"2025-12-23","source":"CBF","clubsParsed":len(official),"pdfRowsParsed":len(pdf_official),"structuredRows":len(official),"pdfCrossCheckRows":len(common),"pdfMismatches":len(pdf_mismatches)},
       "official2027":None,
       "projection2027":{
         "url":PROJECTION_URL,
