@@ -26,7 +26,7 @@ try{
   assert.deepEqual(foreignerGroups.map(g=>g.year),expectedYears,'estrangeiros agrupados por ano de vencimento');
   for(const group of foreignerGroups){const rows=expectedForeigners.filter(r=>r.end.startsWith(group.year));assert.deepEqual(group.dates,rows.map(r=>r.end),'vencimentos em ordem crescente em '+group.year);assert.deepEqual(group.players,rows.map(r=>r.name),'jogadores em ordem de vencimento em '+group.year);}
   for(const r of expectedForeigners){const card=page.locator('.foreigner-card').filter({hasText:r.fullName||r.name});assert.equal(await card.count(),1,'cartão único para '+r.name);assert.equal(await card.locator('.player-birth').textContent(),'D.N.: '+r.birthDate.split('-').reverse().join('/'));assert.equal(await card.locator('.foreigner-contract-end').textContent(),'Venc.: '+r.end.split('-').reverse().join('/'));}
-  const statColors=await page.evaluate(()=>Object.fromEntries(['returns','limit','over'].map(k=>[k,getComputedStyle(document.querySelector('.foreigner-stat--'+k+' strong)).color])));
+  const statColors=await page.evaluate(()=>Object.fromEntries(['returns','limit','over'].map(k=>[k,getComputedStyle(document.querySelector('.foreigner-stat--'+k+' strong')).color])));
   assert.deepEqual(statColors,{returns:'rgb(255, 209, 102)',limit:'rgb(143, 211, 255)',over:'rgb(255, 113, 128)'});
   assert.equal(await page.locator('.foreigner-contract-end').first().evaluate(el=>getComputedStyle(el).color),'rgb(196, 203, 212)');
 
