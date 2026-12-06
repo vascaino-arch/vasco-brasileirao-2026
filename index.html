@@ -522,7 +522,8 @@ function renderSeasonNav(){
  $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===primarySeason?' · Atual':' · Anterior')+'</a>').join('')+
  '<label class="control">Outras temporadas<select id="seasonPick"><option value="">Escolher ano</option>'+available.filter(y=>!main.includes(y)).map(y=>'<option value="'+y+'" '+(portalView==='temporada'&&selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'+
  ['comparativos','historico'].map(v=>'<a href="'+seasonUrl(activeSeason,v)+'" '+(portalView===v?'aria-current="page"':'')+'>'+(v==='historico'?'Histórico':'Comparativos')+'</a>').join('')+
- (portalView==='temporada'&&selectedSeason===2027?'<button type="button" id="rankingCbfToggle" class="season-nav__button" aria-expanded="false" aria-controls="rankingCbfPanel">Ranking CBF</button>':'')+\n '<a href="./contratos.html">Contratos</a>'+(calendarCbfReleased()?'<button type="button" id="calendar2027Open" class="season-nav__button" aria-haspopup="dialog" aria-controls="calendar2027Dialog">Calendário CBF - Atual</button>':'')+
+ (portalView==='temporada'&&selectedSeason===2027?'<button type="button" id="rankingCbfToggle" class="season-nav__button" aria-expanded="false" aria-controls="rankingCbfPanel">Ranking CBF</button>':'')+
+ '<a href="./contratos.html">Contratos</a>'+(calendarCbfReleased()?'<button type="button" id="calendar2027Open" class="season-nav__button" aria-haspopup="dialog" aria-controls="calendar2027Dialog">Calendário CBF - Atual</button>':'')+
  '<span class="season-note">Em destaque: '+primarySeason+'</span>';
  const inlineCalendar=$('calendar2027');
  if(inlineCalendar)inlineCalendar.hidden=!(portalView==='temporada'&&selectedSeason===2027&&!calendarCbfReleased());
