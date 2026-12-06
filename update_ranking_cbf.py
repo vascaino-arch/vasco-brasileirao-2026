@@ -67,7 +67,7 @@ def parse_projection(html):
         print("SCRIPTS_DEBUG",scripts[-15:])
         for src in scripts[-5:]:
             try:
-                js=requests.get(requests.compat.urljoin(PROJECTION_URL,src),headers=HEADERS,timeout=15).text
+                js=requests.get(requests.compat.urljoin("https://classificacaogeral.com.br/",src),headers=HEADERS,timeout=15).text
                 matches=re.findall(r'["\']([^"\']*(?:/api/|ranking|clubes|clubs)[^"\']*)["\']',js,re.I)
                 print("JS_ENDPOINT_DEBUG",src,matches[:100])
                 for term in ("HttpClient","fetch(","assets/",".json","http"):
