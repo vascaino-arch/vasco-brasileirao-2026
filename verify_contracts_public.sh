@@ -15,7 +15,9 @@ grep -qF 'Estrangeiros com vínculo para 2027' /tmp/contracts-public.html
 grep -qF '<details class="panel sources-panel">' /tmp/contracts-public.html
 grep -qF 'class="sources-toggle"' /tmp/contracts-public.html
 grep -qF '.foreigner-card .foreigner-contract-end' /tmp/contracts-public.html
-grep -qF 'color:#ffd17a;font-weight:700' /tmp/contracts-public.html
+grep -qF '.foreigner-card .foreigner-contract-end{float:none;display:inline-block;margin:0;color:#ffd17a;font-weight:700}' /tmp/contracts-public.html
+grep -qF '.foreigner-return{color:#68d391;font-weight:700}' /tmp/contracts-public.html
+grep -qF '.foreigner-stat--returns strong{color:#68d391}' /tmp/contracts-public.html
 grep -qF 'foreigner-stat--returns' /tmp/contracts-public.html
 grep -qF 'foreigner-stat--limit' /tmp/contracts-public.html
 grep -qF 'foreigner-stat--over' /tmp/contracts-public.html

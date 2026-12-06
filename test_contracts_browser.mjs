@@ -27,9 +27,10 @@ try{
   for(const group of foreignerGroups){const rows=expectedForeigners.filter(r=>r.end.startsWith(group.year));assert.deepEqual(group.dates,rows.map(r=>r.end),'vencimentos em ordem crescente em '+group.year);assert.deepEqual(group.players,rows.map(r=>r.name),'jogadores em ordem de vencimento em '+group.year);}
   for(const r of expectedForeigners){const card=page.locator('.foreigner-card').filter({hasText:r.fullName||r.name});assert.equal(await card.count(),1,'cartão único para '+r.name);assert.equal(await card.locator('.player-birth').textContent(),'D.N.: '+r.birthDate.split('-').reverse().join('/'));assert.equal(await card.locator('.foreigner-contract-end').textContent(),'Venc.: '+r.end.split('-').reverse().join('/'));}
   const statColors=await page.evaluate(()=>Object.fromEntries(['returns','limit','over'].map(k=>[k,getComputedStyle(document.querySelector('.foreigner-stat--'+k+' strong')).color])));
-  assert.deepEqual(statColors,{returns:'rgb(255, 209, 102)',limit:'rgb(143, 211, 255)',over:'rgb(255, 113, 128)'});
+  assert.deepEqual(statColors,{returns:'rgb(104, 211, 145)',limit:'rgb(143, 211, 255)',over:'rgb(255, 113, 128)'});
   assert.equal(await page.locator('.foreigner-contract-end').first().evaluate(el=>getComputedStyle(el).color),'rgb(255, 209, 122)');
-  assert.equal(await page.locator('.foreigner-contract-end').first().evaluate(el=>getComputedStyle(el).color),await page.locator('.foreigner-return').first().evaluate(el=>getComputedStyle(el).color),'vencimento usa o mesmo amarelo do retorno de empréstimo');
+  assert.equal(await page.locator('.foreigner-return').first().evaluate(el=>getComputedStyle(el).color),'rgb(104, 211, 145)','retorno de empréstimo usa verde');
+  assert.deepEqual(await page.locator('.foreigner-return').evaluateAll(nodes=>[...new Set(nodes.map(el=>getComputedStyle(el).color))]),['rgb(104, 211, 145)'],'todos os retornos usam verde');
   const sourcesPanel=page.locator('.sources-panel'),sourcesToggle=page.locator('.sources-toggle');
   assert.equal(await sourcesPanel.evaluate(el=>el.open),false,'fontes começam recolhidas');
   assert.match(await sourcesToggle.innerText(),/Fontes e histórico/);
