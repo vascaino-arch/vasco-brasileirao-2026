@@ -28,7 +28,14 @@ try{
   for(const r of expectedForeigners){const card=page.locator('.foreigner-card').filter({hasText:r.fullName||r.name});assert.equal(await card.count(),1,'cartão único para '+r.name);assert.equal(await card.locator('.player-birth').textContent(),'D.N.: '+r.birthDate.split('-').reverse().join('/'));assert.equal(await card.locator('.foreigner-contract-end').textContent(),'Venc.: '+r.end.split('-').reverse().join('/'));}
   const statColors=await page.evaluate(()=>Object.fromEntries(['returns','limit','over'].map(k=>[k,getComputedStyle(document.querySelector('.foreigner-stat--'+k+' strong')).color])));
   assert.deepEqual(statColors,{returns:'rgb(255, 209, 102)',limit:'rgb(143, 211, 255)',over:'rgb(255, 113, 128)'});
-  assert.equal(await page.locator('.foreigner-contract-end').first().evaluate(el=>getComputedStyle(el).color),'rgb(196, 203, 212)');
+  assert.equal(await page.locator('.foreigner-contract-end').first().evaluate(el=>getComputedStyle(el).color),'rgb(255, 209, 122)');
+  assert.equal(await page.locator('.foreigner-contract-end').first().evaluate(el=>getComputedStyle(el).color),await page.locator('.foreigner-return').first().evaluate(el=>getComputedStyle(el).color),'vencimento usa o mesmo amarelo do retorno de empréstimo');
+  const sourcesPanel=page.locator('.sources-panel'),sourcesToggle=page.locator('.sources-toggle');
+  assert.equal(await sourcesPanel.evaluate(el=>el.open),false,'fontes começam recolhidas');
+  assert.match(await sourcesToggle.innerText(),/Fontes e histórico/);
+  await sourcesToggle.click();assert.equal(await sourcesPanel.evaluate(el=>el.open),true,'seta expande fontes');
+  assert.equal(await page.locator('#sources').isVisible(),true,'conteúdo das fontes visível ao expandir');
+  await sourcesToggle.click();assert.equal(await sourcesPanel.evaluate(el=>el.open),false,'seta recolhe fontes');
 
   await page.goto('http://127.0.0.1:8765/contratos.html');
   await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
