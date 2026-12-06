@@ -1,0 +1,58 @@
+name: Atualizar Ranking CBF
+on:
+  schedule:
+    - cron: '17 12 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: vascaino1898-pages
+  cancel-in-progress: false
+jobs:
+  ranking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar leitor de fontes
+        run: pip install requests pandas lxml pdfplumber
+      - name: Conferir CBF, Ranking CBF e projeção completa
+        run: python update_ranking_cbf.py
+      - name: Salvar atualização
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ranking-cbf.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualizar Ranking CBF mensal"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Preparar arquivos públicos
+        if: steps.save.outputs.changed == 'true'
+        run: bash build_pages.sh
+      - uses: actions/configure-pages@v5
+        if: steps.save.outputs.changed == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == 'true'
+        with:
+          path: public
+          name: github-pages-ranking-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/deploy-pages@v4
+        if: steps.save.outputs.changed == 'true'
+        id: deployment
+        with:
+          artifact_name: github-pages-ranking-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Confirmar publicação
+        if: steps.save.outputs.changed == 'true'
+        run: echo "Ranking CBF atualizado e publicado."
