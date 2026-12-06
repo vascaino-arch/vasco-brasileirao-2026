@@ -24,7 +24,7 @@ jobs:
       - name: Instalar leitor de fontes
         run: pip install requests pandas lxml pdfplumber
       - name: Conferir CBF, Ranking CBF e projeção completa
-        run: python update_ranking_cbf.py
+        run: |\n          python -m py_compile update_ranking_cbf.py\n          python update_ranking_cbf.py
       - name: Salvar atualização
         id: save
         run: |
