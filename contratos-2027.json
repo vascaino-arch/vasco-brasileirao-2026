@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-05",
-  "coverage": "82 registros principais com posições informadas em fontes esportivas; datas de vencimento ainda não integralmente validadas no BIRA. Funções específicas não comprovadas aparecem por setor (defensor, meio-campista, atacante).",
+  "checked": "2026-12-06",
+  "coverage": "84 registros de contrato (82 da relação-base + Loide Augusto e Juan Sforza, vínculos complementares identificados em fontes públicas). Nacionalidades cadastradas; vencimentos ainda sujeitos à conferência direta no BIRA/BID. Situações de retorno de empréstimo e possíveis saídas permanecem separadas de saídas confirmadas.",
   "sources": {
     "bira": {
       "label": "BIRA FERJ — consulta profissional",
@@ -747,6 +747,46 @@
     "userDates0512": {
       "label": "Atualização de vencimentos informada pelo usuário em 05/12/2026",
       "status": "Datas exatas indicadas pelo usuário; notícias já registradas sustentam os prazos gerais. Assinatura e registro BIRA/BID ainda não verificados diretamente."
+    },
+    "foreignersLance": {
+      "label": "Lance! — estrangeiros do Vasco e regra de 2027, 05/12/2026",
+      "url": "https://www.lance.com.br/futebol-nacional/novo-limite-de-estrangeiros-para-2027-pressiona-clubes-da-serie-a-veja.html",
+      "status": "Levantamento recente de estrangeiros do Vasco, saídas confirmadas e regra de relacionados por partida."
+    },
+    "loideContract": {
+      "label": "GE — contratação de Loide Augusto, 27/02/2025",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2025/02/27/vasco-anuncia-a-contratacao-do-angolano-loide-augusto.ghtml",
+      "status": "Anúncio da contratação; vínculo até o fim de 2027."
+    },
+    "loideBID": {
+      "label": "O Dia — contrato de Loide reativado no BID, 25/08/2026",
+      "url": "https://odia.ig.com.br/esporte/vasco/2026/08/7295112-contrato-de-loide-augusto-com-o-vasco-e-reativado-no-bid.html",
+      "status": "Contrato reativado no BID; vínculo válido até o fim de 2027."
+    },
+    "loideProfile": {
+      "label": "Netvasco — guia da partida, 14/11/2026",
+      "url": "https://netvasco.com.br/news/noticias16/arquivos/20261114-173830-1-.pdf",
+      "status": "Identificação, data de nascimento e naturalidade de Loide Augusto."
+    },
+    "sforzaContract": {
+      "label": "GE — empréstimo de Juan Sforza ao Talleres, 20/01/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/01/20/vasco-empresta-sforza-ao-talleres-da-argentina.ghtml",
+      "status": "Notícia informa vínculo com o Vasco até o fim de 2028."
+    },
+    "sforzaReturn": {
+      "label": "GE — retorno de atletas emprestados ao fim de 2026, 28/11/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/28/vasco-avalia-futuro-de-quatro-atletas-que-retornam-de-emprestimo-entenda-cada-situacao.ghtml",
+      "status": "Confirma retorno de Sforza e Garré ao fim dos empréstimos; destino para 2027 ainda em avaliação."
+    },
+    "sforzaProfile": {
+      "label": "Sofascore — perfil de Juan Sforza",
+      "url": "https://www.sofascore.com/pt/football/player/juan-sforza/1003013",
+      "status": "Data de nascimento e nacionalidade argentina."
+    },
+    "garreReturn": {
+      "label": "GE — retorno de atletas emprestados ao fim de 2026, 28/11/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/28/vasco-avalia-futuro-de-quatro-atletas-que-retornam-de-emprestimo-entenda-cada-situacao.ghtml",
+      "status": "Garré retorna do Aris ao fim de 2026; contrato com o Vasco até dezembro de 2027."
     }
   },
   "rows": [
@@ -775,113 +815,14 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Cuesta"
-    },
-    {
-      "name": "Daniel Fuzato",
-      "position": "Goleiro",
-      "end": "2026-12-31",
-      "type": "vínculo",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "ge",
-        "pablo"
+      "preferredAlias": "Cuesta",
+      "nationalityCode": "CO",
+      "nationality": "Colômbia",
+      "nationalitySources": [
+        "foreignersLance"
       ],
-      "note": "Saída definida; não renovará.",
-      "birthDate": "1997-07-04",
-      "ageSources": [
-        "dobDanielFuzato"
-      ],
-      "ageChecked": "2026-12-05",
-      "fullName": "Daniel Cerantola Fuzato",
-      "aliases": [
-        "Daniel Fuzato",
-        "Fuzato"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Daniel Fuzato"
-    },
-    {
-      "name": "Tchê Tchê",
-      "position": "Meia/volante",
-      "end": "2026-12-31",
-      "type": "vínculo",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "ge",
-        "colina"
-      ],
-      "note": "Saída definida; não renovará.",
-      "ageSources": [
-        "dobTcheTche"
-      ],
-      "birthDate": "1992-08-30",
-      "ageChecked": "2026-12-05",
-      "fullName": "Danilo das Neves Pinheiro",
-      "aliases": [
-        "Tchê Tchê"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Tchê Tchê"
-    },
-    {
-      "name": "Jair",
-      "position": "Volante",
-      "end": "2026-12-31",
-      "type": "vínculo",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "ge",
-        "colina"
-      ],
-      "note": "Renovação indefinida.",
-      "ageSources": [
-        "dobJair"
-      ],
-      "birthDate": "1994-08-26",
-      "ageChecked": "2026-12-05",
-      "fullName": "Jair Rodrigues Junior",
-      "aliases": [
-        "Jair"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Jair"
-    },
-    {
-      "name": "Johan Rojas",
-      "position": "Meia ofensivo",
-      "end": "2026-12-31",
-      "type": "empréstimo recebido",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "ge",
-        "colina"
-      ],
-      "note": "Liberado; não será renovado.",
-      "ageSources": [
-        "dobJohanRojas"
-      ],
-      "birthDate": "2002-09-20",
-      "ageChecked": "2026-12-05",
-      "fullName": "Johan Rojas Echavarria",
-      "aliases": [
-        "Johan Rojas",
-        "Rojas"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Rojas"
+      "exitAfter2026": true,
+      "contractSituation2027": "Saída confirmada: liberado para retornar ao Galatasaray ao fim de 2026; não entra na contagem de 2027."
     },
     {
       "name": "Cuiabano",
@@ -911,66 +852,128 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Cuiabano"
+      "preferredAlias": "Cuiabano",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
-      "name": "Pablo",
+      "name": "Daniel Fuzato",
       "position": "Goleiro",
-      "end": "2028-12-31",
-      "type": "renovação informada; registro a confirmar",
+      "end": "2026-12-31",
+      "type": "vínculo",
       "status": "cruzamento parcial",
       "sources": [
         "image",
-        "pablo",
-        "pablo2",
-        "tmPablo",
-        "userDates0512"
+        "ge",
+        "pablo"
       ],
-      "note": "Renovação por dois anos noticiada. Novo vencimento em 31/12/2028 informado pelo usuário em 05/12/2026; assinatura e registro BIRA/BID pendentes de verificação direta. Vencimento anteriormente informado: 31/12/2026.",
-      "changeStatus": "renovação informada",
-      "birthDate": "2003-02-11",
+      "note": "Saída definida; não renovará.",
+      "birthDate": "1997-07-04",
       "ageSources": [
-        "dobPablo"
+        "dobDanielFuzato"
       ],
       "ageChecked": "2026-12-05",
-      "fullName": "Pablo de Paula Cardoso",
+      "fullName": "Daniel Cerantola Fuzato",
       "aliases": [
-        "Pablo",
-        "Pablo de Paula"
+        "Daniel Fuzato",
+        "Fuzato"
       ],
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Pablo"
+      "preferredAlias": "Daniel Fuzato",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
-      "name": "Robert Renan",
-      "position": "Zagueiro",
-      "end": "2030-12-31",
-      "type": "contrato definitivo a partir de 2027",
+      "name": "Jair",
+      "position": "Volante",
+      "end": "2026-12-31",
+      "type": "vínculo",
       "status": "cruzamento parcial",
       "sources": [
         "image",
-        "robert",
         "ge",
-        "colina",
-        "robertVasco0512",
-        "robertGE0412"
+        "colina"
       ],
-      "note": "Compra exercida; vínculo definitivo a partir de janeiro/2027. Novo vencimento em 31/12/2030 informado em 05/12/2026 pelo usuário com link do Vasco; data ainda pendente de confirmação direta no comunicado e BIRA/BID. Empréstimo anterior até 31/12/2026.",
+      "note": "Renovação indefinida.",
       "ageSources": [
-        "dobRobertRenan"
+        "dobJair"
       ],
-      "birthDate": "2003-10-11",
+      "birthDate": "1994-08-26",
       "ageChecked": "2026-12-05",
-      "fullName": "Robert Renan Alves Barbosa",
+      "fullName": "Jair Rodrigues Junior",
       "aliases": [
-        "Robert Renan"
+        "Jair"
       ],
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Robert Renan"
+      "preferredAlias": "Jair",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
+    },
+    {
+      "name": "Johan Rojas",
+      "position": "Meia ofensivo",
+      "end": "2026-12-31",
+      "type": "empréstimo recebido",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "ge",
+        "colina"
+      ],
+      "note": "Liberado; não será renovado.",
+      "ageSources": [
+        "dobJohanRojas"
+      ],
+      "birthDate": "2002-09-20",
+      "ageChecked": "2026-12-05",
+      "fullName": "Johan Rojas Echavarria",
+      "aliases": [
+        "Johan Rojas",
+        "Rojas"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Rojas",
+      "nationalityCode": "CO",
+      "nationality": "Colômbia",
+      "nationalitySources": [
+        "foreignersLance"
+      ],
+      "exitAfter2026": true,
+      "contractSituation2027": "Saída confirmada: liberado e empréstimo não será renovado ao fim de 2026; não entra na contagem de 2027."
+    },
+    {
+      "name": "Tchê Tchê",
+      "position": "Meia/volante",
+      "end": "2026-12-31",
+      "type": "vínculo",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "ge",
+        "colina"
+      ],
+      "note": "Saída definida; não renovará.",
+      "ageSources": [
+        "dobTcheTche"
+      ],
+      "birthDate": "1992-08-30",
+      "ageChecked": "2026-12-05",
+      "fullName": "Danilo das Neves Pinheiro",
+      "aliases": [
+        "Tchê Tchê"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Tchê Tchê",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Francisco Gomes Neto",
@@ -999,7 +1002,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Netinho"
+      "preferredAlias": "Netinho",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Marcão",
@@ -1030,7 +1035,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Marcão"
+      "preferredAlias": "Marcão",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Wallace Luiz",
@@ -1059,7 +1066,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Wallace Luiz"
+      "preferredAlias": "Wallace Luiz",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Euder",
@@ -1089,7 +1098,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Euder"
+      "preferredAlias": "Euder",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Gabriel Pereira",
@@ -1118,7 +1129,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Gabriel Pereira"
+      "preferredAlias": "Gabriel Pereira",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Davi Gomes",
@@ -1147,7 +1160,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Davi Gomes"
+      "preferredAlias": "Davi Gomes",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Lucas Rafael Antunes",
@@ -1175,7 +1190,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Lucão"
+      "preferredAlias": "Lucão",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Benjamín Garré",
@@ -1186,7 +1203,7 @@
       "sources": [
         "image"
       ],
-      "note": "Posição conhecida; vínculo requer conferência.",
+      "note": "Posição conhecida; vínculo requer conferência. Emprestado ao Aris até o fim de 2026; retorno previsto. Contrato com o Vasco até dezembro de 2027, conforme GE.",
       "ageSources": [
         "dobBenjaminGarre"
       ],
@@ -1200,7 +1217,15 @@
       "nameSources": [
         "nameBenjamnGarr"
       ],
-      "preferredAlias": "Garré"
+      "preferredAlias": "Garré",
+      "nationalityCode": "AR",
+      "nationality": "Argentina",
+      "nationalitySources": [
+        "garreReturn",
+        "foreignersLance"
+      ],
+      "contractSituation2027": "Retorno de empréstimo do Aris ao fim de 2026; contrato com o Vasco até 31/12/2027. Destino para 2027 em avaliação.",
+      "loanedOutAt2026": true
     },
     {
       "name": "Bernardo Manes",
@@ -1231,7 +1256,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Bernardo Manes"
+      "preferredAlias": "Bernardo Manes",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Cauan Barros",
@@ -1258,7 +1285,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Cauan Barros"
+      "preferredAlias": "Cauan Barros",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Gustavo Guimarães",
@@ -1287,7 +1316,132 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Gustavo Guimarães"
+      "preferredAlias": "Gustavo Guimarães",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
+    },
+    {
+      "name": "Loide Augusto",
+      "fullName": "Loide António Augusto",
+      "aliases": [
+        "Loide Augusto",
+        "Loide"
+      ],
+      "preferredAlias": "Loide Augusto",
+      "position": "Atacante",
+      "end": "2027-12-31",
+      "type": "vínculo profissional",
+      "status": "cruzamento parcial",
+      "sources": [
+        "loideContract",
+        "loideBID",
+        "foreignersLance"
+      ],
+      "nameSources": [
+        "loideContract"
+      ],
+      "ageSources": [
+        "loideProfile"
+      ],
+      "nationalitySources": [
+        "loideContract",
+        "foreignersLance"
+      ],
+      "nationalityCode": "AO",
+      "nationality": "Angola",
+      "birthDate": "2000-02-26",
+      "ageChecked": "2026-12-06",
+      "contractSituation2027": "Contrato ativo até 31/12/2027; fora dos planos esportivos para 2027 e com saída em avaliação, mas sem transferência ou rescisão confirmada.",
+      "note": "Contrato reativado no BID após retorno de empréstimo; vínculo até dezembro de 2027. GE informou que o atleta não está nos planos para 2027 e que o Vasco busca uma saída. Até confirmação oficial de transferência ou rescisão, permanece na contagem de contratos."
+    },
+    {
+      "name": "Lucas Freitas",
+      "position": "Zagueiro",
+      "end": "2027-12-31",
+      "type": "vínculo a confirmar",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "colina",
+        "vasco"
+      ],
+      "note": "",
+      "ageSources": [
+        "dobLucasFreitas"
+      ],
+      "birthDate": "2001-01-20",
+      "ageChecked": "2026-12-05",
+      "fullName": "Lucas de Freitas Molarinho Chagas",
+      "aliases": [
+        "Lucas Freitas"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Lucas Freitas",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
+    },
+    {
+      "name": "Nuno Moreira",
+      "position": "Ponta",
+      "end": "2027-12-31",
+      "type": "vínculo a confirmar",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "ge2026",
+        "colina",
+        "ge"
+      ],
+      "note": "Negociável, sem saída confirmada.",
+      "ageSources": [
+        "dobNunoMoreira"
+      ],
+      "birthDate": "1999-06-16",
+      "ageChecked": "2026-12-05",
+      "fullName": "Nuno Gonçalo Rocha Moreira",
+      "aliases": [
+        "Nuno Moreira",
+        "Nuno"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Nuno Moreira",
+      "nationalityCode": "PT",
+      "nationality": "Portugal",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
+    },
+    {
+      "name": "Phillipe Gabriel",
+      "position": "Goleiro",
+      "end": "2027-12-31",
+      "type": "vínculo a confirmar",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "uol",
+        "ge9"
+      ],
+      "note": "",
+      "ageSources": [
+        "dobPhillipeGabriel"
+      ],
+      "birthDate": "2006-02-23",
+      "ageChecked": "2026-12-05",
+      "fullName": "Phillipe Gabriel Pires de Oliveira",
+      "aliases": [
+        "Phillipe Gabriel"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Phillipe Gabriel",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Puma Rodríguez",
@@ -1316,117 +1470,12 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Puma"
-    },
-    {
-      "name": "Lucas Freitas",
-      "position": "Zagueiro",
-      "end": "2027-12-31",
-      "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "colina",
-        "vasco"
-      ],
-      "note": "",
-      "ageSources": [
-        "dobLucasFreitas"
-      ],
-      "birthDate": "2001-01-20",
-      "ageChecked": "2026-12-05",
-      "fullName": "Lucas de Freitas Molarinho Chagas",
-      "aliases": [
-        "Lucas Freitas"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Lucas Freitas"
-    },
-    {
-      "name": "Mateus Carvalho (Cocão)",
-      "position": "Volante",
-      "end": "2029-12-31",
-      "type": "renovação informada; registro a confirmar",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "mateus",
-        "ge",
-        "colina",
-        "userDates0512"
-      ],
-      "note": "Acordo de renovação até dezembro/2029 noticiado pelo GE. Novo vencimento em 31/12/2029 informado pelo usuário em 05/12/2026; assinatura e registro BIRA/BID pendentes de verificação direta. Vencimento anteriormente informado: 31/12/2027.",
-      "changeStatus": "renovação informada",
-      "ageSources": [
-        "dobMateusCarvalhoCocao"
-      ],
-      "birthDate": "2002-03-18",
-      "ageChecked": "2026-12-05",
-      "fullName": "Mateus Carvalho dos Santos",
-      "aliases": [
-        "Mateus Carvalho",
-        "Cocão"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Cocão"
-    },
-    {
-      "name": "Nuno Moreira",
-      "position": "Ponta",
-      "end": "2027-12-31",
-      "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "ge2026",
-        "colina",
-        "ge"
-      ],
-      "note": "Negociável, sem saída confirmada.",
-      "ageSources": [
-        "dobNunoMoreira"
-      ],
-      "birthDate": "1999-06-16",
-      "ageChecked": "2026-12-05",
-      "fullName": "Nuno Gonçalo Rocha Moreira",
-      "aliases": [
-        "Nuno Moreira",
-        "Nuno"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Nuno Moreira"
-    },
-    {
-      "name": "Phillipe Gabriel",
-      "position": "Goleiro",
-      "end": "2027-12-31",
-      "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "uol",
-        "ge9"
-      ],
-      "note": "",
-      "ageSources": [
-        "dobPhillipeGabriel"
-      ],
-      "birthDate": "2006-02-23",
-      "ageChecked": "2026-12-05",
-      "fullName": "Phillipe Gabriel Pires de Oliveira",
-      "aliases": [
-        "Phillipe Gabriel"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Phillipe Gabriel"
+      "preferredAlias": "Puma",
+      "nationalityCode": "UY",
+      "nationality": "Uruguai",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
     },
     {
       "name": "Thiago Mendes",
@@ -1452,7 +1501,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Thiago Mendes"
+      "preferredAlias": "Thiago Mendes",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Walace Falcão",
@@ -1484,7 +1535,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Walace Falcão"
+      "preferredAlias": "Walace Falcão",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Wanyson",
@@ -1517,7 +1570,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Wanyson"
+      "preferredAlias": "Wanyson",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Lucas de Andrade",
@@ -1546,7 +1601,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Lucas de Andrade"
+      "preferredAlias": "Lucas de Andrade",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Pablo Fellipe",
@@ -1572,7 +1629,9 @@
       "nameSources": [
         "namePabloFellipe"
       ],
-      "preferredAlias": "Pablo Fellipe"
+      "preferredAlias": "Pablo Fellipe",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Emanuel Ribeiro",
@@ -1601,7 +1660,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Emanuel Ribeiro"
+      "preferredAlias": "Emanuel Ribeiro",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "João Vitor Cardoso",
@@ -1630,7 +1691,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "João Vitor Cardoso"
+      "preferredAlias": "João Vitor Cardoso",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Cristofer Cauan",
@@ -1659,7 +1722,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Cristofer Cauan"
+      "preferredAlias": "Cristofer Cauan",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Kaique Ferreira",
@@ -1688,7 +1753,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Kaique Ferreira"
+      "preferredAlias": "Kaique Ferreira",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Diego Minete",
@@ -1718,7 +1785,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Diego Minete"
+      "preferredAlias": "Diego Minete",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Riquelme Avellar",
@@ -1747,7 +1816,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Riquelme Avellar"
+      "preferredAlias": "Riquelme Avellar",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Alex Bruno",
@@ -1776,7 +1847,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Alex Bruno"
+      "preferredAlias": "Alex Bruno",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Guilherme Cuquejo",
@@ -1805,7 +1878,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Guilherme Cuquejo"
+      "preferredAlias": "Guilherme Cuquejo",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Lucas Ovídio",
@@ -1835,7 +1910,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Lucas Ovídio"
+      "preferredAlias": "Lucas Ovídio",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Breno Sales",
@@ -1863,7 +1940,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Breno Sales"
+      "preferredAlias": "Breno Sales",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Adson",
@@ -1889,7 +1968,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Adson"
+      "preferredAlias": "Adson",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Alan Saldivia",
@@ -1915,7 +1996,12 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Saldivia"
+      "preferredAlias": "Saldivia",
+      "nationalityCode": "UY",
+      "nationality": "Uruguai",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
     },
     {
       "name": "Alison",
@@ -1945,7 +2031,36 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Alison"
+      "preferredAlias": "Alison",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
+    },
+    {
+      "name": "Bruno Duarte",
+      "position": "Centroavante",
+      "end": "2028-12-31",
+      "type": "vínculo a confirmar",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "colina"
+      ],
+      "note": "",
+      "ageSources": [
+        "dobBrunoDuarte"
+      ],
+      "birthDate": "1996-03-24",
+      "ageChecked": "2026-12-05",
+      "fullName": "Bruno Duarte da Silva",
+      "aliases": [
+        "Bruno Duarte"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Bruno Duarte",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Claudio Spinelli",
@@ -1972,32 +2087,12 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Spinelli"
-    },
-    {
-      "name": "Bruno Duarte",
-      "position": "Centroavante",
-      "end": "2028-12-31",
-      "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
-      "sources": [
-        "image",
-        "colina"
-      ],
-      "note": "",
-      "ageSources": [
-        "dobBrunoDuarte"
-      ],
-      "birthDate": "1996-03-24",
-      "ageChecked": "2026-12-05",
-      "fullName": "Bruno Duarte da Silva",
-      "aliases": [
-        "Bruno Duarte"
-      ],
-      "nameSources": [
-        "namesCBFPro"
-      ],
-      "preferredAlias": "Bruno Duarte"
+      "preferredAlias": "Spinelli",
+      "nationalityCode": "AR",
+      "nationality": "Argentina",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
     },
     {
       "name": "David",
@@ -2022,7 +2117,44 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "David"
+      "preferredAlias": "David",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
+    },
+    {
+      "name": "Juan Sforza",
+      "fullName": "Juan Sforza",
+      "aliases": [
+        "Juan Sforza",
+        "Sforza"
+      ],
+      "preferredAlias": "Sforza",
+      "position": "Volante",
+      "end": "2028-12-31",
+      "type": "vínculo profissional; empréstimo cedido até 2026",
+      "status": "cruzamento parcial",
+      "sources": [
+        "sforzaContract",
+        "sforzaReturn",
+        "sforzaProfile"
+      ],
+      "nameSources": [
+        "sforzaContract"
+      ],
+      "ageSources": [
+        "sforzaProfile"
+      ],
+      "nationalitySources": [
+        "sforzaProfile",
+        "sforzaContract"
+      ],
+      "nationalityCode": "AR",
+      "nationality": "Argentina",
+      "birthDate": "2002-02-14",
+      "ageChecked": "2026-12-06",
+      "loanedOutAt2026": true,
+      "contractSituation2027": "Retorno de empréstimo ao Talleres ao fim de 2026; contrato com o Vasco até 31/12/2028. Clube avalia novo destino, sem saída definitiva confirmada.",
+      "note": "Emprestado ao Talleres até o fim de 2026. O GE informa contrato com o Vasco até dezembro de 2028 e retorno ao fim do empréstimo; permanência ou nova negociação para 2027 ainda em avaliação."
     },
     {
       "name": "JV Fonseca",
@@ -2051,7 +2183,9 @@
         "namesCBFPro",
         "mutanoAlias"
       ],
-      "preferredAlias": "Mutano"
+      "preferredAlias": "Mutano",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Lucas Piton",
@@ -2078,7 +2212,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Lucas Piton"
+      "preferredAlias": "Lucas Piton",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Luiz Carlos Lócio",
@@ -2106,7 +2242,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Luiz"
+      "preferredAlias": "Luiz",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Lukas Zuccarello",
@@ -2135,7 +2273,41 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Lukas Zuccarello"
+      "preferredAlias": "Lukas Zuccarello",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
+    },
+    {
+      "name": "Pablo",
+      "position": "Goleiro",
+      "end": "2028-12-31",
+      "type": "renovação informada; registro a confirmar",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "pablo",
+        "pablo2",
+        "tmPablo",
+        "userDates0512"
+      ],
+      "note": "Renovação por dois anos noticiada. Novo vencimento em 31/12/2028 informado pelo usuário em 05/12/2026; assinatura e registro BIRA/BID pendentes de verificação direta. Vencimento anteriormente informado: 31/12/2026.",
+      "changeStatus": "renovação informada",
+      "birthDate": "2003-02-11",
+      "ageSources": [
+        "dobPablo"
+      ],
+      "ageChecked": "2026-12-05",
+      "fullName": "Pablo de Paula Cardoso",
+      "aliases": [
+        "Pablo",
+        "Pablo de Paula"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Pablo",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Paulo Henrique",
@@ -2162,7 +2334,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "PH"
+      "preferredAlias": "PH",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Victor Alemão",
@@ -2193,7 +2367,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Victor Alemão"
+      "preferredAlias": "Victor Alemão",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Bruno André",
@@ -2221,7 +2397,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Bruno André"
+      "preferredAlias": "Bruno André",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Léo Vilela",
@@ -2252,7 +2430,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Léo Vilela"
+      "preferredAlias": "Léo Vilela",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Lorenzzo Gomes",
@@ -2283,7 +2463,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Lorenzzo Gomes"
+      "preferredAlias": "Lorenzzo Gomes",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Renan de Sousa",
@@ -2312,7 +2494,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Renan de Sousa"
+      "preferredAlias": "Renan de Sousa",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Jhonny Maicon",
@@ -2341,7 +2525,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Jhonny Maicon"
+      "preferredAlias": "Jhonny Maicon",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Miguel Rodrigues",
@@ -2372,7 +2558,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Miguel Rodrigues"
+      "preferredAlias": "Miguel Rodrigues",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Matheus Lopes",
@@ -2401,7 +2589,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Matheus Lopes"
+      "preferredAlias": "Matheus Lopes",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Nathan Andrade",
@@ -2430,7 +2620,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Nathan Andrade"
+      "preferredAlias": "Nathan Andrade",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Juninho",
@@ -2460,7 +2652,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Juninho"
+      "preferredAlias": "Juninho",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Yan Falcão",
@@ -2491,7 +2685,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Yan Falcão"
+      "preferredAlias": "Yan Falcão",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Breno Vereza",
@@ -2519,7 +2715,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Breno Vereza"
+      "preferredAlias": "Breno Vereza",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Gianluca",
@@ -2549,7 +2747,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Gianluca"
+      "preferredAlias": "Gianluca",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Oséias Pessanha",
@@ -2577,7 +2777,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Oséias"
+      "preferredAlias": "Oséias",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Alan Lescano",
@@ -2602,7 +2804,12 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Lescano"
+      "preferredAlias": "Lescano",
+      "nationalityCode": "AR",
+      "nationality": "Argentina",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
     },
     {
       "name": "Brenner",
@@ -2627,7 +2834,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Brenner"
+      "preferredAlias": "Brenner",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Bruno Lopes",
@@ -2656,7 +2865,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Bruno Lopes"
+      "preferredAlias": "Bruno Lopes",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Facundo Colidio",
@@ -2683,7 +2894,12 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Colidio"
+      "preferredAlias": "Colidio",
+      "nationalityCode": "AR",
+      "nationality": "Argentina",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
     },
     {
       "name": "Gabriel Soares",
@@ -2711,7 +2927,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Gabriel Soares"
+      "preferredAlias": "Gabriel Soares",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Lucas Melim",
@@ -2739,7 +2957,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Lucas Melim"
+      "preferredAlias": "Lucas Melim",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Luis Felipe",
@@ -2767,7 +2987,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Luis Felipe"
+      "preferredAlias": "Luis Felipe",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Marino Hinestroza",
@@ -2793,7 +3015,44 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Marino Hinestroza"
+      "preferredAlias": "Marino Hinestroza",
+      "nationalityCode": "CO",
+      "nationality": "Colômbia",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
+    },
+    {
+      "name": "Mateus Carvalho (Cocão)",
+      "position": "Volante",
+      "end": "2029-12-31",
+      "type": "renovação informada; registro a confirmar",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "mateus",
+        "ge",
+        "colina",
+        "userDates0512"
+      ],
+      "note": "Acordo de renovação até dezembro/2029 noticiado pelo GE. Novo vencimento em 31/12/2029 informado pelo usuário em 05/12/2026; assinatura e registro BIRA/BID pendentes de verificação direta. Vencimento anteriormente informado: 31/12/2027.",
+      "changeStatus": "renovação informada",
+      "ageSources": [
+        "dobMateusCarvalhoCocao"
+      ],
+      "birthDate": "2002-03-18",
+      "ageChecked": "2026-12-05",
+      "fullName": "Mateus Carvalho dos Santos",
+      "aliases": [
+        "Mateus Carvalho",
+        "Cocão"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Cocão",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Nicolas Tedesco",
@@ -2822,7 +3081,9 @@
       "nameSources": [
         "nameNicolasTedesco"
       ],
-      "preferredAlias": "Nicolas Tedesco"
+      "preferredAlias": "Nicolas Tedesco",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Paulinho",
@@ -2853,7 +3114,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Paulinho"
+      "preferredAlias": "Paulinho",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Pedro Augusto",
@@ -2881,7 +3144,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Pedro Augusto"
+      "preferredAlias": "Pedro Augusto",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Santiago Sosa",
@@ -2906,7 +3171,12 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Sosa"
+      "preferredAlias": "Sosa",
+      "nationalityCode": "AR",
+      "nationality": "Argentina",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
     },
     {
       "name": "Léo Jardim",
@@ -2931,7 +3201,9 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Léo Jardim"
+      "preferredAlias": "Léo Jardim",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Andrey Fernandes",
@@ -2960,7 +3232,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Andrey Fernandes"
+      "preferredAlias": "Andrey Fernandes",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Léo Félix",
@@ -2990,7 +3264,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Léo Félix"
+      "preferredAlias": "Léo Félix",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Ramon Rique",
@@ -3016,7 +3292,40 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Ramon Rique"
+      "preferredAlias": "Ramon Rique",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
+    },
+    {
+      "name": "Robert Renan",
+      "position": "Zagueiro",
+      "end": "2030-12-31",
+      "type": "contrato definitivo a partir de 2027",
+      "status": "cruzamento parcial",
+      "sources": [
+        "image",
+        "robert",
+        "ge",
+        "colina",
+        "robertVasco0512",
+        "robertGE0412"
+      ],
+      "note": "Compra exercida; vínculo definitivo a partir de janeiro/2027. Novo vencimento em 31/12/2030 informado em 05/12/2026 pelo usuário com link do Vasco; data ainda pendente de confirmação direta no comunicado e BIRA/BID. Empréstimo anterior até 31/12/2026.",
+      "ageSources": [
+        "dobRobertRenan"
+      ],
+      "birthDate": "2003-10-11",
+      "ageChecked": "2026-12-05",
+      "fullName": "Robert Renan Alves Barbosa",
+      "aliases": [
+        "Robert Renan"
+      ],
+      "nameSources": [
+        "namesCBFPro"
+      ],
+      "preferredAlias": "Robert Renan",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Samuel",
@@ -3047,7 +3356,9 @@
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Samuel"
+      "preferredAlias": "Samuel",
+      "nationalityCode": "BR",
+      "nationality": "Brasil"
     },
     {
       "name": "Andrés Gómez",
@@ -3074,7 +3385,12 @@
       "nameSources": [
         "namesCBFPro"
       ],
-      "preferredAlias": "Andrés Gómez"
+      "preferredAlias": "Andrés Gómez",
+      "nationalityCode": "CO",
+      "nationality": "Colômbia",
+      "nationalitySources": [
+        "foreignersLance"
+      ]
     }
   ],
   "returns": [
@@ -3588,7 +3904,11 @@
     {
       "date": "2026-12-05",
       "note": "Mateus Carvalho (Cocão): vencimento atualizado de 31/12/2027 para 31/12/2029 conforme informação do usuário e notícias de renovação já cadastradas; data exata e registro pendentes de verificação direta."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Nacionalidades e bandeiras cadastradas na base de contratos. Incluídos Loide Augusto (vínculo até 31/12/2027) e Juan Sforza (vínculo até 31/12/2028), que retornam de empréstimo e permanecem sob contrato. Garré também foi marcado como retorno de empréstimo. Carlos Cuesta e Johan Rojas identificados como saídas confirmadas ao fim de 2026. Contador de estrangeiros de 2027 considera 12 vínculos após excluir essas duas saídas; base e situação dos empréstimos continuam sujeitas a atualizações."
     }
   ],
-  "ageChecked": "2026-12-05"
+  "ageChecked": "2026-12-06"
 }
