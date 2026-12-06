@@ -10,16 +10,16 @@ const ids=new Map();
 const document={getElementById(id){if(!ids.has(id))ids.set(id,{value:'',innerHTML:''});return ids.get(id)}};
 const sandbox=vm.createContext({document,Intl,Date,console,db});
 vm.runInContext(js.replace(/if\(typeof document!==['"]undefined['"]\)init\(\);\s*$/,''),sandbox);
-vm.runInContext("data=db;render();$('moves').innerHTML=table([...data.movements,...data.rows.filter(r=>r.proposedEnd||r.note&&/saída|compra|liberad/i.test(r.note))]);$('returns').innerHTML=table(data.returns);$('loans').innerHTML=table(data.loans);$('sources').innerHTML=Object.entries(data.sources).map(([k,s])=>'<p>'+refs({sources:[k]})+' '+esc(s.status||'')+'</p>').join('');$('changes').innerHTML=data.changes.map(r=>'<p>'+esc(fmt(r.date))+' · '+esc(r.note)+'</p>').join('');",sandbox);
+vm.runInContext("data=db;render();renderForeigners();$('moves').innerHTML=table([...data.movements,...data.rows.filter(r=>r.proposedEnd||r.note&&/saída|compra|liberad/i.test(r.note))]);$('returns').innerHTML=table(data.returns);$('loans').innerHTML=table(data.loans);$('sources').innerHTML=Object.entries(data.sources).map(([k,s])=>'<p>'+refs({sources:[k]})+' '+esc(s.status||'')+'</p>').join('');$('changes').innerHTML=data.changes.map(r=>'<p>'+esc(fmt(r.date))+' · '+esc(r.note)+'</p>').join('');",sandbox);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let out=html;
-for(const id of ['years','moves','returns','loans','sources','changes']){
+for(const id of ['years','moves','returns','loans','sources','changes','foreigners-summary','foreigners-list','foreigners-exits','foreigners-rules']){
  const re=new RegExp('(<div id="'+id+'"[^>]*>)</div>');
  assert.ok(re.test(out),'Missing static container '+id);
  out=out.replace(re,(_,start)=>start+document.getElementById(id).innerHTML+'</div>');
 }
 out=out.replace('<p id="coverage" role="status">Carregando…</p>','<p id="coverage" role="status">'+esc(db.coverage)+'</p>');
-out=out.replace('<p id="checked"></p>','<p id="checked">Base publicada: '+esc(db.checked)+' · '+db.rows.length+' registros principais.</p>');
+out=out.replace('<p id="checked"></p>','<p id="checked">Base publicada: '+esc(db.checked)+' · '+db.rows.length+' registros de contrato.</p>');
 const embedded=JSON.stringify(db).replace(/</g,'\\u003c');
 const inline=js.replace(/<\/script/gi,'<\\/script');
 const scriptTag=/<script src="\.\/contratos\.js\?v=\d+"><\/script>/;
