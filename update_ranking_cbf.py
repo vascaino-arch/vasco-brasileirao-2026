@@ -7,6 +7,7 @@ from urllib.parse import quote
 import requests
 import pandas as pd
 import pdfplumber
+from bs4 import BeautifulSoup
 
 PROJECTION_URL="https://classificacaogeral.com.br/ranking-cbf/2027"
 PROJECTION_API_URL="https://api.classificacaogeral.com.br/v1/rankings/cbf/2027"
@@ -68,7 +69,7 @@ def parse_projection():
         name=str(row.get("name") or "").strip()
         state=str(row.get("federation") or row.get("state") or "").strip().upper()
         if state not in STATES:
-            suffix=re.match(r"^(.*?)(?:\\s+|/)([A-Z]{2})$",name)
+            suffix=re.match(r"^(.*?)(?:\s+|/)([A-Z]{2})$",name)
             if suffix and suffix.group(2) in STATES:
                 name,state=suffix.group(1).strip(),suffix.group(2)
         rank=number(row.get("rank") or row.get("position"))
@@ -117,15 +118,17 @@ def collect_google_news(now):
 def main():
     projection,projection_meta=parse_projection()
     official=parse_official_pdf(get(OFFICIAL_PDF).content)
-    ranking_site=get(RANKING_CBF_URL)
-    cbf_page=get(CBF_URL)
-    projection_page=get(PROJECTION_URL)
     now=datetime.now(ZoneInfo("America/Sao_Paulo"))
     news=collect_google_news(now)
-
-    ranking_soup=BeautifulSoup(ranking_site.text,"lxml")
-    cbf_soup=BeautifulSoup(cbf_page.text,"lxml")
-    projection_soup=BeautifulSoup(projection_page.text,"lxml")
+    def safe_page(url):
+        try:
+            response=get(url)
+            return response,{"url":url,"checkedAt":now.isoformat(timespec="minutes"),"httpStatus":response.status_code,"title":BeautifulSoup(response.text,"lxml").title.get_text(" ",strip=True) if BeautifulSoup(response.text,"lxml").title else None}
+        except Exception as exc:
+            return None,{"url":url,"checkedAt":now.isoformat(timespec="minutes"),"error":str(exc)}
+    ranking_site,ranking_check=safe_page(RANKING_CBF_URL)
+    cbf_page,cbf_check=safe_page(CBF_URL)
+    projection_page,projection_check=safe_page(PROJECTION_URL)
     def page_title(soup):
         return soup.title.get_text(" ",strip=True) if soup.title else None
 
@@ -185,9 +188,9 @@ def main():
       "projectionAudit":audit,
       "coverage":projection_meta.get("coverage",[]),
       "sourceChecks":{
-        "cbf":{"url":CBF_URL,"checkedAt":now.isoformat(timespec="minutes"),"httpStatus":cbf_page.status_code,"title":page_title(cbf_soup),"official2027Published":False},
-        "rankingCbf":{"url":RANKING_CBF_URL,"checkedAt":now.isoformat(timespec="minutes"),"httpStatus":ranking_site.status_code,"title":page_title(ranking_soup)},
-        "classificacaoGeral":{"url":PROJECTION_URL,"apiUrl":PROJECTION_API_URL,"checkedAt":now.isoformat(timespec="minutes"),"httpStatus":projection_page.status_code,"title":page_title(projection_soup),"publishedAt":projection_meta.get("publishedAt")},
+        "cbf":{**cbf_check,"official2027Published":False},
+        "rankingCbf":ranking_check,
+        "classificacaoGeral":{**projection_check,"apiUrl":PROJECTION_API_URL,"publishedAt":projection_meta.get("publishedAt")},
         "googleNews":news
       },
       "pressSources":{
