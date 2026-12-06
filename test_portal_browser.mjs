@@ -185,6 +185,26 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.match(await inlineCalendar.locator('.image-export-actions').innerText(),/PNG/);
    assert.equal(await page.locator('#calendar2027Dialog').isVisible(),false,'calendar modal must remain closed before release');
   });
+  await check(label+' CBF ranking panel and Vasco highlight',async()=>{
+   const toggle=page.locator('#rankingCbfToggle');
+   assert.equal(await toggle.count(),1,'Ranking CBF button must appear in the 2027 season controls');
+   await toggle.click();
+   const panel=page.locator('#rankingCbfPanel');
+   await panel.waitFor({state:'visible'});
+   await page.locator('#rankingCbfRows tr').first().waitFor({state:'visible',timeout:15000});
+   assert.equal(await page.locator('#rankingCbfRows tr').count(),41,'initial projection dataset must render 41 ranked clubs');
+   const vasco=page.locator('#rankingCbfRows tr.ranking-vasco');
+   assert.equal(await vasco.count(),1,'Vasco must receive a dedicated highlighted row');
+   assert.match(await vasco.innerText(),/5º|5/);
+   assert.match(await vasco.innerText(),/\+5/);
+   assert.match(await vasco.innerText(),/\+1\.620/);
+   assert.match(await page.locator('#rankingVascoRank').innerText(),/5º/);
+   await page.locator('#rankingCbfSearch').fill('Vasco');
+   assert.equal(await page.locator('#rankingCbfRows tr').count(),1,'club search must filter the ranking');
+   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+   await toggle.click();
+   assert.equal(await panel.isVisible(),false,'ranking panel must close from its season button');
+  });
   await check(label+' 2027 preseason difficulty placeholder',async()=>{
    assert.match(await page.locator('#seasonIntro').innerText(),/Calendário de jogos ainda não publicado para 2027/);
    assert.match(await page.locator('#seasonIntro .pm-calendar-difficulty').innerText(),/Dificuldade do calendário/);
