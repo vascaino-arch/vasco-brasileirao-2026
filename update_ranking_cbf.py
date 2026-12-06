@@ -11,7 +11,8 @@ PROJECTION_URL="https://classificacaogeral.com.br/ranking-cbf/2027"
 OFFICIAL_PDF="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf"
 CBF_URL="https://www.cbf.com.br/futebol-brasileiro/ranking"
 RANKING_CBF_URL="https://www.rankingcbf.com/"
-OUT="ranking-cbf.json"\nNEWS_RSS="https://news.google.com/rss/search?q=Ranking+CBF+2027&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+OUT="ranking-cbf.json"
+NEWS_RSS="https://news.google.com/rss/search?q=Ranking+CBF+2027&hl=pt-BR&gl=BR&ceid=BR:pt-419"
 HEADERS={"User-Agent":"Mozilla/5.0 (compatible; Vascaíno1898RankingBot/1.0)"}
 STATES=set("AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split())
 
@@ -76,7 +77,12 @@ def parse_projection(html):
 def main():
     projection=parse_projection(get(PROJECTION_URL).text)
     official=parse_official_pdf(get(OFFICIAL_PDF).content)
-    ranking_site=get(RANKING_CBF_URL); cbf_page=get(CBF_URL)\n    news_response=get(NEWS_RSS)\n    news_root=ET.fromstring(news_response.content)\n    news_items=[]\n    for item in news_root.findall(".//item")[:30]:\n        news_items.append({"title":item.findtext("title",""),"url":item.findtext("link",""),"published":item.findtext("pubDate","")})
+    ranking_site=get(RANKING_CBF_URL); cbf_page=get(CBF_URL)
+    news_response=get(NEWS_RSS)
+    news_root=ET.fromstring(news_response.content)
+    news_items=[]
+    for item in news_root.findall(".//item")[:30]:
+        news_items.append({"title":item.findtext("title",""),"url":item.findtext("link",""),"published":item.findtext("pubDate","")})
     clubs=[]
     for c in projection:
         base=official.get((norm(c["name"]),c["state"]))
