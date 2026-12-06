@@ -173,12 +173,31 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await check(label+' 2027 default season and direct 2026 link',async()=>{
    assert.match(await page.locator('#seasonNav a[aria-current="page"]').innerText(),/2027.*Atual/);
    assert.match(await page.locator('#seasonNav a[href="?ano=2026"]').innerText(),/2026/);
+   assert.equal(await page.locator('#calendar2027Open').count(),0,'CBF calendar button must remain unpublished before 24/01/2027');
+   assert.equal(await page.locator('#calendar2027Dialog').isVisible(),false,'calendar modal must remain closed before release');
   });
   await check(label+' 2027 preseason difficulty placeholder',async()=>{
    assert.match(await page.locator('#seasonIntro').innerText(),/Calendário de jogos ainda não publicado para 2027/);
    assert.match(await page.locator('#seasonIntro .pm-calendar-difficulty').innerText(),/Dificuldade do calendário/);
   });
   await check(label+' no JavaScript errors after 2027 view',async()=>assert.deepEqual(errors,[]));
+  await page.clock.setFixedTime(new Date('2027-01-24T03:00:00Z'));
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
+  await check(label+' CBF calendar releases on 24/01/2027 beside Contracts',async()=>{
+   const button=page.locator('#calendar2027Open'),dialog=page.locator('#calendar2027Dialog');
+   assert.equal(await button.count(),1,'calendar button must appear on the scheduled date');
+   assert.equal(await button.evaluate(el=>el.previousElementSibling?.textContent.trim()),'Contratos','calendar button must sit beside Contracts');
+   assert.equal(await dialog.isVisible(),false,'modal must stay closed until requested');
+   await button.click();
+   await dialog.waitFor({state:'visible'});
+   const image=dialog.locator('.calendar-visual img');
+   await image.evaluate(el=>el.decode());
+   assert.equal(await image.evaluate(el=>el.naturalWidth),1280,'calendar artwork must load in full resolution');
+   assert.equal(await dialog.locator('.calendar-actions a').count(),2,'official PDF and CBF publication links must remain available');
+   await page.keyboard.press('Escape');
+   assert.equal(await dialog.isVisible(),false,'Escape must close the calendar modal');
+  });
  }catch(e){results.push({name:label+' boot or interaction',ok:false,error:String(e.message||e)});console.error(e);}
  finally{await page.screenshot({path:'portal-'+label+'.png',fullPage:false}).catch(()=>{});await context.close();}
 }
