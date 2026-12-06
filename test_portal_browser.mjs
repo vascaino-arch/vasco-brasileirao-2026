@@ -2,9 +2,24 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 
+// Reconstitui um estado de teste anterior à R38 sem alterar a base histórica publicada.
 const fixture=JSON.parse(readFileSync('data.json','utf8'));
+const lastComplete=fixture.rounds?.[37],finalRound=fixture.rounds?.[38];
+if(!lastComplete||lastComplete.status!=='complete'||lastComplete.table?.length!==20||!finalRound||finalRound.matches?.length!==10)throw new Error('Base 2026 não contém R37 consolidada e os dez jogos da R38.');
+fixture.latestComplete=37;
+fixture.updated='2026-12-02T20:00:00Z';
+fixture.checked='2026-12-02T20:00:00Z';
+fixture.rounds[38]={
+ ...finalRound,
+ status:'future',
+ table:[],
+ matches:finalRound.matches.map(m=>{
+  const {h,a,minute,lastSeenAt,sources,consensus,sourceUrls,tableValidated,...scheduled}=m;
+  return {...scheduled,status:'scheduled',conflict:false,consensus:0,unconfirmed:false};
+ })
+};
 const origin='http://127.0.0.1:8765';
-const now=new Date(Math.max(Date.parse(fixture.updated)+60000,Date.parse('2026-12-01T12:00:00Z')));
+const now=new Date('2026-12-02T20:01:00Z');
 const browser=await chromium.launch({headless:true});
 const results=[];
 async function check(name,fn){try{await fn();results.push({name,ok:true});console.log('PASS '+name);}catch(e){results.push({name,ok:false,error:String(e.message||e)});console.error('FAIL '+name+' '+e.message);}}
@@ -16,8 +31,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.clock.setFixedTime(now);
  await page.route('**/*',async route=>{
   const u=new URL(route.request().url());
+  if(u.origin===origin&&u.pathname.endsWith('/data.json'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(fixture)});
   if(u.origin===origin||u.hostname==='cdn.jsdelivr.net')return route.continue();
-  if(u.pathname.endsWith('/data.json'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(fixture)});
   return route.abort();
  });
  try{
@@ -102,7 +117,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.locator('#start').selectOption('30');
   await page.locator('#end').selectOption('36');
   await page.locator('#mode').selectOption('custom');
-  const selectedBefore=await page.locator('#clubs input:checked').evaluateAll(xs=>xs.map(x=>x.dataset.team));
+  const selectedBefore=(await page.locator('#clubs input:checked').evaluateAll(xs=>xs.map(x=>x.dataset.team))).sort();
   await check(label+' live ten fixtures, goal, preferences preserved',async()=>{
    await page.evaluate(()=>{
     const fresh=JSON.parse(JSON.stringify(data));
@@ -115,7 +130,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal(await page.locator('#tableRound').inputValue(),'35');
    assert.equal(await page.locator('#start').inputValue(),'30');
    assert.equal(await page.locator('#end').inputValue(),'36');
-   assert.deepEqual(await page.locator('#clubs input:checked').evaluateAll(xs=>xs.map(x=>x.dataset.team)),selectedBefore);
+   assert.deepEqual((await page.locator('#clubs input:checked').evaluateAll(xs=>xs.map(x=>x.dataset.team))).sort(),selectedBefore);
    assert.equal(await h.inputValue(),'2');assert.equal(await a.inputValue(),'0');
    assert.equal(await page.locator('#liveBanner .live-banner__item').count(),10);
    assert.match(await page.locator('#simKpi').innerText(),/53/);
