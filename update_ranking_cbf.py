@@ -65,12 +65,14 @@ def parse_projection(html):
             print("RANKING_CHUNK_STATUS",len(chunk),chunk[:120])
             envchunk=requests.get("https://classificacaogeral.com.br/chunk-3XKUKKK2.js",headers=HEADERS,timeout=20).text
             configchunk=requests.get("https://classificacaogeral.com.br/chunk-ILLB3QOJ.js",headers=HEADERS,timeout=20).text
+            apichunk=requests.get("https://classificacaogeral.com.br/chunk-NZAAVFNT.js",headers=HEADERS,timeout=20).text
             print("RANKING_ENV_CHUNK_STATUS",len(envchunk),envchunk[:3000],envchunk[-1600:])
             print("RANKING_CONFIG_CHUNK_STATUS",len(configchunk),configchunk[:1800],configchunk[-800:])
+            print("RANKING_API_CHUNK_STATUS",len(apichunk),apichunk[:1000],apichunk[-1000:])
             for token in ("footballApiUrl","apiUrl","https://","http://","baseUrl"):
-                positions=[m.start() for m in re.finditer(re.escape(token),configchunk,re.I)]
+                positions=[m.start() for m in re.finditer(re.escape(token),apichunk,re.I)]
                 for p in positions[:40]:
-                    print("CONFIG_CONTEXT_DEBUG",token,configchunk[max(0,p-420):p+850])
+                    print("API_CONTEXT_DEBUG",token,apichunk[max(0,p-420):p+850])
             for token in ("footballApiUrl","apiUrl","https://","http://","baseUrl"):
                 positions=[m.start() for m in re.finditer(re.escape(token),envchunk,re.I)]
                 for p in positions[:20]:
