@@ -70,6 +70,9 @@ def parse_projection(html):
                 js=requests.get(requests.compat.urljoin(PROJECTION_URL,src),headers=HEADERS,timeout=15).text
                 matches=re.findall(r'["\']([^"\']*(?:/api/|ranking|clubes|clubs)[^"\']*)["\']',js,re.I)
                 print("JS_ENDPOINT_DEBUG",src,matches[:100])
+                for term in ("HttpClient","fetch(","assets/",".json","http"):
+                    p=js.lower().find(term.lower())
+                    if p>=0: print("JS_SNIPPET_DEBUG",term,js[max(0,p-350):p+1000])
             except Exception as exc: print("JS_FETCH_DEBUG",src,str(exc))
     tables=pd.read_html(io.StringIO(html)); chosen=None
     for df in tables:
