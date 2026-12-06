@@ -77,7 +77,7 @@ function assess(health,remote,pagesData,rawData,pageConfig,now=Date.now()){
   if(!remote.json?.liveSync?.baseSource&&heartbeatAge!==null&&heartbeatAge>360)findings.push('Worker v4 sem origem da base após um ciclo de Cron');
  }
  if(pageConfig.livePollMs!==5000)findings.push('Polling publicado diferente de 5 segundos');
- if(pageConfig.matchPreviewVersion!==55)findings.push('Versão do módulo match-preview não é a esperada');
+ if(pageConfig.matchPreviewVersion!==56)findings.push('Versão do módulo match-preview não é a esperada');
  if(pageConfig.extrasVersion!==40)findings.push('Versão do módulo extras não é a esperada');
  if(pageConfig.serviceWorkerCache!=="vascaino1898-v76")findings.push('Cache do PWA não está na versão esperada');
  if(pageConfig.fastScoreSeconds!==10)findings.push('Cache upstream ESPN mudou; revisar cotas antes de aceitar');
