@@ -27,6 +27,29 @@ jobs:
           node test_transfer_window.js
           node test_social_recent.js
           node --check contratos.js
+      - name: Verificar scripts inline do painel
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const re = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi;
+          let count = 0;
+          for (const match of html.matchAll(re)) {
+            const attrs = match[1] || '';
+            if (/\\bsrc\\s*=/.test(attrs)) continue;
+            const type = (attrs.match(/\\btype=["']?([^"'\\s>]+)/i) || [])[1] || '';
+            if (type && !/^(?:text\\/javascript|application\\/javascript|module)$/i.test(type)) continue;
+            const ext = type === 'module' ? 'mjs' : 'js';
+            const file = '/tmp/index-inline-' + count + '.' + ext;
+            fs.writeFileSync(file, match[2]);
+            console.log('Verificando ' + file);
+            execFileSync(process.execPath, ['--check', file], { stdio: 'inherit' });
+            count++;
+          }
+          if (!count) throw new Error('Nenhum script inline do painel foi encontrado');
+          console.log('Scripts inline validados: ' + count);
+          NODE
       - name: Preparar arquivos públicos
         run: bash build_pages.sh
       - uses: actions/configure-pages@v5
