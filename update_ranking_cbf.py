@@ -63,6 +63,12 @@ def parse_projection(html):
         try:
             chunk=requests.get("https://classificacaogeral.com.br/chunk-QDL5UYE4.js",headers=HEADERS,timeout=20).text
             print("RANKING_CHUNK_STATUS",len(chunk),chunk[:120])
+            envchunk=requests.get("https://classificacaogeral.com.br/chunk-3XKUKKK2.js",headers=HEADERS,timeout=20).text
+            print("RANKING_ENV_CHUNK_STATUS",len(envchunk),envchunk[:120])
+            for token in ("footballApiUrl","apiUrl","https://","http://","baseUrl"):
+                positions=[m.start() for m in re.finditer(re.escape(token),envchunk,re.I)]
+                for p in positions[:20]:
+                    print("ENV_CONTEXT_DEBUG",token,envchunk[max(0,p-420):p+850])
             for token in ("HttpClient","ranking","/api/","api/","page","limit","offset","http"):
                 positions=[m.start() for m in re.finditer(re.escape(token),chunk,re.I)]
                 for p in positions[:12]:
