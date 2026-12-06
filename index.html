@@ -65,7 +65,7 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 @media(max-width:760px){.vasco-mantra{gap:11px;padding:14px 13px;margin:13px 0}.mantra-cross{flex-basis:34px;width:34px;height:34px;font-size:22px}.vasco-mantra--main{padding:16px 13px}.vasco-mantra--main .mantra-cross{flex-basis:40px;width:40px;height:40px;font-size:26px}.vasco-mantra--main p{font-size:18px}.mantra-kicker{font-size:9px;letter-spacing:.12em}}
 
 
-[hidden]{display:none!important}.season-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:12px;background:#17191d;border:1px solid #303238;border-radius:12px}.season-nav a{padding:9px 14px;border:1px solid #42454d;border-radius:8px;text-decoration:none;color:#eee;font-weight:700}.season-nav a[aria-current="page"]{background:#c82036;border-color:#f05a68;color:#fff}.season-nav .season-note{margin-left:auto;color:#acb1ba;font-size:12px}.season-intro{padding:22px}.season-intro h2{font-size:clamp(24px,4vw,40px)}.season-intro .stat{min-width:0}.season-nav select{max-width:100%}.comparison-controls{display:flex;flex-wrap:wrap;gap:12px}.comparison-controls label{flex:1;min-width:120px}main.no-sidebar{margin-left:auto;max-width:1440px}.season-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}.season-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:12px;background:#17191d;border:1px solid #303238;border-radius:12px}.season-nav a{padding:9px 14px;border:1px solid #42454d;border-radius:8px;text-decoration:none;color:#eee;font-weight:700}.season-nav a[aria-current="page"]{background:#c82036;border-color:#f05a68;color:#fff}.season-nav .season-note{margin-left:auto;color:#acb1ba;font-size:12px}.season-nav button.season-nav__button{padding:9px 14px;border:1px solid #42454d;border-radius:8px;background:#24272d;color:#eee;font:700 14px inherit;cursor:pointer}.season-nav button.season-nav__button:hover{background:#30343b;border-color:#6a707a}.season-nav button.season-nav__button:focus-visible{outline:2px solid #fff;outline-offset:2px}.season-intro{padding:22px}.season-intro h2{font-size:clamp(24px,4vw,40px)}.season-intro .stat{min-width:0}.season-nav select{max-width:100%}.comparison-controls{display:flex;flex-wrap:wrap;gap:12px}.comparison-controls label{flex:1;min-width:120px}main.no-sidebar{margin-left:auto;max-width:1440px}.season-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 .pre-match{border-top:3px solid #d9273e;padding:22px}.pm-head{align-items:flex-start;margin-bottom:14px}.pm-head h2{font-size:clamp(22px,3vw,30px);margin:4px 0}.pm-head .control{min-width:min(100%,260px)}
 .pm-scoreline{display:grid;grid-template-columns:1fr 44px 1fr;gap:12px;align-items:center;padding:18px;background:#101216;border:1px solid #333740;border-radius:12px;margin:14px 0}.pm-side{min-width:0}.pm-side:last-child{text-align:right}.pm-side>b{display:block;font-size:clamp(18px,2.4vw,27px);line-height:1.15;overflow-wrap:anywhere}.pm-side>small{display:block;color:#9da4af;font-size:10px;letter-spacing:.12em;margin:4px 0 8px}.pm-vs{font-size:17px;color:#e13245;font-weight:900;text-align:center}
@@ -82,6 +82,16 @@ header .installHero{background:#c82036;color:#fff;border:1px solid #f05a68;borde
 
 .calendar2027{margin:0 0 18px;padding:16px;border:1px solid #d7dee8;background:#fff;color:#172a3f}.calendar2027 h2{color:#172a3f;margin:0 0 6px}.calendar2027 p{color:#536174}.calendar2027 .calendar-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.calendar2027 .calendar-actions a{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:8px;background:#0b3156;color:#fff;text-decoration:none;font-weight:750;font-size:13px}.calendar2027 .calendar-actions a.secondary{background:#eef3f8;color:#173653;border:1px solid #d4deea}.calendar2027 .calendar-visual{overflow-x:auto;border:1px solid #d9e0e8;border-radius:10px;background:#fff}.calendar2027 .calendar-visual img{display:block;width:100%;height:auto;min-width:760px}.calendar2027 .calendar-source{font-size:11px;color:#66758a;margin:9px 0 0}.calendar2027 .calendar-source a{color:#315b83}
 @media(max-width:760px){.calendar2027{padding:12px}.calendar2027 .calendar-visual img{min-width:760px}.calendar2027 .calendar-actions a{flex:1}}
+.calendar-dialog{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:clamp(8px,3vw,24px);overflow:auto;background:rgba(4,7,12,.84);backdrop-filter:blur(5px)}
+.calendar-dialog__backdrop{position:fixed;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:default}
+.calendar-dialog__panel{position:relative;z-index:1;width:min(1160px,100%);max-height:calc(100dvh - 32px);overflow:auto;margin:0;box-shadow:0 24px 80px rgba(0,0,0,.48)}
+.calendar-dialog__heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.calendar-dialog__heading>div{min-width:0}
+.calendar-dialog__close{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;padding:0;border:1px solid #cbd5e1;border-radius:9px;background:#eef3f8;color:#173653;font:700 25px/1 Arial,sans-serif;cursor:pointer}
+.calendar-dialog__close:focus-visible{outline:3px solid #315b83;outline-offset:2px}
+body.calendar-dialog-open{overflow:hidden}
+@media(max-width:760px){.calendar-dialog{padding:8px}.calendar-dialog__panel{max-height:calc(100dvh - 16px);padding:12px}.calendar-dialog__heading{gap:8px}.calendar-dialog__close{width:34px;height:34px;flex-basis:34px}}
+
 
 /* Simulador: tabela sempre visível, com colunas compactas e rolagem própria. */
 #simulador .sim-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
@@ -347,7 +357,15 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 })();
 </script>
 <nav class="quicknav" id="quicknav" aria-label="Menu principal" hidden><div class="navBrand">✠ <b>VASCAÍNO 1898</b><small>Central de estatísticas</small></div><a href="#preMatch">Próximo jogo</a><a href="#classificacao">Classificação</a><a href="#fixtures">Jogos e resultados</a><a href="#evolucao">Gráficos</a><a href="#dados">Dados e fontes</a><a href="#recortes">Recortes</a><a href="#chances">Cenários</a><a href="#simulador">Simulador</a><a href="#torcida">Para quem torcer</a><a href="#campanha">Campanha</a><a href="#historico">Histórico</a><a href="#recordes">Recordes</a><a href="#temporadas">Temporadas</a><a href="#artes">Criar artes</a></nav><p id="installHint" class="sub" hidden>No celular, use o menu do navegador → Instalar aplicativo ou, no Safari, Compartilhar → Adicionar à Tela de Início. Disponível após publicação HTTPS; suporte varia por navegador.</p><figure class="stadium-banner" id="stadiumBanner"><img src="./sao-januario-aerea.jpg" width="1179" height="1426" alt="Vista aérea de São Januário, estádio do Vasco da Gama" decoding="async" fetchpriority="high"></figure>
-<nav id="seasonNav" class="season-nav" aria-label="Temporadas e histórico"></nav><section id="transferWindow2027" class="transfer-window" hidden aria-labelledby="transferWindowTitle" data-state="closed"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="transferWindowTitle"></h2><p id="transferWindowPeriod"></p></div></div><strong id="transferWindowCountdown" aria-live="polite"></strong><small>Janelas de registro de atletas · calendário-base CBF 2027</small></section><section id="fifaDate2027" class="transfer-window" data-event="fifa" hidden aria-labelledby="fifaDate2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="fifaDate2027Title"></h2><p id="fifaDate2027Period"></p></div></div><strong id="fifaDate2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><section id="womenWorldCup2027" class="transfer-window" data-event="women" hidden aria-labelledby="womenWorldCup2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="womenWorldCup2027Title"></h2><p id="womenWorldCup2027Period"></p></div></div><strong id="womenWorldCup2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><section id="calendar2027" class="panel calendar2027" hidden aria-labelledby="calendar2027Title"><div class="eyebrow">Temporada 2027 · calendário-base CBF</div><h2 id="calendar2027Title">Calendário do futebol brasileiro 2027</h2><p>Consulte a programação geral das competições profissionais masculinas, as janelas de registro e a pausa prevista para a Copa do Mundo Feminina.</p><div class="calendar-actions"><a href="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Calendario_do_Futebol_do_Brasil_2027_Masculino_Profissional_72d490f3c6.pdf" target="_blank" rel="noopener noreferrer" download>↓ Baixar calendário oficial em PDF</a><a class="secondary" href="https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027" target="_blank" rel="noopener noreferrer">Ver publicação da CBF</a></div><div class="calendar-visual"><img src="./calendario-2027.svg?v=28" alt="Calendário visual do futebol brasileiro masculino profissional de 2027, com competições distribuídas pelos meses do ano e pausa no meio da temporada" width="1280" height="720" loading="lazy" decoding="async"></div><p class="calendar-source">Material visual de acompanhamento baseado no calendário divulgado pela CBF em 09/10/2026. As datas são referências-base e podem receber detalhamento ou ajustes nas tabelas oficiais. No celular, deslize a imagem horizontalmente para ler os detalhes.</p></section><section id="seasonIntro" class="panel season-intro" hidden></section><section id="pairComparison" class="panel" hidden></section><div id="liveBanner" class="live-banner" hidden aria-live="polite"></div><div id="app" hidden>
+<nav id="seasonNav" class="season-nav" aria-label="Temporadas e histórico"></nav><section id="transferWindow2027" class="transfer-window" hidden aria-labelledby="transferWindowTitle" data-state="closed"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="transferWindowTitle"></h2><p id="transferWindowPeriod"></p></div></div><strong id="transferWindowCountdown" aria-live="polite"></strong><small>Janelas de registro de atletas · calendário-base CBF 2027</small></section><section id="fifaDate2027" class="transfer-window" data-event="fifa" hidden aria-labelledby="fifaDate2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="fifaDate2027Title"></h2><p id="fifaDate2027Period"></p></div></div><strong id="fifaDate2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><section id="womenWorldCup2027" class="transfer-window" data-event="women" hidden aria-labelledby="womenWorldCup2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="womenWorldCup2027Title"></h2><p id="womenWorldCup2027Period"></p></div></div><strong id="womenWorldCup2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><div id="calendar2027Dialog" class="calendar-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="calendar2027Title">
+<button type="button" class="calendar-dialog__backdrop" data-calendar-close aria-label="Fechar calendário"></button>
+<section class="panel calendar2027 calendar-dialog__panel" role="document">
+<div class="calendar-dialog__heading"><div><div class="eyebrow">Temporada 2027 · calendário-base CBF</div><h2 id="calendar2027Title">Calendário do futebol brasileiro 2027</h2><p>Consulte a programação geral das competições profissionais masculinas, as janelas de registro e a pausa prevista para a Copa do Mundo Feminina.</p></div><button type="button" id="calendar2027Close" class="calendar-dialog__close" data-calendar-close aria-label="Fechar calendário">×</button></div>
+<div class="calendar-actions"><a href="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Calendario_do_Futebol_do_Brasil_2027_Masculino_Profissional_72d490f3c6.pdf" target="_blank" rel="noopener noreferrer" download>↓ Baixar calendário oficial em PDF</a><a class="secondary" href="https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027" target="_blank" rel="noopener noreferrer">Ver publicação da CBF</a></div>
+<div class="calendar-visual"><img src="./calendario-2027.svg?v=28" alt="Calendário visual do futebol brasileiro masculino profissional de 2027, com competições distribuídas pelos meses do ano e pausa no meio da temporada" width="1280" height="720" loading="lazy" decoding="async"></div>
+<p class="calendar-source">Material visual de acompanhamento baseado no calendário divulgado pela CBF em 09/10/2026. As datas são referências-base e podem receber detalhamento ou ajustes nas tabelas oficiais. No celular, deslize a imagem horizontalmente para ler os detalhes.</p>
+</section>
+</div><section id="seasonIntro" class="panel season-intro" hidden></section><section id="pairComparison" class="panel" hidden></section><div id="liveBanner" class="live-banner" hidden aria-live="polite"></div><div id="app" hidden>
 <section id="preMatch" class="panel pre-match"><div class="eyebrow">Análise pré-jogo</div><h2>Próximo jogo do Vasco</h2><p class="pm-muted">Carregando histórico, forma e estatísticas de mando…</p></section>
 <div id="inicio" class="panel hero"><div class="eyebrow">Última rodada encerrada</div><h2 id="headline"></h2><p id="summary"></p><div class="progress"><div id="progress"></div></div><div class="sub" id="progressText"></div></div>
 <div class="grid" id="stats"></div><div class="grid gap-grid" id="gapStats" aria-label="Distâncias para G4, G6, G8 e Z4"></div><aside id="mantra01" class="vasco-mantra vasco-mantra--compact" aria-label="Lema histórico do Vasco"><div class="mantra-cross" aria-hidden="true">✠</div><div><span class="mantra-kicker">O espírito da Colina</span><p>“Enquanto houver um coração infantil, o Vasco será imortal!”</p><small>Frase histórica associada a São Januário</small></div></aside>
@@ -385,6 +403,11 @@ const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
 const PORTAL_BASE_YEAR=2026;
 const PORTAL_PRIMARY_YEAR=2027;
+const CALENDAR_CBF_RELEASE_DATE='2027-01-24';
+function calendarCbfReleased(now=new Date()){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));
+ return parts.year+'-'+parts.month+'-'+parts.day>=CALENDAR_CBF_RELEASE_DATE;
+}
 const KNOWN_SEASONS=[2003,2004,2005,2006,2007,2008,2010,2011,2012,2013,2015,2017,2018,2019,2020,2023,2024,2025,2026,2027];
 let availableSeasonYears=[2026,2027];
 const portalParams=new URLSearchParams(location.search);
@@ -465,7 +488,7 @@ function renderFifaEvents(){
  }
 }
 function renderSeasonNav(){
- $('calendar2027').hidden=!(portalView==='temporada'&&selectedSeason===2027);
+
  renderTransferWindow();
  renderFifaEvents();
  const available=[...new Set([...availableSeasonYears,activeSeason,activeSeason+1])].filter(y=>y<=activeSeason+1).sort((a,b)=>b-a);
@@ -473,11 +496,38 @@ function renderSeasonNav(){
  $('seasonNav').innerHTML=main.map(y=>'<a href="'+seasonUrl(y)+'" '+(portalView==='temporada'&&selectedSeason===y?'aria-current="page"':'')+'>'+'Brasileirão '+y+(y===primarySeason?' · Atual':' · Anterior')+'</a>').join('')+
  '<label class="control">Outras temporadas<select id="seasonPick"><option value="">Escolher ano</option>'+available.filter(y=>!main.includes(y)).map(y=>'<option value="'+y+'" '+(portalView==='temporada'&&selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'+
  ['comparativos','historico'].map(v=>'<a href="'+seasonUrl(activeSeason,v)+'" '+(portalView===v?'aria-current="page"':'')+'>'+(v==='historico'?'Histórico':'Comparativos')+'</a>').join('')+
- '<a href="./contratos.html">Contratos</a>'+
+ '<a href="./contratos.html">Contratos</a>'+(calendarCbfReleased()?'<button type="button" id="calendar2027Open" class="season-nav__button" aria-haspopup="dialog" aria-controls="calendar2027Dialog">Calendário CBF - Atual</button>':'')+
  '<span class="season-note">Em destaque: '+primarySeason+'</span>';
  if($('seasonPick'))$('seasonPick').onchange=e=>{if(e.target.value)location.href=seasonUrl(+e.target.value);};
  document.querySelector('header .eyebrow').textContent=portalView==='temporada'?'Brasileirão Série A · Temporada '+selectedSeason:portalView==='historico'?'Histórico · Pontos corridos':'Comparativos · Pontos corridos';
 }
+function openCalendarCbf(){
+ if(!calendarCbfReleased())return;
+ const modal=$('calendar2027Dialog');if(!modal)return;
+ modal.hidden=false;document.body.classList.add('calendar-dialog-open');
+ $('calendar2027Close')?.focus();
+}
+function closeCalendarCbf(){
+ const modal=$('calendar2027Dialog');if(!modal||modal.hidden)return;
+ modal.hidden=true;document.body.classList.remove('calendar-dialog-open');
+ $('calendar2027Open')?.focus();
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest?.('#calendar2027Open')){e.preventDefault();openCalendarCbf();return;}
+ if(e.target.closest?.('[data-calendar-close]'))closeCalendarCbf();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('calendar2027Dialog')?.hidden)closeCalendarCbf();
+});
+function scheduleCalendarCbfRelease(){
+ // 00:00 em Brasília (UTC−3); reavalia em blocos para respeitar o limite de setTimeout.
+ const wait=Date.parse('2027-01-24T03:00:00Z')-Date.now();
+ if(wait<=0){if(!$('calendar2027Open'))renderSeasonNav();return;}
+ setTimeout(scheduleCalendarCbfRelease,Math.min(wait,2147480000));
+}
+scheduleCalendarCbfRelease();
+window.addEventListener('focus',()=>{if(calendarCbfReleased()&&!$('calendar2027Open'))renderSeasonNav();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&calendarCbfReleased()&&!$('calendar2027Open'))renderSeasonNav();});
 async function loadSeasonIndex(){try{const r=await fetch('./season-index.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(2500)});if(r.ok){const d=await r.json();if(Array.isArray(d.seasons))availableSeasonYears=d.seasons.map(Number).filter(Number.isInteger);}}catch(e){}}
 async function fetchJsonWithTimeout(url,ms=7000){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
