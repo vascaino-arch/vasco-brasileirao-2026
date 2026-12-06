@@ -48,7 +48,7 @@ function playerNameHTML(value,item){
 }
 function decoratePlayerMentions(value){
  let html=esc(value||"");
- const aliases=["Puma Rodríguez","Saldivia","Sosa","Lescano","Colidio","Spinelli","Marino Hinestroza","Marino","Andrés Gómez","Nuno Moreira","Loide Augusto","Garré","Sforza","Brítez","Martínez","Tarzia","Ismael","Johan Rojas","Carlos Cuesta"].sort((a,b)=>b.length-a.length);
+ const aliases=["Puma Rodríguez","Saldivia","Sosa","Lescano","Colidio","Spinelli","Marino Hinestroza","Andrés Gómez","Nuno Moreira","Loide Augusto","Garré","Sforza","Brítez","Martínez","Tarzia","Ismael","Johan Rojas","Carlos Cuesta"].sort((a,b)=>b.length-a.length);
  for(const alias of aliases){
   const re=new RegExp("(^|[^A-Za-zÀ-ÿ0-9])("+alias+")(?=$|[^A-Za-zÀ-ÿ0-9])","gi");
   html=html.replace(re,(full,prefix,name)=>prefix+playerNameHTML(name));
