@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 12 1 * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ranking-cbf.yml'
+      - 'update_ranking_cbf.py'
 permissions:
   contents: write
   pages: write
