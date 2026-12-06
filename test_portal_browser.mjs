@@ -174,6 +174,11 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.match(await page.locator('#seasonNav a[aria-current="page"]').innerText(),/2027.*Atual/);
    assert.match(await page.locator('#seasonNav a[href="?ano=2026"]').innerText(),/2026/);
    assert.equal(await page.locator('#calendar2027Open').count(),0,'CBF calendar button must remain unpublished before 24/01/2027');
+   const inlineCalendar=page.locator('#calendar2027Inline');
+   assert.equal(await inlineCalendar.isVisible(),true,'calendar artwork must remain visible in the 2027 panel until release');
+   await page.waitForFunction(()=>{const el=document.querySelector('#calendar2027Inline .calendar-visual img');return !!el&&el.complete&&el.naturalWidth>0;},{},{timeout:15000});
+   assert.equal(await inlineCalendar.locator('.calendar-visual img').evaluate(el=>el.naturalWidth),1280,'inline calendar artwork must load in full resolution');
+   assert.equal(await inlineCalendar.locator('.calendar-actions a').count(),2,'inline calendar must retain official PDF and CBF links');
    assert.equal(await page.locator('#calendar2027Dialog').isVisible(),false,'calendar modal must remain closed before release');
   });
   await check(label+' 2027 preseason difficulty placeholder',async()=>{
@@ -187,6 +192,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await check(label+' CBF calendar releases on 24/01/2027 beside Contracts',async()=>{
    const button=page.locator('#calendar2027Open'),dialog=page.locator('#calendar2027Dialog');
    assert.equal(await button.count(),1,'calendar button must appear on the scheduled date');
+   assert.equal(await page.locator('#calendar2027Inline').isVisible(),false,'calendar artwork must leave the main panel on 24/01/2027');
    assert.equal(await button.evaluate(el=>el.previousElementSibling?.textContent.trim()),'Contratos','calendar button must sit beside Contracts');
    assert.equal(await dialog.isVisible(),false,'modal must stay closed until requested');
    await button.click();
