@@ -33,13 +33,13 @@ jobs:
           const fs = require('node:fs');
           const { execFileSync } = require('node:child_process');
           const html = fs.readFileSync('index.html', 'utf8');
-          const re = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi;
+          const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
           let count = 0;
           for (const match of html.matchAll(re)) {
             const attrs = match[1] || '';
-            if (/\\bsrc\\s*=/.test(attrs)) continue;
-            const type = (attrs.match(/\\btype=["']?([^"'\\s>]+)/i) || [])[1] || '';
-            if (type && !/^(?:text\\/javascript|application\\/javascript|module)$/i.test(type)) continue;
+            if (/\bsrc\s*=/.test(attrs)) continue;
+            const type = (attrs.match(/\btype=["']?([^"'\s>]+)/i) || [])[1] || '';
+            if (type && !/^(?:text\/javascript|application\/javascript|module)$/i.test(type)) continue;
             const ext = type === 'module' ? 'mjs' : 'js';
             const file = '/tmp/index-inline-' + count + '.' + ext;
             fs.writeFileSync(file, match[2]);
