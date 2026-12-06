@@ -192,7 +192,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    await button.click();
    await dialog.waitFor({state:'visible'});
    const image=dialog.locator('.calendar-visual img');
-   await image.evaluate(el=>el.decode());
+   await page.waitForFunction(()=>{const el=document.querySelector('#calendar2027Dialog .calendar-visual img');return !!el&&el.complete&&el.naturalWidth>0;},{},{timeout:15000});
    assert.equal(await image.evaluate(el=>el.naturalWidth),1280,'calendar artwork must load in full resolution');
    assert.equal(await dialog.locator('.calendar-actions a').count(),2,'official PDF and CBF publication links must remain available');
    await page.keyboard.press('Escape');
