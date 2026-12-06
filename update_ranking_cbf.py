@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from urllib.parse import quote
+from difflib import SequenceMatcher
 import requests
 import pandas as pd
 import pdfplumber
@@ -69,7 +70,7 @@ def parse_official_api():
         name=str(row.get("name") or "").strip()
         state=str(row.get("federation") or row.get("state") or "").strip().upper()
         if state not in STATES:
-            suffix=re.match(r"^(.*?)(?:\\s+|/)([A-Z]{2})$",name)
+            suffix=re.match(r"^(.*?)(?:\s+|/)([A-Z]{2})$",name)
             if suffix and suffix.group(2) in STATES:
                 name,state=suffix.group(1).strip(),suffix.group(2)
         rank=number(row.get("rank") or row.get("position"))
@@ -163,6 +164,12 @@ def main():
     unmatched=[]
     for c in projection:
         base=official.get((norm(c["name"]),c["state"]))
+        if not base and c.get("officialRank2026") is not None:
+            candidates=[v for v in official.values() if v["rank"]==c["officialRank2026"] and (not c["state"] or v["state"]==c["state"])]
+            if candidates:
+                base=max(candidates,key=lambda v:SequenceMatcher(None,norm(c["name"]),norm(v["name"])).ratio())
+                if SequenceMatcher(None,norm(c["name"]),norm(base["name"])).ratio()<0.45:
+                    base=None
         if not base and c["state"]:
             candidates=[v for (n,uf),v in official.items() if uf==c["state"] and (n in norm(c["name"]) or norm(c["name"]) in n)]
             if len(candidates)==1:
