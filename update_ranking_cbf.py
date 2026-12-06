@@ -60,6 +60,14 @@ def parse_projection(html):
     soup=BeautifulSoup(html,"lxml")
     marker=soup.find(string=re.compile(r"Página\s+1\s+de"))
     if marker:
+        try:
+            chunk=requests.get("https://classificacaogeral.com.br/chunk-QDL5UYE4.js",headers=HEADERS,timeout=20).text
+            print("RANKING_CHUNK_STATUS",len(chunk),chunk[:120])
+            for token in ("HttpClient","ranking","/api/","api/","page","limit","offset","http"):
+                positions=[m.start() for m in re.finditer(re.escape(token),chunk,re.I)]
+                for p in positions[:12]:
+                    print("CHUNK_CONTEXT_DEBUG",token,chunk[max(0,p-420):p+850])
+        except Exception as exc: print("RANKING_CHUNK_DEBUG_ERROR",str(exc))
         print("PAGINATION_DEBUG",str(marker.parent.parent)[:5000])
         print("FORMS_DEBUG",[str(x)[:1500] for x in soup.find_all("form")])
         print("BUTTONS_DEBUG",[str(x)[:1000] for x in soup.find_all("button") if "próxima" in x.get_text(" ",strip=True).lower() or "proxima" in x.get_text(" ",strip=True).lower()])
