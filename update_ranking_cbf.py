@@ -70,6 +70,10 @@ def parse_projection(html):
                 js=requests.get(requests.compat.urljoin("https://classificacaogeral.com.br/",src),headers=HEADERS,timeout=15).text
                 matches=re.findall(r'["\']([^"\']*(?:/api/|ranking|clubes|clubs)[^"\']*)["\']',js,re.I)
                 print("JS_ENDPOINT_DEBUG",src,matches[:100])
+                for token in ("ranking-cbf","CbfRanking","/api/","api/","clubs","clubes"):
+                    positions=[m.start() for m in re.finditer(re.escape(token),js,re.I)]
+                    for p in positions[:12]:
+                        print("JS_CONTEXT_DEBUG",token,js[max(0,p-420):p+780])
                 for term in ("HttpClient","fetch(","assets/",".json","http"):
                     p=js.lower().find(term.lower())
                     if p>=0: print("JS_SNIPPET_DEBUG",term,js[max(0,p-350):p+1000])
