@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+import io, json, re, unicodedata
+from collections import defaultdict
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import requests
+import pandas as pd
+import pdfplumber
+
+PROJECTION_URL="https://classificacaogeral.com.br/ranking-cbf/2027"
+OFFICIAL_PDF="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf"
+CBF_URL="https://www.cbf.com.br/futebol-brasileiro/ranking"
+RANKING_CBF_URL="https://www.rankingcbf.com/"
+OUT="ranking-cbf.json"
+HEADERS={"User-Agent":"Mozilla/5.0 (compatible; Vascaíno1898RankingBot/1.0)"}
+STATES=set("AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split())
+
+def get(url):
+    r=requests.get(url,headers=HEADERS,timeout=35); r.raise_for_status(); return r
+
+def norm(value):
+    value=unicodedata.normalize("NFKD",str(value or "")).encode("ascii","ignore").decode().lower()
+    value=re.sub(r"[^a-z0-9]+"," ",value).strip()
+    aliases={"vasco da gama":"vasco","red bull bragantino":"bragantino","bragantino":"bragantino"}
+    return aliases.get(value,value)
+
+def number(value):
+    m=re.search(r"\d[\d.]*",str(value or "").replace(",",".")); return int(m.group(0).replace(".","")) if m else 0
+
+def parse_official_pdf(content):
+    clubs={}
+    with pdfplumber.open(io.BytesIO(content)) as pdf:
+        for page in pdf.pages:
+            words=page.extract_words(x_tolerance=2,y_tolerance=2,keep_blank_chars=False)
+            rows=defaultdict(list)
+            for word in words: rows[round(float(word["top"])/2)*2].append(word)
+            for row in rows.values():
+                for half in (0,1):
+                    col=sorted([w for w in row if (float(w["x0"])<306)==(half==0)],key=lambda w:float(w["x0"]))
+                    tokens=[w["text"] for w in col]
+                    if len(tokens)<4 or not tokens[0].isdigit(): continue
+                    pos=int(tokens[0])
+                    state_index=next((i for i in range(1,len(tokens)) if tokens[i].upper() in STATES),None)
+                    if state_index is None:
+                        found=next(((i,re.match(r"(.+?)([A-Z]{2})$",tokens[i])) for i in range(1,len(tokens))),None)
+                        if not found or not found[1] or found[1].group(2) not in STATES: continue
+                        state_index=found[0]; state=found[1].group(2)
+                        club_tokens=tokens[1:state_index]+[found[1].group(1)]
+                    else:
+                        state=tokens[state_index].upper(); club_tokens=tokens[1:state_index]
+                    if state_index+1>=len(tokens): continue
+                    pts=number(tokens[state_index+1]); name=" ".join(club_tokens).strip()
+                    if name and pts: clubs[(norm(name),state)]={"rank":pos,"points":pts,"name":name,"state":state}
+    if len(clubs)<200: raise RuntimeError(f"PDF oficial incompleto: {len(clubs)} clubes")
+    return clubs
+
+def parse_projection(html):
+    tables=pd.read_html(io.StringIO(html)); chosen=None
+    for df in tables:
+        cols=[str(c).strip().lower() for c in df.columns]; joined=" ".join(cols)
+        if "clube" in joined and "pontos" in joined and ("2026" in joined or "pos" in joined):
+            chosen=df.copy(); break
+    if chosen is None: raise RuntimeError("Tabela da projeção 2027 não encontrada")
+    chosen.columns=[str(c).strip().lower() for c in chosen.columns]
+    def col(part): return next((c for c in chosen.columns if part in c),None)
+    cpos,cclub,cstate,cpoints=col("pos"),col("clube"),col("uf"),col("pontos")
+    if not all((cpos,cclub,cstate,cpoints)): raise RuntimeError(f"Colunas inesperadas: {chosen.columns.tolist()}")
+    out=[]
+    for _,row in chosen.iterrows():
+        name,state=str(row[cclub]).strip(),str(row[cstate]).strip().upper()
+        if not name or name.lower()=="nan" or state not in STATES: continue
+        out.append({"name":name,"state":state,"rank2027":number(row[cpos]),"points2027":number(row[cpoints])})
+    if len(out)<200: raise RuntimeError(f"Projeção incompleta: {len(out)} clubes")
+    return out
+
+def main():
+    projection=parse_projection(get(PROJECTION_URL).text)
+    official=parse_official_pdf(get(OFFICIAL_PDF).content)
+    ranking_site=get(RANKING_CBF_URL); cbf_page=get(CBF_URL)
+    clubs=[]
+    for c in projection:
+        base=official.get((norm(c["name"]),c["state"]))
+        if not base:
+            candidates=[v for (n,uf),v in official.items() if uf==c["state"] and (n in norm(c["name"]) or norm(c["name"]) in n)]
+            if len(candidates)==1: base=candidates[0]
+        old_rank=base["rank"] if base else None; old_points=base["points"] if base else None
+        clubs.append({**c,"rank2026":old_rank,"points2026":old_points,
+          "positionGain":old_rank-c["rank2027"] if old_rank else None,
+          "pointsGain":c["points2027"]-old_points if old_points is not None else None})
+    clubs.sort(key=lambda c:(c["rank2027"],c["name"]))
+    now=datetime.now(ZoneInfo("America/Sao_Paulo"))
+    data={"title":"Ranking Nacional de Clubes — projeção 2027","updatedAt":now.isoformat(timespec="minutes"),
+      "status":"projecao","totalClubs":len(clubs),"loadedClubs":len(clubs),
+      "official2026":{"url":OFFICIAL_PDF,"published":"2025-12-23","source":"CBF"},
+      "projection2027":{"url":PROJECTION_URL,"lastCalculation":now.isoformat(timespec="minutes"),
+        "method":"Projeção não oficial baseada nas posições e fases atuais; não prevê resultados futuros."},
+      "corroboratingSource":{"url":RANKING_CBF_URL,"checkedAt":now.isoformat(timespec="minutes"),"httpStatus":ranking_site.status_code},
+      "cbfSourceCheck":{"url":CBF_URL,"checkedAt":now.isoformat(timespec="minutes"),"httpStatus":cbf_page.status_code},
+      "pressSources":["https://ge.globo.com/","https://www.espn.com.br/futebol/"],"clubs":clubs}
+    vasco=next((c for c in clubs if norm(c["name"])=="vasco" and c["state"]=="RJ"),None)
+    if not vasco: raise RuntimeError("Vasco não encontrado")
+    with open(OUT,"w",encoding="utf-8") as f: json.dump(data,f,ensure_ascii=False,indent=2); f.write("\n")
+    print(f"Atualizado: {len(clubs)} clubes; Vasco {vasco['rank2027']}º / {vasco['points2027']} pts; variação {vasco['positionGain']} posições e {vasco['pointsGain']} pontos.")
+
+if __name__=="__main__": main()
