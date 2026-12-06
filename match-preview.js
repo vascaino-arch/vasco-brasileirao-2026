@@ -18,6 +18,43 @@ const ALIASES={
  vilanovafc:'vilanova',fortalezaec:'fortaleza'
 };
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const PLAYER_NATIONALITIES=Object.freeze({
+ pumarodriguez:"UY",joseluisrodriguez:"UY",puma:"UY",pumita:"UY",alansaldivia:"UY",saldivia:"UY",
+ santiagososa:"AR",sosa:"AR",alanlescano:"AR",lescano:"AR",facundocolidio:"AR",colidio:"AR",claudiospinelli:"AR",spinelli:"AR",
+ marinohinestroza:"CO",hinestroza:"CO",marino:"CO",andresgomez:"CO",johanrojas:"CO",rojas:"CO",carloscuesta:"CO",cuesta:"CO",
+ nunomoreira:"PT",nuno:"PT",benjamingarre:"AR",garre:"AR",juansforza:"AR",sforza:"AR",loideaugusto:"AO",loide:"AO",
+ emanuelbritez:"AR",britez:"AR",emmanuelmartinez:"AR",martinez:"AR",diegotarzia:"AR",tarzia:"AR",rubenismael:"PT",ismael:"PT"
+});
+const COUNTRY_NAMES={BR:"Brasil",AR:"Argentina",CO:"Colômbia",UY:"Uruguai",PT:"Portugal",AO:"Angola",IT:"Itália",HR:"Croácia"};
+function playerNationalityCode(name,item){
+ const explicit=String(item?.nationalityCode||item?.countryCode||"").toUpperCase();
+ if(/^[A-Z]{2}$/.test(explicit))return explicit;
+ const country=norm(item?.nationality||item?.country||"");
+ const countryCodes={brasil:"BR",brazil:"BR",argentina:"AR",colombia:"CO",uruguai:"UY",portugal:"PT",angola:"AO",italia:"IT",croacia:"HR"};
+ if(countryCodes[country])return countryCodes[country];
+ const primary=String(name||"").split(/\s*\(/)[0].trim();
+ return PLAYER_NATIONALITIES[norm(primary)]||PLAYER_NATIONALITIES[norm(name)]||"BR";
+}
+function playerFlagHTML(name,item){
+ const code=playerNationalityCode(name,item),label=COUNTRY_NAMES[code]||code;
+ return '<img class="pm-nationality-flag" src="https://flagcdn.com/w40/'+code.toLowerCase()+'.png" alt="'+esc(code)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" loading="lazy" decoding="async" style="width:20px;height:15px;object-fit:cover;vertical-align:-2px;border-radius:2px;margin-right:6px;box-shadow:0 0 0 1px rgba(255,255,255,.16)">';
+}
+function playerNameHTML(value,item){
+ const raw=String(value??"Jogador não identificado");
+ const match=raw.match(/^([^()]+?)(?:\s*\(([^)]+)\))?$/);
+ const primary=match?match[1].trim():raw,secondary=match?.[2]?.trim();
+ const captain=secondary&&norm(secondary)==="c";
+ return '<span style="display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap;vertical-align:middle">'+playerFlagHTML(primary,item)+'<span>'+esc(primary)+'</span>'+(secondary?' ('+(captain?esc(secondary):playerFlagHTML(secondary,item)+'<span>'+esc(secondary)+'</span>')+')':'')+'</span>';
+}
+function decoratePlayerMentions(value){
+ let html=esc(value||"");
+ const aliases=["Puma Rodríguez","Saldivia","Sosa","Lescano","Colidio","Spinelli","Marino Hinestroza","Marino","Andrés Gómez","Nuno Moreira","Loide Augusto","Garré","Sforza","Brítez","Martínez","Tarzia","Ismael","Johan Rojas","Carlos Cuesta"].sort((a,b)=>b.length-a.length);
+ for(const alias of aliases){
+  const re=new RegExp("(^|[^A-Za-zÀ-ÿ0-9])("+alias+")(?=$|[^A-Za-zÀ-ÿ0-9])","gi");
+  html=html.replace(re,(full,prefix,name)=>prefix+playerNameHTML(name));
+ }
+ return html;
+}
 const teamKey=s=>ALIASES[norm(s)]||norm(s);
 const VERIFIED_CRESTS=Object.freeze({
  "Chapecoense":"https://images.fotmob.com/image_resources/logo/teamlogo/197693.png",
@@ -202,7 +239,7 @@ function injuriesHTML(context,home,away,year,activeYear){
   const rows=sortByPosition(items.filter(x=>teamKey(x.team)===teamKey(team)));
   return teamPanel(team,(rows.map(x=>{
    const tag=x.confidence==='disputed'?'<i class="pm-tag recent">Divergência entre fontes</i>':x.confidence==='confirmed'?'<i class="pm-tag">Coincidem nas fontes</i>':'<i class="pm-tag">Reportado</i>';
-   return '<div class="pm-person pm-person-compact" style="padding:6px 0"><div style="line-height:1.45;overflow-wrap:anywhere"><b style="display:inline;font-weight:650">'+esc(x.player||'Jogador não identificado')+'</b> <small style="display:inline;margin:0;color:#b8c4d2">('+esc([x.position||'Posição não confirmada',x.type||'Ausência',x.reason||'Motivo não detalhado'].join(' · '))+')</small></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:3px">'+tag+(x.sourceLabel?'<small style="display:inline;margin:0">'+esc(x.sourceLabel)+'</small>':'')+'</div></div>';
+   return '<div class="pm-person pm-person-compact" style="padding:6px 0"><div style="line-height:1.45;overflow-wrap:anywhere"><b style="display:inline;font-weight:650">'+playerNameHTML(x.player||'Jogador não identificado',x)+'</b> <small style="display:inline;margin:0;color:#b8c4d2">('+esc([x.position||'Posição não confirmada',x.type||'Ausência',x.reason||'Motivo não detalhado'].join(' · '))+')</small></div><div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:3px">'+tag+(x.sourceLabel?'<small style="display:inline;margin:0">'+esc(x.sourceLabel)+'</small>':'')+'</div></div>';
   }).join('')||'<small class="pm-muted">Nenhuma ausência listada nas fontes consultadas</small>'));
  }).join('');
  return '<div class="pm-absences">'+groups+'</div>'+(context.injuries.note?'<p class="pm-muted pm-note">'+esc(context.injuries.note)+'</p>':'');
@@ -212,7 +249,7 @@ function lineupDetail(item){
  const positions=Array.isArray(item.positions)?item.positions:[];
  const formation=item.formation?'<p><b>Formação: '+esc(item.formation)+'</b></p>':'<p class="pm-muted">Formação ainda não confirmada.</p>';
  const links=[...(item.formationSources||[]),...(item.positionSources||[])].filter((x,i,a)=>x.url&&a.findIndex(y=>y.url===x.url)===i).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+'</a>').join(' · ');
- return formation+(players.length?players.map((name,i)=>'<div class="pm-person"><small>'+esc(positions[i]||'Posição não confirmada')+'</small><span>'+esc(name)+'</span></div>').join(''):'<p>'+esc(item.players||'')+'</p>')+(item.formationNote?'<p class="pm-muted">'+esc(item.formationNote)+'</p>':'')+(links?'<small>'+links+'</small>':'');
+ return formation+(players.length?players.map((name,i)=>'<div class="pm-person"><small>'+esc(positions[i]||'Posição não confirmada')+'</small>'+playerNameHTML(name)+'</div>').join(''):'<p>'+esc(item.players||'')+'</p>')+(item.formationNote?'<p class="pm-muted">'+decoratePlayerMentions(item.formationNote)+'</p>':'')+(links?'<small>'+links+'</small>':'');
 }
 function lineupCoachFooter(context,team,home){
  const coach=context?.coaches?.[teamKey(team)===teamKey(home)?'home':'away'];
@@ -233,7 +270,7 @@ function lineupsHTML(context,home,away,year,activeYear){
 }
 function disciplineHTML(context,home,away){
  const d=context?.pendurados;
- return [home,away].map(team=>{const rows=sortByPosition((Array.isArray(d?.items)?d.items:[]).filter(x=>teamKey(x.team)===teamKey(team)));return teamPanel(team,rows.length?rows.map(x=>{const tag=x.confidence==='disputed'?'<i class="pm-tag recent">Divergência entre fontes</i>':x.confidence==='confirmed'?'<i class="pm-tag">Conferido</i>':'<i class="pm-tag">Preliminar</i>';return '<div class="pm-person pm-person-compact" style="padding:6px 0"><div style="line-height:1.45;overflow-wrap:anywhere"><span style="display:inline;color:#facc15;margin-right:5px" aria-label="Dois cartões amarelos">▮ ▮</span><b style="display:inline;font-weight:650">'+esc(x.player||x.name)+'</b> <small style="display:inline;margin:0;color:#b8c4d2">('+esc(x.position||'Posição não confirmada')+')</small></div><small style="margin-top:2px">'+tag+' '+esc(x.sourceLabel||'Fonte registrada no acervo')+'</small></div>';}).join(''):'<p class="pm-muted">'+esc(d?.available&&d?.complete?'Nenhum pendurado registrado':'Pendurados ainda não confirmados nas fontes.')+'</p>');}).join('')+(d?.note?'<p class="pm-muted">'+esc(d.note)+'</p>':'');
+ return [home,away].map(team=>{const rows=sortByPosition((Array.isArray(d?.items)?d.items:[]).filter(x=>teamKey(x.team)===teamKey(team)));return teamPanel(team,rows.length?rows.map(x=>{const tag=x.confidence==='disputed'?'<i class="pm-tag recent">Divergência entre fontes</i>':x.confidence==='confirmed'?'<i class="pm-tag">Conferido</i>':'<i class="pm-tag">Preliminar</i>';return '<div class="pm-person pm-person-compact" style="padding:6px 0"><div style="line-height:1.45;overflow-wrap:anywhere"><span style="display:inline;color:#facc15;margin-right:5px" aria-label="Dois cartões amarelos">▮ ▮</span><b style="display:inline;font-weight:650">'+playerNameHTML(x.player||x.name,x)+'</b> <small style="display:inline;margin:0;color:#b8c4d2">('+esc(x.position||'Posição não confirmada')+')</small></div><small style="margin-top:2px">'+tag+' '+esc(x.sourceLabel||'Fonte registrada no acervo')+'</small></div>';}).join(''):'<p class="pm-muted">'+esc(d?.available&&d?.complete?'Nenhum pendurado registrado':'Pendurados ainda não confirmados nas fontes.')+'</p>');}).join('')+(d?.note?'<p class="pm-muted">'+esc(d.note)+'</p>':'');
 }
 function officialHTML(context,home,away){
  const d=context?.officialLineups||context?.lineupsOfficial;
