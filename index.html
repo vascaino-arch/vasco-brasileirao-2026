@@ -1211,7 +1211,7 @@ function decoratePortalCrests(){
   if(changed)el.dataset.crestDecorated='1';
  }
 }
-async function exportPortalCanvas(spec,printWindow=null,pdfMode=null){
+async function exportPortalCanvas(spec,printWindow=null,pdfMode=null,onProgress=null){
  const section=spec[0],source=spec[4]||$(section);
  if(!source)throw Error('Seção indisponível.');
  const rect=source.getBoundingClientRect();
@@ -1246,7 +1246,9 @@ async function exportPortalCanvas(spec,printWindow=null,pdfMode=null){
    to.style.setProperty('width',Math.max(from.scrollWidth,from.getBoundingClientRect().width)+'px','important');
   }
  }
- clone.querySelectorAll('.image-export-actions,.table-image-actions,button,script,style').forEach(n=>n.remove());
+ clone.querySelectorAll('.image-export-actions,.table-image-actions,[data-portal-pdf],#png,#histPng,#socialDownload,#downloadStandingsImage,script,style').forEach(n=>n.remove());
+ // Preserve visual buttons such as the V/E/D form badges, crest indicators and icon controls.
+ clone.querySelectorAll('button').forEach(n=>{n.removeAttribute('onclick');});
  clone.querySelectorAll('details').forEach(n=>{n.open=true;});
  // Expand nested scroll containers instead of cropping them at the viewport.
  clone.querySelectorAll('.scroll,.sim-table-scroll,.calendar-visual').forEach(n=>{n.style.setProperty('overflow','visible','important');n.style.setProperty('max-height','none','important');n.style.setProperty('height','auto','important');});
@@ -1275,23 +1277,38 @@ async function exportPortalCanvas(spec,printWindow=null,pdfMode=null){
  try{
   if(!printWindow&&pdfMode!=='vector')await loadPortalHtml2Canvas();
   if(document.fonts?.ready)await document.fonts.ready;
+  // Resolve each distinct image only once; retain the actual source if inlining is unavailable.
+  const assetPromises=new Map();
+  const inlineAsset=src=>{
+   if(!assetPromises.has(src))assetPromises.set(src,(async()=>{
+    const parsed=new URL(src,location.href),same=parsed.origin===location.origin;
+    const response=await fetch(src,{mode:'cors',credentials:same?'same-origin':'omit',cache:'force-cache',signal:AbortSignal.timeout(8000)});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const blob=await response.blob();
+    return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});
+   })());
+   return assetPromises.get(src);
+  };
+  const failures=[];
   await Promise.all([...mount.querySelectorAll('img')].map(async im=>{
+   const src=im.currentSrc||im.src;
+   if(!src||!im.getBoundingClientRect().width||getComputedStyle(im).visibility==='hidden')return;
    try{
-    const src=im.src;
-    if(src&&!src.startsWith('data:')&&!src.startsWith('blob:')){
-     const response=await fetch(src,{mode:'cors',credentials:'omit'});
-     if(response.ok){const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});im.src=data;}
-     else im.removeAttribute('src');
+    if(!src.startsWith('data:')&&!src.startsWith('blob:')){
+     // Same-origin images are already safe to capture; no duplicate network request.
+     if(new URL(src,location.href).origin!==location.origin){im.src=await inlineAsset(src);}
     }
-   }catch(e){im.removeAttribute('src');}
-   try{if(im.decode)await im.decode();}catch(e){}
+    if(im.decode)await Promise.race([im.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Tempo de carregamento excedido')),8000))]);
+    if(!im.naturalWidth)throw Error('Imagem sem dimensões');
+   }catch(e){failures.push(im.alt||src);}
   }));
+  if(failures.length)throw Error('Não foi possível preparar '+failures.length+' imagem(ns) do painel. Tente novamente para evitar exportação sem escudos ou ícones.');
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   // Widen the capture if a descendant still extends beyond its container.
   const actualW=Math.ceil(Math.max(W,mount.scrollWidth));if(actualW>W){W=actualW;mount.style.width=W+'px';}
   const H=Math.ceil(Math.max(mount.scrollHeight,mount.getBoundingClientRect().height));
   if(printWindow){await printPortalVector(printWindow,mount,W,H,spec);return null;}
-  if(pdfMode)return await buildPortalDirectPdf(mount,W,H,spec,pdfMode);
+  if(pdfMode)return await buildPortalDirectPdf(mount,W,H,spec,pdfMode,onProgress);
   if(!H||H>15000||W>15000)throw Error('A imagem ficou extensa demais para exportar em uma única peça.');
   const scale=Math.min(3,14000/W,14000/H,Math.sqrt(48000000/(W*H)));if(scale<1)throw Error('Quadro muito grande para um único PNG; exporte os blocos individuais.');
   const bounds=mount.getBoundingClientRect();
@@ -1342,11 +1359,16 @@ async function printPortalVector(win,mount,W,H,spec){
  win.focus();win.print();
 }
 
-/* PDF raster: 720 pixels per inch at the original CSS physical dimensions (96 px/in).
-   Tile the capture rather than silently shrinking large reports or upsampling a PNG. */
-const PORTAL_PDF_DPI=720, PORTAL_PDF_SCALE=PORTAL_PDF_DPI/96;
-function portalPdfPageRanges(mount,W,H){
- const ranges=[],limit=Math.max(900,Math.min(1600,Math.ceil(W*1.42)));
+/* PDF raster: 480 pixels per inch at the original CSS physical dimensions (96 px/in).
+   Render and embed one compressed image per page, never a visible mosaic. */
+const PORTAL_PDF_DPI=480, PORTAL_PDF_SCALE=PORTAL_PDF_DPI/96;
+const PORTAL_PDF_JPEG_QUALITY=.96;
+function portalPdfCanvasBudget(){return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)?{pixels:12000000,edge:8192}:{pixels:28000000,edge:16384};}
+function portalPdfPageRanges(mount,W,H,mode){
+ const budget=portalPdfCanvasBudget();
+ const maxHeight=mode==='hd'?Math.floor(Math.min(budget.edge/PORTAL_PDF_SCALE,budget.pixels/(W*PORTAL_PDF_SCALE*PORTAL_PDF_SCALE))):1600;
+ if(mode==='hd'&&(W*PORTAL_PDF_SCALE>budget.edge||maxHeight<100))throw Error('Quadro largo demais para 480 DPI neste dispositivo. Exporte um quadro individual ou use PDF vetorial.');
+ const ranges=[],limit=Math.min(maxHeight,Math.max(900,Math.min(1600,Math.ceil(W*1.42))));
  const top=mount.getBoundingClientRect().top;
  const rows=[...mount.querySelectorAll('tr')].map(n=>{const r=n.getBoundingClientRect();return [Math.round(r.top-top),Math.round(r.bottom-top)];}).filter(r=>r[1]>r[0]);
  for(let y=0;y<H;){let end=H<=limit?H:Math.min(H,y+limit);
@@ -1365,27 +1387,29 @@ function portalPdfPage(pdf,W,h,first){
  pdf.addPage(size,orientation);return pdf;
 }
 function portalPdfDownload(pdf,spec,mode,status){
- const file=portalPdfFilename(spec).replace(/\.pdf$/,(mode==='hd'?'-720dpi':'-vetorial')+'.pdf');
+ const file=portalPdfFilename(spec).replace(/\.pdf$/,(mode==='hd'?'-480dpi':'-vetorial')+'.pdf');
  const url=URL.createObjectURL(pdf.output('blob'));
  const a=document.createElement('a');a.href=url;a.download=file;a.textContent='Baixar novamente';a.style.marginLeft='8px';
- if(status){status.textContent=mode==='hd'?'PDF HD · 720 DPI (captura em blocos).':'PDF vetorial · textos selecionáveis; imagens preservadas.';status.append(a);}
+ if(status){status.textContent=mode==='hd'?'PDF HD · 480 DPI · uma imagem por página.':'PDF vetorial · textos selecionáveis; imagens preservadas.';status.append(a);}
  else document.body.append(a);
  a.click();
  // Keep an explicit, user-activated download fallback for mobile / blocked automatic downloads.
  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},300000);
 }
 async function portalPdfRasterPage(pdf,mount,W,y,end){
- const tile=480;
- for(let ty=y;ty<end;ty+=tile)for(let tx=0;tx<W;tx+=tile){
-  const tw=Math.min(tile,W-tx),th=Math.min(tile,end-ty);
-  const c=await window.html2canvas(mount,{backgroundColor:'#111317',scale:PORTAL_PDF_SCALE,useCORS:true,allowTaint:false,logging:false,
-   x:tx,y:ty,width:tw,height:th,windowWidth:Math.max(window.innerWidth,W),windowHeight:Math.max(window.innerHeight,Math.ceil(mount.scrollHeight)),scrollX:0,scrollY:0,imageTimeout:15000,
-   onclone:doc=>{const target=doc.getElementById('portal-export-capture');if(target){target.style.position='absolute';target.style.left='0';target.style.top='0';target.style.zIndex='999999';}}});
-  if(c.width<Math.floor(tw*PORTAL_PDF_SCALE)||c.height<Math.floor(th*PORTAL_PDF_SCALE))throw Error('A captura não atingiu 720 DPI.');
-  const bytes=new Uint8Array(await (await standingsPng(c)).arrayBuffer());
-  pdf.addImage(bytes,'PNG',tx*.75,(ty-y)*.75,tw*.75,th*.75,undefined,'FAST');c.width=c.height=1;
- }
+ const h=end-y;
+ // One html2canvas invocation and one JPEG image per PDF page.
+ const c=await window.html2canvas(mount,{backgroundColor:'#111317',scale:PORTAL_PDF_SCALE,useCORS:true,allowTaint:false,logging:false,
+  x:0,y,width:W,height:h,windowWidth:Math.max(window.innerWidth,W),windowHeight:Math.max(window.innerHeight,Math.ceil(mount.scrollHeight)),scrollX:0,scrollY:0,imageTimeout:8000,
+  onclone:doc=>{const target=doc.getElementById('portal-export-capture');if(target){target.style.position='absolute';target.style.left='0';target.style.top='0';target.style.zIndex='999999';}}});
+ try{
+  if(c.width!==W*PORTAL_PDF_SCALE||c.height!==h*PORTAL_PDF_SCALE)throw Error('A captura não atingiu 480 DPI.');
+  const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Não foi possível codificar a página.')),'image/jpeg',PORTAL_PDF_JPEG_QUALITY));
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  pdf.addImage(bytes,'JPEG',0,0,W*.75,h*.75,undefined,'FAST');
+ }finally{c.width=c.height=1;}
 }
+
 function portalPdfVisible(n){
  const cs=getComputedStyle(n);return cs.display!=='none'&&cs.visibility!=='hidden'&&Number(cs.opacity)!==0;
 }
@@ -1455,29 +1479,30 @@ async function portalPdfVectorPage(pdf,mount,W,y,end){
  };
  await walk(mount);
 }
-async function buildPortalDirectPdf(mount,W,H,spec,mode){
+async function buildPortalDirectPdf(mount,W,H,spec,mode,onProgress){
  if(!H||!W||W>12000)throw Error('Dimensões inválidas para PDF.');
- const PDF=await loadPortalPdf(),ranges=portalPdfPageRanges(mount,W,H);
+ const PDF=await loadPortalPdf(),ranges=portalPdfPageRanges(mount,W,H,mode);
  let pdf=null;
- for(const [y,end] of ranges){
+ for(const [i,[y,end]] of ranges.entries()){
+  if(onProgress){onProgress('Gerando PDF · página '+(i+1)+'/'+ranges.length+'…');await new Promise(resolve=>requestAnimationFrame(resolve));}
   pdf=portalPdfPage(pdf||PDF,W,end-y,!pdf);
   if(mode==='hd')await portalPdfRasterPage(pdf,mount,W,y,end);
   else await portalPdfVectorPage(pdf,mount,W,y,end);
  }
- pdf.setProperties({title:spec[1],author:'Vascaíno 1898',subject:mode==='hd'?'Captura 720 DPI':'Texto vetorial e imagens originais'});
+ pdf.setProperties({title:spec[1],author:'Vascaíno 1898',subject:mode==='hd'?'Captura 480 DPI':'Texto vetorial e imagens originais'});
  return pdf;
 }
 
 function addPortalPdfActions(bar,spec,status){
  if(!bar||bar.querySelector('[data-portal-pdf]'))return;
- const hd=document.createElement('button');hd.type='button';hd.dataset.portalPdf='hd';hd.textContent='↓ PDF HD 720 DPI';hd.title='Captura integral a 720 DPI, sem reduzir o tamanho físico da página';
+ const hd=document.createElement('button');hd.type='button';hd.dataset.portalPdf='hd';hd.textContent='↓ PDF HD 480 DPI';hd.title='Captura integral a 480 DPI, otimizada para download e abertura';
  const vector=document.createElement('button');vector.type='button';vector.dataset.portalPdf='vector';vector.textContent='↓ PDF vetorial';vector.title='Download direto de PDF com texto e tabelas selecionáveis, sem janela de impressão';
  const report=t=>{if(status)status.textContent=t;};
  const busy=b=>{portalPdfBusy=b;hd.disabled=b;vector.disabled=b;};
  const run=async mode=>{
   if(portalPdfBusy)return;
-  busy(true);report(mode==='hd'?'Gerando PDF 720 DPI — relatórios extensos exigem mais memória…':'Gerando PDF vetorial…');
-  try{const pdf=await exportPortalCanvas(spec,null,mode);portalPdfDownload(pdf,spec,mode,status);}
+  busy(true);report(mode==='hd'?'Preparando PDF HD 480 DPI…':'Gerando PDF vetorial…');
+  try{const pdf=await exportPortalCanvas(spec,null,mode,report);report('Finalizando arquivo PDF…');await new Promise(resolve=>requestAnimationFrame(resolve));portalPdfDownload(pdf,spec,mode,status);}
   catch(e){report(e.message||'Erro ao gerar PDF.');}
   finally{busy(false);}
  };
