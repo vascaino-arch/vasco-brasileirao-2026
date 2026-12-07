@@ -567,12 +567,11 @@ async function loadRankingCbf(force=false){
     if(Array.isArray(fresh.clubs)&&fresh.clubs.length>=200&&Number(fresh.totalClubs)>=200)rankingCbfData=fresh;
    }
   }catch(e){}
-  const data=rankingCbfData,total=Number(data.totalClubs)||data.clubs.length;
+  const data=rankingCbfData,total=Number(data.totalClubs)||data.clubs.length,official=data.status==='oficial';
   const d=new Date(data.updatedAt),calc=new Date(data.projection2027?.lastCalculation||'');
   const dateText=Number.isNaN(d.getTime())?'data não informada':d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
   const calcText=Number.isNaN(calc.getTime())?'':(official?' · publicação oficial 2027 ':' · cálculo da projeção ')+calc.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
   $('rankingCbfUpdated').textContent='Base conferida em '+dateText+calcText+' · comparação com o RNC oficial de 2026';
-  const official=data.status==='oficial';
   $('rankingCbfBadge').textContent=official?'RNC OFICIAL CBF':'PROJEÇÃO NÃO OFICIAL';
   $('rankingCbfBadge').classList.toggle('is-official',official);
   $('rankingVascoPointsLabel').textContent=official?'pontos oficiais':'pontos projetados';
