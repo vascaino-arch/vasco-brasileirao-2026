@@ -1211,7 +1211,7 @@ function decoratePortalCrests(){
   if(changed)el.dataset.crestDecorated='1';
  }
 }
-async function exportPortalCanvas(spec){
+async function exportPortalCanvas(spec,printWindow=null){
  const section=spec[0],source=spec[4]||$(section);
  if(!source)throw Error('Seção indisponível.');
  const rect=source.getBoundingClientRect();
@@ -1273,7 +1273,7 @@ async function exportPortalCanvas(spec){
  mount.append(top);if(spec[4]&&!clone.querySelector('h2,h3'))mount.append(heading);if(spec[4]&&subtitle.textContent)mount.append(subtitle);mount.append(clone,bottom);
  document.body.appendChild(mount);
  try{
-  await loadPortalHtml2Canvas();
+  if(!printWindow)await loadPortalHtml2Canvas();
   if(document.fonts?.ready)await document.fonts.ready;
   await Promise.all([...mount.querySelectorAll('img')].map(async im=>{
    try{
@@ -1290,6 +1290,7 @@ async function exportPortalCanvas(spec){
   // Widen the capture if a descendant still extends beyond its container.
   const actualW=Math.ceil(Math.max(W,mount.scrollWidth));if(actualW>W){W=actualW;mount.style.width=W+'px';}
   const H=Math.ceil(Math.max(mount.scrollHeight,mount.getBoundingClientRect().height));
+  if(printWindow){await printPortalVector(printWindow,mount,W,H,spec);return null;}
   if(!H||H>15000||W>15000)throw Error('A imagem ficou extensa demais para exportar em uma única peça.');
   const scale=Math.min(3,14000/W,14000/H,Math.sqrt(48000000/(W*H)));if(scale<1)throw Error('Quadro muito grande para um único PNG; exporte os blocos individuais.');
   const bounds=mount.getBoundingClientRect();
@@ -1302,6 +1303,76 @@ async function exportPortalCanvas(spec){
   return canvas;
  }finally{mount.remove();}
 }
+
+/* PDF exports: lossless HD capture, and native vector printing for text/tables. */
+let portalPdfLibrary, portalPdfBusy=false;
+function loadPortalPdf(){
+ if(window.jspdf?.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
+ if(!portalPdfLibrary)portalPdfLibrary=new Promise((resolve,reject)=>{
+  const tag=document.createElement('script');
+  tag.src='https://cdn.jsdelivr.net/npm/jspdf@4.2.0/dist/jspdf.umd.min.js';
+  tag.crossOrigin='anonymous';
+  tag.onload=()=>{if(window.jspdf?.jsPDF)resolve(window.jspdf.jsPDF);else{portalPdfLibrary=null;tag.remove();reject(Error('Renderizador PDF indisponível.'));}};
+  tag.onerror=()=>{portalPdfLibrary=null;tag.remove();reject(Error('Não foi possível carregar PDF. Use PDF vetorial ou tente novamente.'));};
+  document.head.appendChild(tag);
+ });
+ return portalPdfLibrary;
+}
+function portalPdfFilename(spec){
+ const year=spec[0]==='temporadas'?($('archiveYear')?.value||dashboardYear):dashboardYear;
+ return 'vascaino-1898-'+year+'-'+spec[1].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.pdf';
+}
+async function printPortalVector(win,mount,W,H,spec){
+ if(win.closed)throw Error('Janela de impressão fechada.');
+ const doc=win.document;
+ doc.title=portalPdfFilename(spec).replace(/\.pdf$/,'');
+ const style=doc.createElement('style');
+ // Keep all columns; long reports paginate, repeating the table heading.
+ const pageW=Math.ceil(W+24),pageH=Math.ceil(Math.min(H+24,Math.max(1123,pageW*1.42)));
+ style.textContent='@page{size:'+pageW+'px '+pageH+'px;margin:12px}html,body{margin:0;padding:0;background:#111317;color:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}*{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}@media print{thead{display:table-header-group!important}tfoot{display:table-footer-group!important}tr{break-inside:avoid!important;page-break-inside:avoid!important}table{break-inside:auto!important}h2,h3{break-after:avoid}img,svg{max-width:100%;break-inside:avoid}.portal-image-export-root{overflow:visible!important}}';
+ doc.head.appendChild(style);
+ const copy=doc.importNode(mount,true);
+ copy.style.setProperty('position','static','important');copy.style.setProperty('left','0','important');copy.style.setProperty('top','0','important');copy.style.setProperty('z-index','auto','important');copy.style.setProperty('width',W+'px','important');
+ copy.querySelectorAll('table,tbody,.scroll,.sim-table-scroll,.pm-card').forEach(el=>{el.style.setProperty('break-inside','auto','important');el.style.setProperty('overflow','visible','important');el.style.setProperty('max-height','none','important');});
+ copy.querySelectorAll('input,select,textarea').forEach(el=>{const t=doc.createElement('span');t.textContent=el.tagName==='SELECT'?(el.selectedOptions[0]?.textContent||''):el.type==='checkbox'?(el.checked?'Sim':'Não'):el.value;t.style.cssText=el.style.cssText;t.style.setProperty('display','inline-block','important');el.replaceWith(t);});
+ doc.body.replaceChildren(copy);
+ if(doc.fonts?.ready)await doc.fonts.ready;
+ await Promise.all([...doc.images].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
+ win.focus();win.print();
+}
+function addPortalPdfActions(bar,spec,status){
+ if(!bar||bar.querySelector('[data-portal-pdf]'))return;
+ const hd=document.createElement('button');hd.type='button';hd.dataset.portalPdf='hd';hd.textContent='↓ Baixar PDF HD';hd.title='PDF sem perdas adicionais, com página ajustada à captura integral';
+ const vector=document.createElement('button');vector.type='button';vector.dataset.portalPdf='vector';vector.textContent='PDF vetorial';vector.title='Salvar como PDF no diálogo de impressão, com texto e tabelas selecionáveis';
+ const report=t=>{if(status)status.textContent=t;};
+ const busy=b=>{portalPdfBusy=b;hd.disabled=b;vector.disabled=b;};
+ hd.onclick=async()=>{
+  if(portalPdfBusy)return;
+  busy(true);report('Gerando PDF HD…');
+  try{
+   const PDF=await loadPortalPdf(),c=await exportPortalCanvas(spec);
+   // Keep every source pixel. Page dimensions target 300 dpi, not upscaling.
+   const w=c.width*72/300,h=c.height*72/300;
+   const pdf=new PDF({orientation:w>h?'landscape':'portrait',unit:'pt',format:[w,h],compress:true});
+   const bytes=new Uint8Array(await (await standingsPng(c)).arrayBuffer());
+   pdf.addImage(bytes,'PNG',0,0,w,h,undefined,'FAST');
+   pdf.setProperties({title:spec[1],author:'Vascaíno 1898'});
+   pdf.save(portalPdfFilename(spec));report('PDF HD · '+c.width+' × '+c.height+' px · página a 300 dpi.');
+  }catch(e){report((e.message||'Erro ao gerar PDF.')+' Use PDF vetorial para relatórios extensos.');}
+  finally{busy(false);}
+ };
+ vector.onclick=async()=>{
+  if(portalPdfBusy)return;
+  const win=window.open('','_blank');
+  if(!win){report('Permita abrir a janela para salvar o PDF vetorial.');return;}
+  busy(true);report('Preparando PDF vetorial…');
+  try{win.document.body.textContent='Preparando relatório…';await exportPortalCanvas(spec,win);report('Selecione Salvar como PDF no diálogo de impressão.');}
+  catch(e){win.close();report(e.message||'Erro no PDF vetorial.');}
+  finally{busy(false);}
+ };
+ bar.insertBefore(hd,status||null);bar.insertBefore(vector,status||null);
+}
+
 function imageExportActions(host,spec,anchor){
  if(!host||[...host.querySelectorAll('[data-image-export]')].some(n=>n.dataset.imageExport===spec[1]))return;
  const bar=document.createElement('div');bar.className='image-export-actions';bar.dataset.imageExport=spec[1];bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px';
@@ -1309,10 +1380,20 @@ function imageExportActions(host,spec,anchor){
  const build=()=>exportPortalCanvas(spec);
  copy.onclick=async()=>{try{if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia não suportada');let c;const pending=build().then(canvas=>{c=canvas;return standingsPng(canvas);});await navigator.clipboard.write([new ClipboardItem({'image/png':pending})]);status.textContent='Copiada em alta resolução · '+c.width+' × '+c.height+' px. Ctrl+V.';}catch(e){status.textContent='Não foi possível copiar. Use PNG. '+(e.message||'');}};
  download.onclick=async()=>{try{const c=await build(),url=URL.createObjectURL(await standingsPng(c));dl(url,'vascaino-1898-'+spec[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='PNG · '+c.width+' × '+c.height+' px.';}catch(e){status.textContent=e.message||'Erro ao gerar imagem.';}};
+ addPortalPdfActions(bar,spec,status);
  if(anchor)anchor.insertAdjacentElement('beforebegin',bar);else host.prepend(bar);
 }
 function installPortalImageExports(){
+ if(portalPdfBusy)return;
  decoratePortalCrests();
+ const standingsBar=$('downloadStandingsImage')?.parentElement;
+ if(standingsBar)addPortalPdfActions(standingsBar,['classificacao','Classificação completa',['#standings'],['tableRound','standingsStatus']],$('standingsImageStatus'));
+ for(const [id,canvasId,title] of [['png','chart','Gráfico de evolução'],['histPng','historicalChart','Gráfico histórico'],['socialDownload','socialCanvas','Arte para redes sociais']]){
+  const btn=$(id),canvas=$(canvasId);if(!btn||!canvas||!btn.parentElement||!canvas.getBoundingClientRect().width)continue;
+  const bar=btn.parentElement;if(bar.querySelector('[data-portal-pdf]'))continue;
+  const status=document.createElement('span');status.className='sub';status.setAttribute('role','status');bar.append(status);
+  addPortalPdfActions(bar,[canvasId,title,[],canvasId==='socialCanvas'?['socialType','socialFormat']:[],canvas.closest('.chartwrap,.artpreview')||canvas],status);
+ }
  for(const spec of imageExportSpecs){
   const host=$(spec[0]);if(!host||host.hidden)continue;
   let anchor=host.querySelector(spec[2][0]);if(spec[0]==='inicio'){if(!host.querySelector('.image-export-actions'))imageExportActions(host,['inicio','Resumo da campanha',[],[],host],null);continue;}
@@ -1354,7 +1435,7 @@ function installPortalImageExports(){
  // Export each independent table when the enclosing panel has multiple tables.
  for(const table of document.querySelectorAll('table')){
   if(table.closest('.portal-image-export-root,#classificacao,#coachPerformance')||!table.getBoundingClientRect().width)continue;
-  const panel=table.closest('section.panel');if(!panel||panel.hidden||panel.querySelectorAll('table').length<2)continue;
+  const panel=table.closest('section.panel');if(!panel||panel.hidden)continue;
   const wrap=table.closest('.scroll')||table;
   const title=(wrap.previousElementSibling?.matches('h2,h3')?wrap.previousElementSibling.textContent:table.querySelector('caption')?.textContent)||((panel.querySelector('h2')?.textContent||'Tabela')+' · '+([...panel.querySelectorAll('table')].indexOf(table)+1));
   imageExportActions(panel,[panel.id,title,[],[],table],wrap);
