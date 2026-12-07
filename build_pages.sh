@@ -5,6 +5,41 @@ cp index.html ranking-cbf.json data.json extras.js match-preview.js historical-m
 cp sao-januario-aerea.jpg public/
 cp calendario-2027.svg contratos.html contratos.js contratos-2027.json public/
 cp -r temporadas public/
+# Mirror the exact FotMob PNGs used by the dashboard into the same Pages origin.
+# No credentials, no third-party proxy, no changes to season data or live scores.
+python3 - <<'PY'
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import re, struct, time, urllib.request
+src = '\n'.join(Path(p).read_text(encoding='utf-8') for p in ('index.html','match-preview.js','extras.js'))
+ids = sorted(set(re.findall(r'https://images\.fotmob\.com/image_resources/logo/teamlogo/(\d+)\.png', src)))
+out = Path('public/export-assets/fotmob')
+out.mkdir(parents=True, exist_ok=True)
+def download(i):
+    url = f'https://images.fotmob.com/image_resources/logo/teamlogo/{i}.png'
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0','Accept':'image/png,image/*'})
+            with urllib.request.urlopen(request, timeout=12) as response:
+                data = response.read(2_000_001)
+            if len(data) < 33 or len(data) > 2_000_000 or data[:8] != b'\x89PNG\r\n\x1a\n' or data[12:16] != b'IHDR':
+                raise ValueError('invalid PNG')
+            w,h = struct.unpack('>II', data[16:24])
+            if not (0 < w <= 4096 and 0 < h <= 4096):
+                raise ValueError('invalid dimensions')
+            (out / f'{i}.png').write_bytes(data)
+            return (i, True)
+        except Exception as e:
+            if attempt == 2: print(f'::warning::Escudo {i}: {e}')
+            else: time.sleep(attempt+1)
+    return (i, False)
+with ThreadPoolExecutor(max_workers=8) as pool:
+    results = list(pool.map(download, ids))
+ok = sum(v for _,v in results)
+print(f'Escudos PNG locais: {ok}/{len(ids)}')
+if ok != len(ids):
+    print('::warning::Alguns escudos não foram espelhados; a exportação tentará a origem verificada.')
+PY
 node build_contracts.mjs public/contratos.html
 test -s public/contratos.html
 mkdir -p public/contratos

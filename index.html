@@ -1277,32 +1277,45 @@ async function exportPortalCanvas(spec,printWindow=null,pdfMode=null,onProgress=
  try{
   if(!printWindow&&pdfMode!=='vector')await loadPortalHtml2Canvas();
   if(document.fonts?.ready)await document.fonts.ready;
-  // Resolve each distinct image only once; retain the actual source if inlining is unavailable.
-  const assetPromises=new Map();
-  const inlineAsset=src=>{
-   if(!assetPromises.has(src))assetPromises.set(src,(async()=>{
-    const parsed=new URL(src,location.href),same=parsed.origin===location.origin;
-    const response=await fetch(src,{mode:'cors',credentials:same?'same-origin':'omit',cache:'force-cache',signal:AbortSignal.timeout(8000)});
-    if(!response.ok)throw Error('HTTP '+response.status);
-    const blob=await response.blob();
-    return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});
-   })());
-   return assetPromises.get(src);
+  // Use the exact crest bytes mirrored by the Pages build. A displayed third-party
+  // <img> is not necessarily readable by a canvas (CORS); never silently drop it.
+  const assets=new Map(),failures=[];
+  const crestPath=src=>{
+   const u=new URL(src,location.href);
+   const id=u.hostname==='images.fotmob.com'&&u.pathname.match(/^\/image_resources\/logo\/teamlogo\/(\d+)\.png$/);
+   return id?new URL('./export-assets/fotmob/'+id[1]+'.png',document.baseURI).href:null;
   };
-  const failures=[];
+  const toData=async src=>{
+   const response=await fetch(src,{mode:'cors',credentials:'omit',cache:'force-cache',signal:AbortSignal.timeout(8000)});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const blob=await response.blob();if(!blob.type.startsWith('image/'))throw Error('Resposta não é imagem');
+   return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});
+  };
+  const safeImage=src=>{
+   if(!assets.has(src))assets.set(src,(async()=>{
+    if(/^(data:|blob:)/.test(src))return src;
+    const mirror=crestPath(src);
+    if(mirror){try{return await toData(mirror);}catch(e){console.warn('Espelho de escudo indisponível',mirror);}}
+    // Reuse a previously decoded, CORS-safe graph crest when possible.
+    const cached=typeof crestImages!=='undefined'&&Object.values(crestImages).find(i=>i?.complete&&i.naturalWidth&&i.src===src);
+    if(cached){try{const c=document.createElement('canvas');c.width=cached.naturalWidth;c.height=cached.naturalHeight;c.getContext('2d').drawImage(cached,0,0);return c.toDataURL('image/png');}catch(e){}}
+    return await toData(src);
+   })());
+   return assets.get(src);
+  };
   await Promise.all([...mount.querySelectorAll('img')].map(async im=>{
-   const src=im.currentSrc||im.src;
+   const src=im.getAttribute('src')?im.src:'';
    if(!src||!im.getBoundingClientRect().width||getComputedStyle(im).visibility==='hidden')return;
    try{
-    if(!src.startsWith('data:')&&!src.startsWith('blob:')){
-     // Same-origin images are already safe to capture; no duplicate network request.
-     if(new URL(src,location.href).origin!==location.origin){im.src=await inlineAsset(src);}
-    }
-    if(im.decode)await Promise.race([im.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Tempo de carregamento excedido')),8000))]);
+    const resolved=await safeImage(src);
+    // srcset can override src and cause the remote image to be fetched again.
+    im.removeAttribute('srcset');im.removeAttribute('sizes');im.removeAttribute('crossorigin');
+    im.loading='eager';im.src=resolved;
+    if(im.decode)await im.decode();
     if(!im.naturalWidth)throw Error('Imagem sem dimensões');
-   }catch(e){failures.push(im.alt||src);}
+   }catch(e){failures.push({src,error:String(e.message||e)});}
   }));
-  if(failures.length)throw Error('Não foi possível preparar '+failures.length+' imagem(ns) do painel. Tente novamente para evitar exportação sem escudos ou ícones.');
+  if(failures.length){console.warn('Exportação: imagens indisponíveis',failures);throw Error('Não foi possível incorporar '+new Set(failures.map(x=>x.src)).size+' arquivo(s) de imagem. Atualize a página e tente novamente; nenhum escudo será omitido.');}
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   // Widen the capture if a descendant still extends beyond its container.
   const actualW=Math.ceil(Math.max(W,mount.scrollWidth));if(actualW>W){W=actualW;mount.style.width=W+'px';}
