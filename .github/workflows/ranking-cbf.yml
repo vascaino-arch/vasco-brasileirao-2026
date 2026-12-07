@@ -9,7 +9,7 @@ on:
       - '.github/workflows/ranking-cbf.yml'
       - 'update_ranking_cbf.py'
 permissions:
-  contents: write
+  contents: read
 jobs:
   ranking:
     runs-on: ubuntu-latest
@@ -25,15 +25,16 @@ jobs:
         run: |
           python -m py_compile update_ranking_cbf.py
           python update_ranking_cbf.py
-      - name: Salvar dados e publicar pelo Pages workflow
+      # A candidate is not an independently corroborated ranking.
+      # The monthly review publishes only after substantive three-source validation.
+      - name: Registrar base candidata sem alterar o ranking público
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ranking-cbf.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Atualizar Ranking CBF mensal"
-            git pull --rebase origin main
-            git push
-          else
-            echo "Ranking sem alterações; publicação desnecessária."
-          fi
+          mkdir -p ranking-candidate
+          cp ranking-cbf.json ranking-candidate/ranking-cbf.json
+          git restore -- ranking-cbf.json
+          echo "Base candidata: publicação condicionada à conferência de três fontes independentes."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranking-cbf-candidate
+          path: ranking-candidate/ranking-cbf.json
+          retention-days: 35
