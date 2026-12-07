@@ -151,6 +151,25 @@ def collect_google_news(now):
 
 def main():
     projection,projection_meta=parse_projection()
+    current_projection_meta=projection_meta
+    previous=None
+    try:
+        with open(OUT,encoding="utf-8") as previous_file:
+            previous=json.load(previous_file)
+    except Exception:
+        previous=None
+    ranking_status="projecao"
+    official2027_meta=None
+    ranking_meta=projection_meta
+    if previous and previous.get("status")=="oficial" and previous.get("official2027") and len(previous.get("clubs",[]))>=200:
+        projection=[{
+            "name":c["name"],"state":c.get("state",""),"rank2027":c["rank2027"],
+            "points2027":c["points2027"],"provisional":c.get("provisional",False),
+            "officialRank2026":c.get("rank2026"),"logo":c.get("logo")
+        } for c in previous["clubs"]]
+        ranking_status="oficial"
+        official2027_meta=previous["official2027"]
+        ranking_meta=previous.get("projection2027") or projection_meta
     pdf_official=parse_official_pdf(get(OFFICIAL_PDF).content)
     official,official_meta=parse_official_api()
     common=set(pdf_official)&set(official)
@@ -214,28 +233,28 @@ def main():
             raise RuntimeError("A auditoria histórica da projeção não está integralmente conciliada")
 
     data={
-      "title":"Ranking Nacional de Clubes — projeção 2027",
+      "title":"Ranking Nacional de Clubes — "+("oficial 2027" if ranking_status=="oficial" else "projeção 2027"),
       "updatedAt":now.isoformat(timespec="minutes"),
-      "status":"projecao",
+      "status":ranking_status,
       "totalClubs":len(clubs),
       "loadedClubs":len(clubs),
       "official2026":{"url":OFFICIAL_PDF,"published":"2025-12-23","source":"CBF","clubsParsed":len(official),"pdfRowsParsed":len(pdf_official),"structuredRows":len(official),"pdfCrossCheckRows":len(common),"pdfMismatches":len(pdf_mismatches)},
-      "official2027":None,
+      "official2027":official2027_meta,
       "projection2027":{
-        "url":PROJECTION_URL,
+        "url":official2027_meta.get("url") if official2027_meta else PROJECTION_URL,
         "apiUrl":PROJECTION_API_URL,
-        "lastCalculation":projection_meta.get("publishedAt"),
+        "lastCalculation":ranking_meta.get("lastCalculation") or ranking_meta.get("publishedAt") or projection_meta.get("publishedAt"),
         "scoresCheckedAt":projection_meta.get("scoresCheckedAt"),
         "live":projection_meta.get("live"),
-        "kind":projection_meta.get("kind"),
-        "method":"Projeção não oficial do RNC com período 2022–2026 e pesos anuais de 1 a 5; considera as posições e fases disponíveis, sem antecipar resultados futuros."
+        "kind":"official" if ranking_status=="oficial" else projection_meta.get("kind"),
+        "method":"Ranking oficial 2027 publicado pela CBF." if ranking_status=="oficial" else "Projeção não oficial do RNC com período 2022–2026 e pesos anuais de 1 a 5; considera as posições e fases disponíveis, sem antecipar resultados futuros."
       },
       "projectionAudit":audit,
       "coverage":projection_meta.get("coverage",[]),
       "sourceChecks":{
-        "cbf":{**cbf_check,"official2027Published":False},
+        "cbf":{**cbf_check,"official2027Published":ranking_status=="oficial","official2027Pdf":official2027_meta.get("url") if official2027_meta else None},
         "rankingCbf":ranking_check,
-        "classificacaoGeral":{**projection_check,"apiUrl":PROJECTION_API_URL,"publishedAt":projection_meta.get("publishedAt")},
+        "classificacaoGeral":{**projection_check,"apiUrl":PROJECTION_API_URL,"publishedAt":current_projection_meta.get("publishedAt")},
         "googleNews":news
       },
       "pressSources":{
