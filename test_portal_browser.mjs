@@ -195,7 +195,10 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    const panel=page.locator('#rankingCbfPanel');
    assert.equal(await panel.isVisible(),false);
    await toggle.click();
+   await page.waitForURL(/aba=ranking/);
    await panel.waitFor({state:'visible'});
+   for(const id of ['calendar2027','calendar2027Dialog','seasonIntro','app','artes','transferWindow2027','quicknav'])assert.equal(await page.locator('#'+id).isVisible(),false,id+' must not appear in the exclusive ranking page');
+   assert.equal(await page.locator('#rankingCbfToggle').getAttribute('aria-current'),'page');
    await page.locator('#rankingCbfRows tr').first().waitFor({state:'visible',timeout:15000});
    assert.equal(await page.locator('#rankingCbfRows tr').count(),40,'the first 40 clubs must render immediately');
    assert.match(await page.locator('#rankingCbfRows tr').last().innerText(),/40º/);
@@ -223,7 +226,10 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal(await page.locator('#rankingCbfRows tr').count(),1,'club search must filter the ranking by full club name');
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    await toggle.click();
+   await page.waitForURL(/ano=2027/);
+   await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
    assert.equal(await panel.isVisible(),false,'ranking panel must close from its season button');
+   assert.equal(await page.locator('#calendar2027').isVisible(),true,'calendar stays on the season home until 24/01');
   });
   await check(label+' 2027 preseason difficulty placeholder',async()=>{
    assert.match(await page.locator('#seasonIntro').innerText(),/Calendário de jogos ainda não publicado para 2027/);
@@ -234,21 +240,29 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
   await check(label+' CBF calendar releases on 24/01/2027 beside Contracts',async()=>{
-   const button=page.locator('#calendar2027Open'),dialog=page.locator('#calendar2027Dialog');
+   const button=page.locator('#calendar2027Open'),calendar=page.locator('#calendar2027');
    assert.equal(await button.count(),1,'calendar button must appear on the scheduled date');
-   assert.equal(await page.locator('#calendar2027').isVisible(),false,'calendar artwork must leave the main panel on 24/01/2027');
+   assert.equal(await calendar.isVisible(),false,'calendar artwork must leave the main panel on 24/01/2027');
    assert.equal(await button.evaluate(el=>el.previousElementSibling?.textContent.trim()),'Contratos','calendar button must sit beside Contracts');
-   assert.equal(await dialog.isVisible(),false,'modal must stay closed until requested');
    await button.click();
-   await dialog.waitFor({state:'visible'});
-   const image=dialog.locator('.calendar-visual img');
-   await page.waitForFunction(()=>{const el=document.querySelector('#calendar2027Dialog .calendar-visual img');return !!el&&el.complete&&el.naturalWidth>0;},{},{timeout:15000});
+   await page.waitForURL(/aba=calendario/);
+   await calendar.waitFor({state:'visible'});
+   for(const id of ['rankingCbfPanel','seasonIntro','app','artes','transferWindow2027','quicknav','calendar2027Dialog'])assert.equal(await page.locator('#'+id).isVisible(),false,id+' must not appear on the exclusive calendar page');
+   assert.equal(await button.getAttribute('aria-current'),'page');
+   const image=calendar.locator('.calendar-visual img');
+   await page.waitForFunction(()=>{const el=document.querySelector('#calendar2027 .calendar-visual img');return !!el&&el.complete&&el.naturalWidth>0;},{},{timeout:15000});
    assert.equal(await image.evaluate(el=>el.naturalWidth),1280,'calendar artwork must load in full resolution');
-   assert.equal(await dialog.locator('.calendar-actions a').count(),2,'official PDF and CBF publication links must remain available');
-   assert.equal((await dialog.locator('.calendar-brand--top').innerText()).replace(/\s+/g,' ').trim(),'✠ VASCAÍNO 1898','modal top-right watermark must be visible');
-   assert.equal((await dialog.locator('.calendar-brand--bottom').innerText()).replace(/\s+/g,' ').trim(),'✠ VASCAÍNO 1898 · CENTRAL DE ESTATÍSTICAS','modal bottom watermark must be visible');
+   assert.equal(await calendar.locator('.calendar-actions a').count(),2,'official PDF and CBF publication links must remain available');
+   assert.equal(await calendar.locator('.image-export-actions button').count(),2,'calendar HD and PNG controls remain available');
+   assert.equal((await calendar.locator('.calendar-brand--top').innerText()).replace(/\s+/g,' ').trim(),'✠ VASCAÍNO 1898');
+   assert.equal((await calendar.locator('.calendar-brand--bottom').innerText()).replace(/\s+/g,' ').trim(),'✠ VASCAÍNO 1898 · CENTRAL DE ESTATÍSTICAS');
+   await page.locator('#rankingCbfToggle').click();
+   await page.waitForURL(/aba=ranking/);
+   await page.locator('#rankingCbfPanel').waitFor({state:'visible'});
+   assert.equal(await calendar.isVisible(),false,'calendar must not follow the ranking view after release');
    await page.keyboard.press('Escape');
-   assert.equal(await dialog.isVisible(),false,'Escape must close the calendar modal');
+   await page.waitForURL(/ano=2027/);
+   await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
   });
  }catch(e){results.push({name:label+' boot or interaction',ok:false,error:String(e.message||e)});console.error(e);}
  finally{await page.screenshot({path:'portal-'+label+'.png',fullPage:false}).catch(()=>{});await context.close();}
