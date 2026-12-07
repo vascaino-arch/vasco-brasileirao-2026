@@ -364,6 +364,14 @@ table tr:is(.vasco,.ranking-vasco,.portal-vasco-row) :is(.down,.loss){color:#a21
 table tr:is(.vasco,.ranking-vasco,.portal-vasco-row) .warning{color:#875100!important}
 table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).top8>td:first-child{border-left-color:#287b50}
 table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).z4>td:first-child{border-left-color:#a21a2b}
+/* Highlight the actual Vasco fixture, regardless of venue, status or season. */
+.match.portal-vasco-match{background:#f3f3f3!important;color:#090a0c!important;border-radius:6px;border-bottom:1px solid #bfc1c5;padding-inline:10px}
+.match.portal-vasco-match>b,.match.portal-vasco-match .ball{color:#090a0c;font-weight:900}
+.match.portal-vasco-match :is(.sub,.final-status,.stale-status){color:#4b5059!important}
+.match.portal-vasco-match :is(.live-status,.live-clock){color:#a21a2b!important}
+.match.portal-vasco-match :is(.conflict-status,.paused-status){color:#875100!important}
+.match.portal-vasco-match .live-dot{background:#c8102e}
+
 </style>
 </head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2027</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
@@ -1118,9 +1126,14 @@ function draw(canvas,W,H,pixelScale=1){
 }
 function historyRows(){return validRounds().filter(r=>roundDisplayStatus(r)==='complete').flatMap(r=>{const t=chartClub(r,'Vasco');if(!t)return [];const prev=chartClub(r-1,'Vasco'),m=rnd(r).matches.find(m=>m.home==='Vasco'||m.away==='Vasco'),home=m?.home==='Vasco',g=t.points-(prev?.points||0),z=relegationStart();return [[r,m?(home?m.away:m.home):'—',m?(home?'Casa':'Fora'):'—',m?score(m):'—',g===3?'V':g===1?'E':g===0?'D':'—',g,t.positionEnd>t.position?rankText(t):t.position,chartMovement(r,t),t.points,pct(t),chartPosition(r,7)?.team||'—',chartGap(r,8),chartGap(r,z)]];})}
 function showHistory(){$('history').querySelector('tbody').innerHTML=historyRows().map(row=>'<tr>'+row.map((v,i)=>'<td class="'+(i===1?'team':'')+'">'+(i===7?moveHTML(v):i===6?(typeof v==='number'?v+'º':esc(v)):i>=11?delta(v):i===4?'<span class="'+(v==='V'?'up':v==='D'?'down':'')+'">'+v+'</span>':esc(v))+'</td>').join('')+'</tr>').join('')}
+function portalIsVascoFixture(m){
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s*\/\s*rj\s*$/,'').replace(/[^a-z0-9]/g,'');
+ const aliases=['vasco','vascodagama','vascodagamasaf','crvascodagama','clubderegatasvascodagama','clubederegatasvascodagama'];
+ return [m?.home,m?.away].some(v=>aliases.includes(norm(v)));
+}
 function showTable(){const r=+$('tableRound').value,round=rnd(r),z=relegationStart(),p=projectionFor(r),note=$('standingsStatus');note.textContent=projectionNote(p,r);note.hidden=!note.textContent;$('standings').querySelector('tbody').innerHTML=p.table.map(t=>'<tr class="'+(t.team==='Vasco'?'vasco ':'')+((t.positionEnd||t.position)<=8?'top8':t.position>=z?'z4':'')+'"><td>'+rankText(t)+'</td><td class="team">'+esc(t.team)+'</td><td>'+moveHTML(projectedMove(r,t,p))+'</td><td><b>'+t.points+'</b></td><td>'+t.j+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+delta(t.gd)+'</td><td>'+fmt(t.gf)+'</td><td>'+fmt(t.ga)+'</td><td>'+cbfCardDisplay(t,'ca')+'</td><td>'+cbfCardDisplay(t,'cv')+'</td><td>'+pct(t)+'</td></tr>').join('')||'<tr><td colspan="14">Ainda não há classificação desta rodada.</td></tr>';
  renderLiveBanner();
- $('matches').innerHTML='<span class="pill '+esc(roundDisplayStatus(r))+'">'+({complete:'Rodada encerrada',partial:'Rodada parcial',future:'Rodada futura'}[roundDisplayStatus(r)]||'Pendente')+'</span> <span class="sub">'+round.matches.filter(m=>score(m)!=='—').length+' placares disponíveis na base · <a href="'+esc(round.source)+'" target="_blank" rel="noopener noreferrer">fonte</a></span>'+round.matches.map(m=>'<div class="match"><b>'+esc(m.home)+'</b><span class="ball">'+(score(m)==='—'?portalDateHTML(portalMatchRaw(m)):esc(score(m))+' <small class="sub">'+portalDateHTML(portalMatchRaw(m))+'</small>')+matchBadge(m)+'</span><b>'+esc(m.away)+'</b></div>').join('')+(round.matches.length<10?'<p class="sub warning">A lista de partidas está incompleta; a sincronização tentará preencher as lacunas.</p>':'');
+ $('matches').innerHTML='<span class="pill '+esc(roundDisplayStatus(r))+'">'+({complete:'Rodada encerrada',partial:'Rodada parcial',future:'Rodada futura'}[roundDisplayStatus(r)]||'Pendente')+'</span> <span class="sub">'+round.matches.filter(m=>score(m)!=='—').length+' placares disponíveis na base · <a href="'+esc(round.source)+'" target="_blank" rel="noopener noreferrer">fonte</a></span>'+round.matches.map(m=>'<div class="match'+(portalIsVascoFixture(m)?' portal-vasco-match':'')+'"><b>'+esc(m.home)+'</b><span class="ball">'+(score(m)==='—'?portalDateHTML(portalMatchRaw(m)):esc(score(m))+' <small class="sub">'+portalDateHTML(portalMatchRaw(m))+'</small>')+matchBadge(m)+'</span><b>'+esc(m.away)+'</b></div>').join('')+(round.matches.length<10?'<p class="sub warning">A lista de partidas está incompleta; a sincronização tentará preencher as lacunas.</p>':'');
 }
 function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
 

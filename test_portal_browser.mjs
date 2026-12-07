@@ -132,6 +132,25 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
     console.log(label+' '+mode+' PDF: '+bytes.length+' bytes, '+Math.round(performance.now()-start)+' ms');
    }
   });
+  await check(label+' Vasco fixture stays white in scheduled, live and completed rounds',async()=>{
+   const result=await page.evaluate(()=>{
+    const matches=document.querySelector('#matches');
+    const original=data.rounds[38];const select=document.querySelector('#tableRound'),previous=select.value;
+    const states=[];
+    try{
+     select.value='38';
+     for(const status of ['scheduled','live','complete']){
+      const fixtures=original.matches.map(m=>portalIsVascoFixture(m)?{...m,status,h:status==='scheduled'?null:1,a:status==='scheduled'?null:0,minute:status==='live'?'24':null}:m);
+      data.rounds[38]={...original,status:status==='complete'?'complete':status==='live'?'partial':'future',matches:fixtures};
+      showTable();
+      const row=matches.querySelector('.portal-vasco-match'),other=[...matches.querySelectorAll('.match')].find(n=>!n.classList.contains('portal-vasco-match'));
+      states.push({status,count:matches.querySelectorAll('.portal-vasco-match').length,bg:getComputedStyle(row).backgroundColor,fg:getComputedStyle(row.querySelector('b')).color,other:getComputedStyle(other).backgroundColor,live:!!row.querySelector('.live-status')});
+     }
+    }finally{data.rounds[38]=original;select.value=previous;showTable();}
+    return states;
+   });
+   for(const row of result){assert.equal(row.count,1);assert.equal(row.bg,'rgb(243, 243, 243)');assert.equal(row.fg,'rgb(9, 10, 12)');assert.notEqual(row.other,row.bg);assert.equal(row.live,row.status==='live');}
+  });
   await check(label+' Vasco white table rows with readable dark text',async()=>{
    const colors=await page.evaluate(()=>{
     applyPortalVascoRows();
