@@ -132,6 +132,16 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
     console.log(label+' '+mode+' PDF: '+bytes.length+' bytes, '+Math.round(performance.now()-start)+' ms');
    }
   });
+  await check(label+' Vasco white table rows with readable dark text',async()=>{
+   const colors=await page.evaluate(()=>{
+    applyPortalVascoRows();
+    return ['#standings','#simTable','#splitTable','#rankingCbfRows'].map(id=>{
+     const table=document.querySelector(id),row=table?.querySelector('tr.vasco,tr.ranking-vasco,tr.portal-vasco-row');
+     return {id,present:!!row,bg:row?getComputedStyle(row).backgroundColor:null,cell:row?getComputedStyle(row.cells[1]).backgroundColor:null,fg:row?getComputedStyle(row.cells[1]).color:null};
+    });
+   });
+   for(const c of colors){assert.ok(c.present,'missing Vasco row '+c.id);assert.equal(c.bg,'rgb(243, 243, 243)',c.id);assert.equal(c.cell,'rgb(243, 243, 243)',c.id);assert.equal(c.fg,'rgb(9, 10, 12)',c.id);}
+  });
   await check(label+' full standings PNG includes scrollable rows',async()=>{
    const result=await page.evaluate(async()=>{
     const table=document.querySelector('#standings'),wrap=table.closest('.scroll');
