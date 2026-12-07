@@ -15,6 +15,7 @@ PROJECTION_API_URL="https://api.classificacaogeral.com.br/v1/rankings/cbf/2027"
 OFFICIAL_PDF="https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf"
 CBF_URL="https://www.cbf.com.br/futebol-brasileiro/ranking"
 RANKING_CBF_URL="https://www.rankingcbf.com/"
+CASSIO_ZIRPOLI_URL="https://cassiozirpoli.com.br/ranking-da-cbf-em-2027-traz-o-bahia-em-8o-lugar-e-seis-clubes-do-nordeste-no-top-30/"
 OUT="ranking-cbf.json"
 NEWS_RSS="https://news.google.com/rss/search?q=Ranking+CBF+2027&hl=pt-BR&gl=BR&ceid=BR:pt-419"
 HEADERS={"User-Agent":"Mozilla/5.0 (compatible; Vascaíno1898RankingBot/1.0)"}
@@ -130,7 +131,8 @@ def collect_google_news(now):
     queries={
         "google":"Ranking CBF 2027",
         "ge":"site:ge.globo.com ranking CBF 2027",
-        "espn":"site:espn.com.br ranking CBF 2027"
+        "espn":"site:espn.com.br ranking CBF 2027",
+        "cassioZirpoli":"site:cassiozirpoli.com.br ranking CBF 2027"
     }
     result={}
     for source,query in queries.items():
@@ -187,6 +189,8 @@ def main():
     ranking_site,ranking_check=safe_page(RANKING_CBF_URL)
     cbf_page,cbf_check=safe_page(CBF_URL)
     projection_page,projection_check=safe_page(PROJECTION_URL)
+    cassio_page,cassio_check=safe_page(CASSIO_ZIRPOLI_URL)
+    cassio_check['validation']='pending_content_review'
     def page_title(soup):
         return soup.title.get_text(" ",strip=True) if soup.title else None
 
@@ -255,9 +259,11 @@ def main():
         "cbf":{**cbf_check,"official2027Published":ranking_status=="oficial","official2027Pdf":official2027_meta.get("url") if official2027_meta else None},
         "rankingCbf":ranking_check,
         "classificacaoGeral":{**projection_check,"apiUrl":PROJECTION_API_URL,"publishedAt":current_projection_meta.get("publishedAt")},
+        "cassioZirpoli":cassio_check,
         "googleNews":news
       },
       "pressSources":{
+        "cassioZirpoli":CASSIO_ZIRPOLI_URL,
         "ge":"https://ge.globo.com/",
         "espn":"https://www.espn.com.br/futebol/",
         "googleNews":"https://news.google.com/search?q=ranking%20CBF%202027&hl=pt-BR&gl=BR&ceid=BR%3Apt-419"
