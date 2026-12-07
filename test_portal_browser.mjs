@@ -273,7 +273,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal(await page.locator('#rankingCbfRows tr').count(),40,'the first 40 clubs must render immediately');
    assert.match(await page.locator('#rankingCbfRows tr').last().innerText(),/40º/);
    assert.match(await page.locator('#rankingCbfShown').innerText(),/40 primeiros clubes/);
-   assert.equal(await page.locator('#rankingCbfBadge').innerText(),'PROJEÇÃO NÃO OFICIAL','projection must be clearly distinguished from an official CBF release');
+   assert.equal(await page.locator('#rankingCbfBadge').innerText(),'RNC OFICIAL CBF','official CBF release must be clearly identified');
+   for(const url of ["https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_2027_Masculino_Ranking_Nacional_dos_Clubes_4f2949c72a.pdf","https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNF_2027_Masculino_Ranking_Nacional_das_Federacoes_702d3fdde7.pdf","https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Convencao_de_Pontos_RNC_Masculino_assinado_4a2c13e6b7.pdf","https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube"]) assert.equal(await panel.locator('a').evaluateAll((links,u)=>links.filter(a=>a.href===u).length,url),1,'official source must appear exactly once: '+url);
    assert.match(await page.locator('#rankingCbfStatus').innerText(),/246 clubes/);
    const vasco=page.locator('#rankingCbfRows tr.ranking-vasco');
    assert.equal(await vasco.count(),1,'Vasco/RJ must receive a dedicated highlighted row');

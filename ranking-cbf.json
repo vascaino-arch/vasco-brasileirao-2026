@@ -1,7 +1,7 @@
 {
-  "title": "Ranking Nacional de Clubes — projeção 2027",
-  "updatedAt": "2026-12-06T21:02-03:00",
-  "status": "projecao",
+  "title": "Ranking Nacional de Clubes — oficial 2027",
+  "updatedAt": "2026-12-07T20:24:00-03:00",
+  "status": "oficial",
   "totalClubs": 246,
   "loadedClubs": 246,
   "official2026": {
@@ -14,15 +14,76 @@
     "pdfCrossCheckRows": 232,
     "pdfMismatches": 0
   },
-  "official2027": null,
+  "official2027": {
+    "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_2027_Masculino_Ranking_Nacional_dos_Clubes_4f2949c72a.pdf",
+    "publishedAt": "2026-12-07T19:35:00-03:00",
+    "source": "CBF",
+    "clubsParsed": 246,
+    "articleUrl": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+    "federationsPdf": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNF_2027_Masculino_Ranking_Nacional_das_Federacoes_702d3fdde7.pdf",
+    "conventionPdf": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Convencao_de_Pontos_RNC_Masculino_assinado_4a2c13e6b7.pdf",
+    "validation": "246 pontuações confrontadas com as três páginas do PDF oficial; empates na ordem oficial.",
+    "convention": {
+      "seriesA": [
+        800,
+        640,
+        600,
+        560,
+        552,
+        544,
+        536,
+        528,
+        520,
+        512,
+        504,
+        496,
+        488,
+        480,
+        472,
+        464,
+        456,
+        448,
+        440,
+        432,
+        424,
+        416,
+        408
+      ],
+      "seriesMultipliers": {
+        "A": 1,
+        "B": 0.5,
+        "C": 0.25,
+        "D": 0.125
+      },
+      "copaBrasilFrom2026": {
+        "campeao": 600,
+        "vice": 480,
+        "semifinal": 450,
+        "quartas": 400,
+        "oitavas": 300,
+        "fase5": 200,
+        "fase4": 100,
+        "fase3": 50,
+        "fase2": 25,
+        "fase1": 10
+      },
+      "weights": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    }
+  },
   "projection2027": {
-    "url": "https://classificacaogeral.com.br/ranking-cbf/2027",
+    "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_2027_Masculino_Ranking_Nacional_dos_Clubes_4f2949c72a.pdf",
     "apiUrl": "https://api.classificacaogeral.com.br/v1/rankings/cbf/2027",
-    "lastCalculation": "2026-12-06T22:07:47Z",
+    "lastCalculation": "2026-12-07T19:35:00-03:00",
     "scoresCheckedAt": "2026-12-06T21:07:58Z",
     "live": false,
-    "kind": "projection",
-    "method": "Projeção não oficial do RNC com período 2022–2026 e pesos anuais de 1 a 5; considera as posições e fases disponíveis, sem antecipar resultados futuros."
+    "kind": "official",
+    "method": "RNC oficial 2027, competências 2022–2026. Projeção de 2028 depende dos resultados de 2027 e da reponderação histórica."
   },
   "projectionAudit": {
     "total": 235,
@@ -304,12 +365,12 @@
   ],
   "sourceChecks": {
     "cbf": {
-      "url": "https://www.cbf.com.br/futebol-brasileiro/ranking",
-      "checkedAt": "2026-12-06T21:02-03:00",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube",
+      "checkedAt": "2026-12-07T20:24:00-03:00",
       "httpStatus": 200,
-      "title": "CBF - Confederação Brasileira de Futebol",
-      "official2027Published": false,
-      "official2027Pdf": null
+      "title": "CBF divulga o Ranking Nacional de Clubes e Federações de 2027",
+      "official2027Published": true,
+      "official2027Pdf": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_2027_Masculino_Ranking_Nacional_dos_Clubes_4f2949c72a.pdf"
     },
     "rankingCbf": {
       "url": "https://www.rankingcbf.com/",
@@ -709,7 +770,7 @@
       "points2027": 11765,
       "positionGain": 0,
       "pointsGain": 1129,
-      "provisional": true,
+      "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/130.png"
     },
     {
@@ -793,7 +854,7 @@
       "points2027": 7854,
       "positionGain": 9,
       "pointsGain": 2317,
-      "provisional": true,
+      "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/7848.png"
     },
     {
@@ -2189,25 +2250,13 @@
       "logo": "https://media.api-sports.io/football/teams/13080.png"
     },
     {
-      "name": "ipatinga",
-      "state": "MG",
-      "rank2026": 178,
-      "points2026": 204,
-      "rank2027": 136,
-      "points2027": 408,
-      "positionGain": 42,
-      "pointsGain": 204,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/12277.png"
-    },
-    {
       "name": "Vitória",
       "state": "ES",
       "rank2026": 173,
       "points2026": 228,
-      "rank2027": 137,
+      "rank2027": 136,
       "points2027": 407,
-      "positionGain": 36,
+      "positionGain": 37,
       "pointsGain": 179,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/7837.png"
@@ -2217,9 +2266,9 @@
       "state": "TO",
       "rank2026": 116,
       "points2026": 505,
-      "rank2027": 138,
+      "rank2027": 137,
       "points2027": 404,
-      "positionGain": -22,
+      "positionGain": -21,
       "pointsGain": -101,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/18362.png"
@@ -2229,7 +2278,7 @@
       "state": "RO",
       "rank2026": null,
       "points2026": null,
-      "rank2027": 139,
+      "rank2027": 138,
       "points2027": 400,
       "positionGain": null,
       "pointsGain": null,
@@ -2237,71 +2286,11 @@
       "logo": "https://media.api-sports.io/football/teams/12944.png"
     },
     {
-      "name": "Ivinhema",
-      "state": "MS",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 140,
-      "points2027": 380,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/10687.png"
-    },
-    {
-      "name": "Maguary",
-      "state": "PE",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 140,
-      "points2027": 380,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/20781.png"
-    },
-    {
-      "name": "Porto",
-      "state": "BA",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 140,
-      "points2027": 380,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/23591.png"
-    },
-    {
-      "name": "Primavera",
-      "state": "MT",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 140,
-      "points2027": 380,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/22825.png"
-    },
-    {
-      "name": "Tirol/CEFAT",
-      "state": "CE",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 140,
-      "points2027": 380,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/18799.png"
-    },
-    {
       "name": "Velo Clube",
       "state": "SP",
       "rank2026": null,
       "points2026": null,
-      "rank2027": 140,
+      "rank2027": 139,
       "points2027": 380,
       "positionGain": null,
       "pointsGain": null,
@@ -2309,16 +2298,76 @@
       "logo": "https://media.api-sports.io/football/teams/10041.png"
     },
     {
-      "name": "Sãojoseense",
-      "state": "PR",
-      "rank2026": 189,
-      "points2026": 153,
-      "rank2027": 146,
-      "points2027": 357,
-      "positionGain": 43,
-      "pointsGain": 204,
+      "name": "Betim",
+      "state": "MG",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 139,
+      "points2027": 380,
+      "positionGain": null,
+      "pointsGain": null,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/12941.png"
+      "logo": "https://media.api-sports.io/football/teams/13086.png"
+    },
+    {
+      "name": "Porto",
+      "state": "BA",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 139,
+      "points2027": 380,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/23591.png"
+    },
+    {
+      "name": "Tirol",
+      "state": "CE",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 139,
+      "points2027": 380,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/18799.png"
+    },
+    {
+      "name": "Maguary",
+      "state": "PE",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 139,
+      "points2027": 380,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/20781.png"
+    },
+    {
+      "name": "Primavera",
+      "state": "MT",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 139,
+      "points2027": 380,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/22825.png"
+    },
+    {
+      "name": "Ivinhema",
+      "state": "MS",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 139,
+      "points2027": 380,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/10687.png"
     },
     {
       "name": "XV de Piracicaba",
@@ -2331,6 +2380,18 @@
       "pointsGain": 204,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/7870.png"
+    },
+    {
+      "name": "São Joseense",
+      "state": "PR",
+      "rank2026": 189,
+      "points2026": 153,
+      "rank2027": 146,
+      "points2027": 357,
+      "positionGain": 43,
+      "pointsGain": 204,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/12941.png"
     },
     {
       "name": "Penedense",
@@ -2393,18 +2454,6 @@
       "logo": "https://media.api-sports.io/football/teams/2220.png"
     },
     {
-      "name": "Iporá",
-      "state": "GO",
-      "rank2026": 122,
-      "points2026": 459,
-      "rank2027": 153,
-      "points2027": 306,
-      "positionGain": -31,
-      "pointsGain": -153,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/7829.png"
-    },
-    {
       "name": "Santo André",
       "state": "SP",
       "rank2026": 115,
@@ -2417,76 +2466,16 @@
       "logo": "https://media.api-sports.io/football/teams/10003.png"
     },
     {
-      "name": "Araguaína",
-      "state": "TO",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 155,
-      "points2027": 305,
-      "positionGain": null,
-      "pointsGain": null,
+      "name": "Iporá",
+      "state": "GO",
+      "rank2026": 122,
+      "points2026": 459,
+      "rank2027": 153,
+      "points2027": 306,
+      "positionGain": -31,
+      "pointsGain": -153,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/12290.png"
-    },
-    {
-      "name": "Galvez",
-      "state": "AC",
-      "rank2026": 217,
-      "points2026": 76,
-      "rank2027": 155,
-      "points2027": 305,
-      "positionGain": 62,
-      "pointsGain": 229,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/1228.png"
-    },
-    {
-      "name": "IAPE",
-      "state": "MA",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 155,
-      "points2027": 305,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/15606.png"
-    },
-    {
-      "name": "Laguna",
-      "state": "RN",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 155,
-      "points2027": 305,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/25123.png"
-    },
-    {
-      "name": "Monte Roraima",
-      "state": "RR",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 155,
-      "points2027": 305,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/23158.png"
-    },
-    {
-      "name": "Piauí",
-      "state": "PI",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 155,
-      "points2027": 305,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/13094.png"
+      "logo": "https://media.api-sports.io/football/teams/7829.png"
     },
     {
       "name": "Sampaio Corrêa",
@@ -2513,6 +2502,78 @@
       "logo": "https://media.api-sports.io/football/teams/20710.png"
     },
     {
+      "name": "IAPE",
+      "state": "MA",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 155,
+      "points2027": 305,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/15606.png"
+    },
+    {
+      "name": "Laguna",
+      "state": "RN",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 155,
+      "points2027": 305,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/25123.png"
+    },
+    {
+      "name": "Piauí",
+      "state": "PI",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 155,
+      "points2027": 305,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/13094.png"
+    },
+    {
+      "name": "Galvez",
+      "state": "AC",
+      "rank2026": 217,
+      "points2026": 76,
+      "rank2027": 155,
+      "points2027": 305,
+      "positionGain": 62,
+      "pointsGain": 229,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/1228.png"
+    },
+    {
+      "name": "Araguaína",
+      "state": "TO",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 155,
+      "points2027": 305,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/12290.png"
+    },
+    {
+      "name": "Monte Roraima",
+      "state": "RR",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 155,
+      "points2027": 305,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/23158.png"
+    },
+    {
       "name": "Barcelona",
       "state": "BA",
       "rank2026": 132,
@@ -2525,18 +2586,6 @@
       "logo": "https://media.api-sports.io/football/teams/15103.png"
     },
     {
-      "name": "Costa Rica",
-      "state": "MS",
-      "rank2026": 123,
-      "points2026": 456,
-      "rank2027": 163,
-      "points2027": 304,
-      "positionGain": -40,
-      "pointsGain": -152,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/13103.png"
-    },
-    {
       "name": "Jequié",
       "state": "BA",
       "rank2026": 132,
@@ -2547,6 +2596,18 @@
       "pointsGain": -76,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/15104.png"
+    },
+    {
+      "name": "Costa Rica",
+      "state": "MS",
+      "rank2026": 123,
+      "points2026": 456,
+      "rank2027": 163,
+      "points2027": 304,
+      "positionGain": -40,
+      "pointsGain": -152,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/13103.png"
     },
     {
       "name": "Petrolina",
@@ -2645,16 +2706,16 @@
       "logo": "https://media.api-sports.io/football/teams/7861.png"
     },
     {
-      "name": "ABECAT Ouvidorense",
-      "state": "GO",
-      "rank2026": null,
-      "points2026": null,
+      "name": "Noroeste",
+      "state": "SP",
+      "rank2026": 160,
+      "points2026": 260,
       "rank2027": 174,
       "points2027": 255,
-      "positionGain": null,
-      "pointsGain": null,
+      "positionGain": -14,
+      "pointsGain": -5,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/23306.png"
+      "logo": "https://media.api-sports.io/football/teams/10037.png"
     },
     {
       "name": "América",
@@ -2669,6 +2730,18 @@
       "logo": "https://media.api-sports.io/football/teams/13104.png"
     },
     {
+      "name": "Novo Hamburgo",
+      "state": "RS",
+      "rank2026": 139,
+      "points2026": 357,
+      "rank2027": 174,
+      "points2027": 255,
+      "positionGain": -35,
+      "pointsGain": -102,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/1199.png"
+    },
+    {
       "name": "Blumenau",
       "state": "SC",
       "rank2026": null,
@@ -2681,8 +2754,8 @@
       "logo": "https://media.api-sports.io/football/teams/19635.png"
     },
     {
-      "name": "Decisão",
-      "state": "PE",
+      "name": "Agro",
+      "state": "GO",
       "rank2026": null,
       "points2026": null,
       "rank2027": 174,
@@ -2690,7 +2763,7 @@
       "positionGain": null,
       "pointsGain": null,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/13097.png"
+      "logo": "https://media.api-sports.io/football/teams/23306.png"
     },
     {
       "name": "Inhumas",
@@ -2705,28 +2778,16 @@
       "logo": "https://media.api-sports.io/football/teams/20708.png"
     },
     {
-      "name": "Noroeste",
-      "state": "SP",
-      "rank2026": 160,
-      "points2026": 260,
+      "name": "Decisão",
+      "state": "PE",
+      "rank2026": null,
+      "points2026": null,
       "rank2027": 174,
       "points2027": 255,
-      "positionGain": -14,
-      "pointsGain": -5,
+      "positionGain": null,
+      "pointsGain": null,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/10037.png"
-    },
-    {
-      "name": "Novo Hamburgo",
-      "state": "RS",
-      "rank2026": 139,
-      "points2026": 357,
-      "rank2027": 174,
-      "points2027": 255,
-      "positionGain": -35,
-      "pointsGain": -102,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/1199.png"
+      "logo": "https://media.api-sports.io/football/teams/13097.png"
     },
     {
       "name": "Itabuna",
@@ -2741,7 +2802,7 @@
       "logo": "https://media.api-sports.io/football/teams/18831.png"
     },
     {
-      "name": "Audax Rio",
+      "name": "Audax-Rio",
       "state": "RJ",
       "rank2026": 155,
       "points2026": 304,
@@ -2775,6 +2836,30 @@
       "pointsGain": -108,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/18272.png"
+    },
+    {
+      "name": "Monte Azul",
+      "state": "SP",
+      "rank2026": 161,
+      "points2026": 255,
+      "rank2027": 185,
+      "points2027": 204,
+      "positionGain": -24,
+      "pointsGain": -51,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/10021.png"
+    },
+    {
+      "name": "Itabirito",
+      "state": "MG",
+      "rank2026": 161,
+      "points2026": 255,
+      "rank2027": 185,
+      "points2027": 204,
+      "positionGain": -24,
+      "pointsGain": -51,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/21165.png"
     },
     {
       "name": "Goianésia",
@@ -2813,30 +2898,6 @@
       "logo": "https://media.api-sports.io/football/teams/12297.png"
     },
     {
-      "name": "Itabirito",
-      "state": "MG",
-      "rank2026": 161,
-      "points2026": 255,
-      "rank2027": 185,
-      "points2027": 204,
-      "positionGain": -24,
-      "pointsGain": -51,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/21165.png"
-    },
-    {
-      "name": "Monte Azul",
-      "state": "SP",
-      "rank2026": 161,
-      "points2026": 255,
-      "rank2027": 185,
-      "points2027": 204,
-      "positionGain": -24,
-      "pointsGain": -51,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/10021.png"
-    },
-    {
       "name": "Globo",
       "state": "RN",
       "rank2026": 140,
@@ -2849,18 +2910,6 @@
       "logo": "https://media.api-sports.io/football/teams/7775.png"
     },
     {
-      "name": "Ji-Paraná",
-      "state": "RO",
-      "rank2026": 209,
-      "points2026": 100,
-      "rank2027": 191,
-      "points2027": 200,
-      "positionGain": 18,
-      "pointsGain": 100,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/10675.png"
-    },
-    {
       "name": "Rio Branco VN",
       "state": "ES",
       "rank2026": 147,
@@ -2871,6 +2920,18 @@
       "pointsGain": -126,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/12929.png"
+    },
+    {
+      "name": "Ji-Paraná",
+      "state": "RO",
+      "rank2026": 209,
+      "points2026": 100,
+      "rank2027": 191,
+      "points2027": 200,
+      "positionGain": 18,
+      "pointsGain": 100,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/10675.png"
     },
     {
       "name": "Nova Venécia",
@@ -2897,8 +2958,8 @@
       "logo": "https://media.api-sports.io/football/teams/7767.png"
     },
     {
-      "name": "Avenida",
-      "state": "RS",
+      "name": "São José",
+      "state": "SP",
       "rank2026": 178,
       "points2026": 204,
       "rank2027": 195,
@@ -2906,19 +2967,7 @@
       "positionGain": -17,
       "pointsGain": -51,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/2205.png"
-    },
-    {
-      "name": "Cametá",
-      "state": "PA",
-      "rank2026": 178,
-      "points2026": 204,
-      "rank2027": 195,
-      "points2027": 153,
-      "positionGain": -17,
-      "pointsGain": -51,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/20723.png"
+      "logo": "https://media.api-sports.io/football/teams/15622.png"
     },
     {
       "name": "Democrata SL",
@@ -2933,6 +2982,30 @@
       "logo": "https://media.api-sports.io/football/teams/13081.png"
     },
     {
+      "name": "Ipatinga",
+      "state": "MG",
+      "rank2026": 178,
+      "points2026": 204,
+      "rank2027": 195,
+      "points2027": 153,
+      "positionGain": -17,
+      "pointsGain": -51,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/12277.png"
+    },
+    {
+      "name": "Avenida",
+      "state": "RS",
+      "rank2026": 178,
+      "points2026": 204,
+      "rank2027": 195,
+      "points2027": 153,
+      "positionGain": -17,
+      "pointsGain": -51,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/2205.png"
+    },
+    {
       "name": "Pacajus",
       "state": "CE",
       "rank2026": 161,
@@ -2943,6 +3016,18 @@
       "pointsGain": -102,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/12920.png"
+    },
+    {
+      "name": "Cametá",
+      "state": "PA",
+      "rank2026": 178,
+      "points2026": 204,
+      "rank2027": 195,
+      "points2027": 153,
+      "positionGain": -17,
+      "pointsGain": -51,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/20723.png"
     },
     {
       "name": "Serra",
@@ -2957,131 +3042,119 @@
       "logo": null
     },
     {
-      "name": "São José",
-      "state": "SP",
-      "rank2026": 178,
-      "points2026": 204,
-      "rank2027": 195,
-      "points2027": 153,
-      "positionGain": -17,
-      "pointsGain": -51,
+      "name": "Resende",
+      "state": "RJ",
+      "rank2026": 173,
+      "points2026": 228,
+      "rank2027": 202,
+      "points2027": 152,
+      "positionGain": -29,
+      "pointsGain": -76,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/15622.png"
+      "logo": "https://media.api-sports.io/football/teams/4857.png"
     },
     {
       "name": "Caucaia",
       "state": "CE",
       "rank2026": 157,
       "points2026": 279,
-      "rank2027": 201,
+      "rank2027": 202,
       "points2027": 152,
-      "positionGain": -44,
+      "positionGain": -45,
       "pointsGain": -127,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/10000.png"
-    },
-    {
-      "name": "Cordino",
-      "state": "MA",
-      "rank2026": 173,
-      "points2026": 228,
-      "rank2027": 201,
-      "points2027": 152,
-      "positionGain": -28,
-      "pointsGain": -76,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/7773.png"
     },
     {
       "name": "Falcon",
       "state": "SE",
       "rank2026": 173,
       "points2026": 228,
-      "rank2027": 201,
+      "rank2027": 202,
       "points2027": 152,
-      "positionGain": -28,
+      "positionGain": -29,
       "pointsGain": -76,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/18299.png"
     },
     {
-      "name": "Real Ariquemes",
-      "state": "RO",
-      "rank2026": 169,
-      "points2026": 238,
-      "rank2027": 201,
-      "points2027": 152,
-      "positionGain": -32,
-      "pointsGain": -86,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/2219.png"
-    },
-    {
-      "name": "Resende",
-      "state": "RJ",
+      "name": "Cordino",
+      "state": "MA",
       "rank2026": 173,
       "points2026": 228,
-      "rank2027": 201,
+      "rank2027": 202,
       "points2027": 152,
-      "positionGain": -28,
+      "positionGain": -29,
       "pointsGain": -76,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/4857.png"
+      "logo": "https://media.api-sports.io/football/teams/7773.png"
     },
     {
       "name": "São Francisco",
       "state": "AC",
       "rank2026": 173,
       "points2026": 228,
-      "rank2027": 201,
+      "rank2027": 202,
       "points2027": 152,
-      "positionGain": -28,
+      "positionGain": -29,
       "pointsGain": -76,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/10855.png"
     },
     {
-      "name": "Murici",
-      "state": "AL",
-      "rank2026": 158,
-      "points2026": 276,
-      "rank2027": 207,
-      "points2027": 150,
-      "positionGain": -49,
-      "pointsGain": -126,
+      "name": "Real Ariquemes",
+      "state": "RO",
+      "rank2026": 169,
+      "points2026": 238,
+      "rank2027": 202,
+      "points2027": 152,
+      "positionGain": -33,
+      "pointsGain": -86,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/1210.png"
+      "logo": "https://media.api-sports.io/football/teams/2219.png"
     },
     {
       "name": "Villa Nova",
       "state": "MG",
       "rank2026": 184,
       "points2026": 200,
-      "rank2027": 207,
+      "rank2027": 208,
       "points2027": 150,
-      "positionGain": -23,
+      "positionGain": -24,
       "pointsGain": -50,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/7869.png"
     },
     {
-      "name": "Betim",
-      "state": "MG",
+      "name": "Murici",
+      "state": "AL",
+      "rank2026": 158,
+      "points2026": 276,
+      "rank2027": 208,
+      "points2027": 150,
+      "positionGain": -50,
+      "pointsGain": -126,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/1210.png"
+    },
+    {
+      "name": "Primavera",
+      "state": "SP",
       "rank2026": null,
       "points2026": null,
-      "rank2027": 209,
+      "rank2027": 210,
       "points2027": 125,
       "positionGain": null,
       "pointsGain": null,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/13086.png"
+      "logo": "https://media.api-sports.io/football/teams/10039.png"
     },
     {
       "name": "Desportiva",
       "state": "ES",
       "rank2026": null,
       "points2026": null,
-      "rank2027": 209,
+      "rank2027": 210,
       "points2027": 125,
       "positionGain": null,
       "pointsGain": null,
@@ -3093,24 +3166,12 @@
       "state": "AP",
       "rank2026": 209,
       "points2026": 100,
-      "rank2027": 209,
+      "rank2027": 210,
       "points2027": 125,
-      "positionGain": 0,
+      "positionGain": -1,
       "pointsGain": 25,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/10861.png"
-    },
-    {
-      "name": "Primavera",
-      "state": "SP",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 209,
-      "points2027": 125,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/10039.png"
     },
     {
       "name": "Nacional",
@@ -3161,8 +3222,8 @@
       "logo": "https://media.api-sports.io/football/teams/7769.png"
     },
     {
-      "name": "Barcelona",
-      "state": "RO",
+      "name": "Votuporanguense",
+      "state": "SP",
       "rank2026": 198,
       "points2026": 125,
       "rank2027": 217,
@@ -3170,19 +3231,7 @@
       "positionGain": -19,
       "pointsGain": -25,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/7823.png"
-    },
-    {
-      "name": "Dourados",
-      "state": "MS",
-      "rank2026": 198,
-      "points2026": 125,
-      "rank2027": 217,
-      "points2027": 100,
-      "positionGain": -19,
-      "pointsGain": -25,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/16480.png"
+      "logo": "https://media.api-sports.io/football/teams/2230.png"
     },
     {
       "name": "Nova Mutum",
@@ -3209,8 +3258,8 @@
       "logo": "https://media.api-sports.io/football/teams/18317.png"
     },
     {
-      "name": "Votuporanguense",
-      "state": "SP",
+      "name": "Barcelona",
+      "state": "RO",
       "rank2026": 198,
       "points2026": 125,
       "rank2027": 217,
@@ -3218,7 +3267,19 @@
       "positionGain": -19,
       "pointsGain": -25,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/2230.png"
+      "logo": "https://media.api-sports.io/football/teams/7823.png"
+    },
+    {
+      "name": "Dourados",
+      "state": "MS",
+      "rank2026": 198,
+      "points2026": 125,
+      "rank2027": 217,
+      "points2027": 100,
+      "positionGain": -19,
+      "pointsGain": -25,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/16480.png"
     },
     {
       "name": "Paraná",
@@ -3231,6 +3292,30 @@
       "pointsGain": -221,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/122.png"
+    },
+    {
+      "name": "Oeste",
+      "state": "SP",
+      "rank2026": 160,
+      "points2026": 260,
+      "rank2027": 223,
+      "points2027": 76,
+      "positionGain": -63,
+      "pointsGain": -184,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/143.png"
+    },
+    {
+      "name": "URT",
+      "state": "MG",
+      "rank2026": 194,
+      "points2026": 152,
+      "rank2027": 223,
+      "points2027": 76,
+      "positionGain": -29,
+      "pointsGain": -76,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/2228.png"
     },
     {
       "name": "Grêmio Anápolis",
@@ -3257,18 +3342,6 @@
       "logo": "https://media.api-sports.io/football/teams/7874.png"
     },
     {
-      "name": "Oeste",
-      "state": "SP",
-      "rank2026": 160,
-      "points2026": 260,
-      "rank2027": 223,
-      "points2027": 76,
-      "positionGain": -63,
-      "pointsGain": -184,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/143.png"
-    },
-    {
       "name": "São Raimundo",
       "state": "AM",
       "rank2026": 194,
@@ -3281,18 +3354,6 @@
       "logo": "https://media.api-sports.io/football/teams/10864.png"
     },
     {
-      "name": "URT",
-      "state": "MG",
-      "rank2026": 194,
-      "points2026": 152,
-      "rank2027": 223,
-      "points2027": 76,
-      "positionGain": -29,
-      "pointsGain": -76,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/2228.png"
-    },
-    {
       "name": "Portuguesa Santista",
       "state": "SP",
       "rank2026": 209,
@@ -3303,6 +3364,54 @@
       "pointsGain": -25,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/10023.png"
+    },
+    {
+      "name": "Pérolas Negras",
+      "state": "RJ",
+      "rank2026": 202,
+      "points2026": 102,
+      "rank2027": 229,
+      "points2027": 51,
+      "positionGain": -27,
+      "pointsGain": -51,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/17738.png"
+    },
+    {
+      "name": "Juventus",
+      "state": "SC",
+      "rank2026": 189,
+      "points2026": 153,
+      "rank2027": 229,
+      "points2027": 51,
+      "positionGain": -40,
+      "pointsGain": -102,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/12912.png"
+    },
+    {
+      "name": "Próspera",
+      "state": "SC",
+      "rank2026": 202,
+      "points2026": 102,
+      "rank2027": 229,
+      "points2027": 51,
+      "positionGain": -27,
+      "pointsGain": -51,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/15614.png"
+    },
+    {
+      "name": "Crato",
+      "state": "CE",
+      "rank2026": 202,
+      "points2026": 102,
+      "rank2027": 229,
+      "points2027": 51,
+      "positionGain": -27,
+      "pointsGain": -51,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/13092.png"
     },
     {
       "name": "Afogados",
@@ -3329,8 +3438,8 @@
       "logo": "https://media.api-sports.io/football/teams/15615.png"
     },
     {
-      "name": "Crato",
-      "state": "CE",
+      "name": "São Paulo Crystal",
+      "state": "PB",
       "rank2026": 202,
       "points2026": 102,
       "rank2027": 229,
@@ -3338,7 +3447,7 @@
       "positionGain": -27,
       "pointsGain": -51,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/13092.png"
+      "logo": "https://media.api-sports.io/football/teams/12911.png"
     },
     {
       "name": "Juventude",
@@ -3353,16 +3462,16 @@
       "logo": "https://media.api-sports.io/football/teams/10676.png"
     },
     {
-      "name": "Juventus",
-      "state": "SC",
-      "rank2026": 189,
-      "points2026": 153,
+      "name": "Quatro de Julho",
+      "state": "PI",
+      "rank2026": 159,
+      "points2026": 264,
       "rank2027": 229,
       "points2027": 51,
-      "positionGain": -40,
-      "pointsGain": -102,
+      "positionGain": -70,
+      "pointsGain": -213,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/12912.png"
+      "logo": "https://media.api-sports.io/football/teams/7838.png"
     },
     {
       "name": "Náutico",
@@ -3377,88 +3486,16 @@
       "logo": "https://media.api-sports.io/football/teams/7876.png"
     },
     {
-      "name": "Próspera",
-      "state": "SC",
-      "rank2026": 202,
-      "points2026": 102,
-      "rank2027": 229,
-      "points2027": 51,
-      "positionGain": -27,
-      "pointsGain": -51,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/15614.png"
-    },
-    {
-      "name": "Pérolas Negras",
-      "state": "RJ",
-      "rank2026": 202,
-      "points2026": 102,
-      "rank2027": 229,
-      "points2027": 51,
-      "positionGain": -27,
-      "pointsGain": -51,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/17738.png"
-    },
-    {
-      "name": "Quatro de Julho",
-      "state": "PI",
-      "rank2026": 159,
-      "points2026": 264,
-      "rank2027": 229,
-      "points2027": 51,
-      "positionGain": -70,
-      "pointsGain": -213,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/7838.png"
-    },
-    {
-      "name": "São Paulo Crystal",
-      "state": "PB",
-      "rank2026": 202,
-      "points2026": 102,
-      "rank2027": 229,
-      "points2027": 51,
-      "positionGain": -27,
-      "pointsGain": -51,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/12911.png"
-    },
-    {
-      "name": "América",
-      "state": "SE",
-      "rank2026": null,
-      "points2026": null,
+      "name": "Marília",
+      "state": "SP",
+      "rank2026": 209,
+      "points2026": 100,
       "rank2027": 239,
       "points2027": 50,
-      "positionGain": null,
-      "pointsGain": null,
+      "positionGain": -30,
+      "pointsGain": -50,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/18298.png"
-    },
-    {
-      "name": "Baré",
-      "state": "RR",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 239,
-      "points2027": 50,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/7840.png"
-    },
-    {
-      "name": "Bragantino",
-      "state": "PA",
-      "rank2026": null,
-      "points2026": null,
-      "rank2027": 239,
-      "points2027": 50,
-      "positionGain": null,
-      "pointsGain": null,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/2207.png"
+      "logo": "https://media.api-sports.io/football/teams/10035.png"
     },
     {
       "name": "Glória",
@@ -3473,20 +3510,8 @@
       "logo": "https://media.api-sports.io/football/teams/10047.png"
     },
     {
-      "name": "Marília",
-      "state": "SP",
-      "rank2026": 209,
-      "points2026": 100,
-      "rank2027": 239,
-      "points2027": 50,
-      "positionGain": -30,
-      "pointsGain": -50,
-      "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/10035.png"
-    },
-    {
-      "name": "Pantanal",
-      "state": "MS",
+      "name": "Bragantino",
+      "state": "PA",
       "rank2026": null,
       "points2026": null,
       "rank2027": 239,
@@ -3494,10 +3519,22 @@
       "positionGain": null,
       "pointsGain": null,
       "provisional": false,
-      "logo": "https://media.api-sports.io/football/teams/22828.png"
+      "logo": "https://media.api-sports.io/football/teams/2207.png"
     },
     {
-      "name": "Vasco da Gama",
+      "name": "América",
+      "state": "SE",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 239,
+      "points2027": 50,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/18298.png"
+    },
+    {
+      "name": "Vasco",
       "state": "AC",
       "rank2026": null,
       "points2026": null,
@@ -3507,6 +3544,30 @@
       "pointsGain": null,
       "provisional": false,
       "logo": "https://media.api-sports.io/football/teams/6370.png"
+    },
+    {
+      "name": "Baré",
+      "state": "RR",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 239,
+      "points2027": 50,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/7840.png"
+    },
+    {
+      "name": "FC Pantanal",
+      "state": "MS",
+      "rank2026": null,
+      "points2026": null,
+      "rank2027": 239,
+      "points2027": 50,
+      "positionGain": null,
+      "pointsGain": null,
+      "provisional": false,
+      "logo": "https://media.api-sports.io/football/teams/22828.png"
     },
     {
       "name": "Salgueiro",
