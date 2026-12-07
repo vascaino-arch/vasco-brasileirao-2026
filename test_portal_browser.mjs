@@ -214,7 +214,11 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.match(await page.locator('#rankingVascoRank').innerText(),/5º/);
    assert.match(await page.locator('#rankingVascoPointsGain').innerText(),/\+1\.620/);
    assert.match(await page.locator('#rankingVascoGap').innerText(),/740 pts para o 4º colocado/);
-   assert.ok((await page.locator('#rankingVascoCrest').getAttribute('src')).includes('teams/133.png'),'Vasco crest must load from the club image field');
+   await page.evaluate(()=>decoratePortalCrests());
+   const expectedCrest=await page.evaluate(()=>window.VERIFIED_CRESTS.Vasco);
+   assert.equal(await page.locator('#rankingVascoCrest').getAttribute('src'),expectedCrest,'ranking header must use the current portal crest');
+   assert.equal(await vasco.locator('img.ranking-row-crest').getAttribute('src'),expectedCrest,'ranking row must use the same crest');
+   assert.equal(await page.locator('#rankingCbfRows tr:not(.ranking-vasco) img,#rankingCbfRows tr:not(.ranking-vasco) svg').count(),0,'no other club crest may appear in ranking');
    await page.locator('#rankingCbfSearch').fill('Vasco da Gama RJ');
    assert.equal(await page.locator('#rankingCbfRows tr').count(),1,'club search must filter the ranking by full club name');
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
