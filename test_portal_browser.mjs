@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {performance} from 'node:perf_hooks';
 import {chromium} from 'playwright';
 
 // Reconstitui um estado de teste anterior à R38 sem alterar a base histórica publicada.
@@ -33,6 +34,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   const u=new URL(route.request().url());
   if(u.origin===origin&&u.pathname.endsWith('/data.json'))return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(fixture)});
   if(u.origin===origin||u.hostname==='cdn.jsdelivr.net')return route.continue();
+  const crest=u.hostname==='images.fotmob.com'&&u.pathname.match(/^\/image_resources\/logo\/teamlogo\/(\d+)\.png$/);
+  if(crest){return route.fulfill({status:200,contentType:'image/png',body:readFileSync('export-assets/fotmob/'+crest[1]+'.png')});}
   return route.abort();
  });
  try{
@@ -82,7 +85,9 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.ok(result.width>viewport.width*1.5,'PNG must be rendered in high resolution: '+JSON.stringify(result));
    assert.ok(result.height>400,'PNG must include the full section: '+JSON.stringify(result));
    assert.ok(result.red,'top red brand stripe missing: '+JSON.stringify(result));
-   assert.equal(await page.locator('#simulador .image-export-actions').count(),3,'simulator must offer unified and individual image exports');
+   const simBars=page.locator('#simulador .image-export-actions');
+   assert.ok(await simBars.count()>=3,'simulator must offer unified and individual image exports');
+   for(const bar of await simBars.all()){assert.equal(await bar.locator('[data-portal-pdf="hd"]').count(),1);assert.equal(await bar.locator('[data-portal-pdf="vector"]').count(),1);}
    await page.locator('#portalExportPreview').screenshot({path:'portal-'+label+'-export.png'});
   });
   await check(label+' club crests and individual pre-match export controls',async()=>{
@@ -91,6 +96,41 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.ok(await page.locator('#matches .portal-club-crest').count()>=20);
    const counts=await page.locator('#preMatch .pm-card').evaluateAll(cards=>cards.map(c=>!!c.querySelector('.image-export-actions')));
    assert.ok(counts.length>=8&&counts.every(Boolean),'every pre-match card must offer export: '+JSON.stringify(counts));
+  });
+  await check(label+' 480 DPI PDF downloads with local crests despite denied external CORS',async()=>{
+   const bar=page.locator('[data-image-export="Forma recente por mando"]');
+   assert.equal(await bar.count(),1);
+   const expected=await page.locator('#preMatch .pm-scoreline .portal-club-crest').count();
+   assert.ok(expected>=2,'both crest elements expected');
+   const local=await page.evaluate(async()=>{
+    const u='./export-assets/fotmob/10276.png';
+    const res=await fetch(u);return {ok:res.ok,type:res.headers.get('content-type'),size:(await res.arrayBuffer()).byteLength};
+   });
+   assert.ok(local.ok&&local.type.includes('image/png')&&local.size>100,'same-origin mirror must contain a real PNG');
+   // Verify badges and crest assets are present in the shared capture, not just on the live page.
+   const original=await page.evaluate(async()=>{
+    const source=document.querySelector('#preMatch .pm-scoreline');
+    const c=await exportPortalCanvas(['preMatch','Forma recente por mando',[],['pmFixtureSelect'],source]);
+    const ctx=c.getContext('2d'),p=ctx.getImageData(0,0,c.width,c.height).data;let green=0,yellow=0;
+    for(let i=0;i<p.length;i+=16){const r=p[i],g=p[i+1],b=p[i+2];if(g>r+40&&g>b+25)green++;if(r>220&&g>150&&b<150)yellow++;}
+    return {green,yellow,width:c.width,height:c.height};
+   });
+   assert.ok(original.green>20&&original.yellow>20,'green and yellow form badges must survive PNG capture');
+   for(const mode of ['hd','vector']){
+    const start=performance.now();
+    const [download]=await Promise.all([page.waitForEvent('download',{timeout:90000}),bar.locator('[data-portal-pdf="'+mode+'"]').click()]);
+    const path='portal-'+label+'-'+mode+'.pdf';await download.saveAs(path);
+    const bytes=readFileSync(path),raw=bytes.toString('latin1');
+    assert.ok(raw.startsWith('%PDF-')&&bytes.length>1000,'valid nonempty PDF required');
+    assert.match(raw,/\/Subtype\s*\/Image/,'PDF must include image objects');
+    if(mode==='hd'){
+     assert.match(download.suggestedFilename(),/480dpi\.pdf$/);
+     const pages=(raw.match(/\/Type\s*\/Page\b/g)||[]).length,images=(raw.match(/\/Subtype\s*\/Image\b/g)||[]).length;
+     assert.equal(images,pages,'HD PDF must use a single JPEG image per page');
+     assert.match(raw,/\/DCTDecode/);
+    }else{assert.match(raw,/\/Type\s*\/Font\b/,'vector PDF must include text fonts');}
+    console.log(label+' '+mode+' PDF: '+bytes.length+' bytes, '+Math.round(performance.now()-start)+' ms');
+   }
   });
   await check(label+' full standings PNG includes scrollable rows',async()=>{
    const result=await page.evaluate(async()=>{
@@ -183,7 +223,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal((await inlineCalendar.locator('.calendar-brand--bottom').innerText()).replace(/\s+/g,' ').trim(),'✠ VASCAÍNO 1898 · CENTRAL DE ESTATÍSTICAS','bottom panel watermark must be visible');
    assert.ok(await inlineCalendar.locator('.calendar-brand--top').evaluate(el=>getComputedStyle(el).opacity)>0,'top watermark must remain visible');
    await inlineCalendar.locator('.image-export-actions').waitFor({state:'visible',timeout:15000});
-   assert.equal(await inlineCalendar.locator('.image-export-actions button').count(),2,'inline calendar must include HD copy and PNG export controls');
+   assert.equal(await inlineCalendar.locator('.image-export-actions button').count(),4,'inline calendar must include HD copy, PNG and both PDF controls');
+   assert.equal(await inlineCalendar.locator('[data-portal-pdf]').count(),2);
    assert.match(await inlineCalendar.locator('.image-export-actions').innerText(),/Copiar imagem HD/);
    assert.match(await inlineCalendar.locator('.image-export-actions').innerText(),/PNG/);
    assert.equal(await page.locator('#calendar2027Dialog').isVisible(),false,'calendar modal must remain closed before release');
@@ -253,7 +294,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    await page.waitForFunction(()=>{const el=document.querySelector('#calendar2027 .calendar-visual img');return !!el&&el.complete&&el.naturalWidth>0;},{},{timeout:15000});
    assert.equal(await image.evaluate(el=>el.naturalWidth),1280,'calendar artwork must load in full resolution');
    assert.equal(await calendar.locator('.calendar-actions a').count(),2,'official PDF and CBF publication links must remain available');
-   assert.equal(await calendar.locator('.image-export-actions button').count(),2,'calendar HD and PNG controls remain available');
+   assert.equal(await calendar.locator('.image-export-actions button').count(),4,'calendar HD, PNG and both PDF controls remain available');
+   assert.equal(await calendar.locator('[data-portal-pdf]').count(),2);
    assert.equal((await calendar.locator('.calendar-brand--top').innerText()).replace(/\s+/g,' ').trim(),'✠ VASCAÍNO 1898');
    assert.equal((await calendar.locator('.calendar-brand--bottom').innerText()).replace(/\s+/g,' ').trim(),'✠ VASCAÍNO 1898 · CENTRAL DE ESTATÍSTICAS');
    await page.locator('#rankingCbfToggle').click();
