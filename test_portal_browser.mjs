@@ -191,11 +191,15 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await check(label+' CBF ranking panel and Vasco highlight',async()=>{
    const toggle=page.locator('#rankingCbfToggle');
    assert.equal(await toggle.count(),1,'Ranking CBF button must appear in the 2027 season controls');
-   await toggle.click();
+   assert.equal(await toggle.evaluate(el=>el.nextElementSibling?.className),'season-note','Ranking CBF must be the last navigation button');
    const panel=page.locator('#rankingCbfPanel');
+   assert.equal(await panel.isVisible(),false);
+   await toggle.click();
    await panel.waitFor({state:'visible'});
    await page.locator('#rankingCbfRows tr').first().waitFor({state:'visible',timeout:15000});
-   assert.equal(await page.locator('#rankingCbfRows tr').count(),246,'full 246-club projection must render');
+   assert.equal(await page.locator('#rankingCbfRows tr').count(),40,'the first 40 clubs must render immediately');
+   assert.match(await page.locator('#rankingCbfRows tr').last().innerText(),/40º/);
+   assert.match(await page.locator('#rankingCbfShown').innerText(),/40 primeiros clubes/);
    assert.equal(await page.locator('#rankingCbfBadge').innerText(),'PROJEÇÃO NÃO OFICIAL','projection must be clearly distinguished from an official CBF release');
    assert.match(await page.locator('#rankingCbfStatus').innerText(),/246 clubes/);
    const vasco=page.locator('#rankingCbfRows tr.ranking-vasco');
