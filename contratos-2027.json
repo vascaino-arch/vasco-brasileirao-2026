@@ -797,6 +797,12 @@
       "label": "GE — jogadores emprestados pelo Vasco, 03/10/2026",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/10/03/lyncon-em-alta-sforza-titular-e-mais-veja-como-estao-os-atletas-emprestados-pelo-vasco.ghtml",
       "status": "Notícia informa que Loide Augusto retornou do empréstimo ao Çaykur Rizespor e aguardava definição de futuro."
+    },
+    "pedrosaPhillipe0712": {
+      "label": "Lucas Pedrosa / Canal do Pedrosa — renovação encaminhada, 07/12/2026 (via NETVASCO)",
+      "url": "https://www.netvasco.com.br/n/397920/vasco-encaminha-a-renovacao-do-contrato-do-goleiro-phillipe-gabriel-ate-o-fim-de-2031",
+      "status": "Notícia de renovação encaminhada até o fim de 2031; contrato ainda não assinado. Data de 31/12/2031 informada pelo usuário; assinatura e registro oficial pendentes.",
+      "date": "2026-12-07"
     }
   },
   "rows": [
@@ -1430,15 +1436,16 @@
     {
       "name": "Phillipe Gabriel",
       "position": "Goleiro",
-      "end": "2027-12-31",
-      "type": "vínculo a confirmar",
+      "end": "2031-12-31",
+      "type": "renovação encaminhada; registro a confirmar",
       "status": "cruzamento parcial",
       "sources": [
         "image",
         "uol",
-        "ge9"
+        "ge9",
+        "pedrosaPhillipe0712"
       ],
-      "note": "",
+      "note": "Lucas Pedrosa informou em 07/12/2026 que a renovação está encaminhada até o fim de 2031, ainda sem assinatura. Novo vencimento previsto: 31/12/2031 (informado pelo usuário); vencimento anteriormente cadastrado: 31/12/2027. Aguardando anúncio oficial e confirmação BIRA/BID.",
       "ageSources": [
         "dobPhillipeGabriel"
       ],
@@ -1453,7 +1460,8 @@
       ],
       "preferredAlias": "Phillipe Gabriel",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "changeStatus": "renovação encaminhada"
     },
     {
       "name": "Puma Rodríguez",
@@ -3988,6 +3996,10 @@
     {
       "date": "2026-12-06",
       "note": "Ajuste dos retornos de empréstimo para 2027: Benjamín Garré e Juan Sforza passam a constar explicitamente como retornos ao Vasco, e não como jogadores que permanecerão emprestados. Ambos seguem incluídos nos 12 vínculos estrangeiros para 2027 enquanto não houver venda ou novo empréstimo formalizado. O registro de Sforza na tabela de empréstimos foi corrigido; Garré foi incluído nela. Loide Augusto foi marcado como retorno de empréstimo já concluído em 2026."
+    },
+    {
+      "date": "2026-12-07",
+      "note": "Phillipe Gabriel: vencimento previsto atualizado de 31/12/2027 para 31/12/2031, conforme notícia de Lucas Pedrosa reproduzida pelo NETVASCO e data informada pelo usuário. Renovação encaminhada, ainda não assinada; anúncio oficial e registro BIRA/BID pendentes. Sem duplicação."
     }
   ],
   "ageChecked": "2026-12-06"
