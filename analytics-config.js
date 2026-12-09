@@ -1,5 +1,5 @@
 window.vascainoAnalytics = {
-  endpoint: "",
+  endpoint: "https://vascaino1898-analytics.juanpatrickmagalhaesazevedo.workers.dev",
   contact: "juanpatrickmagalhaesazevedo@gmail.com",
-  approximateLocation: false,
+  approximateLocation: true,
 };

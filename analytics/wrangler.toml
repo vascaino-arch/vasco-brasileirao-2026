@@ -9,7 +9,7 @@ enabled = false
 
 [vars]
 PORTAL_ORIGIN = "https://vascaino-arch.github.io"
-GEO_ENABLED = "false"
+GEO_ENABLED = "true"
 ALERTS_ENABLED = "false"
 
 [triggers]
@@ -18,7 +18,7 @@ crons = ["7 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "vascaino1898-analytics"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "b8fa8509-143a-4a9d-a4b5-cab3830c5820"
 
 [[ratelimits]]
 name = "EVENT_LIMIT"
