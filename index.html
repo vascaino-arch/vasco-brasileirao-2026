@@ -1845,4 +1845,4 @@ let calendarNoticeTimer;
 function scheduleCalendarNotices(){clearTimeout(calendarNoticeTimer);refreshCalendarNotices();calendarNoticeTimer=setTimeout(scheduleCalendarNotices,60000-Date.now()%60000+25);}
 scheduleCalendarNotices();document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleCalendarNotices();});
 setInterval(refreshPortalDates,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPortalDates();});
-</script></body></html>
+</script><script defer src="./analytics-config.js"></script><script defer src="./analytics-client.js"></script></body></html>

@@ -1,0 +1,29 @@
+name = "vascaino1898-analytics"
+main = "worker.mjs"
+compatibility_date = "2026-12-08"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+PORTAL_ORIGIN = "https://vascaino-arch.github.io"
+GEO_ENABLED = "false"
+ALERTS_ENABLED = "false"
+
+[triggers]
+crons = ["7 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vascaino1898-analytics"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[ratelimits]]
+name = "EVENT_LIMIT"
+namespace_id = "18982026"
+
+[ratelimits.simple]
+limit = 120
+period = 60
