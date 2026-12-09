@@ -3,7 +3,7 @@ set -euo pipefail
 mkdir -p public
 cp index.html ranking-cbf.json data.json extras.js match-preview.js historical-matches.json match-context.json match-context-fallback.json match-context-archive.json season-index.json manifest.webmanifest icon.svg sw.js public/
 cp sao-januario-aerea.jpg public/
-cp calendario-2027.svg contratos.html contratos.js contratos-2027.json public/
+cp calendario-2027.svg contratos.html contratos.js contratos-2027.json contratacoes-saf.json contratacoes-saf.js public/
 cp -r temporadas public/
 # Mirror the exact FotMob PNGs used by the dashboard into the same Pages origin.
 # No credentials, no third-party proxy, no changes to season data or live scores.
