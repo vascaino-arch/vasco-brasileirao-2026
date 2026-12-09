@@ -38,10 +38,10 @@ function layout(data){
  let y=rowBottom+8;rect(margin,y,560,50,'#252b36',5);txt(margin+12,y+18,'TOTAL GERAL IDENTIFICADO',13,'#cdd1d7',true);txt(margin+12,y+40,'R$ '+fmt(sum(all))+' milhões',22,'#fff',true);
  rect(591,y,620,50,'#971d2e',5);txt(603,y+18,'TOTAL PROJETADO',13,'#fff',true);txt(603,y+40,'R$ '+fmt(sum(all)+projection(all))+' milhões',22,'#fff',true);
  rect(1222,y,560,50,'#252b36',5);txt(1234,y+20,''+data.directors.length+' diretores / gestores',14,'#fff',true);txt(1234,y+39,all.length+' registros · atualização histórica contínua',12,'#cdd1d7');y+=60;
- rect(margin,y,W-2*margin,102,'#191f27',5);txt(margin+10,y+17,'LEGENDA E OBSERVAÇÕES',13,'#f4c85e',true);
+ const noteLines=data.notes.flatMap(note=>wrap(note,200));const noteH=54+noteLines.length*14;rect(margin,y,W-2*margin,noteH,'#191f27',5);txt(margin+10,y+17,'LEGENDA E OBSERVAÇÕES',13,'#f4c85e',true);
  txt(margin+10,y+34,'C compra definitiva · E empréstimo · L livre · E+O opção de compra · OC obrigação · E+OC empréstimo com obrigação · D direitos adicionais · E renov. renovação · Pré pré-contrato',11,'#d4d8dd');
- for(let i=0;i<data.notes.length;i++){const lines=wrap(data.notes[i],205);for(let j=0;j<lines.length;j++)txt(margin+10,y+50+i*16+j*12,lines[j],10,'#d4d8dd');}
- y+=112;logo(margin,y);txt(W-margin,y+18,'Levantamento do administrador · transcrição ainda sem auditoria individual',11,'#b7bec8',false,'right');H=y+40;
+ for(let i=0;i<noteLines.length;i++)txt(margin+10,y+50+i*14,noteLines[i],10,'#d4d8dd');
+ y+=noteH+10;logo(margin,y);txt(W-margin,y+18,'Levantamento do administrador · transcrição ainda sem auditoria individual',11,'#b7bec8',false,'right');H=y+40;
  p[0].h=H;return {W,H,p};
 }
 function wrap(s,n){const out=[];let line='';for(const w of s.split(' ')){if((line+' '+w).trim().length>n){out.push(line);line=w;}else line=(line+' '+w).trim();}if(line)out.push(line);return out;}
@@ -59,7 +59,7 @@ async function vectorPdf(){
  pdf.save('vascaino-1898-contratacoes-saf.pdf');
 }
 async function hdPdf(){
- await jsPdf();const scale=5,W=art.W,H=art.H;if(W*H*scale*scale>28000000&&/Android|iPhone|iPad/i.test(navigator.userAgent))throw Error('O PDF 480 DPI integral excede o orçamento de memória móvel. Use PDF vetorial (sem perda de nitidez).');
+ await jsPdf();const scale=5,W=art.W,H=art.H;if((W*H*scale*scale>28000000||W*scale>8192||H*scale>8192)&&/Android|iPhone|iPad/i.test(navigator.userAgent))throw Error('O PDF 480 DPI integral excede o orçamento de memória móvel. Use PDF vetorial (sem perda de nitidez).');
  const c=await canvas(scale),pdf=new window.jspdf.jsPDF({orientation:W>=H?'landscape':'portrait',unit:'pt',format:[W*.75,H*.75],compress:true});pdf.addImage(c.toDataURL('image/jpeg',.96),'JPEG',0,0,W*.75,H*.75);pdf.save('vascaino-1898-contratacoes-saf-480dpi.pdf');c.width=c.height=1;
 }
 async function xlsx(){
