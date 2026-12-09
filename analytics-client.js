@@ -1,6 +1,6 @@
 (() => {
   const config = window.vascainoAnalytics;
-  if (!config?.endpoint || !config.contact || !window.isSecureContext) return;
+  if (!config?.endpoint || !window.isSecureContext) return;
   const settings = "vascaino-metricas-v1";
   const browserKey = settings + "-navegador";
   const sessionKey = settings + "-sessao";
@@ -23,7 +23,10 @@
   notice.textContent = "Com seu aceite, o Vascaíno 1898 usa um identificador aleatório neste navegador para medir acessos, sessões e presença. " +
     (config.approximateLocation ? "O Cloudflare estima a cidade e o estado pela conexão. O painel guarda apenas o prefixo do IP e a localização aproximada. " : "") +
     "Os registros de audiência são mantidos por até 30 dias, além da rotina horária de limpeza. No plano gratuito, cópias de recuperação do Cloudflare podem conservar esses registros por mais sete dias. O total agrupado é mantido. " +
-    "Alertas opcionais por Telegram informam apenas o horário de início da sessão. Você pode retirar o aceite aqui. Para exercer seus direitos sobre esses dados, fale com a administração do Vascaíno 1898 em " + config.contact + ".";
+    "Alertas opcionais por Telegram informam apenas o horário de início da sessão. Você pode retirar o aceite aqui.";
+  if (config.contact) {
+    notice.textContent += " Para exercer seus direitos sobre esses dados, fale com a administração do Vascaíno 1898 em " + config.contact + ".";
+  }
   const accept = document.createElement("button");
   accept.type = "button";
   accept.textContent = "Aceitar medição";
