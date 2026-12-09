@@ -41,7 +41,13 @@ function layout(data){
  const noteLines=data.notes.flatMap(note=>wrap(note,200));const noteH=54+noteLines.length*14;rect(margin,y,W-2*margin,noteH,'#191f27',5);txt(margin+10,y+17,'LEGENDA E OBSERVAÇÕES',13,'#f4c85e',true);
  txt(margin+10,y+34,'C compra definitiva · E empréstimo · L livre · E+O opção de compra · OC obrigação · E+OC empréstimo com obrigação · D direitos adicionais · E renov. renovação · Pré pré-contrato',11,'#d4d8dd');
  for(let i=0;i<noteLines.length;i++)txt(margin+10,y+50+i*14,noteLines[i],10,'#d4d8dd');
- y+=noteH+10;logo(margin,y);txt(W-margin,y+18,'Levantamento do administrador · transcrição ainda sem auditoria individual',11,'#b7bec8',false,'right');H=y+40;
+ y+=noteH+9;
+ const references=['ge','ESPN','UOL','Lance!','O Dia','Record','comunicados oficiais dos clubes'];
+ const sourceHosts=[...new Set(all.flatMap(r=>{try{return r.sourceUrl?[new URL(r.sourceUrl).hostname.replace(/^www\./,'')]:[];}catch(e){return [];}}))];
+ const sourceLines=['Referências citadas no levantamento original: '+references.join(' · ')+'.', 'Origem: arte do administrador de 08/12/2026; valores aproximados. A conferência dos artigos e dos valores individuais permanece pendente.', ...(sourceHosts.length?['Domínios com links individuais na base: '+sourceHosts.join(' · ')+'.']:[])].flatMap(s=>wrap(s,180));
+ const sourceH=38+sourceLines.length*17;rect(margin,y,W-2*margin,sourceH,'#191f27',5);txt(margin+10,y+20,'FONTES DOS VALORES E PESQUISAS',15,'#f4c85e',true);
+ sourceLines.forEach((line,i)=>txt(margin+10,y+39+i*17,line,12,'#e0e4e8'));
+ y+=sourceH+12;logo(margin,y);txt(W-margin,y+18,'Levantamento do administrador · transcrição ainda sem auditoria individual',11,'#b7bec8',false,'right');H=y+40;
  p[0].h=H;return {W,H,p};
 }
 function wrap(s,n){const out=[];let line='';for(const w of s.split(' ')){if((line+' '+w).trim().length>n){out.push(line);line=w;}else line=(line+' '+w).trim();}if(line)out.push(line);return out;}
@@ -80,7 +86,10 @@ async function init(){
  try{const r=await fetch('./contratacoes-saf.json',{cache:'no-cache'});if(!r.ok)throw Error('Base indisponível');state=await r.json();if(!Array.isArray(state.directors)||!state.directors.length)throw Error('Base de contratações inválida');
  art=layout(state);$('safTransferArt').innerHTML=svg(art);status.textContent='Data-base '+state.asOf.split('-').reverse().join('/')+' · '+state.directors.flatMap(flat).length+' registros · transcrição da arte enviada.';
  const run=(id,fn)=>$(id).onclick=async()=>{if(pending)return;pending=true;status.textContent='Preparando arquivo…';try{await fn();status.textContent='Exportação concluída.';}catch(e){status.textContent=e.message||'Falha na exportação';}finally{pending=false;}};
- run('safTransferPng',async()=>{const c=await canvas(3);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('Falha ao gerar PNG');download(blob,'vascaino-1898-contratacoes-saf-hd.png');c.width=c.height=1;});
+ const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ const png=async(scale)=>{const pixels=art.W*art.H*scale*scale;if(mobile&&(pixels>28000000||art.W*scale>8192||art.H*scale>8192))throw Error('Esta resolução excede o orçamento de memória móvel. Use PNG HD ou SVG vetorial.');const c=await canvas(scale);try{const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('Falha ao gerar PNG');download(blob,'vascaino-1898-contratacoes-saf-'+c.width+'px.png');}finally{c.width=c.height=1;}};
+ run('safTransferPng',()=>png(3));run('safTransferPngUltra',()=>png(4));
+ const scroll=$('safTransferArt').closest('.saf-art-scroll'),zoom=$('safTransferZoom');if(zoom&&scroll)zoom.onclick=()=>{const expanded=scroll.classList.toggle('saf-art-expanded');zoom.setAttribute('aria-pressed',String(expanded));zoom.textContent=expanded?'Ajustar à tela':'Ampliar arte';};
  run('safTransferSvg',async()=>download(new Blob([svg(art)],{type:'image/svg+xml'}),'vascaino-1898-contratacoes-saf.svg'));
  run('safTransferPdf',vectorPdf);run('safTransferPdfHD',hdPdf);run('safTransferXlsx',xlsx);
  }catch(e){status.textContent='Não foi possível carregar as contratações: '+e.message;}
