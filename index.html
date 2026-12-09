@@ -445,7 +445,7 @@ table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).z4>td:first-child{border-le
 <section class="panel" id="fixtures"><h2>Resultados e partidas pendentes</h2><p>Rodada selecionada acima. O painel consulta a base periodicamente; partidas ao vivo aparecem destacadas e não contam como encerradas.</p><div id="matches"></div></section>
 <section id="dados" class="panel"><h2>Dados e metodologia</h2><div class="grid" id="health"></div><h3>Fontes de dados e redundância</h3><div class="grid" id="providers"></div><details><summary>Registro da última consulta</summary><p id="healthDetail"></p></details><p id="sync"></p><p>Histórico reconstruído por rodada nominal a partir de resultados públicos. Jogos antecipados ou adiados podem alterar a data em que determinada posição foi observada; o gráfico não é uma série diária. A fonte usa pontos, vitórias, saldo e gols marcados; empates residuais podem diferir da CBF. Posições reproduzidas da fonte, sem inventar desempates. A rotina exige 10 placares encerrados, 20 clubes e consistência da classificação para adicionar nova rodada completa. Sem confirmação, conserva a base anterior. O saldo e os placares ainda não importados ficam como “—”.</p><p>Fontes automáticas: ESPN Scoreboard, football-data.org, API-Football e arquivo Rodada a Rodada. A CBF é referência oficial de conferência.</p><p>Consulta manual complementar: <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer">GE</a> · <a href="https://www.365scores.com/pt-br/football" target="_blank" rel="noopener noreferrer">365Scores</a> · <a href="https://www.flashscore.com.br/" target="_blank" rel="noopener noreferrer">Flashscore</a> · <a href="https://www.sofascore.com/" target="_blank" rel="noopener noreferrer">Sofascore</a> · <a href="https://www.fotmob.com/pt-BR" target="_blank" rel="noopener noreferrer">FotMob</a> · <a href="https://www.google.com/search?q=Brasileir%C3%A3o+S%C3%A9rie+A+placar+ao+vivo" target="_blank" rel="noopener noreferrer">Google</a>.</p><button id="reload">↻ Consultar base publicada</button> <a id="actions" href="https://github.com/vascaino-arch/vasco-brasileirao-2026/actions" target="_blank" rel="noopener noreferrer">Ver rotina de atualização</a></section>
 <section id="coachPerformance" class="panel" style="margin:16px 0"></section><div class="footer">Painel independente de acompanhamento do Vasco. Sem vínculo oficial com o clube ou com a CBF. Sem anúncios.</div></div><div id="error" class="error" hidden></div></main>
-<script src="./match-preview.js?v=59"></script><script src="./extras.js?v=40"></script><script src="./contratacoes-saf.js?v=1"></script><script>
+<script src="./match-preview.js?v=59"></script><script src="./extras.js?v=40"></script><script src="./contratacoes-saf.js?v=2"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 let data,complete,latest,teams,selected=new Set(),series=[],drawState=null;
@@ -644,7 +644,7 @@ async function loadRankingCbf(force=false){
 function toggleRankingCbf(){if(homepageRanking||portalView==='ranking'){const panel=$('rankingCbfPanel');panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});return;}location.href=seasonUrl(activeSeason,'ranking');}
 document.addEventListener('click',e=>{if(e.target.closest?.('#rankingCbfToggle')){e.preventDefault();toggleRankingCbf();return;}if(e.target.closest?.('#rankingCbfRefresh')){e.preventDefault();loadRankingCbf(true);return;}if(e.target.closest?.('#calendar2027Open')){e.preventDefault();if(calendarCbfReleased())location.href=portalView==='calendario'?seasonUrl(2027):seasonUrl(2027,'calendario');}});
 document.addEventListener('input',e=>{if(e.target?.id==='rankingCbfSearch')renderRankingCbfRows(rankingCbfData,e.target.value);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dedicatedCbfView&&!e.target?.matches?.('input,textarea,select'))location.href=seasonUrl(2027);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dedicatedCbfView&&!e.target?.matches?.('input,textarea,select'))location.href='./';});
 function scheduleCalendarCbfRelease(){
  // 00:00 em Brasília (UTC−3); reavalia em blocos para respeitar o limite de setTimeout.
  const wait=Date.parse('2027-01-24T03:00:00Z')-Date.now();
@@ -896,7 +896,7 @@ function mergeArchive(target,archive){
 }
 function showPreseason(d){
  document.querySelector('main').classList.add('no-sidebar');
- $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v42</span>';
+ $('status').innerHTML='Temporada '+selectedSeason+' · Aguardando dados <span class="sub">Versão: v43</span>';
  $('seasonIntro').hidden=false;
  const fixtures=Object.entries(d?.rounds||{}).flatMap(([r,v])=>(v.matches||[]).filter(m=>m.home==='Vasco'||m.away==='Vasco').map(m=>({...m,r})));
  const difficulty=window.VascoMatchPreview?.calendarDifficultyHTML?.(d,selectedSeason)||'';
@@ -1019,7 +1019,7 @@ function init(){
  complete=Object.keys(data.rounds).map(Number).filter(r=>rnd(r).status==='complete').sort((a,b)=>a-b);latest=complete.at(-1);
  if(!latest)throw Error('Nenhuma rodada encerrada na base.');
  teams=rnd(latest).table.map(t=>t.team);const displayRound=projectedRound(),display=projectionFor(displayRound),v=display.table.find(t=>t.team==='Vasco')||vas(latest),total=totalRounds();$('inicio').querySelector('.eyebrow').textContent=display.official?'Última rodada encerrada':'Classificação provisória · R'+displayRound;
- $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v40 · Base: '+esc(data.updated||'—')+'</div>';
+ $('status').innerHTML='<span class="tag">'+(latest===total?'Temporada encerrada':'Temporada em andamento')+'</span><div class="sub">Versão: v43 · Base: '+esc(data.updated||'—')+'</div>';
  $('headline').textContent=rankText(v)+' lugar · '+v.points+' pontos';
  $('summary').textContent=v.w+' vitórias · '+v.d+' empates · '+v.l+' derrotas · '+pct(v)+' de aproveitamento';
  const finished=Object.keys(data.rounds).map(Number).filter(r=>roundDisplayStatus(r)==='complete').length;
