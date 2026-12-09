@@ -260,12 +260,15 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   });
   await check(label+' CBF ranking panel and Vasco highlight',async()=>{
    const toggle=page.locator('#rankingCbfToggle');
-   assert.equal(await toggle.count(),1,'Ranking CBF button must appear in the 2027 season controls');
+   assert.equal(await toggle.count(),1,'Ranking CBF shortcut must appear in the global controls');
    assert.equal(await toggle.evaluate(el=>el.nextElementSibling?.className),'season-note','Ranking CBF must be the last navigation button');
    const panel=page.locator('#rankingCbfPanel');
-   assert.equal(await panel.isVisible(),false);
+   assert.equal(await panel.count(),1);
+   assert.equal(await panel.isVisible(),true);
    await toggle.click();
-   await page.waitForURL(/aba=ranking/);
+   assert.equal(new URL(page.url()).search,'','the home shortcut stays on the home ranking');
+   assert.equal(await page.locator('#seasonIntro').isVisible(),true);
+   await page.goto(origin+'/?aba=ranking',{waitUntil:'domcontentloaded'});
    await panel.waitFor({state:'visible'});
    for(const id of ['calendar2027','calendar2027Dialog','seasonIntro','app','artes','transferWindow2027','quicknav'])assert.equal(await page.locator('#'+id).isVisible(),false,id+' must not appear in the exclusive ranking page');
    assert.equal(await page.locator('#rankingCbfToggle').getAttribute('aria-current'),'page');
@@ -296,10 +299,11 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    await page.locator('#rankingCbfSearch').fill('Vasco da Gama RJ');
    assert.equal(await page.locator('#rankingCbfRows tr').count(),1,'club search must filter the ranking by full club name');
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-   await toggle.click();
-   await page.waitForURL(/ano=2027/);
+   await page.locator('#rankingCbfSearch').blur();
+   await page.keyboard.press('Escape');
+   await page.waitForURL(origin+'/');
    await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
-   assert.equal(await panel.isVisible(),false,'ranking panel must close from its season button');
+   assert.equal(await panel.isVisible(),true,'returning to the home page shows the global ranking');
    assert.equal(await page.locator('#calendar2027').isVisible(),true,'calendar stays on the season home until 24/01');
   });
   await check(label+' 2027 preseason difficulty placeholder',async()=>{
@@ -310,11 +314,11 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.clock.setFixedTime(new Date('2027-01-24T03:00:00Z'));
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
-  await check(label+' CBF calendar releases on 24/01/2027 beside Contracts',async()=>{
+  await check(label+' CBF calendar releases on 24/01/2027',async()=>{
    const button=page.locator('#calendar2027Open'),calendar=page.locator('#calendar2027');
    assert.equal(await button.count(),1,'calendar button must appear on the scheduled date');
    assert.equal(await calendar.isVisible(),false,'calendar artwork must leave the main panel on 24/01/2027');
-   assert.equal(await button.evaluate(el=>el.previousElementSibling?.textContent.trim()),'Contratos','calendar button must sit beside Contracts');
+   assert.equal(await button.evaluate(el=>el.previousElementSibling?.textContent.trim()),'Ranking CBF','calendar button follows the global ranking shortcut');
    await button.click();
    await page.waitForURL(/aba=calendario/);
    await calendar.waitFor({state:'visible'});
@@ -333,7 +337,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    await page.locator('#rankingCbfPanel').waitFor({state:'visible'});
    assert.equal(await calendar.isVisible(),false,'calendar must not follow the ranking view after release');
    await page.keyboard.press('Escape');
-   await page.waitForURL(/ano=2027/);
+   await page.waitForURL(origin+'/');
    await page.locator('#seasonIntro').waitFor({state:'visible',timeout:30000});
   });
  }catch(e){results.push({name:label+' boot or interaction',ok:false,error:String(e.message||e)});console.error(e);}

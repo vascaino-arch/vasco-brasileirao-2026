@@ -13,7 +13,7 @@ try{
    await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'domcontentloaded'});
    const link=page.locator('#seasonNav a').filter({hasText:/^Contratos$/});
    await link.waitFor();assert.equal(await link.getAttribute('href'),'./contratos.html');
-   assert.deepEqual(await page.locator('#seasonNav a').allTextContents().then(a=>a.slice(-2)),['Histórico','Contratos']);
+   assert.deepEqual(await page.locator('#seasonNav a').allTextContents().then(a=>a.slice(-3)),['Histórico','Contratos','Contratações VASCO SAF']);
   }
   await page.goto('http://127.0.0.1:8765/?ano=2027#contratos',{waitUntil:'domcontentloaded'});
   await page.waitForURL('**/contratos.html');
@@ -59,7 +59,7 @@ try{
   assert.equal(await page.locator('#returns .player-birth').count(),expected.returns.length);
   assert.equal(await page.locator('#loans .player-birth').count(),expected.loans.length);
   assert.deepEqual(await page.evaluate(()=>[ageAt('2003-02-11','2026-02-10'),ageAt('2003-02-11','2026-02-11'),ageAt('2008-02-29','2026-03-01'),ageAt('2008-02-30','2026-12-05')]),[22,23,18,null]);
-  assert.deepEqual(await page.locator('nav a').allTextContents().then(a=>a.slice(-2)),['Histórico','Contratos']);
+  assert.deepEqual(await page.locator('nav a').allTextContents().then(a=>a.slice(-4)),['Histórico','Contratos','Contratações VASCO SAF','Ranking CBF']);
   await page.locator('#search').fill('Pablo');assert.ok(await page.locator('.player').count()>=1);
   assert.ok(await page.locator('.player').count()<expected.rows.length);
   const size=await page.locator('#art').evaluate(c=>[c.width,c.height]);if(name==='desktop')assert.ok(size[0]>=3000&&size[1]>=3000);else assert.ok(size[0]<3000,'Mobile must not allocate high-resolution preview on opening');
@@ -78,3 +78,4 @@ try{
   await context.close();
  }
 }finally{await browser.close()}
+await import('./test_transfers_browser.mjs');

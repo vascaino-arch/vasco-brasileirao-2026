@@ -50,7 +50,11 @@ function download(blob,name){const url=URL.createObjectURL(blob),a=document.crea
 async function canvas(scale){const u=URL.createObjectURL(new Blob([svg(art)],{type:'image/svg+xml;charset=utf-8'}));try{const img=new Image();img.src=u;await img.decode();const c=document.createElement('canvas');c.width=art.W*scale;c.height=art.H*scale;const ctx=c.getContext('2d');if(!ctx)throw Error('Memória insuficiente para esta resolução');ctx.drawImage(img,0,0,c.width,c.height);return c;}finally{URL.revokeObjectURL(u);}}
 function load(src,ready){if(ready())return Promise.resolve();return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=()=>ready()?resolve():reject(Error('Biblioteca não inicializou'));s.onerror=()=>{s.remove();reject(Error('Não foi possível carregar a biblioteca de exportação.'));};document.head.append(s);});}
 const jsPdf=()=>load('https://cdn.jsdelivr.net/npm/jspdf@4.2.0/dist/jspdf.umd.min.js',()=>window.jspdf?.jsPDF);
-function rgb(c){return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16));}
+function rgb(color){
+ const hex=color.slice(1);
+ const full=hex.length===3?[...hex].map(channel=>channel.repeat(2)).join(''):hex;
+ return [0,2,4].map(i=>parseInt(full.slice(i,i+2),16));
+}
 async function vectorPdf(){
  await jsPdf();const {W,H,p}=art, S=.75;const pdf=new window.jspdf.jsPDF({orientation:W>=H?'landscape':'portrait',unit:'pt',format:[W*S,H*S],compress:true});
  for(const o of p){if(o.k==='rect'){pdf.setFillColor(...rgb(o.c));pdf.rect(o.x*S,o.y*S,o.w*S,o.h*S,'F');}
