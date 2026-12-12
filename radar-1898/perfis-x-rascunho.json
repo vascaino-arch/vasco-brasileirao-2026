@@ -7,84 +7,108 @@
       "handle": "Vascanellas",
       "url": "https://x.com/Vascanellas",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Thiago Fernandes – Zunto",
       "handle": "advsemgravata",
       "url": "https://x.com/advsemgravata",
       "category_suggested": "Jurídico e SAF",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Sergio Santana",
       "handle": "sergiostn_",
       "url": "https://x.com/sergiostn_",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Blog do Ranking da CBF",
       "handle": "Ranking_CBF",
       "url": "https://x.com/Ranking_CBF",
       "category_suggested": "Rankings e estatísticas",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "CONMEBOL Sudamericana BR",
       "handle": "SudamericanaBR",
       "url": "https://x.com/SudamericanaBR",
       "category_suggested": "Competições",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "CONMEBOL Sudamericana",
       "handle": "Sudamericana",
       "url": "https://x.com/Sudamericana",
       "category_suggested": "Competições",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Gabriel Vieira",
       "handle": "GabVieira07",
       "url": "https://x.com/GabVieira07",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Felipe Barros",
       "handle": "FelipeBMSa",
       "url": "https://x.com/FelipeBMSa",
       "category_suggested": "Jornalismo e scout",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Alan Belaciano",
       "handle": "alan_belaciano",
       "url": "https://x.com/alan_belaciano",
       "category_suggested": "Jurídico e SAF",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Canal Amadeu Vasco",
       "handle": "AmadeuVasco",
       "url": "https://x.com/AmadeuVasco",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Cauê G. Rodrigues",
       "handle": "caueg_rodrigues",
       "url": "https://x.com/caueg_rodrigues",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Plantão Vascaíno",
       "handle": "plantaovascain0",
       "url": "https://x.com/plantaovascain0",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Léo Lacerda NTV",
@@ -92,231 +116,297 @@
       "url": "https://x.com/leolacerdantv",
       "category_suggested": "Imprensa vascaína",
       "note": "Bio anuncia suspensão a partir de 02/01/2027",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Bruno Sousa",
       "handle": "eubsousaoficial",
       "url": "https://x.com/eubsousaoficial",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Ramadas",
       "handle": "pabloramadas",
       "url": "https://x.com/pabloramadas",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Raphael Zarko",
       "handle": "raphazarko",
       "url": "https://x.com/raphazarko",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Colina 1927",
       "handle": "Colina_1927",
       "url": "https://x.com/Colina_1927",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Bruno Braz",
       "handle": "brazbruno",
       "url": "https://x.com/brazbruno",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "André Silvagomes",
       "handle": "AndreSilvagom3s",
       "url": "https://x.com/AndreSilvagom3s",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Bruno Murito",
       "handle": "brunomurito",
       "url": "https://x.com/brunomurito",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Germán García Grova",
       "handle": "GerGarciaGrova",
       "url": "https://x.com/GerGarciaGrova",
       "category_suggested": "Mercado da bola",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Danteskoo",
       "handle": "Danteskoo",
       "url": "https://x.com/Danteskoo",
       "category_suggested": "A classificar",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Bid do Vasco",
       "handle": "biddovasco",
       "url": "https://x.com/biddovasco",
       "category_suggested": "Contratos e registros",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Macca Vasco",
       "handle": "MaccaVasco",
       "url": "https://x.com/MaccaVasco",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "César Luis Merlo",
       "handle": "CLMerlo",
       "url": "https://x.com/CLMerlo",
       "category_suggested": "Mercado da bola",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Leonardo Rezende",
       "handle": "leorezendeadv",
       "url": "https://x.com/leorezendeadv",
       "category_suggested": "Jurídico e SAF",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Gustavo Tutinha",
       "handle": "gustavotutinha",
       "url": "https://x.com/gustavotutinha",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Vinicius Arouche",
       "handle": "AroucheV",
       "url": "https://x.com/AroucheV",
       "category_suggested": "Jurídico e SAF",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "J. Americo",
       "handle": "JAmerico1969",
       "url": "https://x.com/JAmerico1969",
       "category_suggested": "Jurídico e SAF",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Fabio Azevedo",
       "handle": "fabioazevedotv",
       "url": "https://x.com/fabioazevedotv",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Mídia Vascaína",
       "handle": "midiavascaina",
       "url": "https://x.com/midiavascaina",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "sportv",
       "handle": "sportv",
       "url": "https://x.com/sportv",
       "category_suggested": "Imprensa esportiva",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Lance!",
       "handle": "lancenet",
       "url": "https://x.com/lancenet",
       "category_suggested": "Imprensa esportiva",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Cifut Brasil",
       "handle": "CifutBR",
       "url": "https://x.com/CifutBR",
       "category_suggested": "Scout e análise",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Sócio Gigante",
       "handle": "sociogigante",
       "url": "https://x.com/sociogigante",
       "category_suggested": "Institucional",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "C.R. Vasco da Gama",
       "handle": "crvasco_br",
       "url": "https://x.com/crvasco_br",
       "category_suggested": "Institucional",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "São Januário",
       "handle": "saojanuario",
       "url": "https://x.com/saojanuario",
       "category_suggested": "Institucional",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Emerson Rocha",
       "handle": "emerson_rocha",
       "url": "https://x.com/emerson_rocha",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Força Jovem Vasco",
       "handle": "forcajovem70",
       "url": "https://x.com/forcajovem70",
       "category_suggested": "Torcida",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Guerreiros do Almirante – GDA",
       "handle": "gdavg_",
       "url": "https://x.com/gdavg_",
       "category_suggested": "Torcida",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "André Garone",
       "handle": "BlogDoGarone",
       "url": "https://x.com/BlogDoGarone",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Rod Silvério",
       "handle": "rodsilverio_",
       "url": "https://x.com/rodsilverio_",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "ge Vasco",
       "handle": "ge_vasco",
       "url": "https://x.com/ge_vasco",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Arena Cruzmaltina",
       "handle": "are_cruzmaltina",
       "url": "https://x.com/are_cruzmaltina",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Joel Silva",
       "handle": "JoelSilva90",
       "url": "https://x.com/JoelSilva90",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "SDM LINKS",
@@ -324,105 +414,135 @@
       "url": "https://x.com/sdmlinks",
       "category_suggested": "Fora do tema",
       "note": "Bio sobre tênis; confirmar inclusão",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "News Almirante",
       "handle": "NewsAlmirantee",
       "url": "https://x.com/NewsAlmirantee",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Estagiário do Vasco",
       "handle": "EstagiarioVasco",
       "url": "https://x.com/EstagiarioVasco",
       "category_suggested": "Imprensa vascaína e humor",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Vasco Base",
       "handle": "vascobase",
       "url": "https://x.com/vascobase",
       "category_suggested": "Base institucional",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Copa do Brasil",
       "handle": "CopaDoBrasilCBF",
       "url": "https://x.com/CopaDoBrasilCBF",
       "category_suggested": "Competições",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Brasileirão",
       "handle": "Brasileirao",
       "url": "https://x.com/Brasileirao",
       "category_suggested": "Competições",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Futebol Forte União – FFU",
       "handle": "forte_uniao",
       "url": "https://x.com/forte_uniao",
       "category_suggested": "Institucional",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "GOAL Brasil",
       "handle": "GoalBR",
       "url": "https://x.com/GoalBR",
       "category_suggested": "Imprensa esportiva",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Podcast Cruzmaltino",
       "handle": "PodCruzmaltino",
       "url": "https://x.com/PodCruzmaltino",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Lance! Vasco",
       "handle": "lance_vasco",
       "url": "https://x.com/lance_vasco",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Vasco da Gama",
       "handle": "VascodaGama",
       "url": "https://x.com/VascodaGama",
       "category_suggested": "Institucional",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Darkk",
       "handle": "nicookjkh",
       "url": "https://x.com/nicookjkh",
       "category_suggested": "A classificar",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Mago da Colina",
       "handle": "MagodaColina777",
       "url": "https://x.com/MagodaColina777",
       "category_suggested": "Imprensa vascaína / a classificar",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "JAmerico1898",
       "handle": "JAmerico1898",
       "url": "https://x.com/JAmerico1898",
       "category_suggested": "Finanças e Vasco",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Aqui é Vasco",
       "handle": "ONOSSOVASCO1",
       "url": "https://x.com/ONOSSOVASCO1",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Joao Almirante",
@@ -430,28 +550,36 @@
       "url": "https://x.com/JoaoAlmirante2",
       "category_suggested": "A classificar",
       "note": "Bio menciona CEO; cargo não verificado, não tratar como fonte oficial",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Papo Na Colina",
       "handle": "PapoNaColina",
       "url": "https://x.com/PapoNaColina",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Vasco Bmg",
       "handle": "VascoBmg",
       "url": "https://x.com/VascoBmg",
       "category_suggested": "Institucional / patrocinador",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Pedro Cobalea",
       "handle": "pedrocobalea_",
       "url": "https://x.com/pedrocobalea_",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Colina(não)Informa",
@@ -459,133 +587,178 @@
       "url": "https://x.com/Colina_Informa",
       "category_suggested": "A classificar",
       "note": "Bio declara aposentadoria; sugerir revisão de atividade",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Vasco TV",
       "handle": "VascoTVOficial",
       "url": "https://x.com/VascoTVOficial",
       "category_suggested": "Institucional",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Gabriel Frigini",
       "handle": "gabrielfrigini",
       "url": "https://x.com/gabrielfrigini",
       "category_suggested": "Jornalismo / a classificar",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Análise Vasco",
       "handle": "analisevasco",
       "url": "https://x.com/analisevasco",
       "category_suggested": "Análise tática",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Wallace Neguere | Te Aperta?",
       "handle": "teapertaneguere",
       "url": "https://x.com/teapertaneguere",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Matheus Giuberti",
       "handle": "Giuberti10Mr",
       "url": "https://x.com/Giuberti10Mr",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "newscolina",
       "handle": "newscolina",
       "url": "https://x.com/newscolina",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Canal do Pedrosa",
       "handle": "pedrosa",
       "url": "https://x.com/pedrosa",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Gabriel Pieroni",
       "handle": "Pieronigabriel_",
       "url": "https://x.com/Pieronigabriel_",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "caze",
       "handle": "Casimiro",
       "url": "https://x.com/Casimiro",
       "category_suggested": "Imprensa esportiva / comentários",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Alexsander Silva",
       "handle": "Alexsandercrvg",
       "url": "https://x.com/Alexsandercrvg",
       "category_suggested": "História e estatísticas",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "wellington campos",
       "handle": "wellingcampos",
       "url": "https://x.com/wellingcampos",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Aline Nastari",
       "handle": "alinenastari",
       "url": "https://x.com/alinenastari",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Cahê Mota",
       "handle": "cahemota",
       "url": "https://x.com/cahemota",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Juninho",
       "handle": "juninho_mdg",
       "url": "https://x.com/juninho_mdg",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Diogo Dantas",
       "handle": "diogodantas",
       "url": "https://x.com/diogodantas",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "André Hernan",
       "handle": "andrehernan",
       "url": "https://x.com/andrehernan",
       "category_suggested": "Jornalismo / mercado da bola",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Gilmar Ferreira",
       "handle": "gilmarferreira",
       "url": "https://x.com/gilmarferreira",
       "category_suggested": "Jornalismo",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     },
     {
       "name": "Atenção, Vascaínos!",
       "handle": "AVascainos",
       "url": "https://x.com/AVascainos",
       "category_suggested": "Imprensa vascaína",
-      "status": "pending"
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     }
-  ]
+  ],
+  "monitoring_defaults": {
+    "desired_interval_seconds": 60,
+    "priority": "equal",
+    "paid_services_allowed": false,
+    "delivery": "as_soon_as_collected",
+    "note": "Meta de um minuto por perfil; não representa intervalo efetivo. Coletores gratuitos usam notificações, rodízio e contingências com limites próprios."
+  }
 }
