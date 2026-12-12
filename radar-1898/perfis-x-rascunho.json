@@ -1,0 +1,400 @@
+{
+  "status": "rascunho; aguardando finalização da lista pelo usuário; não ativa coletores",
+  "source": "20 capturas de tela enviadas pelo usuário",
+  "profiles": [
+    {
+      "name": "Edu Canellas",
+      "handle": "Vascanellas",
+      "url": "https://x.com/Vascanellas",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Thiago Fernandes – Zunto",
+      "handle": "advsemgravata",
+      "url": "https://x.com/advsemgravata",
+      "category_suggested": "Jurídico e SAF",
+      "status": "pending"
+    },
+    {
+      "name": "Sergio Santana",
+      "handle": "sergiostn_",
+      "url": "https://x.com/sergiostn_",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Blog do Ranking da CBF",
+      "handle": "Ranking_CBF",
+      "url": "https://x.com/Ranking_CBF",
+      "category_suggested": "Rankings e estatísticas",
+      "status": "pending"
+    },
+    {
+      "name": "CONMEBOL Sudamericana BR",
+      "handle": "SudamericanaBR",
+      "url": "https://x.com/SudamericanaBR",
+      "category_suggested": "Competições",
+      "status": "pending"
+    },
+    {
+      "name": "CONMEBOL Sudamericana",
+      "handle": "Sudamericana",
+      "url": "https://x.com/Sudamericana",
+      "category_suggested": "Competições",
+      "status": "pending"
+    },
+    {
+      "name": "Gabriel Vieira",
+      "handle": "GabVieira07",
+      "url": "https://x.com/GabVieira07",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Felipe Barros",
+      "handle": "FelipeBMSa",
+      "url": "https://x.com/FelipeBMSa",
+      "category_suggested": "Jornalismo e scout",
+      "status": "pending"
+    },
+    {
+      "name": "Alan Belaciano",
+      "handle": "alan_belaciano",
+      "url": "https://x.com/alan_belaciano",
+      "category_suggested": "Jurídico e SAF",
+      "status": "pending"
+    },
+    {
+      "name": "Canal Amadeu Vasco",
+      "handle": "AmadeuVasco",
+      "url": "https://x.com/AmadeuVasco",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Cauê G. Rodrigues",
+      "handle": "caueg_rodrigues",
+      "url": "https://x.com/caueg_rodrigues",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Plantão Vascaíno",
+      "handle": "plantaovascain0",
+      "url": "https://x.com/plantaovascain0",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Léo Lacerda NTV",
+      "handle": "leolacerdantv",
+      "url": "https://x.com/leolacerdantv",
+      "category_suggested": "Imprensa vascaína",
+      "note": "Bio anuncia suspensão a partir de 02/01/2027",
+      "status": "pending"
+    },
+    {
+      "name": "Bruno Sousa",
+      "handle": "eubsousaoficial",
+      "url": "https://x.com/eubsousaoficial",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Ramadas",
+      "handle": "pabloramadas",
+      "url": "https://x.com/pabloramadas",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Raphael Zarko",
+      "handle": "raphazarko",
+      "url": "https://x.com/raphazarko",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Colina 1927",
+      "handle": "Colina_1927",
+      "url": "https://x.com/Colina_1927",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Bruno Braz",
+      "handle": "brazbruno",
+      "url": "https://x.com/brazbruno",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "André Silvagomes",
+      "handle": "AndreSilvagom3s",
+      "url": "https://x.com/AndreSilvagom3s",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Bruno Murito",
+      "handle": "brunomurito",
+      "url": "https://x.com/brunomurito",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Germán García Grova",
+      "handle": "GerGarciaGrova",
+      "url": "https://x.com/GerGarciaGrova",
+      "category_suggested": "Mercado da bola",
+      "status": "pending"
+    },
+    {
+      "name": "Danteskoo",
+      "handle": "Danteskoo",
+      "url": "https://x.com/Danteskoo",
+      "category_suggested": "A classificar",
+      "status": "pending"
+    },
+    {
+      "name": "Bid do Vasco",
+      "handle": "biddovasco",
+      "url": "https://x.com/biddovasco",
+      "category_suggested": "Contratos e registros",
+      "status": "pending"
+    },
+    {
+      "name": "Macca Vasco",
+      "handle": "MaccaVasco",
+      "url": "https://x.com/MaccaVasco",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "César Luis Merlo",
+      "handle": "CLMerlo",
+      "url": "https://x.com/CLMerlo",
+      "category_suggested": "Mercado da bola",
+      "status": "pending"
+    },
+    {
+      "name": "Leonardo Rezende",
+      "handle": "leorezendeadv",
+      "url": "https://x.com/leorezendeadv",
+      "category_suggested": "Jurídico e SAF",
+      "status": "pending"
+    },
+    {
+      "name": "Gustavo Tutinha",
+      "handle": "gustavotutinha",
+      "url": "https://x.com/gustavotutinha",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Vinicius Arouche",
+      "handle": "AroucheV",
+      "url": "https://x.com/AroucheV",
+      "category_suggested": "Jurídico e SAF",
+      "status": "pending"
+    },
+    {
+      "name": "J. Americo",
+      "handle": "JAmerico1969",
+      "url": "https://x.com/JAmerico1969",
+      "category_suggested": "Jurídico e SAF",
+      "status": "pending"
+    },
+    {
+      "name": "Fabio Azevedo",
+      "handle": "fabioazevedotv",
+      "url": "https://x.com/fabioazevedotv",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Mídia Vascaína",
+      "handle": "midiavascaina",
+      "url": "https://x.com/midiavascaina",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "sportv",
+      "handle": "sportv",
+      "url": "https://x.com/sportv",
+      "category_suggested": "Imprensa esportiva",
+      "status": "pending"
+    },
+    {
+      "name": "Lance!",
+      "handle": "lancenet",
+      "url": "https://x.com/lancenet",
+      "category_suggested": "Imprensa esportiva",
+      "status": "pending"
+    },
+    {
+      "name": "Cifut Brasil",
+      "handle": "CifutBR",
+      "url": "https://x.com/CifutBR",
+      "category_suggested": "Scout e análise",
+      "status": "pending"
+    },
+    {
+      "name": "Sócio Gigante",
+      "handle": "sociogigante",
+      "url": "https://x.com/sociogigante",
+      "category_suggested": "Institucional",
+      "status": "pending"
+    },
+    {
+      "name": "C.R. Vasco da Gama",
+      "handle": "crvasco_br",
+      "url": "https://x.com/crvasco_br",
+      "category_suggested": "Institucional",
+      "status": "pending"
+    },
+    {
+      "name": "São Januário",
+      "handle": "saojanuario",
+      "url": "https://x.com/saojanuario",
+      "category_suggested": "Institucional",
+      "status": "pending"
+    },
+    {
+      "name": "Emerson Rocha",
+      "handle": "emerson_rocha",
+      "url": "https://x.com/emerson_rocha",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Força Jovem Vasco",
+      "handle": "forcajovem70",
+      "url": "https://x.com/forcajovem70",
+      "category_suggested": "Torcida",
+      "status": "pending"
+    },
+    {
+      "name": "Guerreiros do Almirante – GDA",
+      "handle": "gdavg_",
+      "url": "https://x.com/gdavg_",
+      "category_suggested": "Torcida",
+      "status": "pending"
+    },
+    {
+      "name": "André Garone",
+      "handle": "BlogDoGarone",
+      "url": "https://x.com/BlogDoGarone",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Rod Silvério",
+      "handle": "rodsilverio_",
+      "url": "https://x.com/rodsilverio_",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "ge Vasco",
+      "handle": "ge_vasco",
+      "url": "https://x.com/ge_vasco",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Arena Cruzmaltina",
+      "handle": "are_cruzmaltina",
+      "url": "https://x.com/are_cruzmaltina",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Joel Silva",
+      "handle": "JoelSilva90",
+      "url": "https://x.com/JoelSilva90",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "SDM LINKS",
+      "handle": "sdmlinks",
+      "url": "https://x.com/sdmlinks",
+      "category_suggested": "Fora do tema",
+      "note": "Bio sobre tênis; confirmar inclusão",
+      "status": "pending"
+    },
+    {
+      "name": "News Almirante",
+      "handle": "NewsAlmirantee",
+      "url": "https://x.com/NewsAlmirantee",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Estagiário do Vasco",
+      "handle": "EstagiarioVasco",
+      "url": "https://x.com/EstagiarioVasco",
+      "category_suggested": "Imprensa vascaína e humor",
+      "status": "pending"
+    },
+    {
+      "name": "Vasco Base",
+      "handle": "vascobase",
+      "url": "https://x.com/vascobase",
+      "category_suggested": "Base institucional",
+      "status": "pending"
+    },
+    {
+      "name": "Copa do Brasil",
+      "handle": "CopaDoBrasilCBF",
+      "url": "https://x.com/CopaDoBrasilCBF",
+      "category_suggested": "Competições",
+      "status": "pending"
+    },
+    {
+      "name": "Brasileirão",
+      "handle": "Brasileirao",
+      "url": "https://x.com/Brasileirao",
+      "category_suggested": "Competições",
+      "status": "pending"
+    },
+    {
+      "name": "Futebol Forte União – FFU",
+      "handle": "forte_uniao",
+      "url": "https://x.com/forte_uniao",
+      "category_suggested": "Institucional",
+      "status": "pending"
+    },
+    {
+      "name": "GOAL Brasil",
+      "handle": "GoalBR",
+      "url": "https://x.com/GoalBR",
+      "category_suggested": "Imprensa esportiva",
+      "status": "pending"
+    },
+    {
+      "name": "Podcast Cruzmaltino",
+      "handle": "PodCruzmaltino",
+      "url": "https://x.com/PodCruzmaltino",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Lance! Vasco",
+      "handle": "lance_vasco",
+      "url": "https://x.com/lance_vasco",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Vasco da Gama",
+      "handle": "VascodaGama",
+      "url": "https://x.com/VascodaGama",
+      "category_suggested": "Institucional",
+      "status": "pending"
+    }
+  ]
+}
