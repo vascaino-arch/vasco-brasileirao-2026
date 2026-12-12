@@ -1,6 +1,6 @@
 {
   "status": "rascunho; aguardando finalização da lista pelo usuário; não ativa coletores",
-  "source": "40 capturas de tela enviadas pelo usuário (dois lotes)",
+  "source": "42 capturas de tela enviadas pelo usuário",
   "profiles": [
     {
       "name": "Edu Canellas",
@@ -571,6 +571,20 @@
       "handle": "andrehernan",
       "url": "https://x.com/andrehernan",
       "category_suggested": "Jornalismo / mercado da bola",
+      "status": "pending"
+    },
+    {
+      "name": "Gilmar Ferreira",
+      "handle": "gilmarferreira",
+      "url": "https://x.com/gilmarferreira",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Atenção, Vascaínos!",
+      "handle": "AVascainos",
+      "url": "https://x.com/AVascainos",
+      "category_suggested": "Imprensa vascaína",
       "status": "pending"
     }
   ]
