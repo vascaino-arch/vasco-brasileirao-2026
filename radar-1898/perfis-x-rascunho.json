@@ -1,6 +1,6 @@
 {
   "status": "rascunho; aguardando finalização da lista pelo usuário; não ativa coletores",
-  "source": "20 capturas de tela enviadas pelo usuário",
+  "source": "40 capturas de tela enviadas pelo usuário (dois lotes)",
   "profiles": [
     {
       "name": "Edu Canellas",
@@ -394,6 +394,183 @@
       "handle": "VascodaGama",
       "url": "https://x.com/VascodaGama",
       "category_suggested": "Institucional",
+      "status": "pending"
+    },
+    {
+      "name": "Darkk",
+      "handle": "nicookjkh",
+      "url": "https://x.com/nicookjkh",
+      "category_suggested": "A classificar",
+      "status": "pending"
+    },
+    {
+      "name": "Mago da Colina",
+      "handle": "MagodaColina777",
+      "url": "https://x.com/MagodaColina777",
+      "category_suggested": "Imprensa vascaína / a classificar",
+      "status": "pending"
+    },
+    {
+      "name": "JAmerico1898",
+      "handle": "JAmerico1898",
+      "url": "https://x.com/JAmerico1898",
+      "category_suggested": "Finanças e Vasco",
+      "status": "pending"
+    },
+    {
+      "name": "Aqui é Vasco",
+      "handle": "ONOSSOVASCO1",
+      "url": "https://x.com/ONOSSOVASCO1",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Joao Almirante",
+      "handle": "JoaoAlmirante2",
+      "url": "https://x.com/JoaoAlmirante2",
+      "category_suggested": "A classificar",
+      "note": "Bio menciona CEO; cargo não verificado, não tratar como fonte oficial",
+      "status": "pending"
+    },
+    {
+      "name": "Papo Na Colina",
+      "handle": "PapoNaColina",
+      "url": "https://x.com/PapoNaColina",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Vasco Bmg",
+      "handle": "VascoBmg",
+      "url": "https://x.com/VascoBmg",
+      "category_suggested": "Institucional / patrocinador",
+      "status": "pending"
+    },
+    {
+      "name": "Pedro Cobalea",
+      "handle": "pedrocobalea_",
+      "url": "https://x.com/pedrocobalea_",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Colina(não)Informa",
+      "handle": "Colina_Informa",
+      "url": "https://x.com/Colina_Informa",
+      "category_suggested": "A classificar",
+      "note": "Bio declara aposentadoria; sugerir revisão de atividade",
+      "status": "pending"
+    },
+    {
+      "name": "Vasco TV",
+      "handle": "VascoTVOficial",
+      "url": "https://x.com/VascoTVOficial",
+      "category_suggested": "Institucional",
+      "status": "pending"
+    },
+    {
+      "name": "Gabriel Frigini",
+      "handle": "gabrielfrigini",
+      "url": "https://x.com/gabrielfrigini",
+      "category_suggested": "Jornalismo / a classificar",
+      "status": "pending"
+    },
+    {
+      "name": "Análise Vasco",
+      "handle": "analisevasco",
+      "url": "https://x.com/analisevasco",
+      "category_suggested": "Análise tática",
+      "status": "pending"
+    },
+    {
+      "name": "Wallace Neguere | Te Aperta?",
+      "handle": "teapertaneguere",
+      "url": "https://x.com/teapertaneguere",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Matheus Giuberti",
+      "handle": "Giuberti10Mr",
+      "url": "https://x.com/Giuberti10Mr",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "newscolina",
+      "handle": "newscolina",
+      "url": "https://x.com/newscolina",
+      "category_suggested": "Imprensa vascaína",
+      "status": "pending"
+    },
+    {
+      "name": "Canal do Pedrosa",
+      "handle": "pedrosa",
+      "url": "https://x.com/pedrosa",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Gabriel Pieroni",
+      "handle": "Pieronigabriel_",
+      "url": "https://x.com/Pieronigabriel_",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "caze",
+      "handle": "Casimiro",
+      "url": "https://x.com/Casimiro",
+      "category_suggested": "Imprensa esportiva / comentários",
+      "status": "pending"
+    },
+    {
+      "name": "Alexsander Silva",
+      "handle": "Alexsandercrvg",
+      "url": "https://x.com/Alexsandercrvg",
+      "category_suggested": "História e estatísticas",
+      "status": "pending"
+    },
+    {
+      "name": "wellington campos",
+      "handle": "wellingcampos",
+      "url": "https://x.com/wellingcampos",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Aline Nastari",
+      "handle": "alinenastari",
+      "url": "https://x.com/alinenastari",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Cahê Mota",
+      "handle": "cahemota",
+      "url": "https://x.com/cahemota",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Juninho",
+      "handle": "juninho_mdg",
+      "url": "https://x.com/juninho_mdg",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "Diogo Dantas",
+      "handle": "diogodantas",
+      "url": "https://x.com/diogodantas",
+      "category_suggested": "Jornalismo",
+      "status": "pending"
+    },
+    {
+      "name": "André Hernan",
+      "handle": "andrehernan",
+      "url": "https://x.com/andrehernan",
+      "category_suggested": "Jornalismo / mercado da bola",
       "status": "pending"
     }
   ]
