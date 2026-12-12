@@ -39,7 +39,7 @@ function sources_(){
  // Opt-in only after checking authorization, feed availability and handles.
  if(pr.getProperty('ENABLE_X_FEEDS')==='true'){
    const handles=(pr.getProperty('X_HANDLES')||'').split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_]{1,15}$/i.test(x));
-   if(handles.length){const h=handles[cursor%handles.length];all.push({name:'X / @'+h,url:'https://fxtwitter.com/'+h+'/feed.xml?count=15&safe=1',x:true,handle:h});}
+   if(handles.length){const batch=Math.min(handles.length,Math.max(1,Math.min(3,Number(pr.getProperty('X_FEEDS_PER_RUN'))||1)));for(let i=0;i<batch;i++){const h=handles[(cursor*batch+i)%handles.length];all.push({name:'X / @'+h,url:'https://fxtwitter.com/'+h+'/feed.xml?count=15&safe=1',x:true,handle:h});}}
  }
  pr.setProperty('CURSOR',String((cursor+1)%1000000));return all;
 }
@@ -59,7 +59,7 @@ function parse_(xml,s){
   const stamp=Date.parse(child_(e,'pubDate')||child_(e,'published')||child_(e,'updated'));
   if(!title||!Number.isFinite(stamp))return null;
   const directOfficial=!s.google&&!s.x&&isHost_(u,'vasco.com.br');
-  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',url:canonical_(u),publisher,stamp,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
+  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',url:s.x&&typeof xPost_==='function'?(xPost_(canonical_(u),[String(s.handle||'').toLowerCase()])||{url:canonical_(u)}).url:canonical_(u),publisher,stamp,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
  }).filter(Boolean);
 }
 function classify_(n){
@@ -116,7 +116,8 @@ function collect_(){
   try{
    const replies=UrlFetchApp.fetchAll(ss.map(s=>({url:s.url,muteHttpExceptions:true,followRedirects:true,headers:{Accept:'application/rss+xml, application/atom+xml, application/xml, text/xml'}})));
    replies.forEach((r,i)=>{try{if(r.getResponseCode()!==200)throw Error('HTTP '+r.getResponseCode());items=items.concat(parse_(r.getContentText(),ss[i]));}catch(e){console.warn(ss[i].name+': '+e.message);}});
-  }catch(e){console.warn('Falha no lote de fontes: '+e.message);return;}
+  }catch(e){console.warn('Falha no lote de fontes: '+e.message);}
+  if(typeof xBackups_==='function'){try{items=items.concat(xBackups_());}catch(e){console.warn('Rotas X de reserva indisponíveis');}}
   items=items.filter(n=>n.stamp>=Math.max(since,Date.now()-R.maxAgeMs)&&n.stamp<=Date.now()+5*60000).sort((a,b)=>a.stamp-b.stamp);
   let sent=0;
   for(const n of items){
