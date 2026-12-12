@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-06",
+  "checked": "2026-12-12",
   "coverage": "84 registros de contrato (82 da relação-base + Loide Augusto e Juan Sforza, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
@@ -803,6 +803,24 @@
       "url": "https://www.netvasco.com.br/n/397920/vasco-encaminha-a-renovacao-do-contrato-do-goleiro-phillipe-gabriel-ate-o-fim-de-2031",
       "status": "Notícia de renovação encaminhada até o fim de 2031; contrato ainda não assinado. Data de 31/12/2031 informada pelo usuário; assinatura e registro oficial pendentes.",
       "date": "2026-12-07"
+    },
+    "vascoRenovacoes1112": {
+      "label": "Vasco — anúncio oficial de quatro renovações (11/12/2026)",
+      "url": "https://vasco.com.br/noticias/1606666",
+      "status": "Link oficial indicado pelo usuário; acesso direto indisponível, comunicado reproduzido integralmente pelo NETVASCO e prazos corroborados pelo GE. Registro BIRA/BID ainda não verificado.",
+      "date": "2026-12-11"
+    },
+    "netvascoRenovacoes1112": {
+      "label": "NETVASCO — reprodução do comunicado oficial (11/12/2026)",
+      "url": "https://www.netvasco.com.br/n/398198/vasco-anuncia-renovacoes-com-phillipe-gabriel-avellar-euder-e-mateus-carvalho",
+      "status": "Comunicado atribuído ao site oficial do Vasco, consultado em 12/12/2026; confirma os quatro prazos.",
+      "date": "2026-12-11"
+    },
+    "geRenovacoes1112": {
+      "label": "GE — quatro renovações anunciadas (11/12/2026)",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/11/vasco-anuncia-renovacao-de-contrato-de-quatro-jogadores-veja-a-lista.ghtml",
+      "status": "Reportagem consultada em 12/12/2026 confirma os quatro prazos.",
+      "date": "2026-12-11"
     }
   },
   "rows": [
@@ -1089,14 +1107,17 @@
     {
       "name": "Euder",
       "position": "Volante",
-      "end": "2027-03-31",
-      "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "end": "2028-12-31",
+      "type": "renovação anunciada oficialmente; registro a confirmar",
+      "status": "anúncio oficial",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "vascoRenovacoes1112",
+        "netvascoRenovacoes1112",
+        "geRenovacoes1112"
       ],
-      "note": "",
+      "note": "Renovação anunciada pelo Vasco em 11/12/2026, até dezembro de 2028. Dia 31 adotado por convenção do painel quando o comunicado informa somente mês/ano; registro BIRA/BID ainda não verificado. Vencimento anteriormente cadastrado: 31/03/2027.",
       "positionSources": [
         "vs26"
       ],
@@ -1116,7 +1137,8 @@
       ],
       "preferredAlias": "Euder",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "changeStatus": "renovação anunciada oficialmente"
     },
     {
       "name": "Gabriel Pereira",
@@ -1436,16 +1458,19 @@
     {
       "name": "Phillipe Gabriel",
       "position": "Goleiro",
-      "end": "2031-12-31",
-      "type": "renovação encaminhada; registro a confirmar",
-      "status": "cruzamento parcial",
+      "end": "2029-12-31",
+      "type": "renovação anunciada oficialmente; registro a confirmar",
+      "status": "anúncio oficial",
       "sources": [
         "image",
         "uol",
         "ge9",
-        "pedrosaPhillipe0712"
+        "pedrosaPhillipe0712",
+        "vascoRenovacoes1112",
+        "netvascoRenovacoes1112",
+        "geRenovacoes1112"
       ],
-      "note": "Lucas Pedrosa informou em 07/12/2026 que a renovação está encaminhada até o fim de 2031, ainda sem assinatura. Novo vencimento previsto: 31/12/2031 (informado pelo usuário); vencimento anteriormente cadastrado: 31/12/2027. Aguardando anúncio oficial e confirmação BIRA/BID.",
+      "note": "Renovação anunciada pelo Vasco em 11/12/2026, até dezembro de 2029. Dia 31 adotado por convenção do painel quando o comunicado informa somente mês/ano; registro BIRA/BID ainda não verificado. Substitui previsão anterior de 31/12/2031, não confirmada no anúncio oficial.",
       "ageSources": [
         "dobPhillipeGabriel"
       ],
@@ -1461,7 +1486,7 @@
       "preferredAlias": "Phillipe Gabriel",
       "nationalityCode": "BR",
       "nationality": "Brasil",
-      "changeStatus": "renovação encaminhada"
+      "changeStatus": "renovação anunciada oficialmente"
     },
     {
       "name": "Puma Rodríguez",
@@ -1812,14 +1837,17 @@
     {
       "name": "Riquelme Avellar",
       "position": "Lateral-esquerdo",
-      "end": "2028-07-31",
-      "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "end": "2030-12-31",
+      "type": "renovação anunciada oficialmente; registro a confirmar",
+      "status": "anúncio oficial",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "vascoRenovacoes1112",
+        "netvascoRenovacoes1112",
+        "geRenovacoes1112"
       ],
-      "note": "",
+      "note": "Renovação anunciada pelo Vasco em 11/12/2026, até dezembro de 2030. Dia 31 adotado por convenção do painel quando o comunicado informa somente mês/ano; registro BIRA/BID ainda não verificado. Vencimento anteriormente cadastrado: 31/07/2028.",
       "positionSources": [
         "vs26"
       ],
@@ -1838,7 +1866,8 @@
       ],
       "preferredAlias": "Riquelme Avellar",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "changeStatus": "renovação anunciada oficialmente"
     },
     {
       "name": "Alex Bruno",
@@ -3048,17 +3077,20 @@
       "name": "Mateus Carvalho (Cocão)",
       "position": "Volante",
       "end": "2029-12-31",
-      "type": "renovação informada; registro a confirmar",
-      "status": "cruzamento parcial",
+      "type": "renovação anunciada oficialmente; registro a confirmar",
+      "status": "anúncio oficial",
       "sources": [
         "image",
         "mateus",
         "ge",
         "colina",
-        "userDates0512"
+        "userDates0512",
+        "vascoRenovacoes1112",
+        "netvascoRenovacoes1112",
+        "geRenovacoes1112"
       ],
-      "note": "Acordo de renovação até dezembro/2029 noticiado pelo GE. Novo vencimento em 31/12/2029 informado pelo usuário em 05/12/2026; assinatura e registro BIRA/BID pendentes de verificação direta. Vencimento anteriormente informado: 31/12/2027.",
-      "changeStatus": "renovação informada",
+      "note": "Renovação anunciada pelo Vasco em 11/12/2026, até dezembro de 2029. Dia 31 adotado por convenção do painel quando o comunicado informa somente mês/ano; registro BIRA/BID ainda não verificado. Confirma o prazo anteriormente noticiado.",
+      "changeStatus": "renovação anunciada oficialmente",
       "ageSources": [
         "dobMateusCarvalhoCocao"
       ],
@@ -4000,6 +4032,10 @@
     {
       "date": "2026-12-07",
       "note": "Phillipe Gabriel: vencimento previsto atualizado de 31/12/2027 para 31/12/2031, conforme notícia de Lucas Pedrosa reproduzida pelo NETVASCO e data informada pelo usuário. Renovação encaminhada, ainda não assinada; anúncio oficial e registro BIRA/BID pendentes. Sem duplicação."
+    },
+    {
+      "date": "2026-12-12",
+      "note": "Comunicado oficial de 11/12/2026: Phillipe Gabriel (31/12/2031 → 31/12/2029); Riquelme Avellar (31/07/2028 → 31/12/2030); Euder (31/03/2027 → 31/12/2028); Mateus Carvalho (Cocão) (31/12/2029 → 31/12/2029). Dia 31 de dezembro convencionado para anúncios de fim de ano sem dia específico; BIRA/BID pendentes. Phillipe Gabriel: substituída previsão anterior de 2031 pelo prazo anunciado de 2029. Sem duplicação."
     }
   ],
   "ageChecked": "2026-12-06"
