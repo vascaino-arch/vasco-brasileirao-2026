@@ -13,6 +13,13 @@ for(const [i,hosts] of indexedGroups.entries()){
  const q='("Vasco" OR "cruz-maltino" OR "cruzmaltino") ('+hosts.map(d=>'site:'+d).join(' OR ')+') when:1d -site:netvasco.com.br -site:supervasco.com -site:supervasco.com.br';
  SOURCES['index'+(i+1)]={name:'Google Notícias — grupo '+(i+1),url:'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419',hosts,indexed:true};
 }
+// Honor temporary refusal and Retry-After. Never switch identities to bypass a block.
+function retryAt(now,failures,retryAfter){
+ const wait=Math.min(240,15*2**Math.min(4,Math.max(0,failures-1)))*60000;
+ const raw=String(retryAfter||'').trim();
+ const requested=/^\d+$/.test(raw)?now+Number(raw)*1000:Date.parse(raw);
+ return Math.max(now+wait,Number.isFinite(requested)?requested:0);
+}
 const TTL=48*3600000,MAX=180;
 const json=(o,status=200)=>Response.json(o,{status,headers:{'Cache-Control':'no-store'}});
 const text=(x,n)=>String(x??'').slice(0,n);
@@ -163,13 +170,24 @@ export class RadarCoordinator{
   if(path==='/tick'){
    if(s.mode!=='active')return json({ok:true,mode:s.mode});
    if(s.pauseCollection||s.pausePublication)return json({ok:true,mode:s.mode,paused:true});
-   const result=await Promise.all(Object.entries(SOURCES).map(async([key,source])=>{
+   // Google News groups share one origin: after a refusal pause the whole group.
+   const indexedBlocked=Number(s.indexedRetry?.until||0)>now;
+   const result=await Promise.all(Object.entries(SOURCES).filter(([key,source])=>!source.indexed||!indexedBlocked).map(async([key,source])=>{
     try{const a=await fetch(source.url,{headers:{Accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(10000)});
-     if(!a.ok){if(a.body)await a.body.cancel();return {key,error:'HTTP_'+a.status,items:[]};}
+     if(!a.ok){if(a.body)await a.body.cancel();return {key,error:'HTTP_'+a.status,retryAfter:a.headers.get('Retry-After'),items:[]};}
      return {key,items:parseRSS(await bounded(a,2000000),source)};
     }catch{return {key,error:'fetch_or_parse',items:[]};}
    }));
+   const indexed=result.filter(x=>SOURCES[x.key].indexed);
+   const refused=indexed.filter(x=>['HTTP_429','HTTP_503','HTTP_403'].includes(x.error));
+   if(refused.length){
+    const failures=(s.indexedRetry?.failures||0)+1;
+    s.indexedRetry={failures,until:Math.max(...refused.map(x=>retryAt(now,failures,x.retryAfter)))};
+   }else if(indexed.length&&indexed.every(x=>!x.error))delete s.indexedRetry;
    for(const x of result){const latest=x.items.reduce((m,n)=>Math.max(m,n.stamp),0);s.health[x.key]={at:now,count:x.items.length,latest:latest||null,error:x.error||(x.items.length?null:'empty_feed')};}
+   for(const key of Object.keys(SOURCES).filter(k=>SOURCES[k].indexed)){
+    if(s.indexedRetry?.until>now)s.health[key]={...s.health[key],nextAttempt:s.indexedRetry.until};
+   }
    await this.save(s);
    const items=result.flatMap(x=>x.items).sort((a,b)=>a.stamp-b.stamp);
    const outcomes=await this.process(s,items,now,false);
