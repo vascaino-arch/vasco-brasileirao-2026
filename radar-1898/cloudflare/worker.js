@@ -3,7 +3,8 @@
 // Publisher-advertised feeds, availability still to be verified in production.
 const groups={
  ge:'https://pox.globo.com/rss/ge/futebol/times/vasco',
- uol:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml'
+ uol:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml',
+ gazeta:'https://www.gazetaesportiva.com/times/vasco/feed/'
 };
 // The receiving Apps Script reads at most 35 items. Keep XML well formed
 // when reducing oversized standard Google RSS feeds. Do not truncate arbitrary XML.
@@ -93,5 +94,5 @@ async function cycle(env){
 }
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(cycle(env));},
- async fetch(){return new Response('Radar 1898 — direct RSS collector v3.3; no public ingestion.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'3.3'}});}
+ async fetch(){return new Response('Radar 1898 — direct RSS collector v3.7; no public ingestion.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'3.7'}});}
 };
