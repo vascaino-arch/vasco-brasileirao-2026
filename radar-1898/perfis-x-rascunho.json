@@ -752,6 +752,15 @@
       "status": "pending",
       "desired_interval_seconds": 60,
       "priority": "equal"
+    },
+    {
+      "name": "Rodrigo Capelo",
+      "handle": "rodrigocapelo",
+      "url": "https://x.com/rodrigocapelo",
+      "category_suggested": "Jornalismo / negócios do esporte e SAF",
+      "status": "pending",
+      "desired_interval_seconds": 60,
+      "priority": "equal"
     }
   ],
   "monitoring_defaults": {
