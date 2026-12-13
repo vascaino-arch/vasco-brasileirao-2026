@@ -1,4 +1,4 @@
-import {RadarCoordinator} from '../cloudflare-next/coordinator.js';
+import {RadarCoordinator} from './coordinator.js';
 export {RadarCoordinator};
 // Radar 1898 — Cloudflare Workers Free, RSS diagnostics and bounded payload.
 // No public ingestion or manual collection endpoint. Secrets never logged.
