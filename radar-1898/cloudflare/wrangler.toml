@@ -10,3 +10,11 @@ crons = ["* * * * *"]
 [observability]
 enabled = true
 head_sampling_rate = 1.0
+
+[[durable_objects.bindings]]
+name = "RADAR_COORDINATOR"
+class_name = "RadarCoordinator"
+
+[[migrations]]
+tag = "radar-v4-coordinator"
+new_sqlite_classes = ["RadarCoordinator"]
