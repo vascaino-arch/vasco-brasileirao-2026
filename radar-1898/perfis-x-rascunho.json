@@ -769,5 +769,14 @@
     "paid_services_allowed": false,
     "delivery": "as_soon_as_collected",
     "note": "Meta de um minuto por perfil; não representa intervalo efetivo. Coletores gratuitos usam notificações, rodízio e contingências com limites próprios."
+  },
+  "x_list": {
+    "id": "2129677485952413697",
+    "url": "https://x.com/i/lists/2129677485952413697",
+    "source": "fornecida pelo usuário",
+    "visibility": "não verificada",
+    "members_verified": false,
+    "collection_enabled": false,
+    "note": "Referência para eventual integração autorizada. Não há coletor gratuito de listas validado. Preservar os perfis individuais e a restrição de custo zero."
   }
 }
