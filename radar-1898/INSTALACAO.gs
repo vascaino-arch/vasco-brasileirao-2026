@@ -29,13 +29,14 @@ function sources_(){
  const pr=p_(), all=[{name:'Google Notícias',url:google_('("Vasco da Gama" OR "Vasco" OR "cruz-maltino") when:1d'),google:true}];
  const group=R.domains.map(d=>'site:'+d).join(' OR ');
  const rotation=[
-   {name:'UOL',url:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml',dedicated:true},
+   {name:'UOL (busca indexada de reserva)',url:google_('Vasco site:uol.com.br when:3d'),google:true},
    {name:'Portais selecionados',url:google_('("Vasco" OR "cruz-maltino") ('+group+') when:1d'),google:true},
    {name:'ge',url:pr.getProperty('GE_RSS_URL')||google_('Vasco site:ge.globo.com when:1d'),google:!pr.getProperty('GE_RSS_URL'),dedicated:!!pr.getProperty('GE_RSS_URL')},
-   {name:'Vasco oficial',url:pr.getProperty('VASCO_RSS_URL')||google_('Vasco site:vasco.com.br when:1d'),google:!pr.getProperty('VASCO_RSS_URL'),dedicated:!!pr.getProperty('VASCO_RSS_URL')}
+   {name:'Vasco oficial',url:pr.getProperty('VASCO_RSS_URL')||google_('Vasco site:vasco.com.br when:7d'),google:!pr.getProperty('VASCO_RSS_URL'),dedicated:!!pr.getProperty('VASCO_RSS_URL')}
  ];
  const cursor=Number(pr.getProperty('CURSOR')||0);
- all.push(rotation[cursor%rotation.length]);
+ // Cloudflare adds parallel coverage; local collection remains a fallback if relay stops.
+ if(Date.now()-Number(pr.getProperty('CF_LAST_OK')||0)>180000)all.push(rotation[cursor%rotation.length]);
  // Opt-in only after checking authorization, feed availability and handles.
  if(pr.getProperty('ENABLE_X_FEEDS')==='true'){
    const handles=(pr.getProperty('X_HANDLES')||'').split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_]{1,15}$/i.test(x));
@@ -183,10 +184,11 @@ function pushResponse_(data){return ContentService.createTextOutput(JSON.stringi
 function doPost(e){
  const pr=p_(),secret=pr.getProperty('X_PUSH_SECRET');
  try{
-  if(e&&e.postData&&e.postData.contents.length<=12000){const input=JSON.parse(e.postData.contents);if(input.platform==='instagram')return igPost_(input);}
+  if(e&&e.postData&&e.postData.contents.length<=900000){const input=JSON.parse(e.postData.contents);if(input.platform==='portal-relay')return portalRelay_(input);if(e.postData.contents.length<=12000&&input.platform==='instagram')return igPost_(input);}
   if(!secret||secret.length<32||!e||!e.postData||e.postData.contents.length>12000)return pushResponse_({ok:false,error:'disabled_or_invalid'});
   const v=JSON.parse(e.postData.contents);
-  if(v.secret!==secret)return pushResponse_({ok:false,error:'unauthorized'});
+  if(pr.getProperty('ENABLE_X_PUSH')!=='true'||v.secret!==secret)return pushResponse_({ok:false,error:'unauthorized'});
+  if(v.public!==true||!['post','repost'].includes(v.kind))return pushResponse_({ok:false,error:'public_posts_only'});
   const handle=String(v.handle||'').replace(/^@/,'').toLowerCase();
   const allowed=(pr.getProperty('X_HANDLES')||'').toLowerCase().split(',').map(x=>x.trim().replace(/^@/,''));
   if(!/^[a-z0-9_]{1,15}$/.test(handle)||!allowed.includes(handle))return pushResponse_({ok:false,error:'unknown_handle'});
@@ -196,7 +198,7 @@ function doPost(e){
   const permalink=!!match&&match[1].toLowerCase()===handle;
   const stamp=v.published_at?Date.parse(v.published_at):Date.now();
   if(!Number.isFinite(stamp)||stamp<Date.now()-R.maxAgeMs||stamp>Date.now()+5*60000)return pushResponse_({ok:false,error:'invalid_date'});
-  const n={title:permalink?title:title+' [notificação sem link da postagem]',desc:'',publisher:'X / @'+handle+' (notificação Android)',url:permalink?'https://x.com/'+handle+'/status/'+match[2]:'https://x.com/'+handle,stamp,dedicated:false,x:permalink,official:false,indexed:false};
+  const n={title:permalink?title:title+' [notificação sem link da postagem]',desc:'',publisher:'X / @'+handle+' (notificação Android)',url:permalink?'https://x.com/'+handle+'/status/'+match[2]:'https://x.com/'+handle,stamp,dedicated:false,x:permalink,official:false,indexed:false,profileOnly:!permalink,receivedOnly:!v.published_at};
   const c=classify_(n);if(!c)return pushResponse_({ok:true,ignored:'irrelevant'});
   Object.assign(n,c,{id:key_(permalink?n.url:handle+'|'+norm_(title))});
   const lock=LockService.getScriptLock();if(!lock.tryLock(1500))return pushResponse_({ok:false,error:'busy_retry'});
@@ -449,10 +451,9 @@ function fxLabel_(code,n){
 }
 function fxPaused_(){return Number(p_().getProperty('FX_PAUSE_UNTIL')||0)>Date.now();}
 function fxHealth_(s,label,n){
- const pr=p_(),k='FX_HEALTH_'+s.handle.toLowerCase();let old={};
- try{old=JSON.parse(pr.getProperty(k)||'{}');}catch(e){}
- const row={status:label,count:n,checkedAt:Date.now(),lastSuccess:label==='OK'?Date.now():old.lastSuccess||null};
- pr.setProperty(k,JSON.stringify(row));
+ const pr=p_(),k=fxBucket_(s.handle),all=fxReadBucket_(pr,k),h=s.handle.toLowerCase(),old=all[h]||{};
+ all[h]={status:label,count:n,checkedAt:Date.now(),lastSuccess:label==='OK'?Date.now():old.lastSuccess||null};
+ pr.setProperty(k,JSON.stringify(all));
 }
 function fxResult_(s,res){
  const code=res.getResponseCode();let items=[],status=String(code),label;
@@ -504,7 +505,7 @@ function diagnosticarTodosX(){
 }
 function resumoDiagnosticoX(){
  const pr=p_(),all=pr.getProperties(),counts={};
- xHandles_().forEach(h=>{let a={};try{a=JSON.parse(all['FX_HEALTH_'+h]||'{}');}catch(e){}const k=a.status||'PENDENTE';counts[k]=(counts[k]||0)+1;});
+ xHandles_().forEach(h=>{let a={};try{a=JSON.parse(all[fxBucket_(h)]||'{}')[h]||{};}catch(e){}const k=a.status||'PENDENTE';counts[k]=(counts[k]||0)+1;});
  console.log('Último resultado conhecido por perfil: '+JSON.stringify(counts));
  console.log('404 = falha do FxEmbed, não exclusão do cadastro. Não há garantia de coleta integral.');
 }
@@ -516,4 +517,92 @@ function testarCorrecaoX(){
  ok(fxLabel_(429,0).includes('pausa'),'limite');
  ok(fxLabel_(200,15).includes('publicações'),'sucesso');
  console.log('5 verificações da correção X concluídas.');
+}
+
+
+// V2: compact health registry, explicit migration and authenticated cloud relay.
+function fxBucket_(handle){
+ let x=0;for(const ch of String(handle).toLowerCase())x=(Math.imul(31,x)+ch.charCodeAt(0))>>>0;
+ return 'FX_REGISTRY_'+(x%8);
+}
+function fxReadBucket_(pr,key){try{return JSON.parse(pr.getProperty(key)||'{}');}catch(e){return {};}}
+function migrarRadarV2(){
+ const pr=p_(),all=pr.getProperties(),buckets={};let moved=0;
+ for(const k of Object.keys(all)){
+  if(!k.startsWith('FX_HEALTH_'))continue;
+  const h=k.slice('FX_HEALTH_'.length).toLowerCase(),b=fxBucket_(h);
+  if(!buckets[b])buckets[b]=fxReadBucket_(pr,b);
+  try{const row=JSON.parse(all[k]);if(!buckets[b][h]||Number(row.checkedAt)>Number(buckets[b][h].checkedAt))buckets[b][h]=row;}catch(e){}
+  moved++;
+ }
+ // Write compact copy before deleting individual properties. Never remove other keys.
+ for(const b of Object.keys(buckets))pr.setProperty(b,JSON.stringify(buckets[b]));
+ for(const k of Object.keys(all))if(k.startsWith('FX_HEALTH_'))pr.deleteProperty(k);
+ // Tested FxEmbed failed all 84 profiles. Disable until operator explicitly re-enables.
+ if(pr.getProperty('RADAR_V2_MIGRATED')!=='yes'){
+  pr.setProperty('ENABLE_X_FEEDS','false');
+  pr.setProperty('RADAR_V2_MIGRATED','yes');
+ }
+ for(const key of ['CF_RELAY_SECRET','X_PUSH_SECRET','IG_PUSH_SECRET']){
+  if(!pr.getProperty(key))pr.setProperty(key,Utilities.getUuid().replace(/-/g,'')+Utilities.getUuid().replace(/-/g,''));
+ }
+ prepararRadar();
+ console.log('Diagnósticos individuais compactados: '+moved+'; token, canal e listas preservados.');
+ console.log('Propriedades existentes: '+Object.keys(pr.getProperties()).length+'.');
+ console.log('FxEmbed: '+(pr.getProperty('ENABLE_X_FEEDS')==='true'?'habilitado':'desativado')+'; não apague o cadastro.');
+}
+function ativarRadarV2(){
+ const pr=p_();if(!pr.getProperty('TELEGRAM_BOT_TOKEN')||!pr.getProperty('TELEGRAM_CHAT_ID'))throw Error('Canal ou bot ainda não configurado.');
+ migrarRadarV2();instalarRadar();
+ console.log('Acionador nominal de 1 minuto instalado. Portais e ANRESF iniciados; redes sociais exigem configuração separada.');
+}
+const CF_GROUPS={
+ geral:['Google Notícias',[]],
+ esportes:['ge, ESPN e UOL',['ge.globo.com','espn.com.br','uol.com.br']],
+ especializados:['Vasco, NetVasco e SuperVasco',['vasco.com.br','netvasco.com.br','supervasco.com']],
+ imprensa:['Lance!, Estadão e O Globo',['lance.com.br','estadao.com.br','oglobo.globo.com']]
+};
+function cfAccepted_(n,group){
+ return isHost_(n.url,'news.google.com')&&(!group[1].length||group[1].some(d=>isHost_(n.site,d)));
+}
+function portalRelay_(v){
+ const pr=p_(),secret=pr.getProperty('CF_RELAY_SECRET');
+ if(pr.getProperty('ENABLE_CF_RELAY')!=='true'||!secret||secret.length<32||v.secret!==secret)return pushResponse_({ok:false,error:'disabled_or_unauthorized'});
+ if(!Array.isArray(v.feeds)||v.feeds.length<1||v.feeds.length>4)return pushResponse_({ok:false,error:'invalid_feeds'});
+ const now=Date.now(),since=Number(pr.getProperty('START_AT')||now);
+ const lock=LockService.getScriptLock();if(!lock.tryLock(4000))return pushResponse_({ok:false,error:'busy_retry'});
+ try{
+  const history=load_(),items=[],errors=[],seen=new Set(),success=new Set();
+  for(const f of v.feeds){
+   const group=Object.prototype.hasOwnProperty.call(CF_GROUPS,f.key)?CF_GROUPS[f.key]:null;
+   if(!group||seen.has(f.key)||typeof f.xml!=='string'||f.xml.length>350000){errors.push('invalid_feed');continue;}
+   seen.add(f.key);
+   try{items.push(...parse_(f.xml,{name:group[0],google:true}).filter(n=>cfAccepted_(n,group)));success.add(f.key);}catch(e){errors.push(f.key);}
+  }
+  if(!success.size)return pushResponse_({ok:false,error:'no_valid_feeds'});
+  // A heartbeat is accepted only when all four groups respond and parse.
+  if(success.size===Object.keys(CF_GROUPS).length&&!errors.length)pr.setProperty('CF_LAST_OK',String(now));
+  let sent=0;
+  for(const n of items.filter(n=>n.stamp>=Math.max(since,now-R.maxAgeMs)&&n.stamp<=now+300000).sort((a,b)=>a.stamp-b.stamp)){
+   if(sent>=R.maxPerRun)break;
+   const cl=classify_(n);if(!cl)continue;Object.assign(n,cl,{id:key_(n.url)});
+   if(duplicate_(n,history))continue;
+   telegram_(n);history.push(record_(n));save_(history);sent++;
+  }
+  return pushResponse_({ok:true,groups:success.size,sent,errors});
+ }catch(e){return pushResponse_({ok:false,error:'relay_processing_failed'});}
+ finally{lock.releaseLock();}
+}
+function statusRadarV2(){
+ const pr=p_(),active=ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_');
+ console.log(JSON.stringify({acionador:active,x:xHandles_().length,instagram:igHandles_().length,fx:pr.getProperty('ENABLE_X_FEEDS')==='true',androidX:pr.getProperty('ENABLE_X_PUSH')==='true',androidIG:pr.getProperty('ENABLE_IG_PUSH')==='true',cloudflare:pr.getProperty('ENABLE_CF_RELAY')==='true',ultimoRelay:pr.getProperty('CF_LAST_OK')?new Date(Number(pr.getProperty('CF_LAST_OK'))).toISOString():null,propriedades:Object.keys(pr.getProperties()).length}));
+}
+function testarV2(){
+ function ok(v,m){if(!v)throw Error(m);}
+ ok(fxBucket_('ABC')===fxBucket_('abc'),'bucket case');
+ ok(/^FX_REGISTRY_[0-7]$/.test(fxBucket_('vascodagama')),'bucket range');
+ ok(cfAccepted_({url:'https://news.google.com/rss/articles/abc',site:'https://ge.globo.com'},CF_GROUPS.esportes),'source allow');
+ ok(!cfAccepted_({url:'https://evil.example/a',site:'https://ge.globo.com'},CF_GROUPS.esportes),'url deny');
+ ok(!cfAccepted_({url:'https://news.google.com/rss/articles/abc',site:'https://evil.example'},CF_GROUPS.esportes),'publisher deny');
+ console.log('5 verificações V2 concluídas.');
 }
