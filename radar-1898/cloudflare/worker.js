@@ -1,15 +1,11 @@
 // Radar 1898 — Cloudflare Workers Free, RSS diagnostics and bounded payload.
 // No public ingestion or manual collection endpoint. Secrets never logged.
+// Publisher-advertised feeds, availability still to be verified in production.
 const groups={
- geral:[],
- esportes:['ge.globo.com','espn.com.br','uol.com.br'],
- especializados:['vasco.com.br','netvasco.com.br','supervasco.com'],
- imprensa:['lance.com.br','estadao.com.br','oglobo.globo.com']
+ ge:'https://pox.globo.com/rss/ge/futebol/times/vasco',
+ uol:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml',
+ netvasco:'https://rss.netvasco.com.br/'
 };
-function rss(domains){
- const q='("Vasco da Gama" OR "Vasco" OR "cruz-maltino")'+(domains.length?' ('+domains.map(d=>'site:'+d).join(' OR ')+')':'')+' when:1d';
- return 'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419';
-}
 // The receiving Apps Script reads at most 35 items. Keep XML well formed
 // when reducing oversized standard Google RSS feeds. Do not truncate arbitrary XML.
 function compactRSS(xml){
@@ -26,10 +22,10 @@ function compactRSS(xml){
  if(!count)throw Error('OVERSIZE_FIRST_ITEM');
  return xml.slice(0,end)+'</channel></rss>';
 }
-async function collectFeed(key,domains){
+async function collectFeed(key,url){
  let status=null,stage='fetch',chars=null;
  try{
-  const res=await fetch(rss(domains),{headers:{Accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(12000)});
+  const res=await fetch(url,{headers:{Accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(12000)});
   status=res.status;
   if(!res.ok){if(res.body)await res.body.cancel();throw Error('HTTP_'+status);}
   stage='read';
@@ -53,10 +49,10 @@ async function collectFeed(key,domains){
 async function cycle(env){
  if(!env.RADAR_ENDPOINT||!env.CF_RELAY_SECRET||env.CF_RELAY_SECRET.length<32)throw Error('Missing secret bindings');
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(env.RADAR_ENDPOINT))throw Error('Invalid endpoint');
- const results=await Promise.all(Object.entries(groups).map(([key,domains])=>collectFeed(key,domains)));
+ const results=await Promise.all(Object.entries(groups).map(([key,url])=>collectFeed(key,url)));
  const feeds=results.filter(Boolean);
- if(!feeds.length){console.error('RSS_UNAVAILABLE_ALL — local Apps Script fallback remains available');return;}
- const body=JSON.stringify({platform:'portal-relay',secret:env.CF_RELAY_SECRET,feeds});
+ if(!feeds.length){console.error('DIRECT_RSS_UNAVAILABLE_ALL — indexed Apps Script fallback remains available');return;}
+ const body=JSON.stringify({platform:'direct-rss',secret:env.CF_RELAY_SECRET,feeds});
  if(body.length>900000){console.error('RELAY_PAYLOAD_TOO_LARGE');return;}
  try{
   // Apps Script ContentService normally redirects the response to googleusercontent.
@@ -82,5 +78,5 @@ async function cycle(env){
 }
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(cycle(env));},
- async fetch(){return new Response('Radar 1898 — cron collector v2.1; no public ingestion.',{status:200});}
+ async fetch(){return new Response('Radar 1898 — direct RSS collector v3.0; no public ingestion.',{status:200});}
 };
