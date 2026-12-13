@@ -4,4 +4,5 @@ compatibility_date = "2026-12-12"
 workers_dev = true
 
 [triggers]
-crons = ["* * * * *"]
+# Enable only after the V3.1 Apps Script receiver is deployed and tested.
+crons = []
