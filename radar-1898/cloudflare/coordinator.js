@@ -49,13 +49,26 @@ function cleanCandidate(x){
 function compact(h,now){return h.filter(x=>x.stamp>=now-TTL).slice(-MAX);}
 function defaults(){return {mode:'relay',startAt:0,history:[],pauseCollection:false,pausePublication:false,health:{},uncertain:0,lastDelivery:null};}
 function configured(env){return typeof env.TELEGRAM_BOT_TOKEN==='string'&&/^\d+:[A-Za-z0-9_-]+$/.test(env.TELEGRAM_BOT_TOKEN)&&typeof env.TELEGRAM_CHAT_ID==='string'&&/^(-?\d+|@[A-Za-z0-9_]+)$/.test(env.TELEGRAM_CHAT_ID);}
+// Authentication checks are read-only. Never log URLs, tokens, response bodies or raw exceptions.
 async function tg(env,method,data){
+ const readOnly=method==='getMe';
+ let code=0,stage='fetch';
  try{
-  const r=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(12000)});
+  const opts={method:readOnly?'GET':'POST',redirect:'manual',signal:AbortSignal.timeout(12000)};
+  if(!readOnly){opts.headers={'Content-Type':'application/json'};opts.body=JSON.stringify(data);}
+  const r=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/'+method,opts);
+  code=r.status;stage='read';
   let body=null;try{body=JSON.parse(await bounded(r,100000));}catch{}
-  if(r.ok&&body?.ok===true)return {ok:true};
-  return {ok:false,rejected:r.status>=400&&r.status<500&&body?.ok===false,code:r.status};
- }catch{return {ok:false,rejected:false,code:0};}
+  if(r.ok&&body?.ok===true)return {ok:true,code};
+  const apiCode=Number.isInteger(body?.error_code)?body.error_code:null;
+  const reason=code===401||apiCode===401?'unauthorized':code===403||apiCode===403?'forbidden':code===404?'not_found':code===429?'rate_limited':code>=300&&code<400?'redirect':code>=500?'upstream':!body?'invalid_response':'api_rejected';
+  return {ok:false,rejected:code>=400&&code<500&&body?.ok===false,code,apiCode,reason};
+ }catch(e){return {ok:false,rejected:false,code,reason:e?.name==='TimeoutError'||e?.name==='AbortError'?'timeout':stage==='fetch'?'transport':'response_read'};}
+}
+function authFailure_(prefix,method,r){
+ const reason=['unauthorized','forbidden','not_found','rate_limited','redirect','upstream','invalid_response','api_rejected','timeout','transport','response_read'].includes(r.reason)?r.reason:'unknown';
+ console.warn(JSON.stringify({phase:'telegram_auth',method,http:r.code||null,apiCode:r.apiCode||null,reason}));
+ return json({ok:false,error:prefix+'_'+reason},409);
 }
 function message(n,short=false){
  const link=n.profileOnly?'Abrir perfil':n.indexed?'Abrir notícia indexada':'Ler publicação original';
@@ -116,9 +129,9 @@ export class RadarCoordinator{
    if(s.mode==='active'||(s.mode==='prepared'&&s.lastDelivery&&!s.pausePublication))return json({ok:false,error:'already_prepared'},409);
    if(!configured(this.env))return json({ok:false,error:'telegram_secrets_missing'},409);
    const bot=await tg(this.env,'getMe',{});
-   if(!bot.ok)return json({ok:false,error:'telegram_auth_failed'},409);
+   if(!bot.ok)return authFailure_('telegram_auth','getMe',bot);
    const chat=await tg(this.env,'getChat',{chat_id:this.env.TELEGRAM_CHAT_ID});
-   if(!chat.ok)return json({ok:false,error:'telegram_chat_failed'},409);
+   if(!chat.ok)return authFailure_('telegram_chat','getChat',chat);
    if(!Array.isArray(v.history)||v.history.length>MAX)return json({ok:false,error:'invalid_history'},400);
    s.history=compact(v.history.map(safeRecord).filter(Boolean),now);s.startAt=now;
    s.pauseCollection=v.pauseCollection===true;s.pausePublication=v.pausePublication===true;s.mode='prepared';
