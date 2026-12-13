@@ -113,7 +113,7 @@ function collect_(){
   if(Number(pr.getProperty('RUNTIME_MS')||0)>70*60000)return;
   const since=Number(pr.getProperty('START_AT')||Date.now());
   if(!pr.getProperty('START_AT'))pr.setProperty('START_AT',String(since));
-  if(pr.getProperty('RADAR_PAUSE_COLLECTION')==='true')return;
+  if(pr.getProperty('RADAR_PAUSE_COLLECTION')==='true'||pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')return;
   const ss=sources_();let items=[];
   // Keep the X transport separate: an outage must not affect portal collection.
   for(const group of [ss.filter(s=>!s.x),ss.filter(s=>s.x)]){
@@ -189,7 +189,7 @@ function doPost(e){
   if(e&&e.postData&&e.postData.contents.length<=900000){const input=JSON.parse(e.postData.contents);if(input.platform==='portal-relay')return portalRelay_(input);if(input.platform==='direct-rss')return directRelay_(input);if(e.postData.contents.length<=12000&&input.platform==='instagram')return igPost_(input);}
   if(!secret||secret.length<32||!e||!e.postData||e.postData.contents.length>12000)return pushResponse_({ok:false,error:'disabled_or_invalid'});
   const v=JSON.parse(e.postData.contents);
-  if(pr.getProperty('ENABLE_X_PUSH')!=='true'||v.secret!==secret)return pushResponse_({ok:false,error:'unauthorized'});
+  if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true'||pr.getProperty('RADAR_PAUSE_COLLECTION')==='true'||pr.getProperty('ENABLE_X_PUSH')!=='true'||v.secret!==secret)return pushResponse_({ok:false,error:'unauthorized'});
   if(v.public!==true||!['post','repost'].includes(v.kind))return pushResponse_({ok:false,error:'public_posts_only'});
   const handle=String(v.handle||'').replace(/^@/,'').toLowerCase();
   const allowed=(pr.getProperty('X_HANDLES')||'').toLowerCase().split(',').map(x=>x.trim().replace(/^@/,''));
@@ -369,7 +369,7 @@ function igNotification_(v,allowed,now){
 }
 function igPost_(v){
  const pr=p_(),secret=pr.getProperty('IG_PUSH_SECRET');
- if(pr.getProperty('ENABLE_IG_PUSH')!=='true'||!secret||secret.length<32||v.secret!==secret)return pushResponse_({ok:false,error:'disabled_or_unauthorized'});
+ if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true'||pr.getProperty('RADAR_PAUSE_COLLECTION')==='true'||pr.getProperty('ENABLE_IG_PUSH')!=='true'||!secret||secret.length<32||v.secret!==secret)return pushResponse_({ok:false,error:'disabled_or_unauthorized'});
  const n=igNotification_(v,igHandles_(),Date.now());
  if(!n)return pushResponse_({ok:false,error:'not_allowed_or_invalid'});
  n.id=key_(n.idSeed);
@@ -663,12 +663,11 @@ function criarPainelRadar(){
  for(const h of xHandles_())data.push(['X',h,true,60]);
  for(const h of igHandles_())data.push(['Instagram',h,true,60]);
  s.getRange(1,1,data.length,4).setValues(data);
- s.getRange(2,3,data.length-1,1).insertCheckboxes();
- s.getRange(2,3,data.length-1,1).setValues(data.slice(1).map(r=>[r[2]]));
+ if(data.length>1){s.getRange(2,3,data.length-1,1).insertCheckboxes();s.getRange(2,3,data.length-1,1).setValues(data.slice(1).map(r=>[r[2]]));}
  s.setFrozenRows(1);s.autoResizeColumns(1,4);
  s.getRange('A1:D1').setBackground('#20242a').setFontColor('#ffffff').setFontWeight('bold');
  const c=book.insertSheet('Controle');
- c.getRange(1,1,4,2).setValues([['Configuração','Valor'],['Pausar coleta',false],['Pausar publicações',false],['Serviços pagos permitidos','NÃO']]);
+ c.getRange(1,1,4,2).setValues([['Configuração','Valor'],['Pausar coleta',false],['Pausar publicações (sem fila)',false],['Serviços pagos permitidos','NÃO']]);
  c.getRange('B2:B3').insertCheckboxes();c.getRange('B2:B3').setValues([[false],[false]]);
  c.setFrozenRows(1);c.autoResizeColumns(1,2);
  const st=book.insertSheet('Status');st.getRange(1,1,1,2).setValues([['Indicador','Valor']]);st.setFrozenRows(1);
