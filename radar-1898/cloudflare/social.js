@@ -19,9 +19,11 @@ export function socialCandidate(platform,v,now){
  const x=platform==='x',ig=platform==='instagram';
  if(!x&&!ig||!(x?DEFAULT_X:DEFAULT_IG).has(handle))return null;
  if(!(x?['post','repost']:['post','reel']).includes(v.kind))return null;
- const title=plain_(v.text).trim().slice(0,650);
- if(!title)return null;
- if(/\b(mensagem direta|mensagem privada|enviou uma mensagem|enviou-lhe uma mensagem|sent you a message|direct message|reagiu a sua mensagem|solicitacao de mensagem|message request)\b/.test(norm_(title)))return null;
+ const full=plain_(v.text).trim();
+ if(!full)return null;
+ const title=full.slice(0,650).replace(/[\uD800-\uDBFF]$/,'');
+ const body=full.slice(0,4096).replace(/[\uD800-\uDBFF]$/,'');
+ if(/\b(mensagem direta|mensagem privada|enviou uma mensagem|enviou-lhe uma mensagem|sent you a message|direct message|reagiu a sua mensagem|solicitacao de mensagem|message request)\b/.test(norm_(full)))return null;
  const stamp=v.published_at?Date.parse(v.published_at):now;
  if(!Number.isFinite(stamp)||stamp<now-R.maxAgeMs||stamp>now+300000)return null;
  let url='',profile;
@@ -34,10 +36,10 @@ export function socialCandidate(platform,v,now){
   const m=String(v.url||'').match(/^https:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([a-zA-Z0-9_-]+)\/?(?:\?.*)?$/);
   if(m)url='https://www.instagram.com/'+m[1]+'/'+m[2]+'/';
  }
- const n={title,desc:'',url:url||profile,publisher:(x?'X':'Instagram')+' / @'+handle+' (aviso Android)',stamp,dedicated:false,indexed:false,x,ig,profileOnly:!url,receivedOnly:!v.published_at};
+ const n={title,body,desc:body.length>title.length?body:'',url:url||profile,publisher:(x?'X':'Instagram')+' / @'+handle+' (aviso Android)',stamp,dedicated:false,indexed:false,x,ig,profileOnly:!url,receivedOnly:!v.published_at};
  if(x){const cl=classify_(n);if(!cl)return null;Object.assign(n,cl);}
  else{
-  if(!IG_INSTITUTIONAL.has(handle)&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(title)))return null;
+  if(!IG_INSTITUTIONAL.has(handle)&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(body)))return null;
   n.category=['rodrigocapelo','anresf_oficial'].includes(handle)?'SAF e questões jurídicas':(R.topics.find(x=>x[1].test(norm_(title)))||[])[0]||'Comunicados institucionais';
   n.status=IG_INSTITUTIONAL.has(handle)?'Aviso de publicação institucional — conferir perfil ou postagem':'Informação divulgada pela fonte — conferir publicação';
  }
