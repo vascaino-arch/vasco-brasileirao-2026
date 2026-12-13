@@ -39,7 +39,7 @@ function sources_(){
  // Opt-in only after checking authorization, feed availability and handles.
  if(pr.getProperty('ENABLE_X_FEEDS')==='true'){
    const handles=(pr.getProperty('X_HANDLES')||'').split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_]{1,15}$/i.test(x));
-   if(handles.length){const batch=Math.min(handles.length,Math.max(1,Math.min(3,Number(pr.getProperty('X_FEEDS_PER_RUN'))||1)));for(let i=0;i<batch;i++){const h=handles[(cursor*batch+i)%handles.length];all.push({name:'X / @'+h,url:'https://fxtwitter.com/'+h+'/feed.xml?count=15&safe=1',x:true,handle:h});}}
+   if(handles.length&&!fxPaused_()){const batch=Math.min(handles.length,Math.max(1,Math.min(3,Math.floor(Number(pr.getProperty('X_FEEDS_PER_RUN'))||1))));for(let i=0;i<batch;i++){const h=handles[(cursor*batch+i)%handles.length];all.push(fxSource_(h));}}
  }
  pr.setProperty('CURSOR',String((cursor+1)%1000000));return all;
 }
@@ -112,11 +112,17 @@ function collect_(){
   const since=Number(pr.getProperty('START_AT')||Date.now());
   if(!pr.getProperty('START_AT'))pr.setProperty('START_AT',String(since));
   const ss=sources_();let items=[];
-  // Individual source failure does not prevent other sources.
-  try{
-   const replies=UrlFetchApp.fetchAll(ss.map(s=>({url:s.url,muteHttpExceptions:true,followRedirects:true,headers:{Accept:'application/rss+xml, application/atom+xml, application/xml, text/xml'}})));
-   replies.forEach((r,i)=>{try{if(r.getResponseCode()!==200)throw Error('HTTP '+r.getResponseCode());items=items.concat(parse_(r.getContentText(),ss[i]));}catch(e){console.warn(ss[i].name+': '+e.message);}});
-  }catch(e){console.warn('Falha no lote de fontes: '+e.message);}
+  // Keep the X transport separate: an outage must not affect portal collection.
+  for(const group of [ss.filter(s=>!s.x),ss.filter(s=>s.x)]){
+   if(!group.length)continue;
+   try{
+    const replies=UrlFetchApp.fetchAll(group.map(s=>fxRequest_(s)));
+    replies.forEach((res,i)=>{const s=group[i];
+     if(s.x){const outcome=fxResult_(s,res);items=items.concat(outcome.items);console.log(s.name+' '+outcome.label+'; itens: '+outcome.items.length);}
+     else {try{if(res.getResponseCode()!==200)throw Error('HTTP '+res.getResponseCode());items=items.concat(parse_(res.getContentText(),s));}catch(e){console.warn(s.name+': '+e.message);}}
+    });
+   }catch(e){console.warn('Falha de transporte no grupo '+(group[0].x?'X/FxEmbed':'portais'));if(group[0].x){group.forEach(s=>fxHealth_(s,'TRANSPORTE',0));}}
+  }
   if(typeof xBackups_==='function'){try{items=items.concat(xBackups_());}catch(e){console.warn('Rotas X de reserva indisponíveis');}}
   anCycle_();
   const history=load_();
@@ -140,9 +146,14 @@ function instalarRadar(){
 }
 function pararRadar(){ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='collect_').forEach(t=>ScriptApp.deleteTrigger(t));}
 function testarFontes(){
- const p=p_(),c=p.getProperty('CURSOR');try{
-  for(let i=0;i<4;i++){sources_().forEach(s=>{try{const r=UrlFetchApp.fetch(s.url,{muteHttpExceptions:true});console.log(s.name+' HTTP '+r.getResponseCode()+' itens: '+(r.getResponseCode()===200?parse_(r.getContentText(),s).length:0));}catch(e){console.warn(s.name+': '+e.message);}});}
- }finally{p.setProperty('CURSOR',c||'0');}
+ const pr=p_(),cursor=pr.getProperty('CURSOR');try{
+  for(let i=0;i<4;i++){sources_().forEach(s=>{try{
+   if(s.x&&fxPaused_()){console.log(s.name+' — FxEmbed em pausa de segurança');return;}
+   const res=UrlFetchApp.fetch(s.url,fxRequest_(s));
+   if(s.x){const o=fxResult_(s,res);console.log(s.name+' '+o.label+'; itens: '+o.items.length);}
+   else console.log(s.name+' HTTP '+res.getResponseCode()+' itens: '+(res.getResponseCode()===200?parse_(res.getContentText(),s).length:0));
+  }catch(e){console.warn(s.name+': falha de transporte ou leitura');if(s.x)fxHealth_(s,'TRANSPORTE',0);}});}
+ }finally{pr.setProperty('CURSOR',cursor||'0');}
 }
 function testarTelegram(){
  telegram_({title:'Mensagem de teste do Radar 1898 (não é notícia)',url:'https://vasco.com.br/',publisher:'Teste técnico',category:'Sistema',status:'Teste de integração',stamp:Date.now()});
@@ -416,4 +427,92 @@ function testarInstitucionais(){
  ok(!igNotification_(Object.assign({},v,{handle:'rodrigocapelo',text:'Finanças de outro clube'}),a,now),'Capelo: filtro Vasco');
  ok(igNotification_(Object.assign({},v,{handle:'rodrigocapelo',text:'Finanças da SAF do Vasco'}),a,now).status.includes('jornalística'),'Capelo: classificação jornalística');
  console.log('8 verificações institucionais concluídas.');
+}
+
+
+/** FxEmbed: diagnóstico de serviço, nunca de existência de conta. */
+function fxSource_(handle){
+ const h=String(handle).trim().replace(/^@/,'').toLowerCase();
+ if(!/^[a-z0-9_]{1,15}$/.test(h))throw Error('Handle inválido');
+ return {name:'X / @'+h,url:'https://fxtwitter.com/'+h+'/feed.xml?count=15&safe=1',x:true,handle:h};
+}
+function fxRequest_(s){
+ return {url:s.url,muteHttpExceptions:true,followRedirects:true,headers:{Accept:'application/rss+xml, application/atom+xml, application/xml, text/xml'}};
+}
+function fxLabel_(code,n){
+ if(code===200)return n?'HTTP 200 — feed com publicações':'HTTP 200 — sem itens reconhecidos';
+ if(code===404)return 'HTTP 404 — timeline indisponível no FxEmbed (não comprova conta inexistente)';
+ if(code===429)return 'HTTP 429 — limite do serviço; pausa';
+ if(code===403)return 'HTTP 403 — acesso recusado; pausa';
+ return 'HTTP '+code+' — falha do coletor';
+}
+function fxPaused_(){return Number(p_().getProperty('FX_PAUSE_UNTIL')||0)>Date.now();}
+function fxHealth_(s,label,n){
+ const pr=p_(),k='FX_HEALTH_'+s.handle.toLowerCase();let old={};
+ try{old=JSON.parse(pr.getProperty(k)||'{}');}catch(e){}
+ const row={status:label,count:n,checkedAt:Date.now(),lastSuccess:label==='OK'?Date.now():old.lastSuccess||null};
+ pr.setProperty(k,JSON.stringify(row));
+}
+function fxResult_(s,res){
+ const code=res.getResponseCode();let items=[],status=String(code),label;
+ if(code===200){
+  try{items=parse_(res.getContentText(),s);status=items.length?'OK':'VAZIO';label=fxLabel_(code,items.length);}
+  catch(e){status='XML_INVALIDO';label='HTTP 200 — XML inválido ou não reconhecido';}
+ }else{label=fxLabel_(code,0);}
+ if(code===403||code===429){
+  const headers=res.getAllHeaders();const h=Object.keys(headers).find(k=>k.toLowerCase()==='retry-after');
+  const val=h?String(headers[h]):'',seconds=/^\d+$/.test(val)?Number(val):0;
+  const dateMs=val&&!seconds?Date.parse(val):0;
+  const until=Math.max(Date.now()+30*60000,Date.now()+seconds*1000,Number.isFinite(dateMs)?dateMs:0,Number(p_().getProperty('FX_PAUSE_UNTIL')||0));
+  p_().setProperty('FX_PAUSE_UNTIL',String(until));
+ }
+ fxHealth_(s,status,items.length);
+ return {items,status,label};
+}
+/**
+ * Teste manual, sem publicar, em lotes de 3 com pausa entre lotes.
+ * Continua da posição salva quando o tempo máximo voluntário é atingido.
+ * 403/429 suspendem o teste; 404 não exclui conta nem dispara repetição imediata.
+ */
+function diagnosticarTodosX(){
+ const lock=LockService.getScriptLock();if(!lock.tryLock(1000)){console.log('Outro ciclo em andamento.');return;}
+ try{
+  const pr=p_(),handles=xHandles_(),started=Date.now();
+  if(!handles.length){console.log('Execute prepararRadar primeiro.');return;}
+  if(pr.getProperty('ENABLE_X_FEEDS')!=='true'){console.log('Ative ENABLE_X_FEEDS somente se o uso for permitido.');return;}
+  if(fxPaused_()){console.log('FxEmbed em pausa de segurança. Tente depois de '+new Date(Number(pr.getProperty('FX_PAUSE_UNTIL'))).toISOString());return;}
+  const signature=handles.join(',');
+  if(pr.getProperty('FX_DIAG_LIST')!==signature){pr.setProperty('FX_DIAG_LIST',signature);pr.setProperty('FX_DIAG_CURSOR','0');}
+  let at=Number(pr.getProperty('FX_DIAG_CURSOR')||0);
+  if(!Number.isInteger(at)||at<0||at>=handles.length)at=0;
+  while(at<handles.length&&Date.now()-started<210000&&!fxPaused_()){
+   const batch=handles.slice(at,at+3).map(fxSource_);
+   try{
+    const results=UrlFetchApp.fetchAll(batch.map(fxRequest_));
+    results.forEach((res,i)=>{const o=fxResult_(batch[i],res);console.log(batch[i].name+' | '+o.label+' | '+o.items.length+' itens');});
+   }catch(e){batch.forEach(s=>{fxHealth_(s,'TRANSPORTE',0);console.log(s.name+' | falha de transporte');});}
+   at+=batch.length;
+   pr.setProperty('FX_DIAG_CURSOR',String(at));
+   if(at<handles.length&&!fxPaused_())Utilities.sleep(2500);
+  }
+  console.log('Perfis examinados nesta sequência: '+at+'/'+handles.length+'.');
+  if(at===handles.length){pr.setProperty('FX_DIAG_CURSOR','0');console.log('Diagnóstico completo.');}
+  else console.log('Diagnóstico parcial; execute novamente após a pausa, se houver.');
+  resumoDiagnosticoX();
+ }finally{lock.releaseLock();}
+}
+function resumoDiagnosticoX(){
+ const pr=p_(),all=pr.getProperties(),counts={};
+ xHandles_().forEach(h=>{let a={};try{a=JSON.parse(all['FX_HEALTH_'+h]||'{}');}catch(e){}const k=a.status||'PENDENTE';counts[k]=(counts[k]||0)+1;});
+ console.log('Último resultado conhecido por perfil: '+JSON.stringify(counts));
+ console.log('404 = falha do FxEmbed, não exclusão do cadastro. Não há garantia de coleta integral.');
+}
+function testarCorrecaoX(){
+ function ok(v,m){if(!v)throw Error(m);}
+ ok(fxSource_('@Ranking_CBF').handle==='ranking_cbf','Normalização');
+ ok(fxSource_('SudamericanaBR').url==='https://fxtwitter.com/sudamericanabr/feed.xml?count=15&safe=1','URL documentada');
+ ok(fxLabel_(404,0).includes('não comprova'),'404 não é conta inexistente');
+ ok(fxLabel_(429,0).includes('pausa'),'limite');
+ ok(fxLabel_(200,15).includes('publicações'),'sucesso');
+ console.log('5 verificações da correção X concluídas.');
 }
