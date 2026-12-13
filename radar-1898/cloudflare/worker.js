@@ -44,23 +44,24 @@ async function collectFeed(key,url){
   stage='validate';
   const reduced=compactRSS(xml);
   console.log(JSON.stringify({phase:'rss',group:key,http:status,chars,forwarded:reduced.length,ok:true}));
-  return {key,xml:reduced};
+  return {key,xml:reduced,ok:true};
  }catch(e){
   // Feed failures are independent. Do not log response bodies, URLs or credentials.
   const name=String(e.name||'Error');
   const msg=String(e.message||'');
   const reason=/^(HTTP_\d+|NOT_RSS_XML|RESPONSE_TOO_LARGE|OVERSIZE_NO_ITEMS|OVERSIZE_FIRST_ITEM)$/.test(msg)?msg:(name==='TimeoutError'||name==='AbortError'?'TIMEOUT':'TRANSPORT_OR_RUNTIME');
   console.warn(JSON.stringify({phase:'rss',group:key,http:status,stage,chars,reason,ok:false}));
-  return null;
+  return {key,ok:false,reason};
  }
 }
 async function cycle(env){
  if(!env.RADAR_ENDPOINT||!env.CF_RELAY_SECRET||env.CF_RELAY_SECRET.length<32)throw Error('Missing secret bindings');
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(env.RADAR_ENDPOINT))throw Error('Invalid endpoint');
  const results=await Promise.all(Object.entries(groups).map(([key,url])=>collectFeed(key,url)));
- const feeds=results.filter(Boolean);
- if(!feeds.length){console.error('DIRECT_RSS_UNAVAILABLE_ALL — indexed Apps Script fallback remains available');return;}
- const body=JSON.stringify({platform:'direct-rss',secret:env.CF_RELAY_SECRET,feeds});
+ const feeds=results.filter(f=>f.ok).map(({key,xml})=>({key,xml}));
+ const diagnostics=results.filter(f=>!f.ok).map(({key,reason})=>({key,ok:false,reason}));
+ if(!feeds.length)console.warn('DIRECT_RSS_UNAVAILABLE_ALL — indexed Apps Script fallback remains available');
+ const body=JSON.stringify({platform:'direct-rss',secret:env.CF_RELAY_SECRET,feeds,diagnostics});
  if(body.length>900000){console.error('RELAY_PAYLOAD_TOO_LARGE');return;}
  let stage='post',postHttp=null,responseHttp=null,redirects=0;const started=Date.now();
  try{
@@ -83,7 +84,7 @@ async function cycle(env){
   stage='response_json';
   let reply;try{reply=await res.json();}catch(e){throw Error('RELAY_NOT_JSON');}
   if(!reply||!reply.ok){const why=String(reply?.error||'unknown');throw Error('RELAY_REJECTED_'+(/^[a-z_]{1,60}$/.test(why)?why:'unknown'));}
-  console.log(JSON.stringify({phase:'relay',groups:reply.groups,sent:reply.sent,errors:reply.errors,paused:!!reply.paused,ok:true,postHttp,responseHttp,redirects,ms:Date.now()-started}));
+  console.log(JSON.stringify({phase:'relay',groups:reply.groups,sent:reply.sent,errors:reply.errors,degraded:!!reply.degraded,paused:!!reply.paused,ok:true,postHttp,responseHttp,redirects,ms:Date.now()-started}));
  }catch(e){
   const msg=String(e.message||''),name=String(e.name||'Error');
   const reason=/^(UNEXPECTED_RELAY_REDIRECT|RELAY_HTTP_\d+|RELAY_NOT_JSON|RELAY_REJECTED_[a-z_]+)$/.test(msg)?msg:
@@ -93,5 +94,5 @@ async function cycle(env){
 }
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(cycle(env));},
- async fetch(){return new Response('Radar 1898 — direct RSS collector v3.1.1; no public ingestion.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'3.1.1'}});}
+ async fetch(){return new Response('Radar 1898 — direct RSS collector v3.2; no public ingestion.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'3.2'}});}
 };
