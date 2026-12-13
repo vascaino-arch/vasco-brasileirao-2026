@@ -36,7 +36,7 @@ function sources_(){
  ];
  const cursor=Number(pr.getProperty('CURSOR')||0);
  // Cloudflare adds parallel coverage; local collection remains a fallback if relay stops.
- if(Date.now()-Number(pr.getProperty('CF_LAST_OK')||0)>180000)all.push(rotation[cursor%rotation.length]);
+ all.push(rotation[cursor%rotation.length]); // Independent Google indexed fallback, even when direct RSS succeeds.
  // Opt-in only after checking authorization, feed availability and handles.
  if(pr.getProperty('ENABLE_X_FEEDS')==='true'){
    const handles=(pr.getProperty('X_HANDLES')||'').split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_]{1,15}$/i.test(x));
@@ -92,6 +92,7 @@ function save_(h){
 function record_(n){return {id:n.id,title:n.title.slice(0,180),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),stamp:n.stamp};}
 function telegram_(n){
  const pr=p_(),token=pr.getProperty('TELEGRAM_BOT_TOKEN'),chat=pr.getProperty('TELEGRAM_CHAT_ID');
+ if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')throw Error('Publicações pausadas pelo administrador');
  if(!token||!chat)throw Error('Configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');
  const preview=n.x?n.url.replace(/^https:\/\/x\.com\//,'https://fxtwitter.com/'):n.url;
  const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n<b>'+esc_(n.title)+'</b>'+
@@ -112,6 +113,7 @@ function collect_(){
   if(Number(pr.getProperty('RUNTIME_MS')||0)>70*60000)return;
   const since=Number(pr.getProperty('START_AT')||Date.now());
   if(!pr.getProperty('START_AT'))pr.setProperty('START_AT',String(since));
+  if(pr.getProperty('RADAR_PAUSE_COLLECTION')==='true')return;
   const ss=sources_();let items=[];
   // Keep the X transport separate: an outage must not affect portal collection.
   for(const group of [ss.filter(s=>!s.x),ss.filter(s=>s.x)]){
@@ -184,7 +186,7 @@ function pushResponse_(data){return ContentService.createTextOutput(JSON.stringi
 function doPost(e){
  const pr=p_(),secret=pr.getProperty('X_PUSH_SECRET');
  try{
-  if(e&&e.postData&&e.postData.contents.length<=900000){const input=JSON.parse(e.postData.contents);if(input.platform==='portal-relay')return portalRelay_(input);if(e.postData.contents.length<=12000&&input.platform==='instagram')return igPost_(input);}
+  if(e&&e.postData&&e.postData.contents.length<=900000){const input=JSON.parse(e.postData.contents);if(input.platform==='portal-relay')return portalRelay_(input);if(input.platform==='direct-rss')return directRelay_(input);if(e.postData.contents.length<=12000&&input.platform==='instagram')return igPost_(input);}
   if(!secret||secret.length<32||!e||!e.postData||e.postData.contents.length>12000)return pushResponse_({ok:false,error:'disabled_or_invalid'});
   const v=JSON.parse(e.postData.contents);
   if(pr.getProperty('ENABLE_X_PUSH')!=='true'||v.secret!==secret)return pushResponse_({ok:false,error:'unauthorized'});
@@ -345,7 +347,7 @@ const AN_PAGES=[
  {key:'NOR',name:'Regulamentos e normas',url:'https://www.anresf.org.br/regulacao-e-jurisprudencia/regulamentos-e-normas'}
 ];
 function igHandles_(){
- return [...new Set((p_().getProperty('IG_HANDLES')||IG_DEFAULTS.join(',')).toLowerCase().split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_.]{1,30}$/.test(x)))];
+ return [...new Set(((p_().getProperty('IG_HANDLES')===null?IG_DEFAULTS.join(','):p_().getProperty('IG_HANDLES'))).toLowerCase().split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_.]{1,30}$/.test(x)))];
 }
 function igLink_(s){
  const m=String(s||'').match(/^https:\/\/(?:www\.)?instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]{1,80})(?:\/)?(?:[?#].*)?$/i);
@@ -567,7 +569,7 @@ function cfAccepted_(n,group){
 }
 function portalRelay_(v){
  const pr=p_(),secret=pr.getProperty('CF_RELAY_SECRET');
- if(pr.getProperty('ENABLE_CF_RELAY')!=='true'||!secret||secret.length<32||v.secret!==secret)return pushResponse_({ok:false,error:'disabled_or_unauthorized'});
+ if(pr.getProperty('ENABLE_CF_RELAY')!=='true'||!secret||secret.length<32||v.secret!==secret||pr.getProperty('RADAR_PAUSE_COLLECTION')==='true')return pushResponse_({ok:false,error:'disabled_or_unauthorized'});
  if(!Array.isArray(v.feeds)||v.feeds.length<1||v.feeds.length>4)return pushResponse_({ok:false,error:'invalid_feeds'});
  const now=Date.now(),since=Number(pr.getProperty('START_AT')||now);
  const lock=LockService.getScriptLock();if(!lock.tryLock(4000))return pushResponse_({ok:false,error:'busy_retry'});
@@ -605,4 +607,108 @@ function testarV2(){
  ok(!cfAccepted_({url:'https://evil.example/a',site:'https://ge.globo.com'},CF_GROUPS.esportes),'url deny');
  ok(!cfAccepted_({url:'https://news.google.com/rss/articles/abc',site:'https://evil.example'},CF_GROUPS.esportes),'publisher deny');
  console.log('5 verificações V2 concluídas.');
+}
+
+
+// V3: separate direct RSS routes and a private owner-operated control sheet.
+const DIRECT_RSS_V3={
+ ge:{name:'ge Vasco',domains:['ge.globo.com','globoesporte.globo.com'],dedicated:true},
+ uol:{name:'UOL Vasco',domains:['uol.com.br'],dedicated:true},
+ netvasco:{name:'NetVasco',domains:['netvasco.com.br'],dedicated:true}
+};
+function directAccepted_(n,s){return !!n&&/^https:\/\//i.test(n.url)&&s.domains.some(d=>isHost_(n.url,d));}
+function directRelay_(v){
+ const pr=p_(),secret=pr.getProperty('CF_RELAY_SECRET');
+ if(pr.getProperty('ENABLE_CF_RELAY')!=='true'||!secret||secret.length<32||v.secret!==secret||pr.getProperty('RADAR_PAUSE_COLLECTION')==='true')return pushResponse_({ok:false,error:'disabled_or_unauthorized'});
+ if(!Array.isArray(v.feeds)||v.feeds.length<1||v.feeds.length>3)return pushResponse_({ok:false,error:'invalid_feeds'});
+ const now=Date.now(),since=Number(pr.getProperty('START_AT')||now);
+ const lock=LockService.getScriptLock();if(!lock.tryLock(4000))return pushResponse_({ok:false,error:'busy_retry'});
+ try{
+  const items=[],health={},seen=new Set(),history=load_();let sent=0,groups=0;
+  try{Object.assign(health,JSON.parse(pr.getProperty('DIRECT_RSS_STATUS')||'{}'));}catch(e){}
+  for(const f of v.feeds){
+   const s=Object.prototype.hasOwnProperty.call(DIRECT_RSS_V3,f.key)?DIRECT_RSS_V3[f.key]:null;
+   if(!s||seen.has(f.key)||typeof f.xml!=='string'||f.xml.length>200000)continue;
+   seen.add(f.key);
+   try{
+    const root=XmlService.parse(f.xml).getRootElement();
+    if(!['rss','feed'].includes(root.getName()))throw Error('invalid_root');
+    const parsed=parse_(f.xml,{name:s.name,dedicated:s.dedicated}).filter(n=>directAccepted_(n,s));
+    const latest=parsed.reduce((a,n)=>Math.max(a,n.stamp),0);
+    health[f.key]={checkedAt:now,count:parsed.length,latest:latest||null,status:parsed.length?'ok':'empty'};
+    if(parsed.length){items.push(...parsed);groups++;}
+   }catch(e){health[f.key]={checkedAt:now,status:'invalid',count:0};}
+  }
+  pr.setProperty('DIRECT_RSS_STATUS',JSON.stringify(health));
+  if(groups)pr.setProperty('CF_DIRECT_LAST_OK',String(now));
+  if(!groups)return pushResponse_({ok:false,error:'no_valid_feeds'});
+  if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')return pushResponse_({ok:true,groups,sent,paused:true});
+  for(const n of items.filter(n=>n.stamp>=Math.max(since,now-R.maxAgeMs)&&n.stamp<=now+300000).sort((a,b)=>a.stamp-b.stamp)){
+   if(sent>=R.maxPerRun)break;
+   const cl=classify_(n);if(!cl)continue;Object.assign(n,cl,{id:key_(n.url)});
+   if(duplicate_(n,history))continue;
+   telegram_(n);history.push(record_(n));save_(history);sent++;
+  }
+  return pushResponse_({ok:true,groups,sent});
+ }catch(e){return pushResponse_({ok:false,error:'direct_relay_processing_failed'});}
+ finally{lock.releaseLock();}
+}
+function criarPainelRadar(){
+ const pr=p_();let book;
+ const id=pr.getProperty('RADAR_ADMIN_SHEET');
+ if(id){book=SpreadsheetApp.openById(id);console.log('Painel existente: '+book.getUrl());return;}
+ book=SpreadsheetApp.create('Radar Vascaíno 1898 — Administração privada');
+ const s=book.getSheets()[0];s.setName('Perfis');
+ const data=[['Plataforma','Perfil','Ativo','Intervalo desejado (s)']];
+ for(const h of xHandles_())data.push(['X',h,true,60]);
+ for(const h of igHandles_())data.push(['Instagram',h,true,60]);
+ s.getRange(1,1,data.length,4).setValues(data);
+ s.getRange(2,3,data.length-1,1).insertCheckboxes();
+ s.getRange(2,3,data.length-1,1).setValues(data.slice(1).map(r=>[r[2]]));
+ s.setFrozenRows(1);s.autoResizeColumns(1,4);
+ s.getRange('A1:D1').setBackground('#20242a').setFontColor('#ffffff').setFontWeight('bold');
+ const c=book.insertSheet('Controle');
+ c.getRange(1,1,4,2).setValues([['Configuração','Valor'],['Pausar coleta',false],['Pausar publicações',false],['Serviços pagos permitidos','NÃO']]);
+ c.getRange('B2:B3').insertCheckboxes();c.getRange('B2:B3').setValues([[false],[false]]);
+ c.setFrozenRows(1);c.autoResizeColumns(1,2);
+ const st=book.insertSheet('Status');st.getRange(1,1,1,2).setValues([['Indicador','Valor']]);st.setFrozenRows(1);
+ pr.setProperty('RADAR_ADMIN_SHEET',book.getId());
+ atualizarPainelRadar();
+ console.log('Painel privado criado: '+book.getUrl()+'. Não compartilhe com pessoas não autorizadas.');
+}
+function aplicarPainelRadar(){
+ const pr=p_(),id=pr.getProperty('RADAR_ADMIN_SHEET');if(!id)throw Error('Execute criarPainelRadar primeiro');
+ const book=SpreadsheetApp.openById(id),s=book.getSheetByName('Perfis'),c=book.getSheetByName('Controle');
+ const rows=s.getLastRow()>1?s.getRange(2,1,s.getLastRow()-1,4).getValues():[];
+ const x=new Set(),ig=new Set();let bad=0;
+ for(const row of rows){
+  if(row[2]!==true)continue;
+  const h=String(row[1]).trim().replace(/^@/,'').toLowerCase();
+  if(row[0]==='X'&&/^[a-z0-9_]{1,15}$/.test(h))x.add(h);
+  else if(row[0]==='Instagram'&&/^[a-z0-9_.]{1,30}$/.test(h))ig.add(h);
+  else bad++;
+ }
+ if(bad)throw Error('Perfis inválidos na planilha: '+bad+'; nenhuma alteração aplicada.');
+ if(x.size>200||ig.size>50)throw Error('Limite local de cadastro excedido');
+ const ctrl=c.getRange('B2:B3').getValues();
+ pr.setProperties({X_HANDLES:[...x].join(','),IG_HANDLES:[...ig].join(','),RADAR_PAUSE_COLLECTION:String(ctrl[0][0]===true),RADAR_PAUSE_PUBLICATION:String(ctrl[1][0]===true)});
+ console.log('Configurações aplicadas: X '+x.size+'; Instagram '+ig.size+'. Intervalo de 60 segundos permanece meta.');
+ atualizarPainelRadar();
+}
+function atualizarPainelRadar(){
+ const pr=p_(),id=pr.getProperty('RADAR_ADMIN_SHEET');if(!id)return;
+ const s=SpreadsheetApp.openById(id).getSheetByName('Status');
+ let h={};try{h=JSON.parse(pr.getProperty('DIRECT_RSS_STATUS')||'{}');}catch(e){}
+ const data=[['Indicador','Valor'],['Atualizado em',new Date()],['Perfis X cadastrados',xHandles_().length],['Perfis Instagram cadastrados',igHandles_().length],['Gatilho Apps Script',ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_')?'Ativo':'Inativo'],['Cloudflare habilitado',pr.getProperty('ENABLE_CF_RELAY')==='true'?'Sim':'Não'],['Último RSS direto válido',pr.getProperty('CF_DIRECT_LAST_OK')?new Date(Number(pr.getProperty('CF_DIRECT_LAST_OK'))):'Não confirmado'],['X Android',pr.getProperty('ENABLE_X_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Instagram Android',pr.getProperty('ENABLE_IG_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Tempo de gatilhos hoje (min)',Number(pr.getProperty('RUNTIME_MS')||0)/60000]];
+ for(const k of Object.keys(DIRECT_RSS_V3)){const a=h[k]||{};data.push([DIRECT_RSS_V3[k].name+' — RSS direto',a.status||'A testar']);data.push([DIRECT_RSS_V3[k].name+' — publicação mais recente',a.latest?new Date(a.latest):'Não confirmada']);}
+ s.clearContents();s.getRange(1,1,data.length,2).setValues(data);s.getRange('A1:B1').setBackground('#20242a').setFontColor('#ffffff').setFontWeight('bold');s.autoResizeColumns(1,2);
+}
+function testarV3(){
+ function ok(v,m){if(!v)throw Error(m);}
+ ok(directAccepted_({url:'https://ge.globo.com/futebol/a'},DIRECT_RSS_V3.ge),'ge permitido');
+ ok(!directAccepted_({url:'https://ge.globo.com.evil.example/a'},DIRECT_RSS_V3.ge),'host falso');
+ ok(directAccepted_({url:'https://www.netvasco.com.br/n/123/a'},DIRECT_RSS_V3.netvasco),'NetVasco permitido');
+ ok(!directAccepted_({url:'http://www.netvasco.com.br/n/123/a'},DIRECT_RSS_V3.netvasco),'HTTP recusado');
+ ok(!directAccepted_({url:'https://news.google.com/rss/a'},DIRECT_RSS_V3.uol),'origem de terceiro recusada');
+ console.log('5 verificações V3 concluídas.');
 }
