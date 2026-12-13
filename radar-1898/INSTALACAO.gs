@@ -149,7 +149,8 @@ function testarFontes(){
  const pr=p_(),cursor=pr.getProperty('CURSOR');try{
   for(let i=0;i<4;i++){sources_().forEach(s=>{try{
    if(s.x&&fxPaused_()){console.log(s.name+' — FxEmbed em pausa de segurança');return;}
-   const res=UrlFetchApp.fetch(s.url,fxRequest_(s));
+   const opts=fxRequest_(s);delete opts.url;
+   const res=UrlFetchApp.fetch(s.url,opts);
    if(s.x){const o=fxResult_(s,res);console.log(s.name+' '+o.label+'; itens: '+o.items.length);}
    else console.log(s.name+' HTTP '+res.getResponseCode()+' itens: '+(res.getResponseCode()===200?parse_(res.getContentText(),s).length:0));
   }catch(e){console.warn(s.name+': falha de transporte ou leitura');if(s.x)fxHealth_(s,'TRANSPORTE',0);}});}
