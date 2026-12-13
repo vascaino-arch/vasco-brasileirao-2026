@@ -62,29 +62,36 @@ async function cycle(env){
  if(!feeds.length){console.error('DIRECT_RSS_UNAVAILABLE_ALL — indexed Apps Script fallback remains available');return;}
  const body=JSON.stringify({platform:'direct-rss',secret:env.CF_RELAY_SECRET,feeds});
  if(body.length>900000){console.error('RELAY_PAYLOAD_TOO_LARGE');return;}
+ let stage='post',postHttp=null,responseHttp=null,redirects=0;const started=Date.now();
  try{
-  // Apps Script ContentService normally redirects the response to googleusercontent.
-  // Never resend the authenticated POST to a redirect destination.
+  // Never repeat the POST after an uncertain response. Follow only Google's
+  // content-service redirects, with GET and no secret or original body.
   let res=await fetch(env.RADAR_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body,redirect:'manual',signal:AbortSignal.timeout(25000)});
-  if(res.status===302||res.status===303){
+  postHttp=res.status;responseHttp=res.status;
+  console.log(JSON.stringify({phase:'relay_step',stage:'post_response',http:postHttp,feeds:feeds.map(f=>f.key)}));
+  while(res.status===302||res.status===303){
+   stage='redirect_validate';
    const loc=res.headers.get('location');
-   if(!loc||!/^https:\/\/script\.googleusercontent\.com\//.test(loc)){
-    if(res.body)await res.body.cancel();
-    throw Error('UNEXPECTED_RELAY_REDIRECT');
-   }
-   if(res.body)await res.body.cancel();
-   res=await fetch(loc,{method:'GET',redirect:'error',signal:AbortSignal.timeout(20000)});
+   if(!loc||!/^https:\/\/script\.googleusercontent\.com\//.test(loc)||redirects>=2)throw Error('UNEXPECTED_RELAY_REDIRECT');
+   if(res.body){try{await res.body.cancel();}catch(e){}}
+   stage='redirect_get';redirects++;
+   res=await fetch(loc,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(20000)});
+   responseHttp=res.status;
   }
+  stage='response_status';
   if(!res.ok)throw Error('RELAY_HTTP_'+res.status);
+  stage='response_json';
   let reply;try{reply=await res.json();}catch(e){throw Error('RELAY_NOT_JSON');}
-  if(!reply.ok){const why=String(reply.error||'unknown');throw Error('RELAY_REJECTED_'+(/^[a-z_]+$/.test(why)?why:'unknown'));}
-  console.log(JSON.stringify({phase:'relay',groups:reply.groups,sent:reply.sent,errors:reply.errors,paused:!!reply.paused,ok:true}));
+  if(!reply||!reply.ok){const why=String(reply?.error||'unknown');throw Error('RELAY_REJECTED_'+(/^[a-z_]{1,60}$/.test(why)?why:'unknown'));}
+  console.log(JSON.stringify({phase:'relay',groups:reply.groups,sent:reply.sent,errors:reply.errors,paused:!!reply.paused,ok:true,postHttp,responseHttp,redirects,ms:Date.now()-started}));
  }catch(e){
-  const msg=String(e.message||'');
-  console.error(JSON.stringify({phase:'relay',ok:false,reason:/^(UNEXPECTED_RELAY_REDIRECT|RELAY_HTTP_\d+|RELAY_NOT_JSON|RELAY_REJECTED_[a-z_]+)$/.test(msg)?msg:'RELAY_TRANSPORT_OR_TIMEOUT'}));
+  const msg=String(e.message||''),name=String(e.name||'Error');
+  const reason=/^(UNEXPECTED_RELAY_REDIRECT|RELAY_HTTP_\d+|RELAY_NOT_JSON|RELAY_REJECTED_[a-z_]+)$/.test(msg)?msg:
+   (name==='TimeoutError'||name==='AbortError'?'TIMEOUT':/network connection lost/i.test(msg)?'NETWORK_CONNECTION_LOST':/too many subrequests/i.test(msg)?'SUBREQUEST_LIMIT':'RELAY_TRANSPORT_OR_RUNTIME');
+  console.error(JSON.stringify({phase:'relay',ok:false,reason,stage,postHttp,responseHttp,redirects,ms:Date.now()-started,errorType:['TypeError','Error','TimeoutError','AbortError','RangeError'].includes(name)?name:'Other'}));
  }
 }
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(cycle(env));},
- async fetch(){return new Response('Radar 1898 — direct RSS collector v3.1; no public ingestion.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'3.1'}});}
+ async fetch(){return new Response('Radar 1898 — direct RSS collector v3.1.1; no public ingestion.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'3.1.1'}});}
 };
