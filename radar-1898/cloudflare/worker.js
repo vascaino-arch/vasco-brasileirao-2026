@@ -1,3 +1,5 @@
+import {RadarCoordinator} from '../cloudflare-next/coordinator.js';
+export {RadarCoordinator};
 // Radar 1898 — Cloudflare Workers Free, RSS diagnostics and bounded payload.
 // No public ingestion or manual collection endpoint. Secrets never logged.
 // Publisher-advertised feeds, availability still to be verified in production.
@@ -92,7 +94,28 @@ async function cycle(env){
   console.error(JSON.stringify({phase:'relay',ok:false,reason,stage,postHttp,responseHttp,redirects,ms:Date.now()-started,errorType:['TypeError','Error','TimeoutError','AbortError','RangeError'].includes(name)?name:'Other'}));
  }
 }
+
+function coordinator(env){return env.RADAR_COORDINATOR.get(env.RADAR_COORDINATOR.idFromName('radar-1898-single-publisher'));}
+async function scheduledV4(env){
+ if(!env.RADAR_COORDINATOR)return cycle(env);
+ try{
+  const res=await coordinator(env).fetch('https://internal/tick');
+  const data=await res.json();
+  if(!res.ok||!data.ok){console.error('RADAR_COORDINATOR_UNAVAILABLE');return;}
+  if(data.mode==='relay'||data.mode==='prepared')return cycle(env);
+  console.log(JSON.stringify({phase:'independent',...data}));
+ }catch{console.error('RADAR_COORDINATOR_TRANSPORT');}
+}
 export default {
- async scheduled(event,env,ctx){ctx.waitUntil(cycle(env));},
- async fetch(){return new Response('Radar 1898 — direct RSS collector v3.7; no public ingestion.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'3.7'}});}
+ async scheduled(event,env,ctx){ctx.waitUntil(scheduledV4(env));},
+ async fetch(request,env){
+  if(!request||new URL(request.url).pathname==='/')return new Response('Radar 1898 — collector v4.0, independent publisher pilot.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'4.0'}});
+  const path=new URL(request.url).pathname,match=path.match(/^\/internal\/radar\/(status|prepare|activate|submit|control|export-pause)$/);
+  if(!match)return new Response('Not found',{status:404});
+  if(!env.CF_RELAY_SECRET||env.CF_RELAY_SECRET.length<32||request.headers.get('X-Radar-Secret')!==env.CF_RELAY_SECRET)return new Response('Unauthorized',{status:401});
+  if(request.method!=='POST'||!env.RADAR_COORDINATOR)return new Response('Unavailable',{status:503});
+  if(Number(request.headers.get('Content-Length')||0)>160000)return new Response('Too large',{status:413});
+  try{return await coordinator(env).fetch('https://internal/'+match[1],{method:'POST',body:request.body});}
+  catch{return Response.json({ok:false,error:'coordinator_transport'},{status:503});}
+ }
 };
