@@ -68,7 +68,8 @@ function parse_(xml,s){
   const stamp=Date.parse(child_(e,'pubDate')||child_(e,'published')||child_(e,'updated'));
   if(!title||!Number.isFinite(stamp))return null;
   const directOfficial=!s.google&&!s.x&&isHost_(u,'vasco.com.br');
-  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',evidence:!s.google&&!s.x?desc.slice(0,500):'',url:s.x&&typeof xPost_==='function'?(xPost_(canonical_(u),[String(s.handle||'').toLowerCase()])||{url:canonical_(u)}).url:canonical_(u),publisher,stamp,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
+  const photo=rssPhoto_(e);
+  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',evidence:!s.google&&!s.x?desc.slice(0,500):'',url:s.x&&typeof xPost_==='function'?(xPost_(canonical_(u),[String(s.handle||'').toLowerCase()])||{url:canonical_(u)}).url:canonical_(u),publisher,stamp,photo,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
  }).filter(Boolean);
 }
 function classify_(n){
@@ -168,20 +169,112 @@ function historyChunks_(h){
 }
 function save_(h){const out={};historyChunks_(h).forEach((v,i)=>out['H'+i]=v);p_().setProperties(out);}
 function record_(n){return {id:n.id,title:n.title.slice(0,180),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
+// V3.5: public publisher thumbnails, no paywall bypass or invented images.
+const ARTICLE_HOSTS=[...R.domains,'globoesporte.globo.com','espn.com'];
+const IMAGE_HOSTS=[...ARTICLE_HOSTS,'glbimg.com','espncdn.com','uolcdn.com','globo.com'];
+function httpsKnown_(raw,hosts){
+ const u=String(raw||'').trim().replace(/&amp;/gi,'&').replace(/&#38;/g,'&');
+ if(u.length>2048||!/^https:\/\/[a-z0-9.-]+(?:\/[^\s<>"'\\]*)?$/i.test(u))return '';
+ return hosts.some(d=>isHost_(u,d))&&!portalExcluded_('',u,u)?u:'';
+}
+function photoUrl_(raw){
+ const u=httpsKnown_(raw,IMAGE_HOSTS);
+ if(!u||/\/(?:logo[s]?|favicon|avatar[s]?|placeholder[s]?)(?:[\/._-]|$)/i.test(u)||/\.(?:svg|gif|ico)(?:[?#]|$)/i.test(u))return '';
+ return u;
+}
+function rssPhoto_(item){
+ const candidates=[];
+ const visit=(node,depth)=>{
+  if(depth>2)return;
+  for(const e of node.getChildren()){
+   const name=e.getName(),ns=e.getNamespace(),uri=ns?ns.getURI():'',type=attr_(e,'type'),medium=attr_(e,'medium');
+   if(name==='thumbnail'&&/search\.yahoo\.com\/mrss/.test(uri))candidates.push(attr_(e,'url'));
+   if(name==='content'&&/search\.yahoo\.com\/mrss/.test(uri)&&(medium==='image'||/^image\//i.test(type)))candidates.push(attr_(e,'url'));
+   if(name==='enclosure'&&/^image\//i.test(type))candidates.push(attr_(e,'url'));
+   if(name==='group'&&/search\.yahoo\.com\/mrss/.test(uri))visit(e,depth+1);
+  }
+ };
+ visit(item,0);return candidates.map(photoUrl_).find(Boolean)||'';
+}
+function articleUrl_(raw){
+ const u=httpsKnown_(raw,ARTICLE_HOSTS);
+ return u&&/^https:\/\/[^/]+\/[^?#/][^?#]*/i.test(u)?u:'';
+}
+function ogPhoto_(html,page){
+ const head=String(html||'').slice(0,200000).split(/<\/head\s*>/i)[0],values={};
+ for(const m of head.matchAll(/<meta\b[^>]*>/gi)){
+  const attrs={};
+  for(const a of m[0].matchAll(/([a-z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/gi))attrs[a[1].toLowerCase()]=a[2]??a[3]??a[4]??'';
+  const key=String(attrs.property||attrs.name||'').toLowerCase();
+  if(['og:image:secure_url','og:image','og:image:url','twitter:image','twitter:image:src'].includes(key)&&!values[key])values[key]=attrs.content||'';
+ }
+ for(const k of ['og:image:secure_url','og:image','og:image:url','twitter:image','twitter:image:src']){
+  let u=values[k]||'';
+  if(u.startsWith('//'))u='https:'+u;
+  else if(u.startsWith('/')&&page)u=page.match(/^https:\/\/[^/]+/i)[0]+u;
+  const photo=photoUrl_(u);if(photo)return photo;
+ }
+ return '';
+}
+function publicArticleMeta_(n){
+ const provided=photoUrl_(n.photo),direct=articleUrl_(n.url);
+ if(provided)return {photo:provided,link:direct||n.url};
+ if(n.profileOnly||n.x||n.ig||n.receivedOnly)return {photo:'',link:n.url};
+ let page=direct;
+ try{
+  // Standard public HTTP redirects only; no opaque Google ID decoding.
+  if(!page&&n.indexed&&/^https:\/\/news\.google\.com\/rss\/articles\/[A-Za-z0-9_-]+(?:\?[^<>"'\s]*)?$/i.test(n.url)){
+   const res=UrlFetchApp.fetch(n.url,{muteHttpExceptions:true,followRedirects:false});
+   if([301,302,303,307,308].includes(res.getResponseCode())){
+    const headers=res.getAllHeaders();const k=Object.keys(headers).find(x=>x.toLowerCase()==='location');
+    page=articleUrl_(k?String(headers[k]):'');
+   }
+  }
+  if(!page)return {photo:'',link:n.url};
+  const res=UrlFetchApp.fetch(page,{muteHttpExceptions:true,followRedirects:false,headers:{Accept:'text/html',Range:'bytes=0-199999'}});
+  if(![200,206].includes(res.getResponseCode()))return {photo:'',link:page};
+  return {photo:ogPhoto_(res.getContentText(),page),link:page};
+ }catch(e){return {photo:'',link:page||n.url};}
+}
+function photoRejected_(code,body){return [400,413,415].includes(code)&&body&&body.ok===false;}
+function photoCaption_(msg,n,link){
+ if(msg.length<=1024)return msg;
+ const s='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n'+
+ (n.updateReason?'🆕 <b>ATUALIZAÇÃO — '+esc_(n.updateReason.slice(0,100))+'</b>\n\n':'')+
+ '<b>'+esc_(n.title.slice(0,350))+'</b>\n\n📰 Fonte: '+esc_(n.publisher.slice(0,100))+'\n🔎 '+esc_(n.status.slice(0,100))+
+ '\n🕒 '+Utilities.formatDate(new Date(n.stamp),'America/Belem','dd/MM HH:mm')+
+ '\n<a href="'+esc_(link)+'">'+(n.indexed&&link===n.url?'Abrir notícia indexada':'Ler publicação original')+'</a>';
+ return s.length<=1024?s:'';
+}
+function telegramRequest_(token,method,payload){
+ let res;try{res=UrlFetchApp.fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'post',contentType:'application/json',payload:JSON.stringify(payload),muteHttpExceptions:true});}
+ catch(e){throw Error('Telegram: falha de transporte, entrega não confirmada');}
+ let body=null;try{body=JSON.parse(res.getContentText());}catch(e){}
+ return {code:res.getResponseCode(),body};
+}
 function telegram_(n){
  const pr=p_(),token=pr.getProperty('TELEGRAM_BOT_TOKEN'),chat=pr.getProperty('TELEGRAM_CHAT_ID');
  if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')throw Error('Publicações pausadas pelo administrador');
  if(!token||!chat)throw Error('Configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');
- const preview=n.url; // Prefer original URL; no third-party preview proxy.
+ const meta=publicArticleMeta_(n),preview=meta.link;
  const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n'+(n.updateReason?'🆕 <b>ATUALIZAÇÃO — '+esc_(n.updateReason)+'</b>\n\n':'')+'<b>'+esc_(n.title)+'</b>'+
  (n.x&&n.desc&&norm_(n.desc)!==norm_(n.title)?'\n\n'+esc_(n.desc.slice(0,500)):'')+
  (n.updateReason&&n.evidence&&norm_(n.evidence)!==norm_(n.title)?'\n\nTrecho do RSS: '+esc_(n.evidence.slice(0,220))+(n.evidence.length>220?'…':''):'')+
  '\n\n📰 Fonte: '+esc_(n.publisher)+(n.indexed?' (via Google Notícias)':'')+'\n🔎 '+esc_(n.status)+
  '\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+Utilities.formatDate(new Date(n.stamp),'America/Belem','dd/MM HH:mm')+
- '\n<a href="'+esc_(n.url)+'">'+(n.profileOnly?'Abrir perfil':n.indexed?'Abrir notícia indexada':'Ler publicação original')+'</a>';
- const res=UrlFetchApp.fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'post',contentType:'application/json',payload:JSON.stringify({chat_id:chat,text:msg,parse_mode:'HTML',link_preview_options:{url:preview,prefer_large_media:true,show_above_text:true}}),muteHttpExceptions:true});
- if(res.getResponseCode()!==200)throw Error('Telegram HTTP '+res.getResponseCode());
+ '\n<a href="'+esc_(preview)+'">'+(n.profileOnly?'Abrir perfil':n.indexed&&preview===n.url?'Abrir notícia indexada':'Ler publicação original')+'</a>';
+ const caption=meta.photo?photoCaption_(msg,n,preview):'';
+ if(caption){
+  const photo=telegramRequest_(token,'sendPhoto',{chat_id:chat,photo:meta.photo,caption,parse_mode:'HTML'});
+  if(photo.code===200&&photo.body?.ok===true){console.log('RADAR_MEDIA: photo');return;}
+  if(!photoRejected_(photo.code,photo.body))throw Error('Telegram foto HTTP '+photo.code);
+  console.log('RADAR_MEDIA: foto recusada; usando prévia');
+ }
+ const res=telegramRequest_(token,'sendMessage',{chat_id:chat,text:msg,parse_mode:'HTML',link_preview_options:{url:preview,prefer_large_media:true,show_above_text:true}});
+ if(res.code!==200||res.body?.ok!==true)throw Error('Telegram HTTP '+res.code);
+ console.log('RADAR_MEDIA: mensagem com prévia solicitada');
 }
+
 function collect_(){
  const lock=LockService.getScriptLock();if(!lock.tryLock(100))return;
  const started=Date.now(),pr=p_();
@@ -882,4 +975,24 @@ function testarV34(){
  const flat=chunks.flatMap(JSON.parse);
  ok(flat.length>0&&flat.at(-1).id==='x179'&&flat.every((v,i)=>i===0||Number(v.id.slice(1))>Number(flat[i-1].id.slice(1))),'Histórico recente em ordem');
  console.log('12 verificações V3.4 concluídas.');
+}
+
+function testarV35(){
+ function ok(v,m){if(!v)throw Error(m);}
+ const photo='https://s2-ge.glbimg.com/a/foto.jpg',page='https://ge.globo.com/futebol/noticia/teste.ghtml';
+ ok(photoUrl_(photo)===photo,'imagem CDN válida');
+ ok(!photoUrl_('http://s2-ge.glbimg.com/a/foto.jpg'),'HTTP rejeitado');
+ ok(!photoUrl_('https://glbimg.com.example.org/a.jpg'),'domínio falso');
+ ok(!photoUrl_('https://s2-ge.glbimg.com/logo.svg'),'logo vetorial');
+ ok(ogPhoto_('<head><meta content="'+photo+'" property="og:image"></head>',page)===photo,'Open Graph');
+ ok(ogPhoto_("<head><meta name='twitter:image' content='//s2-ge.glbimg.com/a/foto.jpg'></head>",page)===photo,'Twitter card público');
+ ok(ogPhoto_('<head><meta property="og:image" content="/a.jpg"></head>',page)==='https://ge.globo.com/a.jpg','URL relativa');
+ ok(!ogPhoto_('<head><meta property="og:image" content="https://evil.example/a.jpg"></head>',page),'metadado não autorizado');
+ ok(articleUrl_(page)===page&&!articleUrl_('https://ge.globo.com/'),'artigo, não homepage');
+ const node=(name,uri,attrs,children=[])=>({getName:()=>name,getNamespace:()=>({getURI:()=>uri}),getAttribute:k=>k in attrs?{getValue:()=>attrs[k]}:null,getChildren:()=>children});
+ const image=node('thumbnail','http://search.yahoo.com/mrss/',{url:photo});
+ ok(rssPhoto_(node('item','',{},[image]))===photo,'imagem no RSS');
+ ok(!rssPhoto_(node('item','',{},[node('enclosure','',{type:'audio/mp3',url:photo})])),'áudio não é foto');
+ ok(photoRejected_(400,{ok:false})&&!photoRejected_(500,{ok:false})&&!photoRejected_(429,{ok:false})&&!photoRejected_(400,null),'fallback sem reenvio ambíguo');
+ console.log('12 verificações V3.5 concluídas.');
 }
