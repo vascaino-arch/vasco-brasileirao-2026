@@ -36,7 +36,7 @@ function sources_(){
  ];
  const cursor=Number(pr.getProperty('CURSOR')||0);
  // Cloudflare adds parallel coverage; local collection remains a fallback if relay stops.
- all.push(rotation[cursor%rotation.length]); // Independent Google indexed fallback, even when direct RSS succeeds.
+ all.push(...rotation); // All portal search groups each tick; runtime guard remains in collect_.
  // Opt-in only after checking authorization, feed availability and handles.
  if(pr.getProperty('ENABLE_X_FEEDS')==='true'){
    const handles=(pr.getProperty('X_HANDLES')||'').split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_]{1,15}$/i.test(x));
@@ -78,8 +78,13 @@ function detail_(t){return (norm_(t).match(/\b(?:\d+(?:[.,]\d+)?(?:\s*(?:milhoes
 function duplicate_(n,h){
  const a=tokens_(n.title);
  return h.some(x=>{
-  if(x.id===n.id)return true;
-  if(x.status!==n.status||x.category!==n.category||x.detail!==detail_(n.title))return false;
+  if(x.id===n.id){
+   // Permit a material update at the same URL, not cosmetic title edits.
+   return !(x.title!==n.title.slice(0,180)&&(x.status!==n.status||x.detail!==detail_(n.title).slice(0,100)));
+  }
+  if(x.category!==n.category||x.detail!==detail_(n.title).slice(0,100))return false;
+  // A confirmation or denial is a new event, even with a similar title.
+  if(x.status!==n.status&&(/apuração|Desmentido/.test(x.status)||/apuração|Desmentido/.test(n.status)))return false;
   const b=tokens_(x.title), union=new Set(a.concat(b)).size;
   return a.length>=3&&b.length>=3&&union>0&&a.filter(y=>b.includes(y)).length/union>=0.80;
  });
@@ -94,7 +99,7 @@ function telegram_(n){
  const pr=p_(),token=pr.getProperty('TELEGRAM_BOT_TOKEN'),chat=pr.getProperty('TELEGRAM_CHAT_ID');
  if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')throw Error('Publicações pausadas pelo administrador');
  if(!token||!chat)throw Error('Configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');
- const preview=n.x?n.url.replace(/^https:\/\/x\.com\//,'https://fxtwitter.com/'):n.url;
+ const preview=n.url; // Prefer original URL; no third-party preview proxy.
  const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n<b>'+esc_(n.title)+'</b>'+
  (n.x&&n.desc&&norm_(n.desc)!==norm_(n.title)?'\n\n'+esc_(n.desc.slice(0,500)):'')+
  '\n\n📰 Fonte: '+esc_(n.publisher)+(n.indexed?' (via Google Notícias)':'')+'\n🔎 '+esc_(n.status)+
@@ -114,7 +119,8 @@ function collect_(){
   const since=Number(pr.getProperty('START_AT')||Date.now());
   if(!pr.getProperty('START_AT'))pr.setProperty('START_AT',String(since));
   if(pr.getProperty('RADAR_PAUSE_COLLECTION')==='true'||pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')return;
-  const ss=sources_();let items=[];
+  const ss=sources_();let items=[],health={};
+  try{health=JSON.parse(pr.getProperty('PORTAL_HEALTH')||'{}');}catch(e){}
   // Keep the X transport separate: an outage must not affect portal collection.
   for(const group of [ss.filter(s=>!s.x),ss.filter(s=>s.x)]){
    if(!group.length)continue;
@@ -122,10 +128,11 @@ function collect_(){
     const replies=UrlFetchApp.fetchAll(group.map(s=>fxRequest_(s)));
     replies.forEach((res,i)=>{const s=group[i];
      if(s.x){const outcome=fxResult_(s,res);items=items.concat(outcome.items);console.log(s.name+' '+outcome.label+'; itens: '+outcome.items.length);}
-     else {try{if(res.getResponseCode()!==200)throw Error('HTTP '+res.getResponseCode());items=items.concat(parse_(res.getContentText(),s));}catch(e){console.warn(s.name+': '+e.message);}}
+     else {try{if(res.getResponseCode()!==200)throw Error('HTTP '+res.getResponseCode());const parsed=parse_(res.getContentText(),s);items=items.concat(parsed);health[s.name]={at:Date.now(),count:parsed.length,status:parsed.length?'ok':'empty',latest:parsed.reduce((a,n)=>Math.max(a,n.stamp),0)};}catch(e){health[s.name]={at:Date.now(),count:0,status:'failed',http:res.getResponseCode()};console.warn(s.name+': '+e.message);}}
     });
    }catch(e){console.warn('Falha de transporte no grupo '+(group[0].x?'X/FxEmbed':'portais'));if(group[0].x){group.forEach(s=>fxHealth_(s,'TRANSPORTE',0));}}
   }
+  pr.setProperty('PORTAL_HEALTH',JSON.stringify(health));
   if(typeof xBackups_==='function'){try{items=items.concat(xBackups_());}catch(e){console.warn('Rotas X de reserva indisponíveis');}}
   anCycle_();
   const history=load_();
@@ -699,6 +706,8 @@ function atualizarPainelRadar(){
  const s=SpreadsheetApp.openById(id).getSheetByName('Status');
  let h={};try{h=JSON.parse(pr.getProperty('DIRECT_RSS_STATUS')||'{}');}catch(e){}
  const data=[['Indicador','Valor'],['Atualizado em',new Date()],['Perfis X cadastrados',xHandles_().length],['Perfis Instagram cadastrados',igHandles_().length],['Gatilho Apps Script',ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_')?'Ativo':'Inativo'],['Cloudflare habilitado',pr.getProperty('ENABLE_CF_RELAY')==='true'?'Sim':'Não'],['Último RSS direto válido',pr.getProperty('CF_DIRECT_LAST_OK')?new Date(Number(pr.getProperty('CF_DIRECT_LAST_OK'))):'Não confirmado'],['X Android',pr.getProperty('ENABLE_X_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Instagram Android',pr.getProperty('ENABLE_IG_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Tempo de gatilhos hoje (min)',Number(pr.getProperty('RUNTIME_MS')||0)/60000]];
+ let portalHealth={};try{portalHealth=JSON.parse(pr.getProperty('PORTAL_HEALTH')||'{}');}catch(e){}
+ for(const k of Object.keys(portalHealth)){const a=portalHealth[k];data.push([k+' — coleta indexada',a.status+' ('+a.count+' itens)']);data.push([k+' — última consulta',new Date(a.at)]);}
  for(const k of Object.keys(DIRECT_RSS_V3)){const a=h[k]||{};data.push([DIRECT_RSS_V3[k].name+' — RSS direto',a.status||'A testar']);data.push([DIRECT_RSS_V3[k].name+' — publicação mais recente',a.latest?new Date(a.latest):'Não confirmada']);}
  s.clearContents();s.getRange(1,1,data.length,2).setValues(data);s.getRange('A1:B1').setBackground('#20242a').setFontColor('#ffffff').setFontWeight('bold');s.autoResizeColumns(1,2);
 }
@@ -710,4 +719,18 @@ function testarV3(){
  ok(!directAccepted_({url:'http://www.netvasco.com.br/n/123/a'},DIRECT_RSS_V3.netvasco),'HTTP recusado');
  ok(!directAccepted_({url:'https://news.google.com/rss/a'},DIRECT_RSS_V3.uol),'origem de terceiro recusada');
  console.log('5 verificações V3 concluídas.');
+}
+
+function testarV31(){
+ function ok(v,m){if(!v)throw Error(m);}
+ const n={id:'abc',title:'Vasco negocia atacante por 10 milhões',status:'Em apuração / negociação',category:'Mercado da bola',stamp:Date.now()};
+ const h=[record_(n)];
+ ok(duplicate_(n,h),'mesmo item');
+ ok(!duplicate_({...n,title:'Vasco anuncia atacante por 10 milhões',status:'Fonte oficial do clube'},h),'confirmação na mesma URL');
+ ok(!duplicate_({...n,title:'Vasco negocia atacante por 20 milhões'},h),'valor novo na mesma URL');
+ ok(duplicate_({...n,title:'Vasco negocia atacante por 10 milhões hoje'},h),'mudança cosmética');
+ const b={id:'x',title:'Vasco anuncia renovação contrato atacante Pedro',status:'Informação divulgada pela fonte',category:'Contratos e renovações',stamp:Date.now()};
+ ok(duplicate_({...b,id:'y',status:'Fonte oficial do clube'},[record_(b)]),'mesma manchete direta e indexada');
+ ok(!duplicate_({...b,id:'z',status:'Desmentido ou negativa — conferir fonte'},[record_(b)]),'negativa separada');
+ console.log('6 verificações V3.1 concluídas.');
 }
