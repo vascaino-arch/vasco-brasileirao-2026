@@ -104,7 +104,7 @@ export class RadarCoordinator{
   if(r.method!=='POST')return json({ok:false,error:'method'},405);
   let v;try{v=JSON.parse(await bounded(r,160000));}catch{return json({ok:false,error:'invalid_body'},400);}
   if(path==='/prepare'){
-   if(s.mode==='active'||s.mode==='prepared')return json({ok:false,error:'already_prepared'},409);
+   if(s.mode==='active'||(s.mode==='prepared'&&s.lastDelivery))return json({ok:false,error:'already_prepared'},409);
    if(!configured(this.env))return json({ok:false,error:'telegram_secrets_missing'},409);
    const bot=await tg(this.env,'getMe',{});
    if(!bot.ok)return json({ok:false,error:'telegram_auth_failed'},409);
@@ -116,8 +116,13 @@ export class RadarCoordinator{
    await this.save(s);return json({ok:true,mode:s.mode,history:s.history.length});
   }
   if(path==='/activate'){
+   if(s.mode==='active')return json({ok:true,mode:s.mode});
    if(s.mode!=='prepared')return json({ok:false,error:'not_prepared'},409);
    s.mode='active';await this.save(s);return json({ok:true,mode:s.mode});
+  }
+  if(path==='/export-pause'){
+   // Operator rollback: freeze before exporting, to avoid dual publishers.
+   s.mode='prepared';s.pausePublication=true;await this.save(s);return json({ok:true,history:s.history});
   }
   if(path==='/control'){
    if(s.mode==='relay')return json({ok:false,error:'not_prepared'},409);
@@ -135,7 +140,7 @@ export class RadarCoordinator{
   let sent=0,duplicates=0,uncertain=0,rejected=0,invalid=0;
   s.history=compact(s.history,now);
   for(const raw of items){
-   if(sent>=5||uncertain||rejected)break;
+   if(sent>=5||uncertain||rejected||Date.now()-now>40000)break;
    const n=cleanCandidate(raw);
    if(!n||n.stamp<now-R.maxAgeMs||n.stamp>now+300000||(!trusted&&n.stamp<s.startAt)){invalid++;continue;}
    if(!trusted){const cl=classify_(n);if(!cl){invalid++;continue;}Object.assign(n,cl);n.id=await hash(n.url);}
