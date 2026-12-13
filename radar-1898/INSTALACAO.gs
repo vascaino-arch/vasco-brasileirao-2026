@@ -624,15 +624,28 @@ const DIRECT_RSS_V3={
  netvasco:{name:'NetVasco',domains:['netvasco.com.br'],dedicated:true}
 };
 function directAccepted_(n,s){return !!n&&/^https:\/\//i.test(n.url)&&s.domains.some(d=>isHost_(n.url,d));}
+function directDiagnostics_(rows){
+ const out={};
+ if(!Array.isArray(rows)||rows.length>3)return out;
+ for(const d of rows){
+  if(!d||!Object.prototype.hasOwnProperty.call(DIRECT_RSS_V3,d.key))continue;
+  const reason=String(d.reason||'');
+  if(d.ok!==false||! /^(HTTP_[1-5]\d\d|NOT_RSS_XML|RESPONSE_TOO_LARGE|OVERSIZE_NO_ITEMS|OVERSIZE_FIRST_ITEM|TIMEOUT|TRANSPORT_OR_RUNTIME)$/.test(reason))continue;
+  out[d.key]={status:'failed',reason,count:0};
+ }
+ return out;
+}
 function directRelay_(v){
  const pr=p_(),secret=pr.getProperty('CF_RELAY_SECRET');
  if(pr.getProperty('ENABLE_CF_RELAY')!=='true'||!secret||secret.length<32||v.secret!==secret||pr.getProperty('RADAR_PAUSE_COLLECTION')==='true')return pushResponse_({ok:false,error:'disabled_or_unauthorized'});
- if(!Array.isArray(v.feeds)||v.feeds.length<1||v.feeds.length>3)return pushResponse_({ok:false,error:'invalid_feeds'});
+ const failures=directDiagnostics_(v.diagnostics);
+ if(!Array.isArray(v.feeds)||v.feeds.length>3||(!v.feeds.length&&!Object.keys(failures).length))return pushResponse_({ok:false,error:'invalid_feeds'});
  const now=Date.now(),since=Number(pr.getProperty('START_AT')||now);
  const lock=LockService.getScriptLock();if(!lock.tryLock(4000))return pushResponse_({ok:false,error:'busy_retry'});
  try{
   const items=[],health={},seen=new Set(),history=load_();let sent=0,groups=0;
   try{Object.assign(health,JSON.parse(pr.getProperty('DIRECT_RSS_STATUS')||'{}'));}catch(e){}
+  for(const k of Object.keys(failures))health[k]={...failures[k],checkedAt:now,latest:health[k]?.latest||null};
   for(const f of v.feeds){
    const s=Object.prototype.hasOwnProperty.call(DIRECT_RSS_V3,f.key)?DIRECT_RSS_V3[f.key]:null;
    if(!s||seen.has(f.key)||typeof f.xml!=='string'||f.xml.length>200000)continue;
@@ -648,7 +661,7 @@ function directRelay_(v){
   }
   pr.setProperty('DIRECT_RSS_STATUS',JSON.stringify(health));
   if(groups)pr.setProperty('CF_DIRECT_LAST_OK',String(now));
-  if(!groups)return pushResponse_({ok:false,error:'no_valid_feeds'});
+  if(!groups)return pushResponse_({ok:true,groups:0,sent:0,degraded:true});
   if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')return pushResponse_({ok:true,groups,sent,paused:true});
   for(const n of items.filter(n=>n.stamp>=Math.max(since,now-R.maxAgeMs)&&n.stamp<=now+300000).sort((a,b)=>a.stamp-b.stamp)){
    if(sent>=R.maxPerRun)break;
@@ -708,7 +721,7 @@ function atualizarPainelRadar(){
  const data=[['Indicador','Valor'],['Atualizado em',new Date()],['Perfis X cadastrados',xHandles_().length],['Perfis Instagram cadastrados',igHandles_().length],['Gatilho Apps Script',ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_')?'Ativo':'Inativo'],['Cloudflare habilitado',pr.getProperty('ENABLE_CF_RELAY')==='true'?'Sim':'Não'],['Último RSS direto válido',pr.getProperty('CF_DIRECT_LAST_OK')?new Date(Number(pr.getProperty('CF_DIRECT_LAST_OK'))):'Não confirmado'],['X Android',pr.getProperty('ENABLE_X_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Instagram Android',pr.getProperty('ENABLE_IG_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Tempo de gatilhos hoje (min)',Number(pr.getProperty('RUNTIME_MS')||0)/60000]];
  let portalHealth={};try{portalHealth=JSON.parse(pr.getProperty('PORTAL_HEALTH')||'{}');}catch(e){}
  for(const k of Object.keys(portalHealth)){const a=portalHealth[k];data.push([k+' — coleta indexada',a.status+' ('+a.count+' itens)']);data.push([k+' — última consulta',new Date(a.at)]);}
- for(const k of Object.keys(DIRECT_RSS_V3)){const a=h[k]||{};data.push([DIRECT_RSS_V3[k].name+' — RSS direto',a.status||'A testar']);data.push([DIRECT_RSS_V3[k].name+' — publicação mais recente',a.latest?new Date(a.latest):'Não confirmada']);}
+ for(const k of Object.keys(DIRECT_RSS_V3)){const a=h[k]||{},stale=a.checkedAt&&Date.now()-a.checkedAt>5*60000;data.push([DIRECT_RSS_V3[k].name+' — RSS direto',(a.status||'A testar')+(a.reason?' / '+a.reason:'')+(stale?' / desatualizado':'')]);data.push([DIRECT_RSS_V3[k].name+' — última consulta',a.checkedAt?new Date(a.checkedAt):'Não confirmada']);data.push([DIRECT_RSS_V3[k].name+' — publicação mais recente',a.latest?new Date(a.latest):'Não confirmada']);}
  s.clearContents();s.getRange(1,1,data.length,2).setValues(data);s.getRange('A1:B1').setBackground('#20242a').setFontColor('#ffffff').setFontWeight('bold');s.autoResizeColumns(1,2);
 }
 function testarV3(){
@@ -733,4 +746,19 @@ function testarV31(){
  ok(duplicate_({...b,id:'y',status:'Fonte oficial do clube'},[record_(b)]),'mesma manchete direta e indexada');
  ok(!duplicate_({...b,id:'z',status:'Desmentido ou negativa — conferir fonte'},[record_(b)]),'negativa separada');
  console.log('6 verificações V3.1 concluídas.');
+}
+
+function instalarAtualizacaoPainel(){
+ if(!p_().getProperty('RADAR_ADMIN_SHEET'))throw Error('Painel ainda não criado');
+ atualizarPainelRadar();
+ ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='atualizarPainelRadar').forEach(t=>ScriptApp.deleteTrigger(t));
+ ScriptApp.newTrigger('atualizarPainelRadar').timeBased().everyMinutes(15).create();
+ console.log('Painel atualizado e agendado a cada 15 minutos. Coleta de notícias inalterada.');
+}
+function testarV32(){
+ const x=directDiagnostics_([{key:'ge',ok:false,reason:'HTTP_526'},{key:'fake',ok:false,reason:'HTTP_526'},{key:'uol',ok:false,reason:'https://example.com/secret'}]);
+ if(Object.keys(x).length!==1||x.ge.reason!=='HTTP_526')throw Error('diagnostic validation');
+ if(Object.keys(directDiagnostics_(Array(4).fill({key:'ge',ok:false,reason:'HTTP_526'}))).length)throw Error('size validation');
+ if(Object.keys(directDiagnostics_([{key:'netvasco',ok:true,reason:'HTTP_526'}])).length)throw Error('success diagnostic validation');
+ console.log('3 verificações V3.2 concluídas.');
 }
