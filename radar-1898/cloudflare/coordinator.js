@@ -1,3 +1,4 @@
+import {socialCandidate} from './social.js';
 import {R,plain_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_,articleUrl_,ogPhoto_} from './editorial.js';
 
 // Pilot, OFF until migration is explicitly completed. One named object owns the history.
@@ -107,7 +108,7 @@ export class RadarCoordinator{
  async save(s){await this.ctx.storage.put('radar-state',s);}
  async handle(r){
   const path=new URL(r.url).pathname,now=Date.now(),s=await this.ctx.storage.get('radar-state')||defaults();
-  if(path==='/status')return json({ok:true,mode:s.mode,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,history:s.history.length,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication});
+  if(path==='/status')return json({ok:true,mode:s.mode,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,lastSocial:s.lastSocial||null,social:s.social||null,history:s.history.length,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication});
   if(path==='/tick'){
    if(s.mode!=='active')return json({ok:true,mode:s.mode});
    if(s.pauseCollection||s.pausePublication)return json({ok:true,mode:s.mode,paused:true});
@@ -149,6 +150,22 @@ export class RadarCoordinator{
   if(path==='/control'){
    if(s.mode==='relay')return json({ok:false,error:'not_prepared'},409);
    s.pauseCollection=v.pauseCollection===true;s.pausePublication=v.pausePublication===true;await this.save(s);return json({ok:true,mode:s.mode});
+  }
+  if(path==='/social'){
+   if(s.mode!=='active'||s.pauseCollection||s.pausePublication)return json({ok:false,error:'paused_or_inactive'},409);
+   const platform=v.platform,n=socialCandidate(platform,v.event,now);
+   if(!n)return json({ok:false,error:'not_allowed_or_invalid'},400);
+   n.id=await hash(n.idSeed);
+   const day=new Date(now).toISOString().slice(0,10);
+   if(!s.social||s.social.day!==day)s.social={day,x:0,instagram:0};
+   if(s.social[platform]>=(platform==='x'?150:50))return json({ok:false,error:'daily_cap'},429);
+   if(duplicate_(n,compact(s.history,now)))return json({ok:true,duplicate:true,sent:0});
+   s.social[platform]++;await this.save(s);
+   const out=await this.process(s,[n],now,true);
+   if(out.sent===1)s.lastSocial={platform,at:Date.now()};
+   await this.save(s);
+   console.log(JSON.stringify({phase:'social',platform,sent:out.sent,duplicates:out.duplicates,uncertain:out.uncertain,rejected:out.rejected}));
+   return json({ok:out.sent===1||out.duplicates===1,...out});
   }
   if(path==='/submit'){
    if(!['prepared','active'].includes(s.mode))return json({ok:false,error:'not_prepared'},409);
