@@ -1,5 +1,5 @@
 /**
- * Radar Vascaíno 1898 — V3.7 / Google Apps Script V8.
+ * Radar Vascaíno 1898 — V4.0 / Google Apps Script V8.
  * No paid APIs. Configure secrets in Script Properties, never in source.
  */
 const R = {
@@ -253,9 +253,67 @@ function telegramRequest_(token,method,payload){
  return {code:res.getResponseCode(),body};
 }
 function noteDelivery_(kind){try{p_().setProperty('RADAR_LAST_DELIVERY',JSON.stringify({at:Date.now(),kind}));}catch(e){console.warn('RADAR: não foi possível gravar o indicador de entrega');}}
+// V4: optional Cloudflare publisher. Legacy delivery remains default.
+function centralActive_(){return p_().getProperty('RADAR_PUBLISH_MODE')==='cloudflare';}
+function centralRequest_(action,payload){
+ const pr=p_(),base=String(pr.getProperty('RADAR_CF_URL')||'').replace(/\/+$/,''),secret=pr.getProperty('CF_RELAY_SECRET');
+ if(!/^https:\/\/radar-vascaino-1898\.[a-z0-9-]+\.workers\.dev$/i.test(base)||!secret||secret.length<32)throw Error('Configure RADAR_CF_URL e CF_RELAY_SECRET nas propriedades do script.');
+ let response;
+ try{response=UrlFetchApp.fetch(base+'/internal/radar/'+action,{method:'post',contentType:'application/json',headers:{'X-Radar-Secret':secret},payload:JSON.stringify(payload||{}),followRedirects:false,muteHttpExceptions:true});}
+ catch(e){throw Error('Coordenador Cloudflare: transporte indisponível, sem envio local de emergência.');}
+ let v;try{v=JSON.parse(response.getContentText());}catch(e){throw Error('Coordenador Cloudflare: resposta inválida.');}
+ if(response.getResponseCode()!==200||!v.ok){
+  const reason=String(v.error||'not_delivered');
+  throw Error('Coordenador Cloudflare: '+(/^[a-z_]{1,60}$/.test(reason)?reason:'request_failed'));
+ }
+ return v;
+}
+function centralPublish_(n){
+ const meta=publicArticleMeta_(n);
+ const candidate={...n,id:n.id||key_(n.url+'|'+n.title),url:meta.link,photo:meta.photo};
+ const result=centralRequest_('submit',{items:[candidate]});
+ if(result.sent===1){noteDelivery_('cloudflare');return true;}
+ if(result.duplicates===1)return false;
+ throw Error('Entrega pelo coordenador não confirmada.');
+}
+// Run once after the V4 Worker is Ready and the two Telegram secrets are set there.
+function ativarPublicacaoCloudflare(){
+ const pr=p_(),lock=LockService.getScriptLock();
+ if(!lock.tryLock(10000))throw Error('Radar ocupado; execute novamente.');
+ try{
+  if(!centralActive_()){
+   const control={history:load_(),pauseCollection:pr.getProperty('RADAR_PAUSE_COLLECTION')==='true',pausePublication:pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true'};
+   centralRequest_('prepare',control);
+   // The old publisher is disabled BEFORE the independent cron is activated.
+   pr.setProperty('RADAR_PUBLISH_MODE','cloudflare');
+  }
+  const r=centralRequest_('activate',{});
+  console.log('Publicação central ativada: '+r.mode+'. Google encaminha candidatos; Cloudflare publica diretamente.');
+ }finally{lock.releaseLock();}
+}
+function diagnosticarPublicacaoCloudflare(){
+ const s=centralRequest_('status',{});
+ console.log(JSON.stringify({mode:s.mode,history:s.history,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication}));
+}
+function voltarPublicacaoGoogle(){
+ const pr=p_(),lock=LockService.getScriptLock();
+ if(!lock.tryLock(10000))throw Error('Radar ocupado; execute novamente.');
+ try{
+  // Freeze central sender before returning to Google; import reservations too.
+  const r=centralRequest_('export-pause',{});
+  if(!Array.isArray(r.history))throw Error('Histórico central inválido; nenhuma mudança de modo.');
+  const h=load_(),merged=new Map();
+  for(const x of h.concat(r.history))merged.set(x.id+'|'+x.title+'|'+x.status,x);
+  save_([...merged.values()].sort((a,b)=>a.stamp-b.stamp));
+  pr.deleteProperty('RADAR_PUBLISH_MODE');
+  console.log('Publicação direta Google restaurada; histórico central incorporado.');
+ }finally{lock.releaseLock();}
+}
+
 function telegram_(n){
  const pr=p_(),token=pr.getProperty('TELEGRAM_BOT_TOKEN'),chat=pr.getProperty('TELEGRAM_CHAT_ID');
  if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')throw Error('Publicações pausadas pelo administrador');
+ if(centralActive_())return centralPublish_(n);
  if(!token||!chat)throw Error('Configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');
  const meta=publicArticleMeta_(n),preview=meta.link;
  const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n'+(n.updateReason?'🆕 <b>ATUALIZAÇÃO — '+esc_(n.updateReason)+'</b>\n\n':'')+'<b>'+esc_(n.title)+'</b>'+
@@ -267,13 +325,13 @@ function telegram_(n){
  const caption=meta.photo?photoCaption_(msg,n,preview):'';
  if(caption){
   const photo=telegramRequest_(token,'sendPhoto',{chat_id:chat,photo:meta.photo,caption,parse_mode:'HTML'});
-  if(photo.code===200&&photo.body?.ok===true){console.log('RADAR_MEDIA: photo');noteDelivery_('photo');return;}
+  if(photo.code===200&&photo.body?.ok===true){console.log('RADAR_MEDIA: photo');noteDelivery_('photo');return true;}
   if(!photoRejected_(photo.code,photo.body))throw Error('Telegram foto HTTP '+photo.code);
   console.log('RADAR_MEDIA: foto recusada; usando prévia');
  }
  const res=telegramRequest_(token,'sendMessage',{chat_id:chat,text:msg,parse_mode:'HTML',link_preview_options:{url:preview,prefer_large_media:true,show_above_text:true}});
  if(res.code!==200||res.body?.ok!==true)throw Error('Telegram HTTP '+res.code);
- console.log('RADAR_MEDIA: mensagem com prévia solicitada');noteDelivery_('text');
+ console.log('RADAR_MEDIA: mensagem com prévia solicitada');noteDelivery_('text');return true;
 }
 
 function collect_(){
@@ -306,12 +364,12 @@ function collect_(){
   const history=load_();
   stats.read=items.length;
   items=items.filter(n=>n.stamp>=Math.max(since,Date.now()-R.maxAgeMs)&&n.stamp<=Date.now()+5*60000).sort((a,b)=>a.stamp-b.stamp);
-  stats.eligible=items.length;stats.state='processed';
+  stats.eligible=items.length;stats.state='processed';let attempted=0;
   for(const n of items){
-   if(stats.sent>=R.maxPerRun){stats.state='batch_limit';break;}
+   if(attempted>=R.maxPerRun){stats.state='batch_limit';break;}
    const c=classify_(n);if(!c){stats.filtered++;continue;}Object.assign(n,c,{id:key_(n.url)});
    if(duplicate_(n,history)){stats.duplicates++;continue;}
-   try{telegram_(n);history.push(record_(n));save_(history);stats.sent++;}catch(e){stats.state='delivery_failed';stats.errors++;console.warn('Envio falhou: '+e.message);break;}
+   try{attempted++;const delivered=telegram_(n);history.push(record_(n));save_(history);if(delivered)stats.sent++;else stats.duplicates++;}catch(e){stats.state='delivery_failed';stats.errors++;console.warn('Envio falhou: '+e.message);break;}
   }
  }catch(e){stats.state='cycle_failed';stats.errors++;throw e;}
  finally{
@@ -387,8 +445,8 @@ function doPost(e){
    if(pr.getProperty('PUSH_DAY')!==day)pr.setProperties({PUSH_DAY:day,PUSH_COUNT:'0'});
    if(Number(pr.getProperty('PUSH_COUNT')||0)>=150)return pushResponse_({ok:false,error:'daily_cap'});
    const h=load_();if(duplicate_(n,h))return pushResponse_({ok:true,ignored:'duplicate'});
-   telegram_(n);h.push(record_(n));save_(h);pr.setProperty('PUSH_COUNT',String(Number(pr.getProperty('PUSH_COUNT')||0)+1));
-   return pushResponse_({ok:true,sent:true});
+   const delivered=telegram_(n);h.push(record_(n));save_(h);if(delivered)pr.setProperty('PUSH_COUNT',String(Number(pr.getProperty('PUSH_COUNT')||0)+1));
+   return pushResponse_({ok:true,sent:delivered});
   }finally{lock.releaseLock();}
  }catch(err){return pushResponse_({ok:false,error:'processing_failed'});}
 }
@@ -559,9 +617,9 @@ function igPost_(v){
   if(Number(pr.getProperty('IG_PUSH_COUNT')||0)>=50)return pushResponse_({ok:false,error:'daily_cap'});
   const h=load_();
   if(duplicate_(n,h))return pushResponse_({ok:true,ignored:'duplicate'});
-  telegram_(n);h.push(record_(n));save_(h);
-  pr.setProperty('IG_PUSH_COUNT',String(Number(pr.getProperty('IG_PUSH_COUNT')||0)+1));
-  return pushResponse_({ok:true,sent:true});
+  const delivered=telegram_(n);h.push(record_(n));save_(h);
+  if(delivered)pr.setProperty('IG_PUSH_COUNT',String(Number(pr.getProperty('IG_PUSH_COUNT')||0)+1));
+  return pushResponse_({ok:true,sent:delivered});
  }finally{lock.releaseLock();}
 }
 // Extract only document identifiers from public HTML; no PDF reading and no claims about the merits.
@@ -767,7 +825,7 @@ function portalRelay_(v){
    if(sent>=R.maxPerRun)break;
    const cl=classify_(n);if(!cl)continue;Object.assign(n,cl,{id:key_(n.url)});
    if(duplicate_(n,history))continue;
-   telegram_(n);history.push(record_(n));save_(history);sent++;
+   const delivered=telegram_(n);history.push(record_(n));save_(history);if(delivered)sent++;
   }
   return pushResponse_({ok:true,groups:success.size,sent,errors});
  }catch(e){return pushResponse_({ok:false,error:'relay_processing_failed'});}
@@ -838,7 +896,7 @@ function directRelay_(v){
    if(sent>=R.maxPerRun)break;
    const cl=classify_(n);if(!cl)continue;Object.assign(n,cl,{id:key_(n.url)});
    if(duplicate_(n,history))continue;
-   telegram_(n);history.push(record_(n));save_(history);sent++;
+   const delivered=telegram_(n);history.push(record_(n));save_(history);if(delivered)sent++;
   }
   return pushResponse_({ok:true,groups,sent});
  }catch(e){return pushResponse_({ok:false,error:'direct_relay_processing_failed'});}
@@ -881,6 +939,7 @@ function aplicarPainelRadar(){
  if(bad)throw Error('Perfis inválidos na planilha: '+bad+'; nenhuma alteração aplicada.');
  if(x.size>200||ig.size>50)throw Error('Limite local de cadastro excedido');
  const ctrl=c.getRange('B2:B3').getValues();
+ if(centralActive_())centralRequest_('control',{pauseCollection:ctrl[0][0]===true,pausePublication:ctrl[1][0]===true});
  pr.setProperties({X_HANDLES:[...x].join(','),IG_HANDLES:[...ig].join(','),RADAR_PAUSE_COLLECTION:String(ctrl[0][0]===true),RADAR_PAUSE_PUBLICATION:String(ctrl[1][0]===true)});
  console.log('Configurações aplicadas: X '+x.size+'; Instagram '+ig.size+'. Intervalo de 60 segundos permanece meta.');
  atualizarPainelRadar();
@@ -893,6 +952,8 @@ function atualizarPainelRadar(){
  let local={},delivery={};try{local=JSON.parse(pr.getProperty('RADAR_LAST_LOCAL')||'{}');delivery=JSON.parse(pr.getProperty('RADAR_LAST_DELIVERY')||'{}');}catch(e){}
  const label={local_budget:'Proteção local de 70 min atingida',paused:'Pausado',processed:'Processado',batch_limit:'Limite de notícias por rodada',delivery_failed:'Falha de entrega',cycle_failed:'Falha de execução'};
  data.push(['Dia do orçamento local (UTC)',pr.getProperty('BUDGET_DAY')||'Não registrado'],['Último ciclo local',local.at?new Date(local.at):'Não registrado'],['Resultado do último ciclo local',label[local.state]||'Não registrado'],['Itens lidos / elegíveis por data',(local.read??'—')+' / '+(local.eligible??'—')],['Filtrados / repetidos',(local.filtered??'—')+' / '+(local.duplicates??'—')],['Envios locais / erros no ciclo',(local.sent??'—')+' / '+(local.errors??'—')],['Última entrega Telegram registrada',delivery.at?new Date(delivery.at):'Ainda não registrada pela V3.6'],['Tipo da última entrega',delivery.kind||'—']);
+ data.push(['Publicador ativo',centralActive_()?'Cloudflare central':'Google Apps Script']);
+ if(centralActive_()){try{const z=centralRequest_('status',{});data.push(['Modo do coordenador',z.mode],['Última entrega central',z.lastDelivery?.at?new Date(z.lastDelivery.at):'Não registrada'],['Entregas incertas (revisar)',z.uncertain||0]);for(const k of Object.keys(z.health||{})){const v=z.health[k];data.push([k+' — RSS independente',v.error||('ok: '+v.count+' itens')],[k+' — consulta independente',new Date(v.at)]);}}catch(e){data.push(['Coordenador','Indisponível']);}}
  let portalHealth={};try{portalHealth=JSON.parse(pr.getProperty('PORTAL_HEALTH')||'{}');}catch(e){}
  for(const k of Object.keys(portalHealth)){const a=portalHealth[k];data.push([k+' — coleta indexada',a.status+' ('+a.count+' itens)']);data.push([k+' — última consulta',new Date(a.at)]);}
  for(const k of Object.keys(DIRECT_RSS_V3)){const a=h[k]||{},stale=a.checkedAt&&Date.now()-a.checkedAt>5*60000;data.push([DIRECT_RSS_V3[k].name+' — RSS direto',(a.status||'A testar')+(a.reason?' / '+a.reason:'')+(stale?' / desatualizado':'')]);data.push([DIRECT_RSS_V3[k].name+' — última consulta',a.checkedAt?new Date(a.checkedAt):'Não confirmada']);data.push([DIRECT_RSS_V3[k].name+' — publicação mais recente',a.latest?new Date(a.latest):'Não confirmada']);}
