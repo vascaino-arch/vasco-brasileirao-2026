@@ -1,5 +1,5 @@
 import {socialCandidate} from './social.js';
-import {R,plain_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_,articleUrl_,ogPhoto_} from './editorial.js';
+import {R,plain_,norm_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_,articleUrl_,ogPhoto_} from './editorial.js';
 
 // Pilot, OFF until migration is explicitly completed. One named object owns the history.
 const SOURCES={
@@ -26,7 +26,7 @@ export function parseRSS(xml,source){
    if(!/^<media:thumbnail\b/i.test(t[0])&&!/^image\//i.test(attr(t[0],'type'))&&attr(t[0],'medium')!=='image')continue;
    photo=photoUrl_(attr(t[0],'url'));if(photo)break;
   }
-  out.push({title,url,stamp,publisher:source.name,evidence:plain_(tag(x,'description')).slice(0,500),desc:'',photo,dedicated:true,indexed:false});
+  out.push({title,url,stamp,publisher:source.name,evidence:plain_(tag(x,'description')).slice(0,1500),desc:'',photo,dedicated:true,indexed:false});
  }
  return out;
 }
@@ -45,7 +45,7 @@ function safeRecord(x){
 }
 function cleanCandidate(x){
  if(!x||!saneUrl(x.url)||typeof x.title!=='string'||!x.title.trim()||!Number.isFinite(x.stamp)||portalExcluded_(x.publisher,x.site,x.url))return null;
- return {id:text(x.id,80),title:text(x.title,700),url:canonical_(x.url),publisher:text(x.publisher,140),stamp:x.stamp,desc:text(x.desc,900),evidence:text(x.evidence,500),photo:photoUrl_(x.photo),category:text(x.category,100),status:text(x.status,140),dedicated:x.dedicated===true,official:x.official===true,indexed:x.indexed===true,x:x.x===true,ig:x.ig===true,profileOnly:x.profileOnly===true,receivedOnly:x.receivedOnly===true};
+ return {id:text(x.id,80),title:text(x.title,700),url:canonical_(x.url),publisher:text(x.publisher,140),stamp:x.stamp,desc:text(x.desc,3500),body:text(x.body,4096),evidence:text(x.evidence,1500),photo:photoUrl_(x.photo),category:text(x.category,100),status:text(x.status,140),dedicated:x.dedicated===true,official:x.official===true,indexed:x.indexed===true,x:x.x===true,ig:x.ig===true,profileOnly:x.profileOnly===true,receivedOnly:x.receivedOnly===true};
 }
 function compact(h,now){return h.filter(x=>x.stamp>=now-TTL).slice(-MAX);}
 function defaults(){return {mode:'relay',startAt:0,history:[],pauseCollection:false,pausePublication:false,health:{},uncertain:0,lastDelivery:null};}
@@ -71,30 +71,66 @@ function authFailure_(prefix,method,r){
  console.warn(JSON.stringify({phase:'telegram_auth',method,http:r.code||null,apiCode:r.apiCode||null,reason}));
  return json({ok:false,error:prefix+'_'+reason},409);
 }
-function message(n,short=false){
- const link=n.profileOnly?'Abrir perfil':n.indexed?'Abrir notícia indexada':'Ler publicação original';
- const when=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Belem',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(n.stamp));
- return '💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n'+(n.updateReason?'🆕 <b>ATUALIZAÇÃO — '+esc_(n.updateReason)+'</b>\n\n':'')+'<b>'+esc_(short?n.title.slice(0,350):n.title)+'</b>'+
- (!short&&n.x&&n.desc?'\n\n'+esc_(n.desc.slice(0,500)):'')+(!short&&n.updateReason&&n.evidence?'\n\nTrecho do RSS: '+esc_(n.evidence.slice(0,220)):'')+
- '\n\n📰 Fonte: '+esc_(n.publisher)+'\n🔎 '+esc_(n.status)+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+'\n<a href="'+esc_(n.url)+'">'+link+'</a>';
+// Copy-ready plain text: preserve full URL and metadata even if the message is long.
+function cutText(s,limit){
+ s=String(s||'').trim();
+ if(limit<=0)return '';
+ if(s.length<=limit)return s;
+ let t=s.slice(0,limit-1).replace(/[\uD800-\uDBFF]$/,'');
+ const i=t.lastIndexOf(' ');
+ if(i>t.length*.85)t=t.slice(0,i);
+ return t.trimEnd()+'…';
 }
-async function directPhoto(n){
- if(n.photo||n.indexed||n.x||n.ig||n.receivedOnly||n.profileOnly)return n.photo;
- const url=articleUrl_(n.url);if(!url)return '';
+function relatedText(a,b){
+ const x=norm_(a),y=norm_(b);
+ if(!x||!y||x===y||x.includes(y))return true;
+ const sa=new Set(x.split(' ')),sb=new Set(y.split(' '));
+ const common=[...sa].filter(k=>sb.has(k)).length;
+ return common/Math.min(sa.size,sb.size)>.85&&Math.min(sa.size,sb.size)/Math.max(sa.size,sb.size)>.75;
+}
+function message(n,meta={}){
+ const when=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Belem',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(n.stamp));
+ const head='💢 RADAR VASCAÍNO 1898 | '+n.category.toUpperCase()+'\n\n'+(n.updateReason?'🆕 ATUALIZAÇÃO — '+n.updateReason+'\n\n':'');
+ const linkLabel=n.profileOnly?'🔗 Perfil da fonte (link direto indisponível)':n.indexed&&!articleUrl_(n.url)?'🔗 Notícia indexada':'🔗 Link original';
+ const foot='\n\n📰 Fonte: '+n.publisher+'\n🔎 '+n.status+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+' (Belém)\n\n'+linkLabel+':\n'+n.url;
+ const parts=[n.body||n.title];
+ for(const value of [n.desc,n.evidence,meta.description]){
+  const t=plain_(value);
+  if(!t||parts.some(p=>relatedText(p,t)))continue;
+  parts.push(t);
+ }
+ return head+cutText(parts.join('\n\n'),4096-head.length-foot.length)+foot;
+}
+function publicDescription(html){
+ const head=String(html||'').slice(0,200000).split(/<\/head\s*>/i)[0],values={};
+ for(const m of head.matchAll(/<meta\b[^>]*>/gi)){
+  const attrs={};
+  for(const a of m[0].matchAll(/([a-z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/gi))attrs[a[1].toLowerCase()]=a[2]??a[3]??a[4]??'';
+  const key=String(attrs.property||attrs.name||'').toLowerCase();
+  if(['description','og:description','twitter:description'].includes(key)&&!values[key])values[key]=plain_(attrs.content||'');
+ }
+ return cutText([values.description,values['og:description'],values['twitter:description']].filter(Boolean).sort((a,b)=>b.length-a.length)[0]||'',1000);
+}
+async function directMeta(n){
+ const photo=photoUrl_(n.photo);
+ const url=articleUrl_(n.url);
+ if(!url||n.x||n.ig||n.receivedOnly||n.profileOnly)return {photo,description:''};
  try{
   const r=await fetch(url,{redirect:'manual',headers:{Accept:'text/html',Range:'bytes=0-199999'},signal:AbortSignal.timeout(4500)});
-  if(![200,206].includes(r.status)){if(r.body)await r.body.cancel();return '';}
-  return ogPhoto_(await bounded(r,400000),url);
- }catch{return '';}
+  if(![200,206].includes(r.status)){if(r.body)await r.body.cancel();return {photo,description:''};}
+  const html=await bounded(r,400000);
+  return {photo:photo||ogPhoto_(html,url),description:publicDescription(html)};
+ }catch{return {photo,description:''};}
 }
 async function deliver(env,n){
- const photo=photoUrl_(n.photo||await directPhoto(n));let caption=message(n);if(caption.length>1024)caption=message(n,true);
- if(photo&&caption.length<=1024){
-  const r=await tg(env,'sendPhoto',{chat_id:env.TELEGRAM_CHAT_ID,photo,caption,parse_mode:'HTML'});
+ const meta=await directMeta(n),photo=photoUrl_(meta.photo),msg=message(n,meta);
+ // A long alert becomes one copyable text message with requested link preview.
+ if(photo&&msg.length<=1024){
+  const r=await tg(env,'sendPhoto',{chat_id:env.TELEGRAM_CHAT_ID,photo,caption:msg});
   if(r.ok)return {...r,kind:'photo'};
   if(!r.rejected||![400,413,415].includes(r.code))return r;
  }
- const r=await tg(env,'sendMessage',{chat_id:env.TELEGRAM_CHAT_ID,text:message(n),parse_mode:'HTML',link_preview_options:{url:n.url,prefer_large_media:true,show_above_text:true}});
+ const r=await tg(env,'sendMessage',{chat_id:env.TELEGRAM_CHAT_ID,text:msg,link_preview_options:{url:n.url,prefer_large_media:true,show_above_text:true}});
  return {...r,kind:'text'};
 }
 export class RadarCoordinator{
