@@ -1,3 +1,4 @@
+import {decodeSocial} from './social.js';
 import {RadarCoordinator} from './coordinator.js';
 export {RadarCoordinator};
 // Radar 1898 — Cloudflare Workers Free, RSS diagnostics and bounded payload.
@@ -109,7 +110,20 @@ async function scheduledV4(env){
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(scheduledV4(env));},
  async fetch(request,env){
-  if(!request||new URL(request.url).pathname==='/')return new Response('Radar 1898 — collector v4.0, independent publisher pilot.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'4.0'}});
+  if(!request||new URL(request.url).pathname==='/')return new Response('Radar 1898 — collector v4.1, independent publisher and public social bridge.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'4.1'}});
+  const social=new URL(request.url).pathname.match(/^\/social\/(x|instagram)$/);
+  if(social){
+   if(request.method!=='POST')return new Response('Method not allowed',{status:405});
+   const platform=social[1],secret=platform==='x'?env.X_PUSH_SECRET:env.IG_PUSH_SECRET;
+   if(!secret||secret.length<32||request.headers.get('X-Radar-Secret')!==secret)return new Response('Unauthorized',{status:401});
+   if(!env.RADAR_COORDINATOR)return new Response('Unavailable',{status:503});
+   if(Number(request.headers.get('Content-Length')||0)>16000)return new Response('Too large',{status:413});
+   try{
+    const raw=await readBounded(request,16000),event=decodeSocial(raw,request.headers.get('Content-Type')||'');
+    if(!event)return Response.json({ok:false,error:'invalid_event'},{status:400});
+    return await coordinator(env).fetch('https://internal/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform,event})});
+   }catch{return Response.json({ok:false,error:'social_transport'},{status:503});}
+  }
   const path=new URL(request.url).pathname,match=path.match(/^\/internal\/radar\/(status|prepare|activate|submit|control|export-pause)$/);
   if(!match)return new Response('Not found',{status:404});
   if(!env.CF_RELAY_SECRET||env.CF_RELAY_SECRET.length<32||request.headers.get('X-Radar-Secret')!==env.CF_RELAY_SECRET)return new Response('Unauthorized',{status:401});
