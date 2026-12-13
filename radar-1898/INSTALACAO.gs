@@ -576,7 +576,8 @@ function identificarCanal(){
 
 
 /** Institutional sources: public ANRESF pages and optional Instagram notification bridge. */
-const IG_DEFAULTS=['vascodagama','sociogigante','crvasco_br','anresf_oficial','rodrigocapelo'];
+const IG_DEFAULTS=["vascodagama","sociogigante","crvasco_br","anresf_oficial","rodrigocapelo","canaldopedrosa","lucaspedrosa94","ge.globo","bruno_murito","cazetv"];
+const IG_INSTITUTIONAL=['vascodagama','sociogigante','crvasco_br','anresf_oficial'];
 const AN_PAGES=[
  {key:'COM',name:'Comunicados e notas oficiais',url:'https://www.anresf.org.br/comunicacao-e-educacao/comunicacao'},
  {key:'DEC',name:'Decisões administrativas',url:'https://www.anresf.org.br/regulacao-e-jurisprudencia/decisoes-recentes'},
@@ -597,11 +598,11 @@ function igNotification_(v,allowed,now){
  if(!['post','reel'].includes(kind)||v.public!==true)return null;
  const title=plain_(v.text).slice(0,650);
  if(!title)return null;
- if(handle==='rodrigocapelo'&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(title)))return null;
+ if(!IG_INSTITUTIONAL.includes(handle)&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(title)))return null;
  const link=igLink_(v.url),stamp=v.published_at?Date.parse(v.published_at):now;
  if(!Number.isFinite(stamp)||stamp<now-R.maxAgeMs||stamp>now+300000)return null;
  const category=['anresf_oficial','rodrigocapelo'].includes(handle)?'SAF e questões jurídicas':(R.topics.find(x=>x[1].test(norm_(title)))||[])[0]||'Comunicados institucionais';
- return {title:title+(link?'':' [aviso sem link direto]'),desc:'',url:link||'https://www.instagram.com/'+handle+'/',publisher:'Instagram / @'+handle+' (notificação Android)',stamp,category,status:handle==='rodrigocapelo'?'Informação ou análise jornalística — conferir publicação':'Aviso de perfil institucional — conferir publicação',indexed:false,x:false,ig:true,profileOnly:!link,receivedOnly:!v.published_at,idSeed:link||'ig|'+handle+'|'+kind+'|'+norm_(title)+'|'+Math.floor(stamp/300000)};
+ return {title:title+(link?'':' [aviso sem link direto]'),desc:'',url:link||'https://www.instagram.com/'+handle+'/',publisher:'Instagram / @'+handle+' (notificação Android)',stamp,category,status:IG_INSTITUTIONAL.includes(handle)?'Aviso de perfil institucional — conferir publicação':'Informação ou análise jornalística — conferir publicação',indexed:false,x:false,ig:true,profileOnly:!link,receivedOnly:!v.published_at,idSeed:link||'ig|'+handle+'|'+kind+'|'+norm_(title)+'|'+Math.floor(stamp/300000)};
 }
 function igPost_(v){
  const pr=p_(),secret=pr.getProperty('IG_PUSH_SECRET');
@@ -1075,4 +1076,12 @@ function testarV37(){
  if(!directDiagnostics_([{key:'gazeta',ok:false,reason:'HTTP_503'}]).gazeta)throw Error('Diagnóstico Gazeta');
  if(!portalExcluded_('NetVasco','','')||!portalExcluded_('SuperVasco','',''))throw Error('Exclusões anteriores');
  console.log('6 verificações V3.7 concluídas.');
+}
+
+function testarNovosPerfisInstagram(){
+ const now=Date.now(),v={kind:'post',public:true,text:'Vasco negocia atacante'};
+ for(const handle of ["canaldopedrosa","lucaspedrosa94","ge.globo","bruno_murito","cazetv"]){
+  if(!igNotification_({...v,handle},IG_DEFAULTS,now)||igNotification_({...v,handle,text:'Flamengo contrata atacante'},IG_DEFAULTS,now)||!igNotification_({...v,handle,kind:'reel'},IG_DEFAULTS,now))throw Error('Filtro Instagram: '+handle);
+ }
+ console.log('15 verificações dos novos perfis Instagram concluídas.');
 }
