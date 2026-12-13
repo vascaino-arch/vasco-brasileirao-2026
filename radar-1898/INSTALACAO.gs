@@ -68,7 +68,7 @@ function parse_(xml,s){
   const stamp=Date.parse(child_(e,'pubDate')||child_(e,'published')||child_(e,'updated'));
   if(!title||!Number.isFinite(stamp))return null;
   const directOfficial=!s.google&&!s.x&&isHost_(u,'vasco.com.br');
-  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',url:s.x&&typeof xPost_==='function'?(xPost_(canonical_(u),[String(s.handle||'').toLowerCase()])||{url:canonical_(u)}).url:canonical_(u),publisher,stamp,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
+  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',evidence:!s.google&&!s.x?desc.slice(0,500):'',url:s.x&&typeof xPost_==='function'?(xPost_(canonical_(u),[String(s.handle||'').toLowerCase()])||{url:canonical_(u)}).url:canonical_(u),publisher,stamp,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
  }).filter(Boolean);
 }
 function classify_(n){
@@ -83,33 +83,99 @@ function classify_(n){
 }
 function tokens_(t){return [...new Set(norm_(t).split(' ').filter(w=>w.length>2&&!['vasco','vascaino','cruz-maltino','colina','para','com','dos','das','por','uma','que','novo','nova','clube','futebol','sobre'].includes(w)))];}
 function detail_(t){return (norm_(t).match(/\b(?:\d+(?:[.,]\d+)?(?:\s*(?:milhoes|milhao|mil|anos|meses|dias))?|oficial|anuncia|assina|desmente|nega|renova|fecha|acerto|confirmado|confirmada)\b/g)||[]).sort().join('|');}
+// V3.4: conservative story matching + material changes from available text.
+// No inference from headline length, publisher reputation, or elapsed time.
+function storyTokens_(t){
+ const skip=new Set(['vasco','vascaino','vascainos','cruz-maltino','gigante','colina','para','com','dos','das','por','uma','que','novo','nova','clube','futebol','sobre','veja','saiba','entenda','detalhes','noticia','noticias','hoje','agora','apos','mais','ainda','tambem','segundo','jornalista','fonte','exclusivo','exclusiva','atualizacao','informacao','informacoes','como','quanto','quando','onde','porque','pelo','pela','pode','deve']);
+ const canonical={negocia:'negoci',negociacao:'negoci',negociacoes:'negoci',contrata:'contrat',contratacao:'contrat',contratar:'contrat',contratado:'contrat',reforco:'contrat',renova:'renov',renovacao:'renov',renovou:'renov',renovar:'renov',acertou:'acerto',acerta:'acerto',fechou:'fecha',assina:'assin',assinou:'assin',assinatura:'assin',anunciou:'anuncia',anuncio:'anuncia',propostas:'proposta',milhao:'milhoes'};
+ return [...new Set(norm_(t).split(' ').filter(w=>w.length>2&&!skip.has(w)&&!/^\d+$/.test(w)).map(w=>canonical[w]||w))];
+}
+const STORY_GENERIC=new Set(['negoci','contrat','renov','acerto','fecha','assin','anuncia','proposta','atacante','zagueiro','goleiro','lateral','meia','volante','jogador','tecnico','treinador','equipe','elenco','mercado','temporada','contrato','milhoes','anos','meses','dias','reais','euros','dolares','interesse','sondagem','compra','venda','valor','valores','salario','emprestimo','transferencia','oficial','confirmado','confirmada','diretoria','presidente','empresario','partida','jogo','jogos','lesao','exames','medicos','treino','decisao','justica','processo','tribunal','documento','comunicado','identificadores']);
+function storyRelated_(n,x){
+ if(n.id&&n.id===x.id)return true;
+ if(norm_(n.title)===norm_(x.title))return true;
+ const market=['Mercado da bola','Contratos e renovações'];
+ if(n.category!==x.category&&!(market.includes(n.category)&&market.includes(x.category)))return false;
+ // New institutional document numbers must not be merged into a generic alert.
+ if(n.receivedOnly&&/ANRESF — site institucional/.test(n.publisher||''))return false;
+ const a=storyTokens_(n.title),b=storyTokens_(x.title);
+ const shared=a.filter(w=>b.includes(w)),min=Math.min(a.length,b.length),union=new Set(a.concat(b)).size;
+ if(min<2||!union||!shared.some(w=>!STORY_GENERIC.has(w)))return false;
+ return (shared.length>=3&&shared.length/min>=.75&&shared.length/union>=.42)||
+        (shared.length>=2&&shared.length===min&&shared.length/union>=.5&&shared.some(w=>['negoci','contrat','renov','assin','acerto','proposta'].includes(w)));
+}
+function editorialStage_(s){return /Desmentido|negativa/.test(s||'')?'denial':/apuração|negociação/.test(s||'')?'rumor':'report';}
+function editorialFacts_(n){
+ // Google News descriptions often contain lists of other articles, not summaries.
+ // Use the actual headline, social text and direct RSS excerpt only.
+ const raw=[n.title||'',n.desc||'',n.evidence||''].join(' ').slice(0,1800).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const clean=norm_(raw),facts=new Set();
+ const add=f=>{if(facts.size<9&&f.length<=55)facts.add(f);};
+ // Keep decimal and currency context; ignore bare clickbait counts.
+ const amounts=raw.matchAll(/(?:\b(r\$|us\$|€|usd|eur|brl)\s*)?(\d+(?:[.,]\d+)*)(?:\s*(bilhoes|bilhao|milhoes|milhao|mil|reais|euros|dolares|%|por cento|anos|ano|meses|mes|dias|dia|semanas|semana|parcelas|parcela|jogos|jogo))?/g);
+ for(const m of amounts){
+  if(!m[1]&&!m[3])continue;
+  const unit=({bilhao:'bilhoes',milhao:'milhoes',ano:'anos',mes:'meses',dia:'dias',semana:'semanas',parcela:'parcelas',jogo:'jogos','por cento':'%'})[m[3]]||m[3]||'';
+  const currency=({'r$':'brl','us$':'usd','€':'eur'})[m[1]]||m[1]||'';
+  add('num:'+m[2].replace(/(\d)\.(?=\d{3}(?:\D|$))/g,'$1').replace(',','.')+' '+unit+(currency?' '+currency:''));
+ }
+ for(const m of raw.matchAll(/\b(?:ate|em|dia|prazo de)\s+(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|20[2-4]\d)\b/g))add('data:'+m[1]);
+ const cues=[
+  ['opcao-compra',/\bopcao de compra\b/],['obrigacao-compra',/\bobrigacao de compra\b/],['proposta-formal',/\bproposta (?:formal|oficial|enviada|apresentada)\b/],
+  ['emprestimo',/\bemprestimo\b/],['salario',/\b(?:salario|salarios|remuneracao)\b/],['bonus',/\b(?:bonus|luvas|premiacao)\b/],
+  ['parcelamento',/\b(?:parcelas|parcelamento|parcelado)\b/],['direitos-economicos',/\bdireitos economicos\b/],
+  ['exames',/\bexames medicos\b/],['chegada',/\b(?:desembarque|desembarca|desembarcou|chegada ao rio)\b/],
+  ['assinatura',/\b(?:assinou|assina|assinatura do contrato)\b/],['acordo',/\b(?:acordo fechado|acerto fechado|acertou a contratacao|fechou a contratacao|acordo verbal|acordo encaminhado)\b/],
+  ['cirurgia',/\b(?:cirurgia|operacao cirurgica)\b/],['diagnostico',/\b(?:ruptura|fratura|lesao muscular|lesao ligamentar|entorse)\b/],
+  ['liminar',/\b(?:liminar|tutela de urgencia)\b/],['decisao',/\b(?:decisao judicial|sentenca|acordao)\b/],['prazo',/\b(?:prazo de|contrato ate|contrato valido ate)\b/]
+ ];
+ for(const [tag,re] of cues)if(re.test(clean))add('det:'+tag);
+ return [...facts].sort();
+}
+function factsFromRecord_(x){return Array.isArray(x.facts)?x.facts:editorialFacts_({title:x.title});}
 function duplicate_(n,h){
- const a=tokens_(n.title);
- return h.some(x=>{
-  if(x.id===n.id){
-   // Permit a material update at the same URL, not cosmetic title edits.
-   return !(x.title!==n.title.slice(0,180)&&(x.status!==n.status||x.detail!==detail_(n.title).slice(0,100)));
-  }
-  if(x.category!==n.category||x.detail!==detail_(n.title).slice(0,100))return false;
-  // A confirmation or denial is a new event, even with a similar title.
-  if(x.status!==n.status&&(/apuração|Desmentido/.test(x.status)||/apuração|Desmentido/.test(n.status)))return false;
-  const b=tokens_(x.title), union=new Set(a.concat(b)).size;
-  return a.length>=3&&b.length>=3&&union>0&&a.filter(y=>b.includes(y)).length/union>=0.80;
- });
+ const matches=h.filter(x=>storyRelated_(n,x));
+ delete n.updateReason;
+ if(!matches.length)return false;
+ const facts=editorialFacts_(n),known=new Set(matches.flatMap(factsFromRecord_));
+ const novel=facts.filter(f=>!known.has(f));
+ const stage=editorialStage_(n.status);
+ const last=matches[matches.length-1],oldStage=editorialStage_(last.status);
+ const alreadyStage=matches.some(x=>editorialStage_(x.status)===stage);
+ const exactPrior=matches.some(x=>norm_(x.title)===norm_(n.title)&&editorialStage_(x.status)===stage);
+ if(novel.length){n.updateReason='Novos detalhes na fonte';return false;}
+ if(!exactPrior&&!alreadyStage&&(stage==='denial'||(stage==='report'&&oldStage==='rumor'))){
+  n.updateReason=stage==='denial'?'Negativa ou desmentido':'Evolução da apuração';return false;
+ }
+ // Existing same-URL records without evidence remain compatible; preserve new
+ // institutional identifiers rather than collapsing two distinct documents.
+ if(n.receivedOnly&&/ANRESF — site institucional/.test(n.publisher||'')&&matches.some(x=>x.id===n.id&&x.detail!==detail_(n.title).slice(0,100)))return false;
+ return true;
 }
 function load_(){let a=[];for(let i=0;i<9;i++){try{a=a.concat(JSON.parse(p_().getProperty('H'+i)||'[]'));}catch(e){throw Error('Histórico inválido: H'+i);}}return a.filter(x=>x.stamp>Date.now()-48*3600000);}
-function save_(h){
- h=h.slice(-R.historySize);const out={};
- for(let i=0;i<9;i++)out['H'+i]=JSON.stringify(h.slice(i*20,(i+1)*20));p_().setProperties(out);
+function utf8Size_(s){
+ let n=0;for(const ch of s){const p=ch.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4;}return n;
 }
-function record_(n){return {id:n.id,title:n.title.slice(0,180),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),stamp:n.stamp};}
+function historyChunks_(h){
+ // Keep the existing nine property keys; reserve margin below 9 KB/value.
+ const out=Array.from({length:9},()=>[]);let i=8;
+ for(const x of h.slice(-R.historySize).reverse()){
+  let next=[x,...out[i]];
+  if(utf8Size_(JSON.stringify(next))>8000){if(i===0)break;i--;next=[x];if(utf8Size_(JSON.stringify(next))>8000)continue;}
+  out[i]=next;
+ }
+ return out.map(a=>JSON.stringify(a));
+}
+function save_(h){const out={};historyChunks_(h).forEach((v,i)=>out['H'+i]=v);p_().setProperties(out);}
+function record_(n){return {id:n.id,title:n.title.slice(0,180),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
 function telegram_(n){
  const pr=p_(),token=pr.getProperty('TELEGRAM_BOT_TOKEN'),chat=pr.getProperty('TELEGRAM_CHAT_ID');
  if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')throw Error('Publicações pausadas pelo administrador');
  if(!token||!chat)throw Error('Configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');
  const preview=n.url; // Prefer original URL; no third-party preview proxy.
- const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n<b>'+esc_(n.title)+'</b>'+
+ const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n'+(n.updateReason?'🆕 <b>ATUALIZAÇÃO — '+esc_(n.updateReason)+'</b>\n\n':'')+'<b>'+esc_(n.title)+'</b>'+
  (n.x&&n.desc&&norm_(n.desc)!==norm_(n.title)?'\n\n'+esc_(n.desc.slice(0,500)):'')+
+ (n.updateReason&&n.evidence&&norm_(n.evidence)!==norm_(n.title)?'\n\nTrecho do RSS: '+esc_(n.evidence.slice(0,220))+(n.evidence.length>220?'…':''):'')+
  '\n\n📰 Fonte: '+esc_(n.publisher)+(n.indexed?' (via Google Notícias)':'')+'\n🔎 '+esc_(n.status)+
  '\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+Utilities.formatDate(new Date(n.stamp),'America/Belem','dd/MM HH:mm')+
  '\n<a href="'+esc_(n.url)+'">'+(n.profileOnly?'Abrir perfil':n.indexed?'Abrir notícia indexada':'Ler publicação original')+'</a>';
@@ -784,4 +850,36 @@ function testarV33(){
  ok(EXCLUDED_PORTALS.every(d=>q.includes('-site:'+d)),'negativas na busca');
  ok(!Object.keys(DIRECT_RSS_V3).includes('netvasco')&&R.domains.every(d=>!EXCLUDED_PORTALS.includes(d)),'sem rota dedicada');
  console.log('10 verificações V3.3 concluídas.');
+}
+
+function testarV34(){
+ function ok(v,m){if(!v)throw Error(m);}
+ const base={id:'ge-a',title:'Vasco negocia contratação do atacante Pedro',publisher:'ge',category:'Mercado da bola',status:'Em apuração / negociação',stamp:Date.now()};
+ const h=[record_(base)];
+ const same={...base,id:'espn-a',publisher:'ESPN',title:'Vasco negocia contratação do atacante Pedro: veja detalhes'};
+ ok(duplicate_(same,h),'Republicação cosmética');
+ const rich={...same,title:'Vasco negocia contratação do atacante Pedro por R$ 20 milhões'};
+ ok(!duplicate_(rich,h)&&!!rich.updateReason,'Nova informação financeira');
+ h.push(record_(rich));
+ const echo={...rich,id:'uol-a',publisher:'UOL'};
+ ok(duplicate_(echo,h),'Terceira fonte sem novidade');
+ const detail={...rich,id:'espn-b',evidence:'A proposta prevê opção de compra.'};
+ ok(!duplicate_(detail,h)&&!!detail.updateReason,'Novo termo no RSS direto');
+ h.push(record_(detail));
+ ok(duplicate_({...rich,id:'lance-a'},h),'Versão menos completa após atualização');
+ const other={...base,id:'ge-b',title:'Vasco negocia contratação do atacante João'};
+ ok(!duplicate_(other,h),'Jogadores diferentes não devem ser fundidos');
+ const deny={...base,id:'ge-c',title:'Vasco nega negociação para contratar o atacante Pedro',status:'Desmentido ou negativa — conferir fonte'};
+ ok(!duplicate_(deny,h)&&!!deny.updateReason,'Desmentido separado');
+ const cosmetic={...rich,id:'cosmetic',title:'Vasco negocia contratação do atacante Pedro por R$ 20 milhões: veja 5 detalhes'};
+ ok(duplicate_(cosmetic,h),'Número de lista não é novidade');
+ ok(duplicate_({...base,id:'old'},h),'Repetição da primeira notícia');
+ const previous={...record_(base)};delete previous.facts;
+ ok(duplicate_({...same},[previous]),'Compatível com histórico anterior');
+ const data=Array.from({length:180},(_,i)=>({...record_(rich),id:'x'+i,title:'á'.repeat(180),facts:Array(9).fill('x'.repeat(50))}));
+ const chunks=historyChunks_(data);
+ ok(chunks.length===9&&chunks.every(x=>utf8Size_(x)<=8000),'Limite de propriedades');
+ const flat=chunks.flatMap(JSON.parse);
+ ok(flat.length>0&&flat.at(-1).id==='x179'&&flat.every((v,i)=>i===0||Number(v.id.slice(1))>Number(flat[i-1].id.slice(1))),'Histórico recente em ordem');
+ console.log('12 verificações V3.4 concluídas.');
 }
