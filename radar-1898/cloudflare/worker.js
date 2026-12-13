@@ -22,6 +22,15 @@ function compactRSS(xml){
  if(!count)throw Error('OVERSIZE_FIRST_ITEM');
  return xml.slice(0,end)+'</channel></rss>';
 }
+async function readBounded(res,max){
+ if(!res.body)throw Error('NOT_RSS_XML');
+ const reader=res.body.getReader(),decoder=new TextDecoder();let size=0,parts=[];
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;
+  if(size>max){await reader.cancel();throw Error('RESPONSE_TOO_LARGE');}
+  parts.push(decoder.decode(value,{stream:true}));}
+  parts.push(decoder.decode());return parts.join('');
+ }finally{reader.releaseLock();}
+}
 async function collectFeed(key,url){
  let status=null,stage='fetch',chars=null;
  try{
@@ -31,8 +40,7 @@ async function collectFeed(key,url){
   stage='read';
   const length=Number(res.headers.get('content-length')||0);
   if(length>3000000){if(res.body)await res.body.cancel();throw Error('RESPONSE_TOO_LARGE');}
-  const xml=await res.text();chars=xml.length;
-  if(chars>3000000)throw Error('RESPONSE_TOO_LARGE');
+  const xml=await readBounded(res,3000000);chars=xml.length;
   stage='validate';
   const reduced=compactRSS(xml);
   console.log(JSON.stringify({phase:'rss',group:key,http:status,chars,forwarded:reduced.length,ok:true}));
@@ -70,7 +78,7 @@ async function cycle(env){
   if(!res.ok)throw Error('RELAY_HTTP_'+res.status);
   let reply;try{reply=await res.json();}catch(e){throw Error('RELAY_NOT_JSON');}
   if(!reply.ok){const why=String(reply.error||'unknown');throw Error('RELAY_REJECTED_'+(/^[a-z_]+$/.test(why)?why:'unknown'));}
-  console.log(JSON.stringify({phase:'relay',groups:reply.groups,sent:reply.sent,errors:reply.errors,ok:true}));
+  console.log(JSON.stringify({phase:'relay',groups:reply.groups,sent:reply.sent,errors:reply.errors,paused:!!reply.paused,ok:true}));
  }catch(e){
   const msg=String(e.message||'');
   console.error(JSON.stringify({phase:'relay',ok:false,reason:/^(UNEXPECTED_RELAY_REDIRECT|RELAY_HTTP_\d+|RELAY_NOT_JSON|RELAY_REJECTED_[a-z_]+)$/.test(msg)?msg:'RELAY_TRANSPORT_OR_TIMEOUT'}));
@@ -78,5 +86,5 @@ async function cycle(env){
 }
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(cycle(env));},
- async fetch(){return new Response('Radar 1898 — direct RSS collector v3.0; no public ingestion.',{status:200});}
+ async fetch(){return new Response('Radar 1898 — direct RSS collector v3.1; no public ingestion.',{status:200});}
 };
