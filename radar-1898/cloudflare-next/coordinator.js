@@ -1,0 +1,154 @@
+import {R,plain_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_} from './editorial.js';
+
+// Pilot, OFF until migration is explicitly completed. One named object owns the history.
+const SOURCES={
+ ge:{url:'https://pox.globo.com/rss/ge/futebol/times/vasco',name:'ge',hosts:['ge.globo.com','globoesporte.globo.com']},
+ uol:{url:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml',name:'UOL',hosts:['uol.com.br']},
+ gazeta:{url:'https://www.gazetaesportiva.com/times/vasco/feed/',name:'Gazeta Esportiva',hosts:['gazetaesportiva.com']}
+};
+const TTL=48*3600000,MAX=180;
+const json=(o,status=200)=>Response.json(o,{status,headers:{'Cache-Control':'no-store'}});
+const text=(x,n)=>String(x??'').slice(0,n);
+const saneUrl=u=>typeof u==='string'&&u.length<=2048&&/^https:\/\/[a-z0-9.-]+\/[^\s<>"'\\]*$/i.test(u);
+function unxml(s){return String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');}
+function tag(s,k){const m=s.match(new RegExp('<'+k+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+k+'>','i'));return m?unxml(m[1]).trim():'';}
+function attr(s,k){const m=s.match(new RegExp('\\b'+k+'\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27)','i'));return m?unxml(m[1]??m[2]):'';}
+export function parseRSS(xml,source){
+ if(typeof xml!=='string'||xml.length>2000000||!/^\s*(?:<\?xml[^>]*>\s*)?<rss(?:\s|>)/i.test(xml)||!/<\/rss>\s*$/i.test(xml)||/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('invalid_rss');
+ const out=[];
+ for(const m of xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)){
+  if(out.length>=35)break;
+  const x=m[1],url=canonical_(tag(x,'link')),title=plain_(tag(x,'title')).slice(0,700),stamp=Date.parse(tag(x,'pubDate'));
+  if(!title||!saneUrl(url)||!source.hosts.some(d=>isHost_(url,d))||!Number.isFinite(stamp)||portalExcluded_(source.name,url,url))continue;
+  let photo='';
+  for(const t of x.matchAll(/<(?:media:thumbnail|media:content|enclosure)\b[^>]*>/gi)){
+   if(!/^<media:thumbnail\b/i.test(t[0])&&!/^image\//i.test(attr(t[0],'type'))&&attr(t[0],'medium')!=='image')continue;
+   photo=photoUrl_(attr(t[0],'url'));if(photo)break;
+  }
+  out.push({title,url,stamp,publisher:source.name,evidence:plain_(tag(x,'description')).slice(0,500),desc:'',photo,dedicated:true,indexed:false});
+ }
+ return out;
+}
+async function bounded(r,limit){
+ if(!r.body)throw Error('empty_response');
+ const reader=r.body.getReader(),decoder=new TextDecoder();let bytes=0,out='';
+ try{while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>limit){await reader.cancel();throw Error('oversize');}out+=decoder.decode(value,{stream:true});}return out+decoder.decode();}finally{reader.releaseLock();}
+}
+async function hash(s){
+ const a=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+ return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').slice(0,25);
+}
+function safeRecord(x){
+ if(!x||typeof x.title!=='string'||!Number.isFinite(x.stamp)||typeof x.id!=='string')return null;
+ return {id:text(x.id,80),title:text(x.title,180),status:text(x.status,120),category:text(x.category,100),detail:text(x.detail,100),facts:Array.isArray(x.facts)?x.facts.filter(v=>typeof v==='string').slice(0,9).map(v=>text(v,55)):undefined,stamp:x.stamp};
+}
+function cleanCandidate(x){
+ if(!x||!saneUrl(x.url)||typeof x.title!=='string'||!x.title.trim()||!Number.isFinite(x.stamp)||portalExcluded_(x.publisher,x.site,x.url))return null;
+ return {id:text(x.id,80),title:text(x.title,700),url:canonical_(x.url),publisher:text(x.publisher,140),stamp:x.stamp,desc:text(x.desc,900),evidence:text(x.evidence,500),photo:photoUrl_(x.photo),category:text(x.category,100),status:text(x.status,140),dedicated:x.dedicated===true,official:x.official===true,indexed:x.indexed===true,x:x.x===true,ig:x.ig===true,profileOnly:x.profileOnly===true,receivedOnly:x.receivedOnly===true};
+}
+function compact(h,now){return h.filter(x=>x.stamp>=now-TTL).slice(-MAX);}
+function defaults(){return {mode:'relay',startAt:0,history:[],pauseCollection:false,pausePublication:false,health:{},uncertain:0,lastDelivery:null};}
+function configured(env){return typeof env.TELEGRAM_BOT_TOKEN==='string'&&/^\d+:[A-Za-z0-9_-]+$/.test(env.TELEGRAM_BOT_TOKEN)&&typeof env.TELEGRAM_CHAT_ID==='string'&&/^(-?\d+|@[A-Za-z0-9_]+)$/.test(env.TELEGRAM_CHAT_ID);}
+async function tg(env,method,data){
+ try{
+  const r=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(12000)});
+  let body=null;try{body=JSON.parse(await bounded(r,100000));}catch{}
+  if(r.ok&&body?.ok===true)return {ok:true};
+  return {ok:false,rejected:r.status>=400&&r.status<500&&body?.ok===false,code:r.status};
+ }catch{return {ok:false,rejected:false,code:0};}
+}
+function message(n,short=false){
+ const link=n.profileOnly?'Abrir perfil':n.indexed?'Abrir notícia indexada':'Ler publicação original';
+ const when=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Belem',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(n.stamp));
+ return '💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n'+(n.updateReason?'🆕 <b>ATUALIZAÇÃO — '+esc_(n.updateReason)+'</b>\n\n':'')+'<b>'+esc_(short?n.title.slice(0,350):n.title)+'</b>'+
+ (!short&&n.x&&n.desc?'\n\n'+esc_(n.desc.slice(0,500)):'')+(!short&&n.updateReason&&n.evidence?'\n\nTrecho do RSS: '+esc_(n.evidence.slice(0,220)):'')+
+ '\n\n📰 Fonte: '+esc_(n.publisher)+'\n🔎 '+esc_(n.status)+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+'\n<a href="'+esc_(n.url)+'">'+link+'</a>';
+}
+async function deliver(env,n){
+ const photo=photoUrl_(n.photo);let caption=message(n);if(caption.length>1024)caption=message(n,true);
+ if(photo&&caption.length<=1024){
+  const r=await tg(env,'sendPhoto',{chat_id:env.TELEGRAM_CHAT_ID,photo,caption,parse_mode:'HTML'});
+  if(r.ok)return {...r,kind:'photo'};
+  if(!r.rejected||![400,413,415].includes(r.code))return r;
+ }
+ const r=await tg(env,'sendMessage',{chat_id:env.TELEGRAM_CHAT_ID,text:message(n),parse_mode:'HTML',link_preview_options:{url:n.url,prefer_large_media:true,show_above_text:true}});
+ return {...r,kind:'text'};
+}
+export class RadarCoordinator{
+ constructor(ctx,env){this.ctx=ctx;this.env=env;this.tail=Promise.resolve();}
+ fetch(request){
+  // Serialize decisions across cron and authenticated Apps Script submissions.
+  const task=this.tail.then(()=>this.handle(request));
+  this.tail=task.catch(()=>{});
+  return task.catch(()=>json({ok:false,error:'coordinator_failure'},503));
+ }
+ async save(s){await this.ctx.storage.put('radar-state',s);}
+ async handle(r){
+  const path=new URL(r.url).pathname,now=Date.now(),s=await this.ctx.storage.get('radar-state')||defaults();
+  if(path==='/status')return json({ok:true,mode:s.mode,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,history:s.history.length,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication});
+  if(path==='/tick'){
+   if(s.mode!=='active')return json({ok:true,mode:s.mode});
+   if(s.pauseCollection||s.pausePublication)return json({ok:true,mode:s.mode,paused:true});
+   const result=await Promise.all(Object.entries(SOURCES).map(async([key,source])=>{
+    try{const a=await fetch(source.url,{headers:{Accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(10000)});
+     if(!a.ok){if(a.body)await a.body.cancel();return {key,error:'HTTP_'+a.status,items:[]};}
+     return {key,items:parseRSS(await bounded(a,2000000),source)};
+    }catch{return {key,error:'fetch_or_parse',items:[]};}
+   }));
+   for(const x of result)s.health[x.key]={at:now,count:x.items.length,error:x.error||null};
+   await this.save(s);
+   const items=result.flatMap(x=>x.items).sort((a,b)=>a.stamp-b.stamp);
+   const outcomes=await this.process(s,items,now,false);
+   return json({ok:true,mode:s.mode,sent:outcomes.sent,duplicates:outcomes.duplicates,uncertain:outcomes.uncertain,health:s.health});
+  }
+  if(r.method!=='POST')return json({ok:false,error:'method'},405);
+  let v;try{v=JSON.parse(await bounded(r,160000));}catch{return json({ok:false,error:'invalid_body'},400);}
+  if(path==='/prepare'){
+   if(s.mode==='active'||s.mode==='prepared')return json({ok:false,error:'already_prepared'},409);
+   if(!configured(this.env))return json({ok:false,error:'telegram_secrets_missing'},409);
+   const bot=await tg(this.env,'getMe',{});
+   if(!bot.ok)return json({ok:false,error:'telegram_auth_failed'},409);
+   const chat=await tg(this.env,'getChat',{chat_id:this.env.TELEGRAM_CHAT_ID});
+   if(!chat.ok)return json({ok:false,error:'telegram_chat_failed'},409);
+   if(!Array.isArray(v.history)||v.history.length>MAX)return json({ok:false,error:'invalid_history'},400);
+   s.history=compact(v.history.map(safeRecord).filter(Boolean),now);s.startAt=now;
+   s.pauseCollection=v.pauseCollection===true;s.pausePublication=v.pausePublication===true;s.mode='prepared';
+   await this.save(s);return json({ok:true,mode:s.mode,history:s.history.length});
+  }
+  if(path==='/activate'){
+   if(s.mode!=='prepared')return json({ok:false,error:'not_prepared'},409);
+   s.mode='active';await this.save(s);return json({ok:true,mode:s.mode});
+  }
+  if(path==='/control'){
+   if(s.mode==='relay')return json({ok:false,error:'not_prepared'},409);
+   s.pauseCollection=v.pauseCollection===true;s.pausePublication=v.pausePublication===true;await this.save(s);return json({ok:true,mode:s.mode});
+  }
+  if(path==='/submit'){
+   if(!['prepared','active'].includes(s.mode))return json({ok:false,error:'not_prepared'},409);
+   if(s.pauseCollection||s.pausePublication)return json({ok:false,error:'paused'},409);
+   if(!Array.isArray(v.items)||v.items.length!==1)return json({ok:false,error:'invalid_items'},400);
+   const out=await this.process(s,v.items,now,true);return json({ok:out.sent===1||out.duplicates===1,...out});
+  }
+  return json({ok:false,error:'not_found'},404);
+ }
+ async process(s,items,now,trusted){
+  let sent=0,duplicates=0,uncertain=0,rejected=0,invalid=0;
+  s.history=compact(s.history,now);
+  for(const raw of items){
+   if(sent>=5||uncertain||rejected)break;
+   const n=cleanCandidate(raw);
+   if(!n||n.stamp<now-R.maxAgeMs||n.stamp>now+300000||(!trusted&&n.stamp<s.startAt)){invalid++;continue;}
+   if(!trusted){const cl=classify_(n);if(!cl){invalid++;continue;}Object.assign(n,cl);n.id=await hash(n.url);}
+   if(!n.id||!n.category||!n.status){invalid++;continue;}
+   if(duplicate_(n,s.history)){duplicates++;continue;}
+   // Reserve BEFORE the network call. If response or execution is lost, do not repeat it.
+   const record={...record_(n),pending:true};s.history=compact([...s.history,record],now);await this.save(s);
+   const outcome=await deliver(this.env,n);
+   if(outcome.ok){delete record.pending;sent++;s.lastDelivery={at:Date.now(),kind:outcome.kind};}
+   else if(outcome.rejected){s.history=s.history.filter(x=>x!==record);rejected++;}
+   else{s.uncertain++;uncertain++;}
+   await this.save(s);
+  }
+  return {sent,duplicates,uncertain,rejected,invalid};
+ }
+}
