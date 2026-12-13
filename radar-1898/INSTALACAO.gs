@@ -1,5 +1,5 @@
 /**
- * Radar Vascaíno 1898 — Google Apps Script V8.
+ * Radar Vascaíno 1898 — V3.6 / Google Apps Script V8.
  * No paid APIs. Configure secrets in Script Properties, never in source.
  */
 const R = {
@@ -252,6 +252,7 @@ function telegramRequest_(token,method,payload){
  let body=null;try{body=JSON.parse(res.getContentText());}catch(e){}
  return {code:res.getResponseCode(),body};
 }
+function noteDelivery_(kind){try{p_().setProperty('RADAR_LAST_DELIVERY',JSON.stringify({at:Date.now(),kind}));}catch(e){console.warn('RADAR: não foi possível gravar o indicador de entrega');}}
 function telegram_(n){
  const pr=p_(),token=pr.getProperty('TELEGRAM_BOT_TOKEN'),chat=pr.getProperty('TELEGRAM_CHAT_ID');
  if(pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')throw Error('Publicações pausadas pelo administrador');
@@ -266,26 +267,26 @@ function telegram_(n){
  const caption=meta.photo?photoCaption_(msg,n,preview):'';
  if(caption){
   const photo=telegramRequest_(token,'sendPhoto',{chat_id:chat,photo:meta.photo,caption,parse_mode:'HTML'});
-  if(photo.code===200&&photo.body?.ok===true){console.log('RADAR_MEDIA: photo');return;}
+  if(photo.code===200&&photo.body?.ok===true){console.log('RADAR_MEDIA: photo');noteDelivery_('photo');return;}
   if(!photoRejected_(photo.code,photo.body))throw Error('Telegram foto HTTP '+photo.code);
   console.log('RADAR_MEDIA: foto recusada; usando prévia');
  }
  const res=telegramRequest_(token,'sendMessage',{chat_id:chat,text:msg,parse_mode:'HTML',link_preview_options:{url:preview,prefer_large_media:true,show_above_text:true}});
  if(res.code!==200||res.body?.ok!==true)throw Error('Telegram HTTP '+res.code);
- console.log('RADAR_MEDIA: mensagem com prévia solicitada');
+ console.log('RADAR_MEDIA: mensagem com prévia solicitada');noteDelivery_('text');
 }
 
 function collect_(){
- const lock=LockService.getScriptLock();if(!lock.tryLock(100))return;
- const started=Date.now(),pr=p_();
+ const lock=LockService.getScriptLock();if(!lock.tryLock(100)){console.log('RADAR_CYCLE: lock_busy');return;}
+ const started=Date.now(),pr=p_(),stats={at:started,state:'running',read:0,eligible:0,filtered:0,duplicates:0,sent:0,errors:0};
  try{
   // 70 min budget leaves margin for execution overhead and manual tests.
   const day=Utilities.formatDate(new Date(),'UTC','yyyy-MM-dd');
   if(pr.getProperty('BUDGET_DAY')!==day){pr.setProperties({BUDGET_DAY:day,RUNTIME_MS:'0'});}
-  if(Number(pr.getProperty('RUNTIME_MS')||0)>70*60000)return;
+  if(Number(pr.getProperty('RUNTIME_MS')||0)>=70*60000){stats.state='local_budget';return;}
   const since=Number(pr.getProperty('START_AT')||Date.now());
   if(!pr.getProperty('START_AT'))pr.setProperty('START_AT',String(since));
-  if(pr.getProperty('RADAR_PAUSE_COLLECTION')==='true'||pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true')return;
+  if(pr.getProperty('RADAR_PAUSE_COLLECTION')==='true'||pr.getProperty('RADAR_PAUSE_PUBLICATION')==='true'){stats.state='paused';return;}
   const ss=sources_();let items=[],health={};
   try{health=JSON.parse(pr.getProperty('PORTAL_HEALTH')||'{}');}catch(e){}
   // Keep the X transport separate: an outage must not affect portal collection.
@@ -295,24 +296,27 @@ function collect_(){
     const replies=UrlFetchApp.fetchAll(group.map(s=>fxRequest_(s)));
     replies.forEach((res,i)=>{const s=group[i];
      if(s.x){const outcome=fxResult_(s,res);items=items.concat(outcome.items);console.log(s.name+' '+outcome.label+'; itens: '+outcome.items.length);}
-     else {try{if(res.getResponseCode()!==200)throw Error('HTTP '+res.getResponseCode());const parsed=parse_(res.getContentText(),s);items=items.concat(parsed);health[s.name]={at:Date.now(),count:parsed.length,status:parsed.length?'ok':'empty',latest:parsed.reduce((a,n)=>Math.max(a,n.stamp),0)};}catch(e){health[s.name]={at:Date.now(),count:0,status:'failed',http:res.getResponseCode()};console.warn(s.name+': '+e.message);}}
+     else {try{if(res.getResponseCode()!==200)throw Error('HTTP '+res.getResponseCode());const parsed=parse_(res.getContentText(),s);items=items.concat(parsed);health[s.name]={at:Date.now(),count:parsed.length,status:parsed.length?'ok':'empty',latest:parsed.reduce((a,n)=>Math.max(a,n.stamp),0)};}catch(e){stats.errors++;health[s.name]={at:Date.now(),count:0,status:'failed',http:res.getResponseCode()};console.warn(s.name+': '+e.message);}}
     });
-   }catch(e){console.warn('Falha de transporte no grupo '+(group[0].x?'X/FxEmbed':'portais'));if(group[0].x){group.forEach(s=>fxHealth_(s,'TRANSPORTE',0));}}
+   }catch(e){stats.errors+=group.length;for(const s of group)if(!s.x)health[s.name]={at:Date.now(),count:0,status:'transport_failed'};console.warn('Falha de transporte no grupo '+(group[0].x?'X/FxEmbed':'portais'));if(group[0].x){group.forEach(s=>fxHealth_(s,'TRANSPORTE',0));}}
   }
   pr.setProperty('PORTAL_HEALTH',JSON.stringify(health));
   if(typeof xBackups_==='function'){try{items=items.concat(xBackups_());}catch(e){console.warn('Rotas X de reserva indisponíveis');}}
   anCycle_();
   const history=load_();
+  stats.read=items.length;
   items=items.filter(n=>n.stamp>=Math.max(since,Date.now()-R.maxAgeMs)&&n.stamp<=Date.now()+5*60000).sort((a,b)=>a.stamp-b.stamp);
-  let sent=0;
+  stats.eligible=items.length;stats.state='processed';
   for(const n of items){
-   if(sent>=R.maxPerRun)break;
-   const c=classify_(n);if(!c)continue;Object.assign(n,c,{id:key_(n.url)});
-   if(duplicate_(n,history))continue;
-   try{telegram_(n);history.push(record_(n));save_(history);sent++;}catch(e){console.warn('Envio falhou: '+e.message);break;}
+   if(stats.sent>=R.maxPerRun){stats.state='batch_limit';break;}
+   const c=classify_(n);if(!c){stats.filtered++;continue;}Object.assign(n,c,{id:key_(n.url)});
+   if(duplicate_(n,history)){stats.duplicates++;continue;}
+   try{telegram_(n);history.push(record_(n));save_(history);stats.sent++;}catch(e){stats.state='delivery_failed';stats.errors++;console.warn('Envio falhou: '+e.message);break;}
   }
- }finally{
-  pr.setProperty('RUNTIME_MS',String(Number(pr.getProperty('RUNTIME_MS')||0)+Date.now()-started));lock.releaseLock();
+ }catch(e){stats.state='cycle_failed';stats.errors++;throw e;}
+ finally{
+  stats.ms=Date.now()-started;console.log('RADAR_CYCLE '+JSON.stringify(stats));
+  try{pr.setProperties({RUNTIME_MS:String(Number(pr.getProperty('RUNTIME_MS')||0)+stats.ms),RADAR_LAST_LOCAL:JSON.stringify(stats)});}finally{lock.releaseLock();}
  }
 }
 function instalarRadar(){
@@ -885,6 +889,9 @@ function atualizarPainelRadar(){
  const s=SpreadsheetApp.openById(id).getSheetByName('Status');
  let h={};try{h=JSON.parse(pr.getProperty('DIRECT_RSS_STATUS')||'{}');}catch(e){}
  const data=[['Indicador','Valor'],['Atualizado em',new Date()],['Portais excluídos','NetVasco e SuperVasco (buscas indexadas e RSS direto)'],['Perfis X cadastrados',xHandles_().length],['Perfis Instagram cadastrados',igHandles_().length],['Gatilho Apps Script',ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_')?'Ativo':'Inativo'],['Cloudflare habilitado',pr.getProperty('ENABLE_CF_RELAY')==='true'?'Sim':'Não'],['Último RSS direto válido',pr.getProperty('CF_DIRECT_LAST_OK')?new Date(Number(pr.getProperty('CF_DIRECT_LAST_OK'))):'Não confirmado'],['X Android',pr.getProperty('ENABLE_X_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Instagram Android',pr.getProperty('ENABLE_IG_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Tempo de gatilhos hoje (min)',Number(pr.getProperty('RUNTIME_MS')||0)/60000]];
+ let local={},delivery={};try{local=JSON.parse(pr.getProperty('RADAR_LAST_LOCAL')||'{}');delivery=JSON.parse(pr.getProperty('RADAR_LAST_DELIVERY')||'{}');}catch(e){}
+ const label={local_budget:'Proteção local de 70 min atingida',paused:'Pausado',processed:'Processado',batch_limit:'Limite de notícias por rodada',delivery_failed:'Falha de entrega',cycle_failed:'Falha de execução'};
+ data.push(['Dia do orçamento local (UTC)',pr.getProperty('BUDGET_DAY')||'Não registrado'],['Último ciclo local',local.at?new Date(local.at):'Não registrado'],['Resultado do último ciclo local',label[local.state]||'Não registrado'],['Itens lidos / elegíveis por data',(local.read??'—')+' / '+(local.eligible??'—')],['Filtrados / repetidos',(local.filtered??'—')+' / '+(local.duplicates??'—')],['Envios locais / erros no ciclo',(local.sent??'—')+' / '+(local.errors??'—')],['Última entrega Telegram registrada',delivery.at?new Date(delivery.at):'Ainda não registrada pela V3.6'],['Tipo da última entrega',delivery.kind||'—']);
  let portalHealth={};try{portalHealth=JSON.parse(pr.getProperty('PORTAL_HEALTH')||'{}');}catch(e){}
  for(const k of Object.keys(portalHealth)){const a=portalHealth[k];data.push([k+' — coleta indexada',a.status+' ('+a.count+' itens)']);data.push([k+' — última consulta',new Date(a.at)]);}
  for(const k of Object.keys(DIRECT_RSS_V3)){const a=h[k]||{},stale=a.checkedAt&&Date.now()-a.checkedAt>5*60000;data.push([DIRECT_RSS_V3[k].name+' — RSS direto',(a.status||'A testar')+(a.reason?' / '+a.reason:'')+(stale?' / desatualizado':'')]);data.push([DIRECT_RSS_V3[k].name+' — última consulta',a.checkedAt?new Date(a.checkedAt):'Não confirmada']);data.push([DIRECT_RSS_V3[k].name+' — publicação mais recente',a.latest?new Date(a.latest):'Não confirmada']);}
