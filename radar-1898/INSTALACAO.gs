@@ -96,8 +96,8 @@ function telegram_(n){
  const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n<b>'+esc_(n.title)+'</b>'+
  (n.x&&n.desc&&norm_(n.desc)!==norm_(n.title)?'\n\n'+esc_(n.desc.slice(0,500)):'')+
  '\n\n📰 Fonte: '+esc_(n.publisher)+(n.indexed?' (via Google Notícias)':'')+'\n🔎 '+esc_(n.status)+
- '\n🕒 '+Utilities.formatDate(new Date(n.stamp),'America/Belem','dd/MM HH:mm')+
- '\n<a href="'+esc_(n.url)+'">'+(n.indexed?'Abrir notícia indexada':'Ler publicação original')+'</a>';
+ '\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+Utilities.formatDate(new Date(n.stamp),'America/Belem','dd/MM HH:mm')+
+ '\n<a href="'+esc_(n.url)+'">'+(n.profileOnly?'Abrir perfil':n.indexed?'Abrir notícia indexada':'Ler publicação original')+'</a>';
  const res=UrlFetchApp.fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'post',contentType:'application/json',payload:JSON.stringify({chat_id:chat,text:msg,parse_mode:'HTML',link_preview_options:{url:preview,prefer_large_media:true,show_above_text:true}}),muteHttpExceptions:true});
  if(res.getResponseCode()!==200)throw Error('Telegram HTTP '+res.getResponseCode());
 }
@@ -118,6 +118,7 @@ function collect_(){
    replies.forEach((r,i)=>{try{if(r.getResponseCode()!==200)throw Error('HTTP '+r.getResponseCode());items=items.concat(parse_(r.getContentText(),ss[i]));}catch(e){console.warn(ss[i].name+': '+e.message);}});
   }catch(e){console.warn('Falha no lote de fontes: '+e.message);}
   if(typeof xBackups_==='function'){try{items=items.concat(xBackups_());}catch(e){console.warn('Rotas X de reserva indisponíveis');}}
+  anCycle_();
   items=items.filter(n=>n.stamp>=Math.max(since,Date.now()-R.maxAgeMs)&&n.stamp<=Date.now()+5*60000).sort((a,b)=>a.stamp-b.stamp);
   let sent=0;
   for(const n of items){
@@ -169,6 +170,7 @@ function pushResponse_(data){return ContentService.createTextOutput(JSON.stringi
 function doPost(e){
  const pr=p_(),secret=pr.getProperty('X_PUSH_SECRET');
  try{
+  if(e&&e.postData&&e.postData.contents.length<=12000){const input=JSON.parse(e.postData.contents);if(input.platform==='instagram')return igPost_(input);}
   if(!secret||secret.length<32||!e||!e.postData||e.postData.contents.length>12000)return pushResponse_({ok:false,error:'disabled_or_invalid'});
   const v=JSON.parse(e.postData.contents);
   if(v.secret!==secret)return pushResponse_({ok:false,error:'unauthorized'});
@@ -289,6 +291,8 @@ function prepararRadar(){
  const pr=p_();
  if(!pr.getProperty('X_HANDLES'))pr.setProperty('X_HANDLES',"Vascanellas,advsemgravata,sergiostn_,Ranking_CBF,SudamericanaBR,Sudamericana,GabVieira07,FelipeBMSa,alan_belaciano,AmadeuVasco,caueg_rodrigues,plantaovascain0,leolacerdantv,eubsousaoficial,pabloramadas,raphazarko,Colina_1927,brazbruno,AndreSilvagom3s,brunomurito,GerGarciaGrova,Danteskoo,biddovasco,MaccaVasco,CLMerlo,leorezendeadv,gustavotutinha,AroucheV,JAmerico1969,fabioazevedotv,midiavascaina,sportv,lancenet,CifutBR,sociogigante,crvasco_br,saojanuario,emerson_rocha,forcajovem70,gdavg_,BlogDoGarone,rodsilverio_,ge_vasco,are_cruzmaltina,JoelSilva90,sdmlinks,NewsAlmirantee,EstagiarioVasco,vascobase,CopaDoBrasilCBF,Brasileirao,forte_uniao,GoalBR,PodCruzmaltino,lance_vasco,VascodaGama,nicookjkh,MagodaColina777,JAmerico1898,ONOSSOVASCO1,JoaoAlmirante2,PapoNaColina,VascoBmg,pedrocobalea_,Colina_Informa,VascoTVOficial,gabrielfrigini,analisevasco,teapertaneguere,Giuberti10Mr,newscolina,pedrosa,Pieronigabriel_,Casimiro,Alexsandercrvg,wellingcampos,alinenastari,cahemota,juninho_mdg,diogodantas,andrehernan,gilmarferreira,AVascainos");
  if(!pr.getProperty('X_FEEDS_PER_RUN'))pr.setProperty('X_FEEDS_PER_RUN','3');
+ if(!pr.getProperty('IG_HANDLES'))pr.setProperty('IG_HANDLES',IG_DEFAULTS.join(','));
+ console.log('Instagram: '+igHandles_().length+' perfis (coletor opcional).');
  console.log('Perfis configurados: '+xHandles_().length+'; coletores opcionais continuam desativados até configuração.');
 }
 /** Publique manualmente uma mensagem de teste no canal após adicionar o bot.
@@ -306,4 +310,97 @@ function identificarCanal(){
  const ids=Object.keys(found);
  if(ids.length!==1){console.log('Canal não identificado de forma única. Publique uma mensagem manual no canal e execute novamente. Se necessário configure TELEGRAM_CHAT_ID manualmente.');return;}
  pr.setProperty('TELEGRAM_CHAT_ID',ids[0]);console.log('Canal identificado: '+found[ids[0]]+'. ID salvo nas propriedades.');
+}
+
+
+/** Institutional sources: public ANRESF pages and optional Instagram notification bridge. */
+const IG_DEFAULTS=['vascodagama','sociogigante','crvasco_br','anresf_oficial'];
+const AN_PAGES=[
+ {key:'COM',name:'Comunicados e notas oficiais',url:'https://www.anresf.org.br/comunicacao-e-educacao/comunicacao'},
+ {key:'DEC',name:'Decisões administrativas',url:'https://www.anresf.org.br/regulacao-e-jurisprudencia/decisoes-recentes'},
+ {key:'NOR',name:'Regulamentos e normas',url:'https://www.anresf.org.br/regulacao-e-jurisprudencia/regulamentos-e-normas'}
+];
+function igHandles_(){
+ return [...new Set((p_().getProperty('IG_HANDLES')||IG_DEFAULTS.join(',')).toLowerCase().split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_.]{1,30}$/.test(x)))];
+}
+function igLink_(s){
+ const m=String(s||'').match(/^https:\/\/(?:www\.)?instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]{1,80})(?:\/)?(?:[?#].*)?$/i);
+ return m?'https://www.instagram.com/'+m[1].toLowerCase()+'/'+m[2]+'/':'';
+}
+function igNotification_(v,allowed,now){
+ const handle=String(v.handle||'').toLowerCase().replace(/^@/,'');
+ if(!allowed.includes(handle))return null;
+ const kind=String(v.kind||'').toLowerCase();
+ // Accept only explicitly identified public posts/reels from configured trusted bridge.
+ if(!['post','reel'].includes(kind)||v.public!==true)return null;
+ const title=plain_(v.text).slice(0,650);
+ if(!title)return null;
+ const link=igLink_(v.url),stamp=v.published_at?Date.parse(v.published_at):now;
+ if(!Number.isFinite(stamp)||stamp<now-R.maxAgeMs||stamp>now+300000)return null;
+ const category=handle==='anresf_oficial'?'SAF e questões jurídicas':(R.topics.find(x=>x[1].test(norm_(title)))||[])[0]||'Comunicados institucionais';
+ return {title:title+(link?'':' [aviso sem link direto]'),desc:'',url:link||'https://www.instagram.com/'+handle+'/',publisher:'Instagram / @'+handle+' (notificação Android)',stamp,category,status:'Aviso de perfil institucional — conferir publicação',indexed:false,x:false,ig:true,profileOnly:!link,receivedOnly:!v.published_at,idSeed:link||'ig|'+handle+'|'+kind+'|'+norm_(title)+'|'+Math.floor(stamp/300000)};
+}
+function igPost_(v){
+ const pr=p_(),secret=pr.getProperty('IG_PUSH_SECRET');
+ if(pr.getProperty('ENABLE_IG_PUSH')!=='true'||!secret||secret.length<32||v.secret!==secret)return pushResponse_({ok:false,error:'disabled_or_unauthorized'});
+ const n=igNotification_(v,igHandles_(),Date.now());
+ if(!n)return pushResponse_({ok:false,error:'not_allowed_or_invalid'});
+ n.id=key_(n.idSeed);
+ const lock=LockService.getScriptLock();
+ if(!lock.tryLock(1500))return pushResponse_({ok:false,error:'busy_retry'});
+ try{
+  const day=Utilities.formatDate(new Date(),'UTC','yyyy-MM-dd');
+  if(pr.getProperty('IG_PUSH_DAY')!==day)pr.setProperties({IG_PUSH_DAY:day,IG_PUSH_COUNT:'0'});
+  if(Number(pr.getProperty('IG_PUSH_COUNT')||0)>=50)return pushResponse_({ok:false,error:'daily_cap'});
+  const h=load_();
+  if(duplicate_(n,h))return pushResponse_({ok:true,ignored:'duplicate'});
+  telegram_(n);h.push(record_(n));save_(h);
+  pr.setProperty('IG_PUSH_COUNT',String(Number(pr.getProperty('IG_PUSH_COUNT')||0)+1));
+  return pushResponse_({ok:true,sent:true});
+ }finally{lock.releaseLock();}
+}
+// Extract only document identifiers from public HTML; no PDF reading and no claims about the merits.
+function anExtract_(html,key){
+ const t=norm_(plain_(String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/&(?:ordm|deg|nbsp|#186|#176);/gi,' ')));
+ let matches=[];
+ if(key==='DEC')matches=t.match(/\bextrato de decisao\s*n\s*\d+\s+\d{4}\b/g)||[];
+ if(key==='COM')matches=t.match(/\b(?:comunicado\s*n\s*\d+|instrucao normativa\s*n\s*\d+\s+\d{4}|oficio\s+\d+\s+\d{4}\s*-?\s*anresf)\b/g)||[];
+ if(key==='NOR')matches=t.match(/\b(?:regulamento geral do sistema de sustentabilidade|regimento interno|instrucao normativa\s*n\s*\d+\s+\d{4})\b/g)||[];
+ return [...new Set(matches)].slice(0,100);
+}
+function anCheck_(page,send){
+ const pr=p_(),r=UrlFetchApp.fetch(page.url,{muteHttpExceptions:true,followRedirects:true});
+ if(r.getResponseCode()!==200){console.warn('ANRESF '+page.key+' HTTP '+r.getResponseCode());return;}
+ const ids=anExtract_(r.getContentText(),page.key);
+ console.log('ANRESF '+page.key+': '+ids.length+' identificadores reconhecidos');
+ if(!ids.length||!send)return;
+ const prop='AN_SEEN_'+page.key,old=pr.getProperty(prop);
+ if(!old){pr.setProperty(prop,JSON.stringify(ids));return;}
+ const prior=JSON.parse(old),fresh=ids.filter(x=>!prior.includes(x));
+ if(!fresh.length)return;
+ const title='ANRESF: novos identificadores na seção '+page.name+' — '+fresh.slice(0,4).join('; ')+(fresh.length>4?' e outros':'');
+ const n={title,url:page.url,publisher:'ANRESF — site institucional',category:'SAF e questões jurídicas',status:'Alteração detectada — conteúdo e relação com o Vasco a verificar',stamp:Date.now(),receivedOnly:true,indexed:false,x:false};
+ n.id=key_('anresf|'+page.key+'|'+fresh.slice().sort().join('|'));
+ const h=load_();if(!duplicate_(n,h)){telegram_(n);h.push(record_(n));save_(h);}
+ pr.setProperty(prop,JSON.stringify([...new Set(ids.concat(prior))].slice(0,120)));
+}
+function anCycle_(){
+ if(p_().getProperty('ENABLE_ANRESF_SITE')==='false')return;
+ const ix=Number(p_().getProperty('AN_CURSOR')||0)%AN_PAGES.length;
+ p_().setProperty('AN_CURSOR',String((ix+1)%AN_PAGES.length));
+ try{anCheck_(AN_PAGES[ix],true);}catch(e){console.warn('ANRESF: falha na consulta '+AN_PAGES[ix].key);}
+}
+function testarAnresf(){
+ AN_PAGES.forEach(page=>{try{anCheck_(page,false);}catch(e){console.warn('ANRESF '+page.key+': falha no teste');}});
+}
+function testarInstitucionais(){
+ function ok(v,m){if(!v)throw Error(m);}
+ const now=Date.now(),a=IG_DEFAULTS,v={handle:'anresf_oficial',kind:'post',public:true,text:'Novo comunicado',url:'https://www.instagram.com/p/ABC123/?igsh=xyz'};
+ ok(igNotification_(v,a,now).category==='SAF e questões jurídicas','ANRESF Instagram');
+ ok(!igNotification_(Object.assign({},v,{kind:'dm'}),a,now),'DM rejeitada');
+ ok(!igNotification_(Object.assign({},v,{handle:'outro'}),a,now),'Conta rejeitada');
+ ok(igNotification_(Object.assign({},v,{url:'https://evil.example/p/ABC'}),a,now).profileOnly,'Link não autorizado não encaminhado');
+ ok(anExtract_('<h2>Extrato de Decisão nº 104/2026</h2>','DEC').length===1,'Extrato');
+ ok(anExtract_('<h2>Comunicado Nº 030</h2>','COM').length===1,'Comunicado');
+ console.log('6 verificações institucionais concluídas.');
 }
