@@ -290,9 +290,18 @@ function testarRedundanciaX(){
 /** Preparação local; não instala acionadores, não envia mensagens, não ativa serviços externos. */
 function prepararRadar(){
  const pr=p_();
- if(!pr.getProperty('X_HANDLES'))pr.setProperty('X_HANDLES',"Vascanellas,advsemgravata,sergiostn_,Ranking_CBF,SudamericanaBR,Sudamericana,GabVieira07,FelipeBMSa,alan_belaciano,AmadeuVasco,caueg_rodrigues,plantaovascain0,leolacerdantv,eubsousaoficial,pabloramadas,raphazarko,Colina_1927,brazbruno,AndreSilvagom3s,brunomurito,GerGarciaGrova,Danteskoo,biddovasco,MaccaVasco,CLMerlo,leorezendeadv,gustavotutinha,AroucheV,JAmerico1969,fabioazevedotv,midiavascaina,sportv,lancenet,CifutBR,sociogigante,crvasco_br,saojanuario,emerson_rocha,forcajovem70,gdavg_,BlogDoGarone,rodsilverio_,ge_vasco,are_cruzmaltina,JoelSilva90,sdmlinks,NewsAlmirantee,EstagiarioVasco,vascobase,CopaDoBrasilCBF,Brasileirao,forte_uniao,GoalBR,PodCruzmaltino,lance_vasco,VascodaGama,nicookjkh,MagodaColina777,JAmerico1898,ONOSSOVASCO1,JoaoAlmirante2,PapoNaColina,VascoBmg,pedrocobalea_,Colina_Informa,VascoTVOficial,gabrielfrigini,analisevasco,teapertaneguere,Giuberti10Mr,newscolina,pedrosa,Pieronigabriel_,Casimiro,Alexsandercrvg,wellingcampos,alinenastari,cahemota,juninho_mdg,diogodantas,andrehernan,gilmarferreira,AVascainos");
+ if(!pr.getProperty('X_HANDLES'))pr.setProperty('X_HANDLES',"Vascanellas,advsemgravata,sergiostn_,Ranking_CBF,SudamericanaBR,Sudamericana,GabVieira07,FelipeBMSa,alan_belaciano,AmadeuVasco,caueg_rodrigues,plantaovascain0,leolacerdantv,eubsousaoficial,pabloramadas,raphazarko,Colina_1927,brazbruno,AndreSilvagom3s,brunomurito,GerGarciaGrova,Danteskoo,biddovasco,MaccaVasco,CLMerlo,leorezendeadv,gustavotutinha,AroucheV,JAmerico1969,fabioazevedotv,midiavascaina,sportv,lancenet,CifutBR,sociogigante,crvasco_br,saojanuario,emerson_rocha,forcajovem70,gdavg_,BlogDoGarone,rodsilverio_,ge_vasco,are_cruzmaltina,JoelSilva90,sdmlinks,NewsAlmirantee,EstagiarioVasco,vascobase,CopaDoBrasilCBF,Brasileirao,forte_uniao,GoalBR,PodCruzmaltino,lance_vasco,VascodaGama,nicookjkh,MagodaColina777,JAmerico1898,ONOSSOVASCO1,JoaoAlmirante2,PapoNaColina,VascoBmg,pedrocobalea_,Colina_Informa,VascoTVOficial,gabrielfrigini,analisevasco,teapertaneguere,Giuberti10Mr,newscolina,pedrosa,Pieronigabriel_,Casimiro,Alexsandercrvg,wellingcampos,alinenastari,cahemota,juninho_mdg,diogodantas,andrehernan,gilmarferreira,AVascainos,rodrigocapelo");
  if(!pr.getProperty('X_FEEDS_PER_RUN'))pr.setProperty('X_FEEDS_PER_RUN','3');
  if(!pr.getProperty('IG_HANDLES'))pr.setProperty('IG_HANDLES',IG_DEFAULTS.join(','));
+ // One-time migration preserves previously edited lists and permits later removal.
+ if(pr.getProperty('MIGRATION_CAPELO_V1')!=='done'){
+  for(const key of ['X_HANDLES','IG_HANDLES']){
+   const list=(pr.getProperty(key)||'').split(',').map(x=>x.trim()).filter(Boolean);
+   if(!list.some(x=>x.replace(/^@/,'').toLowerCase()==='rodrigocapelo'))list.push('rodrigocapelo');
+   pr.setProperty(key,list.join(','));
+  }
+  pr.setProperty('MIGRATION_CAPELO_V1','done');
+ }
  console.log('Instagram: '+igHandles_().length+' perfis (coletor opcional).');
  console.log('Perfis configurados: '+xHandles_().length+'; coletores opcionais continuam desativados até configuração.');
 }
@@ -315,7 +324,7 @@ function identificarCanal(){
 
 
 /** Institutional sources: public ANRESF pages and optional Instagram notification bridge. */
-const IG_DEFAULTS=['vascodagama','sociogigante','crvasco_br','anresf_oficial'];
+const IG_DEFAULTS=['vascodagama','sociogigante','crvasco_br','anresf_oficial','rodrigocapelo'];
 const AN_PAGES=[
  {key:'COM',name:'Comunicados e notas oficiais',url:'https://www.anresf.org.br/comunicacao-e-educacao/comunicacao'},
  {key:'DEC',name:'Decisões administrativas',url:'https://www.anresf.org.br/regulacao-e-jurisprudencia/decisoes-recentes'},
@@ -336,10 +345,11 @@ function igNotification_(v,allowed,now){
  if(!['post','reel'].includes(kind)||v.public!==true)return null;
  const title=plain_(v.text).slice(0,650);
  if(!title)return null;
+ if(handle==='rodrigocapelo'&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(title)))return null;
  const link=igLink_(v.url),stamp=v.published_at?Date.parse(v.published_at):now;
  if(!Number.isFinite(stamp)||stamp<now-R.maxAgeMs||stamp>now+300000)return null;
- const category=handle==='anresf_oficial'?'SAF e questões jurídicas':(R.topics.find(x=>x[1].test(norm_(title)))||[])[0]||'Comunicados institucionais';
- return {title:title+(link?'':' [aviso sem link direto]'),desc:'',url:link||'https://www.instagram.com/'+handle+'/',publisher:'Instagram / @'+handle+' (notificação Android)',stamp,category,status:'Aviso de perfil institucional — conferir publicação',indexed:false,x:false,ig:true,profileOnly:!link,receivedOnly:!v.published_at,idSeed:link||'ig|'+handle+'|'+kind+'|'+norm_(title)+'|'+Math.floor(stamp/300000)};
+ const category=['anresf_oficial','rodrigocapelo'].includes(handle)?'SAF e questões jurídicas':(R.topics.find(x=>x[1].test(norm_(title)))||[])[0]||'Comunicados institucionais';
+ return {title:title+(link?'':' [aviso sem link direto]'),desc:'',url:link||'https://www.instagram.com/'+handle+'/',publisher:'Instagram / @'+handle+' (notificação Android)',stamp,category,status:handle==='rodrigocapelo'?'Informação ou análise jornalística — conferir publicação':'Aviso de perfil institucional — conferir publicação',indexed:false,x:false,ig:true,profileOnly:!link,receivedOnly:!v.published_at,idSeed:link||'ig|'+handle+'|'+kind+'|'+norm_(title)+'|'+Math.floor(stamp/300000)};
 }
 function igPost_(v){
  const pr=p_(),secret=pr.getProperty('IG_PUSH_SECRET');
@@ -403,5 +413,7 @@ function testarInstitucionais(){
  ok(igNotification_(Object.assign({},v,{url:'https://evil.example/p/ABC'}),a,now).profileOnly,'Link não autorizado não encaminhado');
  ok(anExtract_('<h2>Extrato de Decisão nº 104/2026</h2>','DEC').length===1,'Extrato');
  ok(anExtract_('<h2>Comunicado Nº 030</h2>','COM').length===1,'Comunicado');
- console.log('6 verificações institucionais concluídas.');
+ ok(!igNotification_(Object.assign({},v,{handle:'rodrigocapelo',text:'Finanças de outro clube'}),a,now),'Capelo: filtro Vasco');
+ ok(igNotification_(Object.assign({},v,{handle:'rodrigocapelo',text:'Finanças da SAF do Vasco'}),a,now).status.includes('jornalística'),'Capelo: classificação jornalística');
+ console.log('8 verificações institucionais concluídas.');
 }
