@@ -1,0 +1,309 @@
+/**
+ * Radar Vascaíno 1898 — Google Apps Script V8.
+ * No paid APIs. Configure secrets in Script Properties, never in source.
+ */
+const R = {
+  maxAgeMs: 6 * 3600000, maxPerRun: 5, historySize: 180,
+  topics: [
+    ['SAF e questões jurídicas', /\b(saf|cade|anresf|justica|judicial|tribunal|lamacchia|recuperacao|crefisa|processo|investidor|acionista)\b/],
+    ['Categorias de base', /\b(base|sub[- ]?(?:15|17|20|23)|copinha|garotos da colina)\b/],
+    ['Lesões e departamento médico', /\b(lesao|lesionado|lesionado[s]?|cirurgia|departamento medico|contusao|desfalque|recuperacao fisica|machucado|exames medicos)\b/],
+    ['Contratos e renovações', /\b(renova|renovacao|renovou|renovar|prorroga|vinculo|contrato|rescisao)\b/],
+    ['Mercado da bola', /\b(contrata|contratacao|contratacoes|reforco|reforcos|negocia|negociacao|proposta|sondagem|mercado|transferencia|emprestimo|acerto|interesse|oferta|venda|compra|alvo)\b/],
+    ['Jogos e escalações', /\b(jogo|jogos|escalacao|escalado|partida|rodada|placar|gol|gols|campeonato|brasileirao|carioca|libertadores|copa|arbitro|ingressos|classificacao|amistoso)\b/],
+    ['Notícias do elenco', /\b(elenco|treino|treinamento|jogador|jogadores|atacante|goleiro|zagueiro|lateral|meia|volante|tecnico|treinador|preparacao|coletiva|entrevista|atleta|capitao)\b/]
+  ],
+  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','netvasco.com.br','supervasco.com','lance.com.br']
+};
+function p_(){return PropertiesService.getScriptProperties();}
+function norm_(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();}
+function plain_(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();}
+function esc_(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function url_(s){return /^https?:\/\/[^\s<>"']+$/i.test(String(s||''))?String(s):'';}
+function host_(s){const m=String(s||'').match(/^https?:\/\/([^/?#]+)/i);return m?m[1].toLowerCase().replace(/^www\./,''):'';}
+function isHost_(s,d){const h=host_(s);return h===d||h.endsWith('.'+d);}
+function key_(s){return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(s))).slice(0,25);}
+function canonical_(s){return String(s).replace(/^https?:\/\/(?:www\.)?(?:fxtwitter\.com|fixupx\.com|twitter\.com)\//i,'https://x.com/').replace(/#.*$/,'').replace(/([?&])(?:utm_[^=&]+|fbclid|gclid)=[^&]*/g,'$1').replace(/\?&/,'?').replace(/[?&]+$/,'');}
+function google_(q){return 'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419';}
+function sources_(){
+ const pr=p_(), all=[{name:'Google Notícias',url:google_('("Vasco da Gama" OR "Vasco" OR "cruz-maltino") when:1d'),google:true}];
+ const group=R.domains.map(d=>'site:'+d).join(' OR ');
+ const rotation=[
+   {name:'UOL',url:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml',dedicated:true},
+   {name:'Portais selecionados',url:google_('("Vasco" OR "cruz-maltino") ('+group+') when:1d'),google:true},
+   {name:'ge',url:pr.getProperty('GE_RSS_URL')||google_('Vasco site:ge.globo.com when:1d'),google:!pr.getProperty('GE_RSS_URL'),dedicated:!!pr.getProperty('GE_RSS_URL')},
+   {name:'Vasco oficial',url:pr.getProperty('VASCO_RSS_URL')||google_('Vasco site:vasco.com.br when:1d'),google:!pr.getProperty('VASCO_RSS_URL'),dedicated:!!pr.getProperty('VASCO_RSS_URL')}
+ ];
+ const cursor=Number(pr.getProperty('CURSOR')||0);
+ all.push(rotation[cursor%rotation.length]);
+ // Opt-in only after checking authorization, feed availability and handles.
+ if(pr.getProperty('ENABLE_X_FEEDS')==='true'){
+   const handles=(pr.getProperty('X_HANDLES')||'').split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_]{1,15}$/i.test(x));
+   if(handles.length){const batch=Math.min(handles.length,Math.max(1,Math.min(3,Number(pr.getProperty('X_FEEDS_PER_RUN'))||1)));for(let i=0;i<batch;i++){const h=handles[(cursor*batch+i)%handles.length];all.push({name:'X / @'+h,url:'https://fxtwitter.com/'+h+'/feed.xml?count=15&safe=1',x:true,handle:h});}}
+ }
+ pr.setProperty('CURSOR',String((cursor+1)%1000000));return all;
+}
+function child_(e,k){const x=e.getChildren().find(a=>a.getName()===k);return x?x.getText():'';}
+function attr_(e,k){const a=e.getAttribute(k);return a?a.getValue():'';}
+function parse_(xml,s){
+ const root=XmlService.parse(xml).getRootElement(), channel=root.getChildren().find(e=>e.getName()==='channel')||root;
+ return channel.getChildren().filter(e=>['item','entry'].includes(e.getName())).slice(0,35).map(e=>{
+  const link=e.getChildren().find(x=>x.getName()==='link'&&(!attr_(x,'rel')||attr_(x,'rel')==='alternate'));
+  let u=url_(link?(attr_(link,'href')||link.getText()):child_(e,'guid'));if(!u)return null;
+  const se=e.getChildren().find(x=>x.getName()==='source');
+  const publisher=s.google&&se?plain_(se.getText()):s.name;
+  const pubsite=se?attr_(se,'url'):u;
+  let title=plain_(child_(e,'title'));
+  if(s.google&&publisher&&title.endsWith(' - '+publisher))title=title.slice(0,-publisher.length-3);
+  const desc=plain_(child_(e,'description')||child_(e,'summary')||child_(e,'content'));
+  const stamp=Date.parse(child_(e,'pubDate')||child_(e,'published')||child_(e,'updated'));
+  if(!title||!Number.isFinite(stamp))return null;
+  const directOfficial=!s.google&&!s.x&&isHost_(u,'vasco.com.br');
+  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',url:s.x&&typeof xPost_==='function'?(xPost_(canonical_(u),[String(s.handle||'').toLowerCase()])||{url:canonical_(u)}).url:canonical_(u),publisher,stamp,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
+ }).filter(Boolean);
+}
+function classify_(n){
+ const t=norm_(n.title+' '+n.desc);
+ if(!n.dedicated&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(t))return null;
+ if(/\b(basquete|beach soccer|futebol americano|futsal|volei|remo olimpico|e-sports)\b/.test(t))return null;
+ const category=(R.topics.find(x=>x[1].test(t))||[])[0]||'Notícias do elenco';
+ const uncertain=/\b(rumor|rumores|especulacao|pode|poderia|sondagem|interesse|negociacao|negocia|estuda|avalia|possivel|proposta|mira|alvo|encaminha|perto|suposto)\b/.test(t);
+ const denial=/\b(desmente|desmentiu|nega|negou|nao confirma|nao contratou|nao vai)\b/.test(t);
+ const status=denial?'Desmentido ou negativa — conferir fonte':uncertain?'Em apuração / negociação':n.official?'Fonte oficial do clube':'Informação divulgada pela fonte';
+ return {category,status};
+}
+function tokens_(t){return [...new Set(norm_(t).split(' ').filter(w=>w.length>2&&!['vasco','vascaino','cruz-maltino','colina','para','com','dos','das','por','uma','que','novo','nova','clube','futebol','sobre'].includes(w)))];}
+function detail_(t){return (norm_(t).match(/\b(?:\d+(?:[.,]\d+)?(?:\s*(?:milhoes|milhao|mil|anos|meses|dias))?|oficial|anuncia|assina|desmente|nega|renova|fecha|acerto|confirmado|confirmada)\b/g)||[]).sort().join('|');}
+function duplicate_(n,h){
+ const a=tokens_(n.title);
+ return h.some(x=>{
+  if(x.id===n.id)return true;
+  if(x.status!==n.status||x.category!==n.category||x.detail!==detail_(n.title))return false;
+  const b=tokens_(x.title), union=new Set(a.concat(b)).size;
+  return a.length>=3&&b.length>=3&&union>0&&a.filter(y=>b.includes(y)).length/union>=0.80;
+ });
+}
+function load_(){let a=[];for(let i=0;i<9;i++){try{a=a.concat(JSON.parse(p_().getProperty('H'+i)||'[]'));}catch(e){throw Error('Histórico inválido: H'+i);}}return a.filter(x=>x.stamp>Date.now()-48*3600000);}
+function save_(h){
+ h=h.slice(-R.historySize);const out={};
+ for(let i=0;i<9;i++)out['H'+i]=JSON.stringify(h.slice(i*20,(i+1)*20));p_().setProperties(out);
+}
+function record_(n){return {id:n.id,title:n.title.slice(0,180),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),stamp:n.stamp};}
+function telegram_(n){
+ const pr=p_(),token=pr.getProperty('TELEGRAM_BOT_TOKEN'),chat=pr.getProperty('TELEGRAM_CHAT_ID');
+ if(!token||!chat)throw Error('Configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');
+ const preview=n.x?n.url.replace(/^https:\/\/x\.com\//,'https://fxtwitter.com/'):n.url;
+ const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n<b>'+esc_(n.title)+'</b>'+
+ (n.x&&n.desc&&norm_(n.desc)!==norm_(n.title)?'\n\n'+esc_(n.desc.slice(0,500)):'')+
+ '\n\n📰 Fonte: '+esc_(n.publisher)+(n.indexed?' (via Google Notícias)':'')+'\n🔎 '+esc_(n.status)+
+ '\n🕒 '+Utilities.formatDate(new Date(n.stamp),'America/Belem','dd/MM HH:mm')+
+ '\n<a href="'+esc_(n.url)+'">'+(n.indexed?'Abrir notícia indexada':'Ler publicação original')+'</a>';
+ const res=UrlFetchApp.fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'post',contentType:'application/json',payload:JSON.stringify({chat_id:chat,text:msg,parse_mode:'HTML',link_preview_options:{url:preview,prefer_large_media:true,show_above_text:true}}),muteHttpExceptions:true});
+ if(res.getResponseCode()!==200)throw Error('Telegram HTTP '+res.getResponseCode());
+}
+function collect_(){
+ const lock=LockService.getScriptLock();if(!lock.tryLock(100))return;
+ const started=Date.now(),pr=p_();
+ try{
+  // 70 min budget leaves margin for execution overhead and manual tests.
+  const day=Utilities.formatDate(new Date(),'UTC','yyyy-MM-dd');
+  if(pr.getProperty('BUDGET_DAY')!==day){pr.setProperties({BUDGET_DAY:day,RUNTIME_MS:'0'});}
+  if(Number(pr.getProperty('RUNTIME_MS')||0)>70*60000)return;
+  const since=Number(pr.getProperty('START_AT')||Date.now());
+  if(!pr.getProperty('START_AT'))pr.setProperty('START_AT',String(since));
+  const ss=sources_(),history=load_();let items=[];
+  // Individual source failure does not prevent other sources.
+  try{
+   const replies=UrlFetchApp.fetchAll(ss.map(s=>({url:s.url,muteHttpExceptions:true,followRedirects:true,headers:{Accept:'application/rss+xml, application/atom+xml, application/xml, text/xml'}})));
+   replies.forEach((r,i)=>{try{if(r.getResponseCode()!==200)throw Error('HTTP '+r.getResponseCode());items=items.concat(parse_(r.getContentText(),ss[i]));}catch(e){console.warn(ss[i].name+': '+e.message);}});
+  }catch(e){console.warn('Falha no lote de fontes: '+e.message);}
+  if(typeof xBackups_==='function'){try{items=items.concat(xBackups_());}catch(e){console.warn('Rotas X de reserva indisponíveis');}}
+  items=items.filter(n=>n.stamp>=Math.max(since,Date.now()-R.maxAgeMs)&&n.stamp<=Date.now()+5*60000).sort((a,b)=>a.stamp-b.stamp);
+  let sent=0;
+  for(const n of items){
+   if(sent>=R.maxPerRun)break;
+   const c=classify_(n);if(!c)continue;Object.assign(n,c,{id:key_(n.url)});
+   if(duplicate_(n,history))continue;
+   try{telegram_(n);history.push(record_(n));save_(history);sent++;}catch(e){console.warn('Envio falhou: '+e.message);break;}
+  }
+ }finally{
+  pr.setProperty('RUNTIME_MS',String(Number(pr.getProperty('RUNTIME_MS')||0)+Date.now()-started));lock.releaseLock();
+ }
+}
+function instalarRadar(){
+ const pr=p_();if(!pr.getProperty('TELEGRAM_BOT_TOKEN')||!pr.getProperty('TELEGRAM_CHAT_ID'))throw Error('Configure o bot antes de instalar.');
+ if(!pr.getProperty('START_AT'))pr.setProperty('START_AT',String(Date.now()));
+ ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='collect_').forEach(t=>ScriptApp.deleteTrigger(t));
+ ScriptApp.newTrigger('collect_').timeBased().everyMinutes(1).create();
+}
+function pararRadar(){ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='collect_').forEach(t=>ScriptApp.deleteTrigger(t));}
+function testarFontes(){
+ const p=p_(),c=p.getProperty('CURSOR');try{
+  for(let i=0;i<4;i++){sources_().forEach(s=>{try{const r=UrlFetchApp.fetch(s.url,{muteHttpExceptions:true});console.log(s.name+' HTTP '+r.getResponseCode()+' itens: '+(r.getResponseCode()===200?parse_(r.getContentText(),s).length:0));}catch(e){console.warn(s.name+': '+e.message);}});}
+ }finally{p.setProperty('CURSOR',c||'0');}
+}
+function testarTelegram(){
+ telegram_({title:'Mensagem de teste do Radar 1898 (não é notícia)',url:'https://vasco.com.br/',publisher:'Teste técnico',category:'Sistema',status:'Teste de integração',stamp:Date.now()});
+}
+function testarRegras(){
+ function ok(x,m){if(!x)throw Error(m);}
+ const n={title:'Vasco negocia contratação de atacante',desc:'',dedicated:false};
+ const c=classify_(n);ok(c.category==='Mercado da bola'&&c.status.indexOf('apuração')>=0,'Negociação');
+ ok(classify_({title:'Flamengo contrata atacante',desc:''})===null,'Filtro de clube');
+ ok(classify_({title:'Vasco anuncia reforço para o sub-20',desc:''}).category==='Categorias de base','Base');
+ const a=Object.assign(n,c,{id:'1',stamp:Date.now()});ok(duplicate_(a,[record_(a)]),'Duplicata');
+ ok(!duplicate_(Object.assign({},a,{id:'2',title:'Vasco anuncia contratação de atacante por 20 milhões',status:'Fonte oficial do clube'}),[record_(a)]),'Atualização');
+ console.log('5 verificações concluídas.');
+}
+
+
+/**
+ * Optional Android bridge. Deploy as Web App only if wanted.
+ * Configure X_PUSH_SECRET (random 32+ characters), X_HANDLES (verified list).
+ * POST JSON {secret,handle,text,url?,published_at?} from a trusted device.
+ * No URL from Android: link to the author's profile, explicitly not a post.
+ * Do not log payloads or credentials. Apps Script web apps return HTTP 200
+ * for these JSON responses; callers must check ok.
+ */
+function pushResponse_(data){return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);}
+function doPost(e){
+ const pr=p_(),secret=pr.getProperty('X_PUSH_SECRET');
+ try{
+  if(!secret||secret.length<32||!e||!e.postData||e.postData.contents.length>12000)return pushResponse_({ok:false,error:'disabled_or_invalid'});
+  const v=JSON.parse(e.postData.contents);
+  if(v.secret!==secret)return pushResponse_({ok:false,error:'unauthorized'});
+  const handle=String(v.handle||'').replace(/^@/,'').toLowerCase();
+  const allowed=(pr.getProperty('X_HANDLES')||'').toLowerCase().split(',').map(x=>x.trim().replace(/^@/,''));
+  if(!/^[a-z0-9_]{1,15}$/.test(handle)||!allowed.includes(handle))return pushResponse_({ok:false,error:'unknown_handle'});
+  const title=plain_(v.text).slice(0,700);if(!title)return pushResponse_({ok:false,error:'empty'});
+  const link=canonical_(url_(v.url)||'');
+  const match=link.match(/^https:\/\/x\.com\/([a-z0-9_]+)\/status\/(\d+)(?:[?].*)?$/i);
+  const permalink=!!match&&match[1].toLowerCase()===handle;
+  const stamp=v.published_at?Date.parse(v.published_at):Date.now();
+  if(!Number.isFinite(stamp)||stamp<Date.now()-R.maxAgeMs||stamp>Date.now()+5*60000)return pushResponse_({ok:false,error:'invalid_date'});
+  const n={title:permalink?title:title+' [notificação sem link da postagem]',desc:'',publisher:'X / @'+handle+' (notificação Android)',url:permalink?'https://x.com/'+handle+'/status/'+match[2]:'https://x.com/'+handle,stamp,dedicated:false,x:permalink,official:false,indexed:false};
+  const c=classify_(n);if(!c)return pushResponse_({ok:true,ignored:'irrelevant'});
+  Object.assign(n,c,{id:key_(permalink?n.url:handle+'|'+norm_(title))});
+  const lock=LockService.getScriptLock();if(!lock.tryLock(1500))return pushResponse_({ok:false,error:'busy_retry'});
+  try{
+   const day=Utilities.formatDate(new Date(),'UTC','yyyy-MM-dd');
+   if(pr.getProperty('PUSH_DAY')!==day)pr.setProperties({PUSH_DAY:day,PUSH_COUNT:'0'});
+   if(Number(pr.getProperty('PUSH_COUNT')||0)>=150)return pushResponse_({ok:false,error:'daily_cap'});
+   const h=load_();if(duplicate_(n,h))return pushResponse_({ok:true,ignored:'duplicate'});
+   telegram_(n);h.push(record_(n));save_(h);pr.setProperty('PUSH_COUNT',String(Number(pr.getProperty('PUSH_COUNT')||0)+1));
+   return pushResponse_({ok:true,sent:true});
+  }finally{lock.releaseLock();}
+ }catch(err){return pushResponse_({ok:false,error:'processing_failed'});}
+}
+
+
+/**
+ * Optional X redundancy: Google Alerts RSS + IFTTT -> Google Sheets.
+ * Read only the feeds and sheet explicitly configured by the operator.
+ * No scraping of X, no paid API calls. Both integrations default OFF.
+ */
+function xHandles_(){
+ return [...new Set((p_().getProperty('X_HANDLES')||'').toLowerCase().split(',').map(x=>x.trim().replace(/^@/,'')).filter(x=>/^[a-z0-9_]{1,15}$/.test(x)))];
+}
+function xPost_(raw,allowed){
+ let u=String(raw||'').replace(/&amp;/g,'&').trim();
+ if(/^https:\/\/(?:www\.)?google\.com\/url\?/i.test(u)){
+  const q=u.match(/[?&](?:url|q)=([^&]+)/i);
+  if(!q)return null;
+  try{u=decodeURIComponent(q[1].replace(/\+/g,'%20'));}catch(e){return null;}
+ }
+ const m=u.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/([a-z0-9_]{1,15})\/status\/(\d{15,20})(?:[/?#].*)?$/i);
+ if(!m||!allowed.includes(m[1].toLowerCase()))return null;
+ // Snowflake creation timestamp; division is safe at millisecond precision.
+ const stamp=Math.floor(Number(m[2])/4194304)+1288834974657;
+ if(!Number.isFinite(stamp)||stamp<1288834974657||stamp>Date.now()+300000)return null;
+ return {handle:m[1].toLowerCase(),id:m[2],url:'https://x.com/'+m[1].toLowerCase()+'/status/'+m[2],stamp};
+}
+function xBackupItem_(post,title,desc,via){
+ title=plain_(title).slice(0,700);desc=plain_(desc).slice(0,500);
+ if(!title)return null;
+ return {title,desc,url:post.url,stamp:post.stamp,publisher:'X / @'+post.handle+' (via '+via+')',dedicated:false,x:true,official:false,indexed:false};
+}
+function xAlertsItems_(xml,allowed){
+ const root=XmlService.parse(xml).getRootElement(),channel=root.getChildren().find(e=>e.getName()==='channel')||root;
+ return channel.getChildren().filter(e=>['entry','item'].includes(e.getName())).slice(0,35).map(e=>{
+  const link=e.getChildren().find(x=>x.getName()==='link'&&(!attr_(x,'rel')||attr_(x,'rel')==='alternate'));
+  const post=xPost_(link?(attr_(link,'href')||link.getText()):'',allowed);
+  if(!post)return null;
+  return xBackupItem_(post,child_(e,'title'),child_(e,'content')||child_(e,'summary')||child_(e,'description'),'Google Alerts — trecho indexado');
+ }).filter(Boolean);
+}
+function xSheetItems_(rows,allowed){
+ return rows.map(r=>{
+  const post=xPost_(r[1],allowed);
+  return post?xBackupItem_(post,r[0],'','IFTTT'):null;
+ }).filter(Boolean);
+}
+function xBackups_(){
+ const pr=p_(),allowed=xHandles_(),out=[];
+ if(!allowed.length)return out;
+ if(pr.getProperty('ENABLE_X_GOOGLE_ALERTS')==='true'){
+  try{
+   const feeds=(pr.getProperty('X_GOOGLE_ALERT_FEEDS')||'').split(/[\n,]+/).map(x=>x.trim()).filter(x=>/^https:\/\/(?:www\.)?google\.com\/alerts\/feeds\/[0-9]+\/[0-9]+\/?$/i.test(x));
+   if(feeds.length){
+    const ix=Number(pr.getProperty('X_ALERT_CURSOR')||0)%feeds.length;
+    pr.setProperty('X_ALERT_CURSOR',String((ix+1)%feeds.length));
+    const res=UrlFetchApp.fetch(feeds[ix],{muteHttpExceptions:true});
+    if(res.getResponseCode()===200)out.push(...xAlertsItems_(res.getContentText(),allowed));
+    else console.warn('Google Alerts HTTP '+res.getResponseCode());
+   }
+  }catch(e){console.warn('Google Alerts: falha na coleta');}
+ }
+ if(pr.getProperty('ENABLE_X_IFTTT')==='true'){
+  try{
+   const now=Date.now(),last=Number(pr.getProperty('X_IFTTT_LAST')||0);
+   if(now-last>=5*60000){
+    const id=pr.getProperty('X_IFTTT_SHEET_ID'),tab=pr.getProperty('X_IFTTT_TAB')||'RadarX';
+    if(id&&/^[a-zA-Z0-9_-]+$/.test(id)){
+     const sh=SpreadsheetApp.openById(id).getSheetByName(tab);
+     if(!sh)throw Error('missing tab');
+     const end=sh.getLastRow();
+     if(end>1){const start=Math.max(2,end-149);out.push(...xSheetItems_(sh.getRange(start,1,end-start+1,2).getDisplayValues(),allowed));}
+     pr.setProperty('X_IFTTT_LAST',String(now));
+    }
+   }
+  }catch(e){console.warn('IFTTT: falha na leitura da planilha configurada');}
+ }
+ return out;
+}
+function testarRedundanciaX(){
+ function ok(v,m){if(!v)throw Error(m);}
+ const id=String(Math.floor((Date.now()-60000-1288834974657)*4194304));
+ const u='https://x.com/Setorista/status/'+id;
+ const a=xPost_(u,['setorista']),b=xPost_('https://www.google.com/url?q='+encodeURIComponent(u),['setorista']);
+ ok(a&&b&&a.url===b.url&&a.id===b.id,'Normalizacao');
+ ok(!xPost_(u,['outro']),'Lista autorizada');
+ ok(!xPost_('https://evil.example/x.com/setorista/status/'+id,['setorista']),'Dominio falso');
+ ok(!xPost_('https://x.com/setorista',['setorista']),'Perfil sem post');
+ ok(xSheetItems_([['Vasco negocia atacante',u],['Vasco negocia atacante','https://x.com/outro/status/'+id]],['setorista']).length===1,'Filtro planilha');
+ console.log('5 verificações adicionais concluídas.');
+}
+
+/** Preparação local; não instala acionadores, não envia mensagens, não ativa serviços externos. */
+function prepararRadar(){
+ const pr=p_();
+ if(!pr.getProperty('X_HANDLES'))pr.setProperty('X_HANDLES',"Vascanellas,advsemgravata,sergiostn_,Ranking_CBF,SudamericanaBR,Sudamericana,GabVieira07,FelipeBMSa,alan_belaciano,AmadeuVasco,caueg_rodrigues,plantaovascain0,leolacerdantv,eubsousaoficial,pabloramadas,raphazarko,Colina_1927,brazbruno,AndreSilvagom3s,brunomurito,GerGarciaGrova,Danteskoo,biddovasco,MaccaVasco,CLMerlo,leorezendeadv,gustavotutinha,AroucheV,JAmerico1969,fabioazevedotv,midiavascaina,sportv,lancenet,CifutBR,sociogigante,crvasco_br,saojanuario,emerson_rocha,forcajovem70,gdavg_,BlogDoGarone,rodsilverio_,ge_vasco,are_cruzmaltina,JoelSilva90,sdmlinks,NewsAlmirantee,EstagiarioVasco,vascobase,CopaDoBrasilCBF,Brasileirao,forte_uniao,GoalBR,PodCruzmaltino,lance_vasco,VascodaGama,nicookjkh,MagodaColina777,JAmerico1898,ONOSSOVASCO1,JoaoAlmirante2,PapoNaColina,VascoBmg,pedrocobalea_,Colina_Informa,VascoTVOficial,gabrielfrigini,analisevasco,teapertaneguere,Giuberti10Mr,newscolina,pedrosa,Pieronigabriel_,Casimiro,Alexsandercrvg,wellingcampos,alinenastari,cahemota,juninho_mdg,diogodantas,andrehernan,gilmarferreira,AVascainos");
+ if(!pr.getProperty('X_FEEDS_PER_RUN'))pr.setProperty('X_FEEDS_PER_RUN','3');
+ console.log('Perfis configurados: '+xHandles_().length+'; coletores opcionais continuam desativados até configuração.');
+}
+/** Publique manualmente uma mensagem de teste no canal após adicionar o bot.
+ * Executar apenas no bot novo, sem outro consumidor de getUpdates. Não confirma/descarta updates.
+ * Grava o ID somente quando há exatamente um canal de título correspondente.
+ */
+function identificarCanal(){
+ const pr=p_(),token=pr.getProperty('TELEGRAM_BOT_TOKEN');
+ if(!token)throw Error('Configure TELEGRAM_BOT_TOKEN nas propriedades do script.');
+ let res;
+ try{res=UrlFetchApp.fetch('https://api.telegram.org/bot'+token+'/getUpdates',{method:'post',contentType:'application/json',payload:JSON.stringify({allowed_updates:['channel_post','my_chat_member'],limit:100,timeout:0}),muteHttpExceptions:true});}catch(e){throw Error('Falha de conexão com Telegram.');}
+ if(res.getResponseCode()!==200)throw Error('Telegram HTTP '+res.getResponseCode()+'; confira token e ausência de webhook.');
+ const out=JSON.parse(res.getContentText());if(!out.ok)throw Error('Telegram não retornou atualizações.');
+ const found={};for(const u of out.result){const chat=(u.channel_post||u.my_chat_member||{}).chat;if(chat&&chat.type==='channel'&&norm_(chat.title).includes('radar vascaino 1898'))found[String(chat.id)]=chat.title;}
+ const ids=Object.keys(found);
+ if(ids.length!==1){console.log('Canal não identificado de forma única. Publique uma mensagem manual no canal e execute novamente. Se necessário configure TELEGRAM_CHAT_ID manualmente.');return;}
+ pr.setProperty('TELEGRAM_CHAT_ID',ids[0]);console.log('Canal identificado: '+found[ids[0]]+'. ID salvo nas propriedades.');
+}
