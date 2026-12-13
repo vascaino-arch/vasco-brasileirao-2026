@@ -1,7 +1,8 @@
 // Explicit, public post notifications only. No general notification forwarding.
 import {R,norm_,plain_,canonical_,classify_} from './editorial.js';
 const DEFAULT_X=new Set(["vascanellas","advsemgravata","sergiostn_","ranking_cbf","sudamericanabr","sudamericana","gabvieira07","felipebmsa","alan_belaciano","amadeuvasco","caueg_rodrigues","plantaovascain0","leolacerdantv","eubsousaoficial","pabloramadas","raphazarko","colina_1927","brazbruno","andresilvagom3s","brunomurito","gergarciagrova","danteskoo","biddovasco","maccavasco","clmerlo","leorezendeadv","gustavotutinha","arouchev","jamerico1969","fabioazevedotv","midiavascaina","sportv","lancenet","cifutbr","sociogigante","crvasco_br","saojanuario","emerson_rocha","forcajovem70","gdavg_","blogdogarone","rodsilverio_","ge_vasco","are_cruzmaltina","joelsilva90","sdmlinks","newsalmirantee","estagiariovasco","vascobase","copadobrasilcbf","brasileirao","forte_uniao","goalbr","podcruzmaltino","lance_vasco","vascodagama","nicookjkh","magodacolina777","jamerico1898","onossovasco1","joaoalmirante2","paponacolina","vascobmg","pedrocobalea_","colina_informa","vascotvoficial","gabrielfrigini","analisevasco","teapertaneguere","giuberti10mr","newscolina","pedrosa","pieronigabriel_","casimiro","alexsandercrvg","wellingcampos","alinenastari","cahemota","juninho_mdg","diogodantas","andrehernan","gilmarferreira","avascainos","rodrigocapelo"]);
-const DEFAULT_IG=new Set(["vascodagama","sociogigante","crvasco_br","anresf_oficial","rodrigocapelo"]);
+const DEFAULT_IG=new Set(["vascodagama","sociogigante","crvasco_br","anresf_oficial","rodrigocapelo","canaldopedrosa","lucaspedrosa94","ge.globo","bruno_murito","cazetv"]);
+const IG_INSTITUTIONAL=new Set(['vascodagama','sociogigante','crvasco_br','anresf_oficial']);
 export const SOCIAL_COUNTS={x:DEFAULT_X.size,instagram:DEFAULT_IG.size};
 
 export function decodeSocial(raw,contentType){
@@ -36,9 +37,9 @@ export function socialCandidate(platform,v,now){
  const n={title,desc:'',url:url||profile,publisher:(x?'X':'Instagram')+' / @'+handle+' (aviso Android)',stamp,dedicated:false,indexed:false,x,ig,profileOnly:!url,receivedOnly:!v.published_at};
  if(x){const cl=classify_(n);if(!cl)return null;Object.assign(n,cl);}
  else{
-  if(handle==='rodrigocapelo'&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(title)))return null;
+  if(!IG_INSTITUTIONAL.has(handle)&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(title)))return null;
   n.category=['rodrigocapelo','anresf_oficial'].includes(handle)?'SAF e questões jurídicas':(R.topics.find(x=>x[1].test(norm_(title)))||[])[0]||'Comunicados institucionais';
-  n.status='Aviso de publicação — conferir perfil ou postagem';
+  n.status=IG_INSTITUTIONAL.has(handle)?'Aviso de publicação institucional — conferir perfil ou postagem':'Informação divulgada pela fonte — conferir publicação';
  }
  if(!url)n.title+=' [sem link direto]';
  n.idSeed=url||platform+'|'+handle+'|'+norm_(title);
