@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const code=fs.readFileSync(path.join(__dirname,'INSTALACAO.gs'),'utf8');
 const context=vm.createContext({console});
 vm.runInContext(code+'\n'+'testarRegras();testarRedundanciaX();testarInstitucionais();testarCorrecaoX();testarV2();testarV3();testarV31();testarV32();testarV33();testarV34();testarV35();testarV37();',context);
-const worker=fs.readFileSync(path.join(__dirname,'cloudflare','worker.js'),'utf8').replace(/^import .*$/m,'').replace(/^export \{RadarCoordinator\};$/m,'').replace('export default {','const worker={');
+const worker=fs.readFileSync(path.join(__dirname,'cloudflare','worker.js'),'utf8').replace(/^import .*$/gm,'').replace(/^export \{RadarCoordinator\};$/m,'').replace('export default {','const worker={');
 const sandbox=vm.createContext({console,Response,TextDecoder,Uint8Array,AbortSignal});
 vm.runInContext(worker+'\n'+'globalThis.t={groups,compactRSS,readBounded,worker};',sandbox);
 (async()=>{
@@ -14,6 +14,6 @@ vm.runInContext(worker+'\n'+'globalThis.t={groups,compactRSS,readBounded,worker}
  assert.throws(()=>t.compactRSS('<html>erro</html>'),/NOT_RSS_XML/);
  assert.equal(await t.readBounded(new Response(rss),1000),rss);
  await assert.rejects(t.readBounded(new Response('x'.repeat(200)),100),/RESPONSE_TOO_LARGE/);
- assert.match(await (await t.worker.fetch()).text(),/v4\.0/);
+ assert.match(await (await t.worker.fetch()).text(),/v4\.1/);
  console.log('6 verificações Worker concluídas; 88 verificações previstas no conjunto.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
