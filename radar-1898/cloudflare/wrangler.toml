@@ -4,5 +4,5 @@ compatibility_date = "2026-12-12"
 workers_dev = true
 
 [triggers]
-# Enable only after the V3.1 Apps Script receiver is deployed and tested.
-crons = []
+# V3.1 receiver deployment @2 confirmed by operator; live end-to-end validation pending.
+crons = ["* * * * *"]
