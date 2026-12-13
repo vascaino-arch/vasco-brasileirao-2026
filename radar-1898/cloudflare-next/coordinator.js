@@ -1,4 +1,4 @@
-import {R,plain_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_} from './editorial.js';
+import {R,plain_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_,articleUrl_,ogPhoto_} from './editorial.js';
 
 // Pilot, OFF until migration is explicitly completed. One named object owns the history.
 const SOURCES={
@@ -64,8 +64,17 @@ function message(n,short=false){
  (!short&&n.x&&n.desc?'\n\n'+esc_(n.desc.slice(0,500)):'')+(!short&&n.updateReason&&n.evidence?'\n\nTrecho do RSS: '+esc_(n.evidence.slice(0,220)):'')+
  '\n\n📰 Fonte: '+esc_(n.publisher)+'\n🔎 '+esc_(n.status)+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+'\n<a href="'+esc_(n.url)+'">'+link+'</a>';
 }
+async function directPhoto(n){
+ if(n.photo||n.indexed||n.x||n.ig||n.receivedOnly||n.profileOnly)return n.photo;
+ const url=articleUrl_(n.url);if(!url)return '';
+ try{
+  const r=await fetch(url,{redirect:'manual',headers:{Accept:'text/html',Range:'bytes=0-199999'},signal:AbortSignal.timeout(4500)});
+  if(![200,206].includes(r.status)){if(r.body)await r.body.cancel();return '';}
+  return ogPhoto_(await bounded(r,400000),url);
+ }catch{return '';}
+}
 async function deliver(env,n){
- const photo=photoUrl_(n.photo);let caption=message(n);if(caption.length>1024)caption=message(n,true);
+ const photo=photoUrl_(n.photo||await directPhoto(n));let caption=message(n);if(caption.length>1024)caption=message(n,true);
  if(photo&&caption.length<=1024){
   const r=await tg(env,'sendPhoto',{chat_id:env.TELEGRAM_CHAT_ID,photo,caption,parse_mode:'HTML'});
   if(r.ok)return {...r,kind:'photo'};
