@@ -13,7 +13,7 @@ const R = {
     ['Jogos e escalações', /\b(jogo|jogos|escalacao|escalado|partida|rodada|placar|gol|gols|campeonato|brasileirao|carioca|libertadores|copa|arbitro|ingressos|classificacao|amistoso)\b/],
     ['Notícias do elenco', /\b(elenco|treino|treinamento|jogador|jogadores|atacante|goleiro|zagueiro|lateral|meia|volante|tecnico|treinador|preparacao|coletiva|entrevista|atleta|capitao)\b/]
   ],
-  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','netvasco.com.br','supervasco.com','lance.com.br']
+  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','netvasco.com.br','supervasco.com','lance.com.br','estadao.com.br','oglobo.globo.com']
 };
 function p_(){return PropertiesService.getScriptProperties();}
 function norm_(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();}
