@@ -86,5 +86,5 @@ async function cycle(env){
 }
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(cycle(env));},
- async fetch(){return new Response('Radar 1898 — direct RSS collector v3.1; no public ingestion.',{status:200});}
+ async fetch(){return new Response('Radar 1898 — direct RSS collector v3.1; no public ingestion.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'3.1'}});}
 };
