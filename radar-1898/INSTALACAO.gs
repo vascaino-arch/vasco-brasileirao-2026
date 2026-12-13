@@ -1,5 +1,5 @@
 /**
- * Radar Vascaíno 1898 — V3.6 / Google Apps Script V8.
+ * Radar Vascaíno 1898 — V3.7 / Google Apps Script V8.
  * No paid APIs. Configure secrets in Script Properties, never in source.
  */
 const R = {
@@ -13,7 +13,7 @@ const R = {
     ['Jogos e escalações', /\b(jogo|jogos|escalacao|escalado|partida|rodada|placar|gol|gols|campeonato|brasileirao|carioca|libertadores|copa|arbitro|ingressos|classificacao|amistoso)\b/],
     ['Notícias do elenco', /\b(elenco|treino|treinamento|jogador|jogadores|atacante|goleiro|zagueiro|lateral|meia|volante|tecnico|treinador|preparacao|coletiva|entrevista|atleta|capitao)\b/]
   ],
-  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','lance.com.br','estadao.com.br','oglobo.globo.com']
+  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','lance.com.br','estadao.com.br','oglobo.globo.com','itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm']
 };
 function p_(){return PropertiesService.getScriptProperties();}
 function norm_(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();}
@@ -738,7 +738,7 @@ function ativarRadarV2(){
 }
 const CF_GROUPS={
  geral:['Google Notícias',[]],
- esportes:['ge, ESPN e UOL',['ge.globo.com','espn.com.br','uol.com.br']],
+ esportes:['ge, ESPN, UOL e grandes mídias esportivas',['ge.globo.com','espn.com.br','uol.com.br','itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm']],
  especializados:['Vasco oficial',['vasco.com.br']],
  imprensa:['Lance!, Estadão e O Globo',['lance.com.br','estadao.com.br','oglobo.globo.com']]
 };
@@ -791,7 +791,8 @@ function testarV2(){
 // V3: separate direct RSS routes and a private owner-operated control sheet.
 const DIRECT_RSS_V3={
  ge:{name:'ge Vasco',domains:['ge.globo.com','globoesporte.globo.com'],dedicated:true},
- uol:{name:'UOL Vasco',domains:['uol.com.br'],dedicated:true}
+ uol:{name:'UOL Vasco',domains:['uol.com.br'],dedicated:true},
+ gazeta:{name:'Gazeta Esportiva — Vasco',domains:['gazetaesportiva.com'],dedicated:true}
 };
 function directAccepted_(n,s){return !!n&&/^https:\/\//i.test(n.url)&&s.domains.some(d=>isHost_(n.url,d));}
 function directDiagnostics_(rows){
@@ -888,7 +889,7 @@ function atualizarPainelRadar(){
  const pr=p_(),id=pr.getProperty('RADAR_ADMIN_SHEET');if(!id)return;
  const s=SpreadsheetApp.openById(id).getSheetByName('Status');
  let h={};try{h=JSON.parse(pr.getProperty('DIRECT_RSS_STATUS')||'{}');}catch(e){}
- const data=[['Indicador','Valor'],['Atualizado em',new Date()],['Portais excluídos','NetVasco e SuperVasco (buscas indexadas e RSS direto)'],['Perfis X cadastrados',xHandles_().length],['Perfis Instagram cadastrados',igHandles_().length],['Gatilho Apps Script',ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_')?'Ativo':'Inativo'],['Cloudflare habilitado',pr.getProperty('ENABLE_CF_RELAY')==='true'?'Sim':'Não'],['Último RSS direto válido',pr.getProperty('CF_DIRECT_LAST_OK')?new Date(Number(pr.getProperty('CF_DIRECT_LAST_OK'))):'Não confirmado'],['X Android',pr.getProperty('ENABLE_X_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Instagram Android',pr.getProperty('ENABLE_IG_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Tempo de gatilhos hoje (min)',Number(pr.getProperty('RUNTIME_MS')||0)/60000]];
+ const data=[['Indicador','Valor'],['Atualizado em',new Date()],['Portais excluídos','NetVasco e SuperVasco (buscas indexadas e RSS direto)'],['Domínios jornalísticos monitorados',R.domains.join(', ')],['Perfis X cadastrados',xHandles_().length],['Perfis Instagram cadastrados',igHandles_().length],['Gatilho Apps Script',ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_')?'Ativo':'Inativo'],['Cloudflare habilitado',pr.getProperty('ENABLE_CF_RELAY')==='true'?'Sim':'Não'],['Último RSS direto válido',pr.getProperty('CF_DIRECT_LAST_OK')?new Date(Number(pr.getProperty('CF_DIRECT_LAST_OK'))):'Não confirmado'],['X Android',pr.getProperty('ENABLE_X_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Instagram Android',pr.getProperty('ENABLE_IG_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Tempo de gatilhos hoje (min)',Number(pr.getProperty('RUNTIME_MS')||0)/60000]];
  let local={},delivery={};try{local=JSON.parse(pr.getProperty('RADAR_LAST_LOCAL')||'{}');delivery=JSON.parse(pr.getProperty('RADAR_LAST_DELIVERY')||'{}');}catch(e){}
  const label={local_budget:'Proteção local de 70 min atingida',paused:'Pausado',processed:'Processado',batch_limit:'Limite de notícias por rodada',delivery_failed:'Falha de entrega',cycle_failed:'Falha de execução'};
  data.push(['Dia do orçamento local (UTC)',pr.getProperty('BUDGET_DAY')||'Não registrado'],['Último ciclo local',local.at?new Date(local.at):'Não registrado'],['Resultado do último ciclo local',label[local.state]||'Não registrado'],['Itens lidos / elegíveis por data',(local.read??'—')+' / '+(local.eligible??'—')],['Filtrados / repetidos',(local.filtered??'—')+' / '+(local.duplicates??'—')],['Envios locais / erros no ciclo',(local.sent??'—')+' / '+(local.errors??'—')],['Última entrega Telegram registrada',delivery.at?new Date(delivery.at):'Ainda não registrada pela V3.6'],['Tipo da última entrega',delivery.kind||'—']);
@@ -1002,4 +1003,15 @@ function testarV35(){
  ok(!rssPhoto_(node('item','',{},[node('enclosure','',{type:'audio/mp3',url:photo})])),'áudio não é foto');
  ok(photoRejected_(400,{ok:false})&&!photoRejected_(500,{ok:false})&&!photoRejected_(429,{ok:false})&&!photoRejected_(400,null),'fallback sem reenvio ambíguo');
  console.log('12 verificações V3.5 concluídas.');
+}
+
+function testarV37(){
+ const added=['itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm'];
+ if(!added.every(d=>R.domains.includes(d)&&CF_GROUPS.esportes[1].includes(d)))throw Error('Cadastro das grandes mídias');
+ if(!added.every(d=>articleUrl_('https://www.'+d+'/esportes/noticia')!==''))throw Error('Metadados das novas fontes');
+ if(!directAccepted_({url:'https://www.gazetaesportiva.com/times/vasco/noticia/'},DIRECT_RSS_V3.gazeta))throw Error('Gazeta RSS direto');
+ if(directAccepted_({url:'https://gazetaesportiva.com.example.org/noticia'},DIRECT_RSS_V3.gazeta))throw Error('Domínio falso');
+ if(!directDiagnostics_([{key:'gazeta',ok:false,reason:'HTTP_503'}]).gazeta)throw Error('Diagnóstico Gazeta');
+ if(!portalExcluded_('NetVasco','','')||!portalExcluded_('SuperVasco','',''))throw Error('Exclusões anteriores');
+ console.log('6 verificações V3.7 concluídas.');
 }
