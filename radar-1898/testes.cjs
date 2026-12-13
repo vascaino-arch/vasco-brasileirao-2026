@@ -14,6 +14,8 @@ vm.runInContext(worker+'\n'+'globalThis.t={groups,compactRSS,readBounded,worker}
  assert.throws(()=>t.compactRSS('<html>erro</html>'),/NOT_RSS_XML/);
  assert.equal(await t.readBounded(new Response(rss),1000),rss);
  await assert.rejects(t.readBounded(new Response('x'.repeat(200)),100),/RESPONSE_TOO_LARGE/);
- assert.match(await (await t.worker.fetch()).text(),/v4\.1/);
+ const response=await t.worker.fetch();
+ assert.ok(response.headers.get('X-Radar-Version'));
+ assert.ok((await response.text()).includes('v'+response.headers.get('X-Radar-Version')));
  console.log('6 verificações Worker concluídas; 88 verificações previstas no conjunto.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

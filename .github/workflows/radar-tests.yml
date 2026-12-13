@@ -1,0 +1,27 @@
+name: Validar Radar 1898
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'radar-1898/**'
+      - '.github/workflows/radar-tests.yml'
+  pull_request:
+    paths:
+      - 'radar-1898/**'
+      - '.github/workflows/radar-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regras e compatibilidade Apps Script
+        run: node radar-1898/testes.cjs
+      - name: Integração simulada sem publicações reais
+        run: node --test radar-1898/cloudflare/test.mjs

@@ -62,7 +62,8 @@ function editorialStage_(s){return /Desmentido|negativa/.test(s||'')?'denial':/a
 function editorialFacts_(n){
  // Google News descriptions often contain lists of other articles, not summaries.
  // Use the actual headline, social text and direct RSS excerpt only.
- const raw=[n.title||'',n.desc||'',n.evidence||''].join(' ').slice(0,1800).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const excerpts=[n.body||n.title||'',n.desc||'',n.evidence||''].filter(Boolean);
+ const raw=[...new Set(excerpts)].join(' ').slice(0,9000).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const clean=norm_(raw),facts=new Set();
  const add=f=>{if(facts.size<9&&f.length<=55)facts.add(f);};
  // Keep decimal and currency context; ignore bare clickbait counts.
@@ -106,7 +107,7 @@ function duplicate_(n,h){
  if(n.receivedOnly&&/ANRESF — site institucional/.test(n.publisher||'')&&matches.some(x=>x.id===n.id&&x.detail!==detail_(n.title).slice(0,100)))return false;
  return true;
 }
-function record_(n){return {id:n.id,title:n.title.slice(0,180),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
+function record_(n){return {id:n.id,title:n.title.slice(0,700),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
 // V3.5: public publisher thumbnails, no paywall bypass or invented images.
 const ARTICLE_HOSTS=[...R.domains,'globoesporte.globo.com','espn.com'];
 const IMAGE_HOSTS=[...ARTICLE_HOSTS,'glbimg.com','espncdn.com','uolcdn.com','globo.com'];

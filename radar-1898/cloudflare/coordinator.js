@@ -63,7 +63,7 @@ async function hash(s){
 }
 function safeRecord(x){
  if(!x||typeof x.title!=='string'||!Number.isFinite(x.stamp)||typeof x.id!=='string')return null;
- return {id:text(x.id,80),title:text(x.title,180),status:text(x.status,120),category:text(x.category,100),detail:text(x.detail,100),facts:Array.isArray(x.facts)?x.facts.filter(v=>typeof v==='string').slice(0,9).map(v=>text(v,55)):undefined,stamp:x.stamp};
+ return {id:text(x.id,80),title:text(x.title,700),status:text(x.status,120),category:text(x.category,100),detail:text(x.detail,100),facts:Array.isArray(x.facts)?x.facts.filter(v=>typeof v==='string').slice(0,9).map(v=>text(v,55)):undefined,stamp:x.stamp};
 }
 function cleanCandidate(x){
  if(!x||!saneUrl(x.url)||typeof x.title!=='string'||!x.title.trim()||!Number.isFinite(x.stamp)||portalExcluded_(x.publisher,x.site,x.url))return null;
@@ -110,11 +110,12 @@ function relatedText(a,b){
  const common=[...sa].filter(k=>sb.has(k)).length;
  return common/Math.min(sa.size,sb.size)>.85&&Math.min(sa.size,sb.size)/Math.max(sa.size,sb.size)>.75;
 }
-function message(n,meta={}){
+export function message(n,meta={}){
  const when=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Belem',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(n.stamp));
  const head='💢 RADAR VASCAÍNO 1898 | '+n.category.toUpperCase()+'\n\n'+(n.updateReason?'🆕 ATUALIZAÇÃO — '+n.updateReason+'\n\n':'');
  const linkLabel=n.profileOnly?'🔗 Perfil da fonte (link direto indisponível)':n.indexed&&!articleUrl_(n.url)?'🔗 Notícia indexada':'🔗 Link original';
- const foot='\n\n📰 Fonte: '+n.publisher+'\n🔎 '+n.status+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+' (Belém)\n\n'+linkLabel+':\n'+n.url;
+ const excerptNote=n.x||n.ig?'\n📱 Trecho recebido por notificação; confira a publicação na fonte.':'';
+ const foot=excerptNote+'\n\n📰 Fonte: '+n.publisher+'\n🔎 '+n.status+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+' (Belém)\n\n'+linkLabel+':\n'+n.url;
  const parts=[n.body||n.title];
  for(const value of [n.desc,n.evidence,meta.description]){
   const t=plain_(value);
@@ -166,13 +167,13 @@ export class RadarCoordinator{
  async save(s){await this.ctx.storage.put('radar-state',s);}
  async handle(r){
   const path=new URL(r.url).pathname,now=Date.now(),s=await this.ctx.storage.get('radar-state')||defaults();
-  if(path==='/status')return json({ok:true,mode:s.mode,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,lastSocial:s.lastSocial||null,lastCycle:s.lastCycle||null,social:s.social||null,history:s.history.length,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication});
+  if(path==='/status')return json({ok:true,mode:s.mode,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,lastSocial:s.lastSocial||null,socialEvents:s.socialEvents||{},lastCycle:s.lastCycle||null,social:s.social||null,history:s.history.length,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication});
   if(path==='/tick'){
    if(s.mode!=='active')return json({ok:true,mode:s.mode});
    if(s.pauseCollection||s.pausePublication)return json({ok:true,mode:s.mode,paused:true});
    // Google News groups share one origin: after a refusal pause the whole group.
    const indexedBlocked=Number(s.indexedRetry?.until||0)>now;
-   const result=await Promise.all(Object.entries(SOURCES).filter(([key,source])=>!source.indexed||!indexedBlocked).map(async([key,source])=>{
+   const result=await Promise.all(Object.entries(SOURCES).filter(([key,source])=>source.indexed?!indexedBlocked:!(s.health[key]?.nextAttempt>now)).map(async([key,source])=>{
     try{const a=await fetch(source.url,{headers:{Accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(10000)});
      if(!a.ok){if(a.body)await a.body.cancel();return {key,error:'HTTP_'+a.status,retryAfter:a.headers.get('Retry-After'),items:[]};}
      return {key,items:parseRSS(await bounded(a,2000000),source)};
@@ -184,7 +185,12 @@ export class RadarCoordinator{
     const failures=(s.indexedRetry?.failures||0)+1;
     s.indexedRetry={failures,until:Math.max(...refused.map(x=>retryAt(now,failures,x.retryAfter)))};
    }else if(indexed.length&&indexed.every(x=>!x.error))delete s.indexedRetry;
-   for(const x of result){const latest=x.items.reduce((m,n)=>Math.max(m,n.stamp),0);s.health[x.key]={at:now,count:x.items.length,latest:latest||null,error:x.error||(x.items.length?null:'empty_feed')};}
+   for(const x of result){
+    const latest=x.items.reduce((m,n)=>Math.max(m,n.stamp),0),old=s.health[x.key]||{};
+    const failures=x.error?(old.failures||0)+1:0;
+    s.health[x.key]={at:now,count:x.items.length,latest:latest||old.latest||null,error:x.error||(x.items.length?null:'empty_feed'),failures};
+    if(!SOURCES[x.key].indexed&&x.error)s.health[x.key].nextAttempt=retryAt(now,failures,x.retryAfter);
+   }
    for(const key of Object.keys(SOURCES).filter(k=>SOURCES[k].indexed)){
     if(s.indexedRetry?.until>now)s.health[key]={...s.health[key],nextAttempt:s.indexedRetry.until};
    }
@@ -222,20 +228,28 @@ export class RadarCoordinator{
    s.pauseCollection=v.pauseCollection===true;s.pausePublication=v.pausePublication===true;await this.save(s);return json({ok:true,mode:s.mode});
   }
   if(path==='/social'){
-   if(s.mode!=='active'||s.pauseCollection||s.pausePublication)return json({ok:false,error:'paused_or_inactive'},409);
-   const platform=v.platform,n=socialCandidate(platform,v.event,now);
-   if(!n)return json({ok:false,error:'not_allowed_or_invalid'},400);
+   const platform=v.platform;
+   if(!['x','instagram'].includes(platform))return json({ok:false,error:'invalid_platform'},400);
+   // Diagnostics contain no notification text, user data, URLs or secrets.
+   const finish=async(payload,status=200)=>{
+    const outcome=payload.error||(payload.duplicate||payload.duplicates?'duplicate':payload.sent?'sent':payload.uncertain?'delivery_uncertain':payload.rejected?'delivery_rejected':'invalid_event');
+    s.socialEvents={...(s.socialEvents||{}),[platform]:{at:Date.now(),outcome}};
+    await this.save(s);return json(payload,status);
+   };
+   if(s.mode!=='active'||s.pauseCollection||s.pausePublication)return finish({ok:false,error:'paused_or_inactive'},409);
+   const n=socialCandidate(platform,v.event,now);
+   if(!n)return finish({ok:false,error:'not_allowed_or_invalid'},400);
    n.id=await hash(n.idSeed);
    const day=new Date(now).toISOString().slice(0,10);
    if(!s.social||s.social.day!==day)s.social={day,x:0,instagram:0};
-   if(s.social[platform]>=(platform==='x'?150:50))return json({ok:false,error:'daily_cap'},429);
-   if(duplicate_(n,compact(s.history,now)))return json({ok:true,duplicate:true,sent:0});
+   // Repeated notifications do not consume quota, even after the cap is reached.
+   if(duplicate_(n,compact(s.history,now)))return finish({ok:true,duplicate:true,sent:0});
+   if(s.social[platform]>=(platform==='x'?150:50))return finish({ok:false,error:'daily_cap'},429);
    s.social[platform]++;await this.save(s);
    const out=await this.process(s,[n],now,true);
    if(out.sent===1)s.lastSocial={platform,at:Date.now()};
-   await this.save(s);
    console.log(JSON.stringify({phase:'social',platform,sent:out.sent,duplicates:out.duplicates,uncertain:out.uncertain,rejected:out.rejected}));
-   return json({ok:out.sent===1||out.duplicates===1,...out});
+   return finish({ok:out.sent===1||out.duplicates===1,...out});
   }
   if(path==='/submit'){
    if(!['prepared','active'].includes(s.mode))return json({ok:false,error:'not_prepared'},409);

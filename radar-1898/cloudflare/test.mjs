@@ -1,0 +1,136 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from './worker.js';
+import {RadarCoordinator, message, parseRSS} from './coordinator.js';
+import {decodeSocial, socialCandidate, SOCIAL_COUNTS} from './social.js';
+import {classify_, duplicate_, record_} from './editorial.js';
+
+// Every request is intercepted. These tests cannot publish to Telegram.
+const realFetch=globalThis.fetch;
+const secret='test-only-'.repeat(4);
+const event=(text='Vasco negocia contratação do atacante Teste Silva por 5 milhões',extra={})=>({handle:'sergiostn_',kind:'post',public:true,text,...extra});
+function harness({state={},telegram='ok'}={}){
+ const stored={mode:'active',startAt:Date.now()-3600000,history:[],health:{},uncertain:0,...state};
+ let current=structuredClone(stored);const calls=[];
+ const env={TELEGRAM_BOT_TOKEN:'123:test',TELEGRAM_CHAT_ID:'-123',X_PUSH_SECRET:secret,IG_PUSH_SECRET:secret,CF_RELAY_SECRET:secret};
+ const ctx={storage:{get:async()=>structuredClone(current),put:async(_,v)=>{current=structuredClone(v);}}};
+ const c=new RadarCoordinator(ctx,env);
+ env.RADAR_COORDINATOR={idFromName:n=>n,get:()=>({fetch:(url,init)=>c.fetch(new Request(url,init))})};
+ globalThis.fetch=async(url,init={})=>{
+  calls.push({url:String(url),body:init.body?JSON.parse(init.body):null});
+  if(!String(url).startsWith('https://api.telegram.org/'))throw Error('Unexpected external request');
+  if(telegram==='uncertain')throw Error('Simulated response loss');
+  if(telegram==='rejected')return Response.json({ok:false,error_code:400},{status:400});
+  return Response.json({ok:true,result:{message_id:1}});
+ };
+ const post=(v=event(),platform='x',headers={})=>worker.fetch(new Request('https://test/social/'+platform,{method:'POST',headers:{'Content-Type':'application/json','X-Radar-Secret':secret,...headers},body:JSON.stringify(v)}),env);
+ return {c,env,calls,post,state:()=>current};
+}
+test.afterEach(()=>{globalThis.fetch=realFetch;});
+
+test('normalization accepts multiline text, accents, quotes and public posts',()=>{
+ const value=decodeSocial('@sergiostn_\npost\npublic\nVasco negocia "Teste"\nPreço: 5 milhões','text/plain');
+ assert.equal(value.handle,'sergiostn_');assert.match(value.text,/Preço/);
+ assert.ok(socialCandidate('x',value,Date.now()));
+ assert.equal(decodeSocial('{invalid','application/json'),null);
+ assert.equal(decodeSocial('x'.repeat(12001),'text/plain'),null);
+ assert.equal(decodeSocial('anything','application/xml'),null);
+ assert.equal(socialCandidate('x',event('Mensagem privada sobre Vasco'),Date.now()),null);
+ assert.equal(socialCandidate('x',event(undefined,{public:false}),Date.now()),null);
+ assert.equal(socialCandidate('x',event(undefined,{handle:'unknown'}),Date.now()),null);
+ assert.equal(socialCandidate('x',event(undefined,{published_at:'2000-01-01'}),Date.now()),null);
+ assert.equal(socialCandidate('x',event(undefined,{kind:'reel'}),Date.now()),null);
+ assert.equal(SOCIAL_COUNTS.x,84);assert.equal(SOCIAL_COUNTS.instagram,10);
+});
+test('profile links remain explicitly identified and foreign author links are rejected',()=>{
+ const n=socialCandidate('x',event(undefined,{url:'https://x.com/another/status/123'}),Date.now());
+ assert.equal(n.profileOnly,true);assert.equal(n.url,'https://x.com/sergiostn_');
+ assert.match(message(n),/Perfil da fonte/);assert.match(message(n),/Trecho recebido por notificação/);
+ const direct=socialCandidate('x',event(undefined,{url:'https://twitter.com/sergiostn_/status/123?utm_source=x'}),Date.now());
+ assert.equal(direct.profileOnly,false);assert.equal(direct.url,'https://x.com/sergiostn_/status/123');
+});
+test('long copy-ready text keeps visible link and fits Telegram with intact Unicode',()=>{
+ const n=socialCandidate('x',event('Vasco negocia Teste Silva. '+ 'Informação recebida ⚽💢 '.repeat(250)),Date.now());
+ const msg=message(n);assert.ok(msg.length<=4096);assert.ok(msg.endsWith(n.url));
+ assert.ok(msg.isWellFormed());assert.match(msg,/Fonte:/);assert.match(msg,/Trecho recebido/);assert.match(msg,/…/);
+});
+test('long titles remain comparable across publishers and new body details pass',()=>{
+ const title='Vasco negocia contratação do atacante Teste Silva '+Array.from({length:50},(_,i)=>'palavra'+i).join(' ');
+ const n={id:'a',title,body:title,status:'Em apuração / negociação',category:'Mercado da bola',stamp:Date.now()};
+ const h=[record_(n)];assert.ok(h[0].title.length>180);
+ assert.equal(duplicate_({...n,id:'b'},h),true);
+ const update={...n,id:'b',body:title+' '+'texto '.repeat(250)+'Proposta de 12 milhões por 3 anos'};
+ assert.equal(duplicate_(update,h),false);assert.equal(update.updateReason,'Novos detalhes na fonte');
+ assert.equal(duplicate_({...update,id:'c'},[...h,record_(update)]),true);
+});
+test('new amount, contract term and denial pass; repetition does not',()=>{
+ const make=(title,id)=>({title,id,...classify_({title,dedicated:true}),stamp:Date.now()});
+ const first=make('Vasco negocia Teste Silva por 5 milhões','a');const history=[record_(first)];
+ assert.equal(duplicate_(make(first.title,'b'),history),true);
+ const value=make('Vasco negocia Teste Silva por 7 milhões','c');assert.equal(duplicate_(value,history),false);history.push(record_(value));
+ const term=make('Vasco negocia Teste Silva por 7 milhões por 3 anos','d');assert.equal(duplicate_(term,history),false);history.push(record_(term));
+ const denial=make('Vasco nega proposta por Teste Silva de 7 milhões por 3 anos','e');assert.equal(duplicate_(denial,history),false);
+});
+test('authentication failure never reaches coordinator or Telegram',async()=>{
+ const h=harness();assert.equal((await h.post(event(),'x',{'X-Radar-Secret':'wrong'})).status,401);
+ assert.equal(h.calls.length,0);assert.equal(h.state().socialEvents,undefined);
+});
+test('concurrent duplicate notifications send once, persist diagnostic and consume one quota',async()=>{
+ const h=harness();const replies=await Promise.all([h.post(),h.post()]);
+ const bodies=await Promise.all(replies.map(r=>r.json()));
+ assert.equal(bodies.reduce((sum,x)=>sum+x.sent,0),1);assert.equal(h.calls.length,1);
+ assert.equal(h.state().social.x,1);assert.equal(h.state().socialEvents.x.outcome,'duplicate');
+ assert.ok(h.state().lastSocial.at);assert.equal(h.state().history.length,1);
+ assert.match(h.calls[0].body.text,/Trecho recebido/);
+});
+test('Instagram pilot uses same publisher and keeps visible source URL',async()=>{
+ const h=harness();const r=await h.post(event('Vasco divulga treino',{handle:'canaldopedrosa',url:'https://www.instagram.com/p/Example/'}),'instagram');
+ assert.equal((await r.json()).sent,1);assert.equal(h.state().social.instagram,1);
+ assert.ok(h.calls[0].body.text.endsWith('https://www.instagram.com/p/Example/'));
+});
+test('pause, unknown profile and daily cap have persisted diagnostic',async()=>{
+ let h=harness({state:{pausePublication:true}});assert.equal((await h.post()).status,409);assert.equal(h.state().socialEvents.x.outcome,'paused_or_inactive');assert.equal(h.calls.length,0);
+ h=harness();assert.equal((await h.post(event(undefined,{handle:'unknown'}))).status,400);assert.equal(h.state().socialEvents.x.outcome,'not_allowed_or_invalid');assert.equal(h.calls.length,0);
+ h=harness({state:{social:{day:new Date().toISOString().slice(0,10),x:150,instagram:0}}});assert.equal((await h.post()).status,429);assert.equal(h.state().socialEvents.x.outcome,'daily_cap');assert.equal(h.calls.length,0);
+});
+test('known duplicate after daily quota remains a successful no-op',async()=>{
+ const h=harness();await h.post();const state=h.state();state.social.x=150;
+ const again=harness({state});const r=await (await again.post()).json();assert.equal(r.duplicate,true);assert.equal(again.calls.length,0);
+});
+test('ambiguous Telegram delivery remains reserved and does not resend',async()=>{
+ const h=harness({telegram:'uncertain'});assert.equal((await (await h.post()).json()).uncertain,1);
+ assert.equal(h.state().socialEvents.x.outcome,'delivery_uncertain');assert.equal(h.state().history.length,1);
+ await h.post();assert.equal(h.calls.length,1);
+});
+test('explicit Telegram rejection is diagnosed and does not retain a reservation',async()=>{
+ const h=harness({telegram:'rejected'});assert.equal((await (await h.post()).json()).rejected,1);
+ assert.equal(h.state().socialEvents.x.outcome,'delivery_rejected');assert.equal(h.state().history.length,0);
+});
+test('status reports diagnostic without storing notification text or secrets',async()=>{
+ const h=harness();await h.post();const data=await (await h.c.fetch(new Request('https://internal/status'))).json();
+ assert.equal(data.socialEvents.x.outcome,'sent');assert.ok(data.lastSocial.at);
+ const status=JSON.stringify(data);assert.ok(!status.includes(secret));assert.ok(!status.includes('Teste Silva'));
+});
+test('RSS parser rejects HTML and accepts allowlisted dated entries',()=>{
+ assert.throws(()=>parseRSS('<html>Denied</html>',{name:'ge',hosts:['ge.globo.com']}));
+ const xml='<rss><channel><item><title>Vasco anuncia treino</title><link>https://ge.globo.com/a</link><pubDate>'+new Date().toUTCString()+'</pubDate></item></channel></rss>';
+ assert.equal(parseRSS(xml,{name:'ge',hosts:['ge.globo.com']}).length,1);
+ assert.equal(parseRSS(xml,{name:'UOL',hosts:['uol.com.br']}).length,0);
+});
+test('failed direct source backs off while other sources continue; success clears retry',async()=>{
+ const h=harness();const requests=[];
+ globalThis.fetch=async url=>{requests.push(String(url));return new URL(url).hostname==='rss.esporte.uol.com.br'?new Response('busy',{status:503,headers:{'Retry-After':'3600'}}):new Response('<rss><channel></channel></rss>');};
+ await h.c.fetch(new Request('https://internal/tick'));
+ assert.equal(h.state().health.uol.error,'HTTP_503');assert.ok(h.state().health.uol.nextAttempt>Date.now()+3500000);
+ await h.c.fetch(new Request('https://internal/tick'));
+ assert.equal(requests.filter(u=>new URL(u).hostname==='rss.esporte.uol.com.br').length,1);assert.equal(requests.filter(u=>u.includes('pox.globo.com')).length,2);
+ const state=h.state();state.health.uol.nextAttempt=Date.now()-1;const fresh=harness({state});
+ globalThis.fetch=async()=>new Response('<rss><channel></channel></rss>');
+ await fresh.c.fetch(new Request('https://internal/tick'));assert.equal(fresh.state().health.uol.nextAttempt,undefined);assert.equal(fresh.state().health.uol.failures,0);
+});
+test('Google refusal backs off all indexed groups while direct RSS continues',async()=>{
+ const h=harness();const calls=[];
+ globalThis.fetch=async url=>{calls.push(String(url));return String(url).includes('news.google.com')?new Response('busy',{status:429}):new Response('<rss><channel></channel></rss>');};
+ await h.c.fetch(new Request('https://internal/tick'));await h.c.fetch(new Request('https://internal/tick'));
+ assert.equal(calls.filter(u=>u.includes('news.google.com')).length,3);assert.equal(calls.filter(u=>u.includes('pox.globo.com')).length,2);
+});

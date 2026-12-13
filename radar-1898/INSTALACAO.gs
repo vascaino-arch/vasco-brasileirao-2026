@@ -109,7 +109,8 @@ function editorialStage_(s){return /Desmentido|negativa/.test(s||'')?'denial':/a
 function editorialFacts_(n){
  // Google News descriptions often contain lists of other articles, not summaries.
  // Use the actual headline, social text and direct RSS excerpt only.
- const raw=[n.title||'',n.desc||'',n.evidence||''].join(' ').slice(0,1800).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const excerpts=[n.body||n.title||'',n.desc||'',n.evidence||''].filter(Boolean);
+ const raw=[...new Set(excerpts)].join(' ').slice(0,9000).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const clean=norm_(raw),facts=new Set();
  const add=f=>{if(facts.size<9&&f.length<=55)facts.add(f);};
  // Keep decimal and currency context; ignore bare clickbait counts.
@@ -168,7 +169,7 @@ function historyChunks_(h){
  return out.map(a=>JSON.stringify(a));
 }
 function save_(h){const out={};historyChunks_(h).forEach((v,i)=>out['H'+i]=v);p_().setProperties(out);}
-function record_(n){return {id:n.id,title:n.title.slice(0,180),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
+function record_(n){return {id:n.id,title:n.title.slice(0,700),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
 // V3.5: public publisher thumbnails, no paywall bypass or invented images.
 const ARTICLE_HOSTS=[...R.domains,'globoesporte.globo.com','espn.com'];
 const IMAGE_HOSTS=[...ARTICLE_HOSTS,'glbimg.com','espncdn.com','uolcdn.com','globo.com'];
@@ -293,7 +294,7 @@ function ativarPublicacaoCloudflare(){
 }
 function diagnosticarPublicacaoCloudflare(){
  const s=centralRequest_('status',{});
- console.log(JSON.stringify({mode:s.mode,history:s.history,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication}));
+ console.log(JSON.stringify({mode:s.mode,history:s.history,lastDelivery:s.lastDelivery,lastSocial:s.lastSocial,socialEvents:s.socialEvents,lastCycle:s.lastCycle,health:s.health,uncertain:s.uncertain,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication}));
 }
 function voltarPublicacaoGoogle(){
  const pr=p_(),lock=LockService.getScriptLock();
@@ -954,7 +955,10 @@ function atualizarPainelRadar(){
  const label={local_budget:'Proteção local de 70 min atingida',paused:'Pausado',processed:'Processado',batch_limit:'Limite de notícias por rodada',delivery_failed:'Falha de entrega',cycle_failed:'Falha de execução'};
  data.push(['Dia do orçamento local (UTC)',pr.getProperty('BUDGET_DAY')||'Não registrado'],['Último ciclo local',local.at?new Date(local.at):'Não registrado'],['Resultado do último ciclo local',label[local.state]||'Não registrado'],['Itens lidos / elegíveis por data',(local.read??'—')+' / '+(local.eligible??'—')],['Filtrados / repetidos',(local.filtered??'—')+' / '+(local.duplicates??'—')],['Envios locais / erros no ciclo',(local.sent??'—')+' / '+(local.errors??'—')],['Última entrega Telegram registrada',delivery.at?new Date(delivery.at):'Ainda não registrada pela V3.6'],['Tipo da última entrega',delivery.kind||'—']);
  data.push(['Publicador ativo',centralActive_()?'Cloudflare central':'Google Apps Script']);
- if(centralActive_()){try{const z=centralRequest_('status',{});data.push(['Modo do coordenador',z.mode],['Última entrega central',z.lastDelivery?.at?new Date(z.lastDelivery.at):'Não registrada'],['Entregas incertas (revisar)',z.uncertain||0]);for(const k of Object.keys(z.health||{})){const v=z.health[k];data.push([k+' — RSS independente',v.error||('ok: '+v.count+' itens')],[k+' — consulta independente',new Date(v.at)]);}}catch(e){data.push(['Coordenador','Indisponível']);}}
+ if(centralActive_()){try{const z=centralRequest_('status',{});data.push(['Modo do coordenador',z.mode],['Última entrega central',z.lastDelivery?.at?new Date(z.lastDelivery.at):'Não registrada'],['Entregas incertas (revisar)',z.uncertain||0]);for(const k of Object.keys(z.health||{})){const v=z.health[k];data.push([k+' — RSS independente',v.error||('ok: '+v.count+' itens')],[k+' — consulta independente',new Date(v.at)]);if(v.nextAttempt>Date.now())data.push([k+' — próxima tentativa',new Date(v.nextAttempt)]);}
+ const socialLabels={sent:'Enviado',duplicate:'Repetido — não reenviado',paused_or_inactive:'Pausado ou inativo',not_allowed_or_invalid:'Perfil não autorizado ou evento inválido',daily_cap:'Limite diário atingido',delivery_uncertain:'Entrega incerta — conferir Telegram',delivery_rejected:'Telegram recusou o envio',invalid_event:'Evento inválido'};
+ for(const platform of ['x','instagram']){const e=z.socialEvents?.[platform];data.push([platform+' — último evento recebido',e?.at?new Date(e.at):'Não registrado'],[platform+' — resultado',e?socialLabels[e.outcome]||e.outcome:'Aguardando evento']);}
+ if(z.lastCycle)data.push(['Último ciclo independente',new Date(z.lastCycle.at)],['Independente — lidos / enviados / repetidos',z.lastCycle.read+' / '+z.lastCycle.sent+' / '+z.lastCycle.duplicates]);}catch(e){data.push(['Coordenador','Indisponível']);}}
  let portalHealth={};try{portalHealth=JSON.parse(pr.getProperty('PORTAL_HEALTH')||'{}');}catch(e){}
  for(const k of Object.keys(portalHealth)){const a=portalHealth[k];data.push([k+' — coleta indexada',a.status+' ('+a.count+' itens)']);data.push([k+' — última consulta',new Date(a.at)]);}
  for(const k of Object.keys(DIRECT_RSS_V3)){const a=h[k]||{},stale=a.checkedAt&&Date.now()-a.checkedAt>5*60000;data.push([DIRECT_RSS_V3[k].name+' — RSS direto',(a.status||'A testar')+(a.reason?' / '+a.reason:'')+(stale?' / desatualizado':'')]);data.push([DIRECT_RSS_V3[k].name+' — última consulta',a.checkedAt?new Date(a.checkedAt):'Não confirmada']);data.push([DIRECT_RSS_V3[k].name+' — publicação mais recente',a.latest?new Date(a.latest):'Não confirmada']);}
