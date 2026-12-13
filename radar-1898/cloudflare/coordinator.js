@@ -7,6 +7,12 @@ const SOURCES={
  uol:{url:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml',name:'UOL',hosts:['uol.com.br']},
  gazeta:{url:'https://www.gazetaesportiva.com/times/vasco/feed/',name:'Gazeta Esportiva',hosts:['gazetaesportiva.com']}
 };
+// Independent indexed searches: three balanced groups, strict publisher allowlist.
+const indexedGroups=Array.from({length:3},(_,i)=>R.domains.filter((_,j)=>j%3===i));
+for(const [i,hosts] of indexedGroups.entries()){
+ const q='("Vasco" OR "cruz-maltino" OR "cruzmaltino") ('+hosts.map(d=>'site:'+d).join(' OR ')+') when:1d -site:netvasco.com.br -site:supervasco.com -site:supervasco.com.br';
+ SOURCES['index'+(i+1)]={name:'Google Notícias — grupo '+(i+1),url:'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419',hosts,indexed:true};
+}
 const TTL=48*3600000,MAX=180;
 const json=(o,status=200)=>Response.json(o,{status,headers:{'Cache-Control':'no-store'}});
 const text=(x,n)=>String(x??'').slice(0,n);
@@ -19,14 +25,23 @@ export function parseRSS(xml,source){
  const out=[];
  for(const m of xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)){
   if(out.length>=35)break;
-  const x=m[1],url=canonical_(tag(x,'link')),title=plain_(tag(x,'title')).slice(0,700),stamp=Date.parse(tag(x,'pubDate'));
-  if(!title||!saneUrl(url)||!source.hosts.some(d=>isHost_(url,d))||!Number.isFinite(stamp)||portalExcluded_(source.name,url,url))continue;
+  const x=m[1],url=canonical_(tag(x,'link')),stamp=Date.parse(tag(x,'pubDate'));
+  let title=plain_(tag(x,'title')),publisher=source.name,site=url;
+  if(source.indexed){
+   const src=x.match(/<source\b[^>]*>[\s\S]*?<\/source>/i)?.[0]||'';
+   site=attr(src,'url');publisher=plain_(tag(x,'source'));
+   if(!publisher||!/^https?:\/\/[a-z0-9.-]+(?:\/|$)/i.test(site)||!source.hosts.some(d=>isHost_(site,d)))continue;
+   if(!/^https:\/\/news\.google\.com\/rss\/articles\/[a-zA-Z0-9_-]+(?:\?[^#\s]*)?$/.test(url))continue;
+   if(title.endsWith(' - '+publisher))title=title.slice(0,-publisher.length-3);
+  }else if(!source.hosts.some(d=>isHost_(url,d)))continue;
+  title=title.slice(0,700);
+  if(!title||!saneUrl(url)||!Number.isFinite(stamp)||portalExcluded_(publisher,site,url))continue;
   let photo='';
   for(const t of x.matchAll(/<(?:media:thumbnail|media:content|enclosure)\b[^>]*>/gi)){
    if(!/^<media:thumbnail\b/i.test(t[0])&&!/^image\//i.test(attr(t[0],'type'))&&attr(t[0],'medium')!=='image')continue;
    photo=photoUrl_(attr(t[0],'url'));if(photo)break;
   }
-  out.push({title,url,stamp,publisher:source.name,evidence:plain_(tag(x,'description')).slice(0,1500),desc:'',photo,dedicated:true,indexed:false});
+  out.push({title,url,stamp,publisher,site,evidence:source.indexed?'':plain_(tag(x,'description')).slice(0,1500),desc:'',photo:source.indexed?'':photo,dedicated:!source.indexed,indexed:!!source.indexed,official:isHost_(site,'vasco.com.br')});
  }
  return out;
 }
@@ -144,7 +159,7 @@ export class RadarCoordinator{
  async save(s){await this.ctx.storage.put('radar-state',s);}
  async handle(r){
   const path=new URL(r.url).pathname,now=Date.now(),s=await this.ctx.storage.get('radar-state')||defaults();
-  if(path==='/status')return json({ok:true,mode:s.mode,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,lastSocial:s.lastSocial||null,social:s.social||null,history:s.history.length,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication});
+  if(path==='/status')return json({ok:true,mode:s.mode,lastDelivery:s.lastDelivery,health:s.health,uncertain:s.uncertain,lastSocial:s.lastSocial||null,lastCycle:s.lastCycle||null,social:s.social||null,history:s.history.length,pauseCollection:s.pauseCollection,pausePublication:s.pausePublication});
   if(path==='/tick'){
    if(s.mode!=='active')return json({ok:true,mode:s.mode});
    if(s.pauseCollection||s.pausePublication)return json({ok:true,mode:s.mode,paused:true});
@@ -154,11 +169,12 @@ export class RadarCoordinator{
      return {key,items:parseRSS(await bounded(a,2000000),source)};
     }catch{return {key,error:'fetch_or_parse',items:[]};}
    }));
-   for(const x of result)s.health[x.key]={at:now,count:x.items.length,error:x.error||null};
+   for(const x of result){const latest=x.items.reduce((m,n)=>Math.max(m,n.stamp),0);s.health[x.key]={at:now,count:x.items.length,latest:latest||null,error:x.error||(x.items.length?null:'empty_feed')};}
    await this.save(s);
    const items=result.flatMap(x=>x.items).sort((a,b)=>a.stamp-b.stamp);
    const outcomes=await this.process(s,items,now,false);
-   return json({ok:true,mode:s.mode,sent:outcomes.sent,duplicates:outcomes.duplicates,uncertain:outcomes.uncertain,health:s.health});
+   s.lastCycle={at:Date.now(),read:items.length,...outcomes};await this.save(s);
+   return json({ok:true,mode:s.mode,...outcomes,read:items.length,health:s.health});
   }
   if(r.method!=='POST')return json({ok:false,error:'method'},405);
   let v;try{v=JSON.parse(await bounded(r,160000));}catch{return json({ok:false,error:'invalid_body'},400);}
