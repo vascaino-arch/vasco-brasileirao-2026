@@ -111,7 +111,7 @@ function collect_(){
   if(Number(pr.getProperty('RUNTIME_MS')||0)>70*60000)return;
   const since=Number(pr.getProperty('START_AT')||Date.now());
   if(!pr.getProperty('START_AT'))pr.setProperty('START_AT',String(since));
-  const ss=sources_(),history=load_();let items=[];
+  const ss=sources_();let items=[];
   // Individual source failure does not prevent other sources.
   try{
    const replies=UrlFetchApp.fetchAll(ss.map(s=>({url:s.url,muteHttpExceptions:true,followRedirects:true,headers:{Accept:'application/rss+xml, application/atom+xml, application/xml, text/xml'}})));
@@ -119,6 +119,7 @@ function collect_(){
   }catch(e){console.warn('Falha no lote de fontes: '+e.message);}
   if(typeof xBackups_==='function'){try{items=items.concat(xBackups_());}catch(e){console.warn('Rotas X de reserva indisponíveis');}}
   anCycle_();
+  const history=load_();
   items=items.filter(n=>n.stamp>=Math.max(since,Date.now()-R.maxAgeMs)&&n.stamp<=Date.now()+5*60000).sort((a,b)=>a.stamp-b.stamp);
   let sent=0;
   for(const n of items){
