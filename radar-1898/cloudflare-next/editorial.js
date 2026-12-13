@@ -121,4 +121,25 @@ function photoUrl_(raw){
  return u;
 }
 
-export {R,norm_,plain_,esc_,host_,isHost_,canonical_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_};
+function articleUrl_(raw){
+ const u=httpsKnown_(raw,ARTICLE_HOSTS);
+ return u&&/^https:\/\/[^/]+\/[^?#/][^?#]*/i.test(u)?u:'';
+}
+function ogPhoto_(html,page){
+ const head=String(html||'').slice(0,200000).split(/<\/head\s*>/i)[0],values={};
+ for(const m of head.matchAll(/<meta\b[^>]*>/gi)){
+  const attrs={};
+  for(const a of m[0].matchAll(/([a-z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/gi))attrs[a[1].toLowerCase()]=a[2]??a[3]??a[4]??'';
+  const key=String(attrs.property||attrs.name||'').toLowerCase();
+  if(['og:image:secure_url','og:image','og:image:url','twitter:image','twitter:image:src'].includes(key)&&!values[key])values[key]=attrs.content||'';
+ }
+ for(const k of ['og:image:secure_url','og:image','og:image:url','twitter:image','twitter:image:src']){
+  let u=values[k]||'';
+  if(u.startsWith('//'))u='https:'+u;
+  else if(u.startsWith('/')&&page)u=page.match(/^https:\/\/[^/]+/i)[0]+u;
+  const photo=photoUrl_(u);if(photo)return photo;
+ }
+ return '';
+}
+
+export {R,norm_,plain_,esc_,host_,isHost_,canonical_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_,articleUrl_,ogPhoto_};
