@@ -40,7 +40,8 @@ test('normalization accepts multiline text, accents, quotes and public posts',()
  assert.equal(socialCandidate('x',event(undefined,{handle:'unknown'}),Date.now()),null);
  assert.equal(socialCandidate('x',event(undefined,{published_at:'2000-01-01'}),Date.now()),null);
  assert.equal(socialCandidate('x',event(undefined,{kind:'reel'}),Date.now()),null);
- assert.equal(SOCIAL_COUNTS.x,84);assert.equal(SOCIAL_COUNTS.instagram,10);
+ assert.equal(SOCIAL_COUNTS.x,88);assert.equal(SOCIAL_COUNTS.instagram,10);
+ for(const handle of ['joannadeassis','gatomestre','rjufo','brunoandrd'])assert.ok(socialCandidate('x',event(undefined,{handle}),Date.now()));
 });
 test('profile links remain explicitly identified and foreign author links are rejected',()=>{
  const n=socialCandidate('x',event(undefined,{url:'https://x.com/another/status/123'}),Date.now());

@@ -550,7 +550,7 @@ function testarRedundanciaX(){
 /** Preparação local; não instala acionadores, não envia mensagens, não ativa serviços externos. */
 function prepararRadar(){
  const pr=p_();
- if(!pr.getProperty('X_HANDLES'))pr.setProperty('X_HANDLES',"Vascanellas,advsemgravata,sergiostn_,Ranking_CBF,SudamericanaBR,Sudamericana,GabVieira07,FelipeBMSa,alan_belaciano,AmadeuVasco,caueg_rodrigues,plantaovascain0,leolacerdantv,eubsousaoficial,pabloramadas,raphazarko,Colina_1927,brazbruno,AndreSilvagom3s,brunomurito,GerGarciaGrova,Danteskoo,biddovasco,MaccaVasco,CLMerlo,leorezendeadv,gustavotutinha,AroucheV,JAmerico1969,fabioazevedotv,midiavascaina,sportv,lancenet,CifutBR,sociogigante,crvasco_br,saojanuario,emerson_rocha,forcajovem70,gdavg_,BlogDoGarone,rodsilverio_,ge_vasco,are_cruzmaltina,JoelSilva90,sdmlinks,NewsAlmirantee,EstagiarioVasco,vascobase,CopaDoBrasilCBF,Brasileirao,forte_uniao,GoalBR,PodCruzmaltino,lance_vasco,VascodaGama,nicookjkh,MagodaColina777,JAmerico1898,ONOSSOVASCO1,JoaoAlmirante2,PapoNaColina,VascoBmg,pedrocobalea_,Colina_Informa,VascoTVOficial,gabrielfrigini,analisevasco,teapertaneguere,Giuberti10Mr,newscolina,pedrosa,Pieronigabriel_,Casimiro,Alexsandercrvg,wellingcampos,alinenastari,cahemota,juninho_mdg,diogodantas,andrehernan,gilmarferreira,AVascainos,rodrigocapelo");
+ if(!pr.getProperty('X_HANDLES'))pr.setProperty('X_HANDLES',"Vascanellas,advsemgravata,sergiostn_,Ranking_CBF,SudamericanaBR,Sudamericana,GabVieira07,FelipeBMSa,alan_belaciano,AmadeuVasco,caueg_rodrigues,plantaovascain0,leolacerdantv,eubsousaoficial,pabloramadas,raphazarko,Colina_1927,brazbruno,AndreSilvagom3s,brunomurito,GerGarciaGrova,Danteskoo,biddovasco,MaccaVasco,CLMerlo,leorezendeadv,gustavotutinha,AroucheV,JAmerico1969,fabioazevedotv,midiavascaina,sportv,lancenet,CifutBR,sociogigante,crvasco_br,saojanuario,emerson_rocha,forcajovem70,gdavg_,BlogDoGarone,rodsilverio_,ge_vasco,are_cruzmaltina,JoelSilva90,sdmlinks,NewsAlmirantee,EstagiarioVasco,vascobase,CopaDoBrasilCBF,Brasileirao,forte_uniao,GoalBR,PodCruzmaltino,lance_vasco,VascodaGama,nicookjkh,MagodaColina777,JAmerico1898,ONOSSOVASCO1,JoaoAlmirante2,PapoNaColina,VascoBmg,pedrocobalea_,Colina_Informa,VascoTVOficial,gabrielfrigini,analisevasco,teapertaneguere,Giuberti10Mr,newscolina,pedrosa,Pieronigabriel_,Casimiro,Alexsandercrvg,wellingcampos,alinenastari,cahemota,juninho_mdg,diogodantas,andrehernan,gilmarferreira,AVascainos,rodrigocapelo,joannadeassis,gatomestre,rjufo,brunoandrd");
  if(!pr.getProperty('X_FEEDS_PER_RUN'))pr.setProperty('X_FEEDS_PER_RUN','3');
  if(!pr.getProperty('IG_HANDLES'))pr.setProperty('IG_HANDLES',IG_DEFAULTS.join(','));
  // One-time migration preserves previously edited lists and permits later removal.
@@ -561,6 +561,13 @@ function prepararRadar(){
    pr.setProperty(key,list.join(','));
   }
   pr.setProperty('MIGRATION_CAPELO_V1','done');
+ }
+ if(pr.getProperty('MIGRATION_FONTES_X_V1')!=='done'){
+  const list=(pr.getProperty('X_HANDLES')||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const known=new Set(list.map(x=>x.replace(/^@/,'').toLowerCase()));
+  for(const handle of ['joannadeassis','gatomestre','rjufo','brunoandrd'])if(!known.has(handle))list.push(handle);
+  pr.setProperty('X_HANDLES',list.join(','));
+  pr.setProperty('MIGRATION_FONTES_X_V1','done');
  }
  console.log('Instagram: '+igHandles_().length+' perfis (coletor opcional).');
  console.log('Perfis configurados: '+xHandles_().length+'; coletores opcionais continuam desativados até configuração.');
