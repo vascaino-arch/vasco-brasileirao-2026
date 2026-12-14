@@ -8,7 +8,7 @@ const sandbox=vm.createContext({console,Response,TextDecoder,Uint8Array,AbortSig
 vm.runInContext(worker+'\n'+'globalThis.t={groups,compactRSS,readBounded,worker};',sandbox);
 (async()=>{
  const t=sandbox.t;
- assert.equal(Object.keys(t.groups).length,3);
+ assert.equal(Object.keys(t.groups).length,2);
  const rss='<rss><channel><item><title>Vasco</title></item></channel></rss>';
  assert.equal(t.compactRSS(rss),rss);
  assert.throws(()=>t.compactRSS('<html>erro</html>'),/NOT_RSS_XML/);

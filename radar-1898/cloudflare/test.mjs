@@ -119,18 +119,26 @@ test('RSS parser rejects HTML and accepts allowlisted dated entries',()=>{
 });
 test('failed direct source backs off while other sources continue; success clears retry',async()=>{
  const h=harness();const requests=[];
- globalThis.fetch=async url=>{requests.push(String(url));return new URL(url).hostname==='rss.esporte.uol.com.br'?new Response('busy',{status:503,headers:{'Retry-After':'3600'}}):new Response('<rss><channel></channel></rss>');};
+ globalThis.fetch=async url=>{requests.push(String(url));return new URL(url).hostname==='www.gazetaesportiva.com'?new Response('busy',{status:503,headers:{'Retry-After':'3600'}}):new Response('<rss><channel></channel></rss>');};
  await h.c.fetch(new Request('https://internal/tick'));
- assert.equal(h.state().health.uol.error,'HTTP_503');assert.ok(h.state().health.uol.nextAttempt>Date.now()+3500000);
+ assert.equal(h.state().health.gazeta.error,'HTTP_503');assert.ok(h.state().health.gazeta.nextAttempt>Date.now()+3500000);
  await h.c.fetch(new Request('https://internal/tick'));
- assert.equal(requests.filter(u=>new URL(u).hostname==='rss.esporte.uol.com.br').length,1);assert.equal(requests.filter(u=>u.includes('pox.globo.com')).length,2);
- const state=h.state();state.health.uol.nextAttempt=Date.now()-1;const fresh=harness({state});
+ assert.equal(requests.filter(u=>new URL(u).hostname==='www.gazetaesportiva.com').length,1);assert.equal(requests.filter(u=>u.includes('pox.globo.com')).length,2);
+ const state=h.state();state.health.gazeta.nextAttempt=Date.now()-1;const fresh=harness({state});
  globalThis.fetch=async()=>new Response('<rss><channel></channel></rss>');
- await fresh.c.fetch(new Request('https://internal/tick'));assert.equal(fresh.state().health.uol.nextAttempt,undefined);assert.equal(fresh.state().health.uol.failures,0);
+ await fresh.c.fetch(new Request('https://internal/tick'));assert.equal(fresh.state().health.gazeta.nextAttempt,undefined);assert.equal(fresh.state().health.gazeta.failures,0);
 });
 test('Google refusal backs off all indexed groups while direct RSS continues',async()=>{
  const h=harness();const calls=[];
  globalThis.fetch=async url=>{calls.push(String(url));return String(url).includes('news.google.com')?new Response('busy',{status:429}):new Response('<rss><channel></channel></rss>');};
  await h.c.fetch(new Request('https://internal/tick'));await h.c.fetch(new Request('https://internal/tick'));
  assert.equal(calls.filter(u=>u.includes('news.google.com')).length,3);assert.equal(calls.filter(u=>u.includes('pox.globo.com')).length,2);
+});
+
+test('stale UOL feed is retired and never fetched',async()=>{
+ const h=harness({state:{health:{uol:{error:'fetch_or_parse'}}}}),urls=[];
+ globalThis.fetch=async url=>{urls.push(String(url));return new Response('<rss><channel></channel></rss>')};
+ await h.c.fetch(new Request('https://internal/tick'));
+ assert.equal(urls.some(u=>u.includes('rss.esporte.uol.com.br')),false);
+ assert.equal(h.state().health.uol.error,'retired_stale_feed');
 });

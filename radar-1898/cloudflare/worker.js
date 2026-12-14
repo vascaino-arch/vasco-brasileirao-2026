@@ -6,7 +6,6 @@ export {RadarCoordinator};
 // Publisher-advertised feeds, availability still to be verified in production.
 const groups={
  ge:'https://pox.globo.com/rss/ge/futebol/times/vasco',
- uol:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml',
  gazeta:'https://www.gazetaesportiva.com/times/vasco/feed/'
 };
 // The receiving Apps Script reads at most 35 items. Keep XML well formed

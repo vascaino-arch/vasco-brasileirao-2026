@@ -4,7 +4,6 @@ import {R,plain_,norm_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplica
 // Pilot, OFF until migration is explicitly completed. One named object owns the history.
 const SOURCES={
  ge:{url:'https://pox.globo.com/rss/ge/futebol/times/vasco',name:'ge',hosts:['ge.globo.com','globoesporte.globo.com']},
- uol:{url:'https://rss.esporte.uol.com.br/futebol/clubes/vasco.xml',name:'UOL',hosts:['uol.com.br']},
  gazeta:{url:'https://www.gazetaesportiva.com/times/vasco/feed/',name:'Gazeta Esportiva',hosts:['gazetaesportiva.com']}
 };
 // Independent indexed searches: three balanced groups, strict publisher allowlist.
@@ -189,6 +188,8 @@ export class RadarCoordinator{
     const failures=(s.indexedRetry?.failures||0)+1;
     s.indexedRetry={failures,until:Math.max(...refused.map(x=>retryAt(now,failures,x.retryAfter)))};
    }else if(indexed.length&&indexed.every(x=>!x.error))delete s.indexedRetry;
+   // Retire the stale UOL feed; retain the indexed fallback through Apps Script.
+   if(s.health.uol)s.health.uol={at:now,count:0,latest:null,error:'retired_stale_feed'};
    for(const x of result){
     const latest=x.items.reduce((m,n)=>Math.max(m,n.stamp),0),old=s.health[x.key]||{};
     const failures=x.error?(old.failures||0)+1:0;
