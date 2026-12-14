@@ -3,19 +3,32 @@ import {R,norm_,plain_,canonical_,classify_} from './editorial.js';
 const DEFAULT_X=new Set(["vascanellas","advsemgravata","sergiostn_","ranking_cbf","sudamericanabr","sudamericana","gabvieira07","felipebmsa","alan_belaciano","amadeuvasco","caueg_rodrigues","plantaovascain0","leolacerdantv","eubsousaoficial","pabloramadas","raphazarko","colina_1927","brazbruno","andresilvagom3s","brunomurito","gergarciagrova","danteskoo","biddovasco","maccavasco","clmerlo","leorezendeadv","gustavotutinha","arouchev","jamerico1969","fabioazevedotv","midiavascaina","sportv","lancenet","cifutbr","sociogigante","crvasco_br","saojanuario","emerson_rocha","forcajovem70","gdavg_","blogdogarone","rodsilverio_","ge_vasco","are_cruzmaltina","joelsilva90","sdmlinks","newsalmirantee","estagiariovasco","vascobase","copadobrasilcbf","brasileirao","forte_uniao","goalbr","podcruzmaltino","lance_vasco","vascodagama","nicookjkh","magodacolina777","jamerico1898","onossovasco1","joaoalmirante2","paponacolina","vascobmg","pedrocobalea_","colina_informa","vascotvoficial","gabrielfrigini","analisevasco","teapertaneguere","giuberti10mr","newscolina","pedrosa","pieronigabriel_","casimiro","alexsandercrvg","wellingcampos","alinenastari","cahemota","juninho_mdg","diogodantas","andrehernan","gilmarferreira","avascainos","rodrigocapelo","joannadeassis","gatomestre","rjufo","brunoandrd","datafutebol","vasco_stats","transmissoestv_","r10score"]);
 const DEFAULT_IG=new Set(["vascodagama","sociogigante","crvasco_br","anresf_oficial","rodrigocapelo","canaldopedrosa","lucaspedrosa94","ge.globo","bruno_murito","cazetv","datafutebol_","brasileirao","sudamericana","forteuniao","transmissoestv_","r10score"]);
 const IG_INSTITUTIONAL=new Set(['vascodagama','sociogigante','crvasco_br','anresf_oficial']);
+const X_DISPLAY_ALIASES=new Map([
+ ['canal do pedrosa','pedrosa'],['canal do pedrosa repostou','pedrosa'],
+ ['sergio santana','sergiostn_'],['sergio santana repostou','sergiostn_']
+]);
 export const SOCIAL_COUNTS={x:DEFAULT_X.size,instagram:DEFAULT_IG.size};
+
+function canonicalHandle_(value,platform){
+ const raw=String(value||'').trim(),direct=raw.replace(/^@/,'').toLowerCase();
+ if((platform==='instagram'?/^[a-z0-9_.]{1,30}$/:/^[a-z0-9_]{1,15}$/).test(direct))return direct;
+ return platform==='x'?X_DISPLAY_ALIASES.get(norm_(raw))||'':'';
+}
 
 export function decodeSocial(raw,contentType){
  if(typeof raw!=='string'||raw.length>12000)return null;
  if(contentType.startsWith('application/json')){try{return JSON.parse(raw);}catch{return null;}}
  if(!contentType.startsWith('text/plain'))return null;
  // Plain text avoids JSON escaping problems in the Android client.
- const m=raw.match(/^@?([a-z0-9_.]{1,30})\r?\n(post|repost|reel)\r?\npublic\r?\n([\s\S]+)$/i);
- return m?{handle:m[1],kind:m[2].toLowerCase(),public:true,text:m[3]}:null;
+ const m=raw.match(/^([^\r\n]{1,100})\r?\n(post|repost|reel)\r?\npublic\r?\n([\s\S]+)$/i);
+ if(!m)return null;
+ const direct=String(m[1]).trim().replace(/^@/,'').toLowerCase();
+ const handle=/^[a-z0-9_.]{1,30}$/.test(direct)?direct:X_DISPLAY_ALIASES.get(norm_(m[1]))||'';
+ return handle?{handle,kind:m[2].toLowerCase(),public:true,text:m[3]}:null;
 }
 export function socialCandidate(platform,v,now){
  if(!v||v.public!==true||typeof v.text!=='string')return null;
- const handle=String(v.handle||'').replace(/^@/,'').toLowerCase();
+ const handle=canonicalHandle_(v.handle,platform);
  const x=platform==='x',ig=platform==='instagram';
  if(!x&&!ig||!(x?DEFAULT_X:DEFAULT_IG).has(handle))return null;
  if(!(x?['post','repost']:['post','reel']).includes(v.kind))return null;

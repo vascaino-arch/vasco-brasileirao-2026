@@ -32,6 +32,10 @@ test('normalization accepts multiline text, accents, quotes and public posts',()
  const value=decodeSocial('@sergiostn_\npost\npublic\nVasco negocia "Teste"\nPreço: 5 milhões','text/plain');
  assert.equal(value.handle,'sergiostn_');assert.match(value.text,/Preço/);
  assert.ok(socialCandidate('x',value,Date.now()));
+ assert.equal(decodeSocial('Canal do Pedrosa\npost\npublic\nVasco anuncia reforço','text/plain').handle,'pedrosa');
+ assert.equal(decodeSocial('Sérgio Santana repostou\nrepost\npublic\nVasco vence partida','text/plain').handle,'sergiostn_');
+ assert.equal(socialCandidate('x',event(undefined,{handle:'Canal do Pedrosa'}),Date.now()).publisher,'X / @pedrosa (aviso Android)');
+ assert.equal(decodeSocial('Novas notificações do post para Canal do Pedrosa e Sergio Santana\npost\npublic\nResumo agrupado','text/plain'),null);
  assert.equal(decodeSocial('{invalid','application/json'),null);
  assert.equal(decodeSocial('x'.repeat(12001),'text/plain'),null);
  assert.equal(decodeSocial('anything','application/xml'),null);
