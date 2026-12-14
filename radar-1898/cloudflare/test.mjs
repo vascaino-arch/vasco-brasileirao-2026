@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './worker.js';
-import {RadarCoordinator, message, parseRSS} from './coordinator.js';
+import {RadarCoordinator, message, parseRSS, parseYouTubeAtom} from './coordinator.js';
 import {decodeSocial, socialCandidate, SOCIAL_COUNTS} from './social.js';
 import {classify_, duplicate_, record_} from './editorial.js';
 
@@ -116,6 +116,25 @@ test('RSS parser rejects HTML and accepts allowlisted dated entries',()=>{
  const xml='<rss><channel><item><title>Vasco anuncia treino</title><link>https://ge.globo.com/a</link><pubDate>'+new Date().toUTCString()+'</pubDate></item></channel></rss>';
  assert.equal(parseRSS(xml,{name:'ge',hosts:['ge.globo.com']}).length,1);
  assert.equal(parseRSS(xml,{name:'UOL',hosts:['uol.com.br']}).length,0);
+});
+test('YouTube parser pins the official channel ID and keeps only safe canonical videos',()=>{
+ const source={kind:'youtube',name:'Canal do Pedrosa',channelId:'UCYso1FunnN8smnrhdcqpWbQ'};
+ const entry='<entry><yt:videoId>abcDEF123_-</yt:videoId><yt:channelId>UCYso1FunnN8smnrhdcqpWbQ</yt:channelId><title>Vasco negocia novo reforço</title><published>'+new Date().toISOString()+'</published><media:group><media:description>Informação sobre o Vasco.</media:description><media:thumbnail url="https://i.ytimg.com/vi/abcDEF123_-/hqdefault.jpg"/></media:group></entry>';
+ const xml='<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/"><yt:channelId>Yso1FunnN8smnrhdcqpWbQ</yt:channelId>'+entry+'</feed>';
+ const [item]=parseYouTubeAtom(xml,source);
+ assert.equal(item.publisher,'Canal do Pedrosa');
+ assert.equal(item.url,'https://www.youtube.com/watch?v=abcDEF123_-');
+ assert.equal(item.photo,'https://i.ytimg.com/vi/abcDEF123_-/hqdefault.jpg');
+ assert.equal(item.evidence,'');
+ assert.equal(item.dedicated,false);
+ assert.ok(classify_(item));
+ assert.throws(()=>parseYouTubeAtom(xml,{...source,channelId:'UCZiYbVptd3PVPf4f6eR6UaQ'}),/mismatch/);
+ assert.throws(()=>parseYouTubeAtom('<!DOCTYPE feed><feed><yt:channelId>Yso1FunnN8smnrhdcqpWbQ</yt:channelId></feed>',source),/invalid_atom/);
+});
+test('approved YouTube channel still requires an explicit Vasco subject',()=>{
+ const generic={title:'Veja os gols da rodada',desc:'',dedicated:false};
+ assert.equal(classify_(generic),null);
+ assert.ok(classify_({...generic,title:'Veja os gols do Vasco na rodada'}));
 });
 test('failed direct source backs off while other sources continue; success clears retry',async()=>{
  const h=harness();const requests=[];

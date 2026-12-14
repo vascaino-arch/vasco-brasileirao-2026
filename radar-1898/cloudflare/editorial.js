@@ -117,7 +117,7 @@ function duplicate_(n,h){
 function record_(n){return {id:n.id,title:n.title.slice(0,700),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
 // V3.5: public publisher thumbnails, no paywall bypass or invented images.
 const ARTICLE_HOSTS=[...R.domains,'globoesporte.globo.com','espn.com'];
-const IMAGE_HOSTS=[...ARTICLE_HOSTS,'glbimg.com','espncdn.com','uolcdn.com','globo.com'];
+const IMAGE_HOSTS=[...ARTICLE_HOSTS,'glbimg.com','espncdn.com','uolcdn.com','globo.com','ytimg.com'];
 function httpsKnown_(raw,hosts){
  const u=String(raw||'').trim().replace(/&amp;/gi,'&').replace(/&#38;/g,'&');
  if(u.length>2048||!/^https:\/\/[a-z0-9.-]+(?:\/[^\s<>"'\\]*)?$/i.test(u))return '';

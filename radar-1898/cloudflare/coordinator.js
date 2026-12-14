@@ -4,7 +4,13 @@ import {R,plain_,norm_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplica
 // Pilot, OFF until migration is explicitly completed. One named object owns the history.
 const SOURCES={
  ge:{url:'https://pox.globo.com/rss/ge/futebol/times/vasco',name:'ge',hosts:['ge.globo.com','globoesporte.globo.com']},
- gazeta:{url:'https://www.gazetaesportiva.com/times/vasco/feed/',name:'Gazeta Esportiva',hosts:['gazetaesportiva.com']}
+ gazeta:{url:'https://www.gazetaesportiva.com/times/vasco/feed/',name:'Gazeta Esportiva',hosts:['gazetaesportiva.com']},
+ youtube_pedrosa:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCYso1FunnN8smnrhdcqpWbQ',name:'Canal do Pedrosa',channelId:'UCYso1FunnN8smnrhdcqpWbQ'},
+ youtube_colina_1927:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCSaNDXxbimYvYeQunExpHfA',name:'Colina 1927',channelId:'UCSaNDXxbimYvYeQunExpHfA'},
+ youtube_colina_em_foco:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCmUrA7zBGjIUvWcGVYsRvGQ',name:'Colina em Foco',channelId:'UCmUrA7zBGjIUvWcGVYsRvGQ'},
+ youtube_oh_vasco:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCIqEszK87UANT5tj8RCyGFg',name:'Oh Vida Oh Vasco',channelId:'UCIqEszK87UANT5tj8RCyGFg'},
+ youtube_atencao_vascainos:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCRfPAk1AyQXr0VHVHFtaaag',name:'Atenção Vascaínos',channelId:'UCRfPAk1AyQXr0VHVHFtaaag'},
+ youtube_cazetv:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCZiYbVptd3PVPf4f6eR6UaQ',name:'CazéTV',channelId:'UCZiYbVptd3PVPf4f6eR6UaQ'}
 };
 // Independent indexed searches: three balanced groups, strict publisher allowlist.
 const indexedGroups=Array.from({length:3},(_,i)=>R.domains.filter((_,j)=>j%3===i));
@@ -51,6 +57,29 @@ export function parseRSS(xml,source){
  }
  return out;
 }
+export function parseYouTubeAtom(xml,source){
+ if(!source||source.kind!=='youtube'||!/^UC[A-Za-z0-9_-]{22}$/.test(source.channelId||''))throw Error('invalid_youtube_source');
+ if(typeof xml!=='string'||xml.length>2000000||!/^[\s\S]{0,200}<feed(?:\s|>)/i.test(xml)||!/<\/feed>\s*$/i.test(xml)||/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('invalid_atom');
+ const expected=source.channelId.slice(2),feedChannel=tag(xml,'yt:channelId');
+ if(feedChannel!==expected)throw Error('youtube_channel_mismatch');
+ const out=[];
+ for(const m of xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)){
+  if(out.length>=15)break;
+  const x=m[1],videoId=tag(x,'yt:videoId'),entryChannel=tag(x,'yt:channelId');
+  if(!/^[A-Za-z0-9_-]{11}$/.test(videoId)||(entryChannel&&entryChannel!==source.channelId))continue;
+  const title=plain_(tag(x,'title')).slice(0,700),stamp=Date.parse(tag(x,'published'));
+  if(!title||!Number.isFinite(stamp))continue;
+  const url='https://www.youtube.com/watch?v='+videoId;
+  let photo='';
+  const thumbnail=x.match(/<media:thumbnail\b[^>]*>/i)?.[0]||'';
+  if(thumbnail)photo=photoUrl_(attr(thumbnail,'url'));
+  // Keep alerts concise: channel descriptions commonly contain promotional links
+  // and boilerplate that add no verified fact to the video headline.
+  out.push({title,url,stamp,publisher:source.name,site:'https://www.youtube.com/channel/'+source.channelId,evidence:'',desc:'',photo,dedicated:false,indexed:false,official:false});
+ }
+ return out;
+}
+function parseSource(xml,source){return source.kind==='youtube'?parseYouTubeAtom(xml,source):parseRSS(xml,source);}
 async function bounded(r,limit){
  if(!r.body)throw Error('empty_response');
  const reader=r.body.getReader(),decoder=new TextDecoder();let bytes=0,out='';
@@ -179,7 +208,7 @@ export class RadarCoordinator{
    const result=await Promise.all(Object.entries(SOURCES).filter(([key,source])=>source.indexed?!indexedBlocked:!(s.health[key]?.nextAttempt>now)).map(async([key,source])=>{
     try{const a=await fetch(source.url,{headers:{Accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(10000)});
      if(!a.ok){if(a.body)await a.body.cancel();return {key,error:'HTTP_'+a.status,retryAfter:a.headers.get('Retry-After'),items:[]};}
-     return {key,items:parseRSS(await bounded(a,2000000),source)};
+     return {key,items:parseSource(await bounded(a,2000000),source)};
     }catch{return {key,error:'fetch_or_parse',items:[]};}
    }));
    const indexed=result.filter(x=>SOURCES[x.key].indexed);
