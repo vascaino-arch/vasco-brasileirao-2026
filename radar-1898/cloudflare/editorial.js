@@ -26,7 +26,7 @@ function portalExcluded_(publisher,site,url){
  // Admit YouTube only when the channel name itself is on the editorial allowlist.
  const video=/\b(?:youtube|youtu be)\b/.test(name)||[site,url].some(v=>/https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(String(v||'')));
  if(video){
-  const approved=['pedrosa','canal do pedrosa','colina 1927','colina em foco','oh vida oh vasco','fabio azevedo','fanatico vascaino','cazetv','caze tv','danteskoo','atencao vascainos'];
+  const approved=['pedrosa','canal do pedrosa','colina 1927','colina em foco','oh vida oh vasco','fabio azevedo','fanatico vascaino','cazetv','caze tv','danteskoo','atencao vascainos','av mais'];
   const channel=name.replace(/\s*[-|]\s*youtube\s*$/,'').trim();
   if(!approved.includes(channel))return true;
  }
