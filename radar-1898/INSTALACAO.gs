@@ -28,7 +28,13 @@ function canonical_(s){return String(s).replace(/^https?:\/\/(?:www\.)?(?:fxtwit
 const EXCLUDED_PORTALS=['netvasco.com.br','supervasco.com','supervasco.com.br'];
 function portalExcluded_(publisher,site,url){
  const name=norm_(publisher);
- if(/\b(?:youtube|youtu be)\b/.test(name)||/https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(String(url||'')))return true;
+ // Admit YouTube only when the channel name itself is on the editorial allowlist.
+ const video=/\b(?:youtube|youtu be)\b/.test(name)||[site,url].some(v=>/https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(String(v||'')));
+ if(video){
+  const approved=['pedrosa','canal do pedrosa','colina 1927','colina em foco','oh vida oh vasco','fabio azevedo','cazetv','caze tv','danteskoo','atencao vascainos'];
+  const channel=name.replace(/\s*[-|]\s*youtube\s*$/,'').trim();
+  if(!approved.includes(channel))return true;
+ }
  const address=v=>/^https?:\/\//i.test(String(v||''))?String(v):'https://'+String(v||'');
  return /^(?:net\s*vasco|super\s*vasco)\b/.test(name)||EXCLUDED_PORTALS.some(d=>isHost_(address(site),d)||isHost_(address(url),d));
 }
