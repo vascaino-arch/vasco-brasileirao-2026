@@ -40,8 +40,10 @@ test('normalization accepts multiline text, accents, quotes and public posts',()
  assert.equal(socialCandidate('x',event(undefined,{handle:'unknown'}),Date.now()),null);
  assert.equal(socialCandidate('x',event(undefined,{published_at:'2000-01-01'}),Date.now()),null);
  assert.equal(socialCandidate('x',event(undefined,{kind:'reel'}),Date.now()),null);
- assert.equal(SOCIAL_COUNTS.x,88);assert.equal(SOCIAL_COUNTS.instagram,10);
+ assert.equal(SOCIAL_COUNTS.x,92);assert.equal(SOCIAL_COUNTS.instagram,16);
  for(const handle of ['joannadeassis','gatomestre','rjufo','brunoandrd'])assert.ok(socialCandidate('x',event(undefined,{handle}),Date.now()));
+ for(const handle of ['datafutebol','vasco_stats','transmissoestv_','r10score'])assert.ok(socialCandidate('x',event(undefined,{handle}),Date.now()));
+ for(const handle of ['datafutebol_','brasileirao','sudamericana','forteuniao','transmissoestv_','r10score'])assert.ok(socialCandidate('instagram',event(undefined,{handle}),Date.now()));
 });
 test('profile links remain explicitly identified and foreign author links are rejected',()=>{
  const n=socialCandidate('x',event(undefined,{url:'https://x.com/another/status/123'}),Date.now());
