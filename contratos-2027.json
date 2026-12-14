@@ -2,7 +2,7 @@
   "schema": 1,
   "season": 2027,
   "checked": "2026-12-12",
-  "coverage": "84 registros de contrato (82 da relação-base + Loide Augusto e Juan Sforza, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
+  "coverage": "85 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza e Lyncon, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
       "label": "BIRA FERJ — consulta profissional",
@@ -821,6 +821,18 @@
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/11/vasco-anuncia-renovacao-de-contrato-de-quatro-jogadores-veja-a-lista.ghtml",
       "status": "Reportagem consultada em 12/12/2026 confirma os quatro prazos.",
       "date": "2026-12-11"
+    },
+    "lynconReturn": {
+      "label": "GE — retorno de Lyncon, 18/11/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/18/lyncon-retorna-ao-vasco-com-boa-avaliacao-e-sera-observado-por-pedro-emanuel.ghtml"
+    },
+    "lynconContract": {
+      "label": "GE — retornos de empréstimo, 28/11/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/11/28/vasco-avalia-futuro-de-quatro-atletas-que-retornam-de-emprestimo-entenda-cada-situacao.ghtml"
+    },
+    "lynconLoan": {
+      "label": "Vasco Notícias — empréstimo até 30/11/2026, 11/11/2026",
+      "url": "https://vasconoticias.com.br/noticias/vasco-recusa-pedido-do-crb-por-lyncon-e-define-plano-para-o-zagueiro/"
     }
   },
   "rows": [
@@ -3445,6 +3457,41 @@
       "nationalitySources": [
         "foreignersLance"
       ]
+    },
+    {
+      "name": "Lyncon",
+      "end": "2027-12-31",
+      "position": "Zagueiro",
+      "type": "vínculo profissional; retorno de empréstimo",
+      "status": "cruzamento parcial",
+      "sources": [
+        "lynconReturn",
+        "lynconContract",
+        "lynconLoan"
+      ],
+      "note": "Retorno do CRB noticiado pelo GE; vínculo com o Vasco até dezembro de 2027. Dia 31 convencionado para fim de ano; registro BIRA/BID pendente. Guia de janeiro de 2026 indicava prazo anterior de 30/11/2026.",
+      "birthDate": "2005-05-07",
+      "ageSources": [
+        "dobLyncon"
+      ],
+      "ageChecked": "2026-12-05",
+      "fullName": "Lyncon Correa Gonçalves",
+      "aliases": [
+        "Lyncon"
+      ],
+      "nameSources": [
+        "nameLyncon"
+      ],
+      "preferredAlias": "Lyncon",
+      "nationalityCode": "BR",
+      "nationality": "Brasil",
+      "positionSources": [
+        "lynconReturn"
+      ],
+      "returnFromLoan2027": true,
+      "loanedOutAt2026": true,
+      "loanStatus2027": "Retorno do CRB noticiado",
+      "contractSituation2027": "Retorno do CRB noticiado pelo GE; vínculo com o Vasco até dezembro de 2027. Dia 31 convencionado para fim de ano; registro BIRA/BID pendente. Guia de janeiro de 2026 indicava prazo anterior de 30/11/2026."
     }
   ],
   "returns": [
@@ -3759,16 +3806,19 @@
     },
     {
       "name": "Lyncon",
-      "destination": "Alagoas",
+      "destination": "CRB (AL)",
       "start": "2026-02-03",
       "end": "2026-11-30",
       "position": "Zagueiro",
-      "type": "empréstimo indicado",
-      "status": "referência não verificada",
+      "type": "empréstimo encerrado em 2026",
+      "status": "retorno noticiado",
       "sources": [
-        "image"
+        "image",
+        "lynconReturn",
+        "lynconContract",
+        "lynconLoan"
       ],
-      "note": "Retorno efetivo não confirmado.",
+      "note": "Retorno do CRB noticiado pelo GE; vínculo com o Vasco até dezembro de 2027. Dia 31 convencionado para fim de ano; registro BIRA/BID pendente. Guia de janeiro de 2026 indicava prazo anterior de 30/11/2026.",
       "birthDate": "2005-05-07",
       "ageSources": [
         "dobLyncon"
@@ -4036,6 +4086,10 @@
     {
       "date": "2026-12-12",
       "note": "Comunicado oficial de 11/12/2026: Phillipe Gabriel (31/12/2031 → 31/12/2029); Riquelme Avellar (31/07/2028 → 31/12/2030); Euder (31/03/2027 → 31/12/2028); Mateus Carvalho (Cocão) (31/12/2029 → 31/12/2029). Dia 31 de dezembro convencionado para anúncios de fim de ano sem dia específico; BIRA/BID pendentes. Phillipe Gabriel: substituída previsão anterior de 2031 pelo prazo anunciado de 2029. Sem duplicação."
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Lyncon incluído na relação principal (dezembro de 2027, dia 31 convencionado), retorno do CRB atualizado na seção de empréstimos; registro oficial pendente."
     }
   ],
   "ageChecked": "2026-12-06"
