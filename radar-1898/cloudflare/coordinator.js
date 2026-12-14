@@ -10,6 +10,7 @@ const SOURCES={
  youtube_colina_em_foco:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCmUrA7zBGjIUvWcGVYsRvGQ',name:'Colina em Foco',channelId:'UCmUrA7zBGjIUvWcGVYsRvGQ'},
  youtube_oh_vasco:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCIqEszK87UANT5tj8RCyGFg',name:'Oh Vida Oh Vasco',channelId:'UCIqEszK87UANT5tj8RCyGFg'},
  youtube_atencao_vascainos:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCRfPAk1AyQXr0VHVHFtaaag',name:'Atenção Vascaínos',channelId:'UCRfPAk1AyQXr0VHVHFtaaag'},
+ youtube_fanatico_vascaino:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCmfCqii97QZdcQ6d5qyz4GA',name:'Fanático Vascaíno',channelId:'UCmfCqii97QZdcQ6d5qyz4GA'},
  youtube_cazetv:{kind:'youtube',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCZiYbVptd3PVPf4f6eR6UaQ',name:'CazéTV',channelId:'UCZiYbVptd3PVPf4f6eR6UaQ'}
 };
 // Independent indexed searches: three balanced groups, strict publisher allowlist.
