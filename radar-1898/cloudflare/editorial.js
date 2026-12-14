@@ -23,6 +23,7 @@ function canonical_(s){return String(s).replace(/^https?:\/\/(?:www\.)?(?:fxtwit
 const EXCLUDED_PORTALS=['netvasco.com.br','supervasco.com','supervasco.com.br'];
 function portalExcluded_(publisher,site,url){
  const name=norm_(publisher);
+ if(/\b(?:youtube|youtu be)\b/.test(name)||/https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(String(url||'')))return true;
  const address=v=>/^https?:\/\//i.test(String(v||''))?String(v):'https://'+String(v||'');
  return /^(?:net\s*vasco|super\s*vasco)\b/.test(name)||EXCLUDED_PORTALS.some(d=>isHost_(address(site),d)||isHost_(address(url),d));
 }

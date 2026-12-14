@@ -113,9 +113,9 @@ function relatedText(a,b){
 export function message(n,meta={}){
  const when=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Belem',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(n.stamp));
  const head='💢 RADAR VASCAÍNO 1898 | '+n.category.toUpperCase()+'\n\n'+(n.updateReason?'🆕 ATUALIZAÇÃO — '+n.updateReason+'\n\n':'');
- const linkLabel=n.profileOnly?'🔗 Perfil da fonte (link direto indisponível)':n.indexed&&!articleUrl_(n.url)?'🔗 Notícia indexada':'🔗 Link original';
+ const linkLabel=!n.url?'🔗 Fonte: '+(n.site||n.publisher):n.profileOnly?'🔗 Perfil da fonte (link direto indisponível)':n.indexed&&!articleUrl_(n.url)?'🔗 Notícia indexada':'🔗 Link original';
  const excerptNote=n.x||n.ig?'\n📱 Trecho recebido por notificação; confira a publicação na fonte.':'';
- const foot=excerptNote+'\n\n📰 Fonte: '+n.publisher+'\n🔎 '+n.status+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+' (Belém)\n\n'+linkLabel+':\n'+n.url;
+ const foot=excerptNote+'\n\n📰 Fonte: '+n.publisher+'\n🔎 '+n.status+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+'\n\n'+(n.url?linkLabel+':\n'+n.url:linkLabel);
  const parts=[n.body||n.title];
  for(const value of [n.desc,n.evidence,meta.description]){
   const t=plain_(value);
@@ -146,14 +146,18 @@ async function directMeta(n){
  }catch{return {photo,description:''};}
 }
 async function deliver(env,n){
- const meta=await directMeta(n),photo=photoUrl_(meta.photo),msg=message(n,meta);
+ const meta=await directMeta(n),photo=photoUrl_(meta.photo);
+ // Indexed Google RSS URLs are opaque and extremely long: do not show or preview them.
+ const indexedOpaque=n.indexed&&!articleUrl_(n.url);
+ const display={...n,url:indexedOpaque?'':n.url};
+ const msg=message(display,meta);
  // A long alert becomes one copyable text message with requested link preview.
  if(photo&&msg.length<=1024){
   const r=await tg(env,'sendPhoto',{chat_id:env.TELEGRAM_CHAT_ID,photo,caption:msg});
   if(r.ok)return {...r,kind:'photo'};
   if(!r.rejected||![400,413,415].includes(r.code))return r;
  }
- const r=await tg(env,'sendMessage',{chat_id:env.TELEGRAM_CHAT_ID,text:msg,link_preview_options:{url:n.url,prefer_large_media:true,show_above_text:true}});
+ const r=await tg(env,'sendMessage',{chat_id:env.TELEGRAM_CHAT_ID,text:msg,...(indexedOpaque?{}:{link_preview_options:{url:n.url,prefer_large_media:true,show_above_text:true}})});
  return {...r,kind:'text'};
 }
 export class RadarCoordinator{
