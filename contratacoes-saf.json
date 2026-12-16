@@ -1,10 +1,10 @@
 {
-  "asOf": "2026-12-15",
-  "source": "Arte de levantamento fornecida pelo administrador, atualizada em 15/12/2026. Transcrição; valores aproximados, sem validação individual das fontes originais.",
+  "asOf": "2026-12-16",
+  "source": "Arte de levantamento fornecida pelo administrador, atualizada em 16/12/2026. Transcrição; valores aproximados, sem validação individual das fontes originais. Mosquera: acordo de € 4,5 mi informado pela imprensa, ainda sem anúncio oficial confirmado.",
   "notes": [
     "N/D = taxa não divulgada, não equivale a zero. R$ 0 = sem taxa conhecida ou dívida perdoada.",
     "Valores históricos estimados; salários e encargos não somados. Maxime: € 1,5 mi de valor fixo; David: compra renegociada em 2025. Gabriel Pereira: € 1,5 mi pelo empréstimo; compra futura e abatimento não confirmados.",
-    "Robert Renan e Lucas Rodrigues integram o total identificado segundo a arte; Cuiabano é projeção. Léo Jardim: divergência de moeda original nas fontes. Fontes mencionadas na arte: ge, ESPN, UOL, Lance!, O Dia, Record e comunicados dos clubes. URLs individuais ainda pendentes."
+    "Robert Renan e Lucas Rodrigues integram o total identificado segundo a arte; Cuiabano e Henry Mosquera são projeções. Mosquera: acordo noticiado por € 4,5 mi, ainda por detalhes; conversão estimada a R$ 6,15/€. Léo Jardim: divergência de moeda original nas fontes. Fontes mencionadas na arte: ge, ESPN, UOL, Lance!, O Dia, Record e comunicados dos clubes. URLs individuais ainda pendentes."
   ],
   "directors": [
     {
@@ -725,6 +725,14 @@
               "original": "€ 4,5 mi",
               "brlMillions": 27.675,
               "status": "identificado segundo a arte"
+            },
+            {
+              "player": "Henry Mosquera",
+              "mode": "C*",
+              "original": "€ 4,5 mi",
+              "brlMillions": 27.675,
+              "status": "projeção",
+              "sourceUrl": "https://www.netvasco.com.br/n/398456/vasco-aceita-contraproposta-do-red-bull-bragantino-por-mosquera-e-negocio-esta-por-detalhes"
             }
           ]
         },
