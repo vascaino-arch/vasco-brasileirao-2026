@@ -63,20 +63,34 @@ test('long copy-ready text keeps visible link and fits Telegram with intact Unic
 });
 test('long titles remain comparable across publishers and new body details pass',()=>{
  const title='Vasco negocia contratação do atacante Teste Silva '+Array.from({length:50},(_,i)=>'palavra'+i).join(' ');
- const n={id:'a',title,body:title,status:'Em apuração / negociação',category:'Mercado da bola',stamp:Date.now()};
+ const n={id:'a',title,body:title,publisher:'ESPN Brasil',site:'https://espn.com.br/',status:'Em apuração / negociação',category:'Mercado da bola',stamp:Date.now()};
  const h=[record_(n)];assert.ok(h[0].title.length>180);
  assert.equal(duplicate_({...n,id:'b'},h),true);
- const update={...n,id:'b',body:title+' '+'texto '.repeat(250)+'Proposta de 12 milhões por 3 anos'};
- assert.equal(duplicate_(update,h),false);assert.equal(update.updateReason,'Novos detalhes na fonte');
+ const update={...n,id:'b',publisher:'Terra',site:'https://terra.com.br/',body:title+' '+'texto '.repeat(250)+'Proposta de 12 milhões por 3 anos'};
+ assert.equal(duplicate_(update,h),false);assert.equal(update.updateReason,'Fonte relevante trouxe novos detalhes');
  assert.equal(duplicate_({...update,id:'c'},[...h,record_(update)]),true);
 });
 test('new amount, contract term and denial pass; repetition does not',()=>{
- const make=(title,id)=>({title,id,...classify_({title,dedicated:true}),stamp:Date.now()});
+ const make=(title,id,publisher='ESPN Brasil',site='https://espn.com.br/')=>({title,id,publisher,site,...classify_({title,dedicated:true}),stamp:Date.now()});
  const first=make('Vasco negocia Teste Silva por 5 milhões','a');const history=[record_(first)];
  assert.equal(duplicate_(make(first.title,'b'),history),true);
- const value=make('Vasco negocia Teste Silva por 7 milhões','c');assert.equal(duplicate_(value,history),false);history.push(record_(value));
- const term=make('Vasco negocia Teste Silva por 7 milhões por 3 anos','d');assert.equal(duplicate_(term,history),false);history.push(record_(term));
- const denial=make('Vasco nega proposta por Teste Silva de 7 milhões por 3 anos','e');assert.equal(duplicate_(denial,history),false);
+ const sameSource=make('Vasco negocia Teste Silva por 7 milhões','c');assert.equal(duplicate_(sameSource,history),true);
+ const value=make('Vasco negocia Teste Silva por 7 milhões','d','Terra','https://terra.com.br/');assert.equal(duplicate_(value,history),false);history.push(record_(value));
+ const term=make('Vasco negocia Teste Silva por 7 milhões por 3 anos','e','LANCE!','https://lance.com.br/');assert.equal(duplicate_(term,history),false);history.push(record_(term));
+ const denial=make('Vasco nega proposta por Teste Silva de 7 milhões por 3 anos','f','ge','https://ge.globo.com/');assert.equal(duplicate_(denial,history),false);
+});
+test('different wording about the same transfer is one story',()=>{
+ const a={id:'a',title:'Vasco chega a acordo com o Red Bull Bragantino e acerta a contratação de Mosquera; veja os detalhes',publisher:'ESPN Brasil',site:'https://espn.com.br/',stamp:Date.now(),...classify_({title:'Vasco chega a acordo com o Red Bull Bragantino e acerta a contratação de Mosquera',dedicated:true})};
+ const b={id:'b',title:'Vasco acerta contratação de atacante ex-Red Bull Bragantino até 2030',publisher:'Terra',site:'https://terra.com.br/',stamp:Date.now(),...classify_({title:'Vasco acerta contratação de atacante ex-Red Bull Bragantino até 2030',dedicated:true})};
+ assert.equal(duplicate_(b,[record_(a)]),false);assert.equal(b.updateReason,'Fonte relevante trouxe novos detalhes');
+ const repeat={...b,id:'c',publisher:'LANCE!',site:'https://lance.com.br/'};
+ assert.equal(duplicate_(repeat,[record_(a),record_(b)]),true);
+});
+test('social text preserves a validated native permalink',()=>{
+ const x=socialCandidate('x',event('Vasco anuncia reforço https://x.com/sergiostn_/status/123'),Date.now());
+ assert.equal(x.url,'https://x.com/sergiostn_/status/123');assert.equal(x.profileOnly,false);
+ const ig=socialCandidate('instagram',event('Vasco anuncia reforço https://www.instagram.com/p/Example/',{handle:'canaldopedrosa',kind:'post'}),Date.now());
+ assert.equal(ig.url,'https://www.instagram.com/p/Example/');assert.equal(ig.profileOnly,false);
 });
 test('authentication failure never reaches coordinator or Telegram',async()=>{
  const h=harness();assert.equal((await h.post(event(),'x',{'X-Radar-Secret':'wrong'})).status,401);
