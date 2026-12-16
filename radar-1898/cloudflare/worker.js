@@ -1,4 +1,4 @@
-import {decodeSocial} from './social.js';
+import {decodeSocialPayload} from './social.js';
 import {RadarCoordinator} from './coordinator.js';
 export {RadarCoordinator};
 // Radar 1898 — Cloudflare Workers Free, RSS diagnostics and bounded payload.
@@ -96,6 +96,9 @@ async function cycle(env){
 }
 
 function coordinator(env){return env.RADAR_COORDINATOR.get(env.RADAR_COORDINATOR.idFromName('radar-1898-single-publisher'));}
+function socialError(error,status){
+ return Response.json({ok:false,error,outcome:error},{status,headers:{'Cache-Control':'no-store'}});
+}
 async function scheduledV4(env){
  if(!env.RADAR_COORDINATOR)return cycle(env);
  try{
@@ -109,19 +112,26 @@ async function scheduledV4(env){
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(scheduledV4(env));},
  async fetch(request,env){
-  if(!request||new URL(request.url).pathname==='/')return new Response('Radar 1898 — collector v4.6, strict deduplication, concise briefs and social permalinks.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'4.6'}});
+  if(!request||new URL(request.url).pathname==='/')return new Response('Radar 1898 — collector v4.7, actionable MacroDroid diagnostics and social delivery outcomes.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'4.7'}});
   const social=new URL(request.url).pathname.match(/^\/social\/(x|instagram)$/);
   if(social){
-   if(request.method!=='POST')return new Response('Method not allowed',{status:405});
+   if(request.method!=='POST')return socialError('method_not_allowed',405);
    const platform=social[1],secret=platform==='x'?env.X_PUSH_SECRET:env.IG_PUSH_SECRET;
-   if(!secret||secret.length<32||request.headers.get('X-Radar-Secret')!==secret)return new Response('Unauthorized',{status:401});
-   if(!env.RADAR_COORDINATOR)return new Response('Unavailable',{status:503});
-   if(Number(request.headers.get('Content-Length')||0)>16000)return new Response('Too large',{status:413});
+   if(!secret||secret.length<32||request.headers.get('X-Radar-Secret')!==secret)return socialError('unauthorized',401);
+   if(!env.RADAR_COORDINATOR)return socialError('coordinator_unavailable',503);
+   if(Number(request.headers.get('Content-Length')||0)>16000)return socialError('payload_too_large',413);
+   if(!request.body)return socialError('invalid_event',400);
+   let raw;
    try{
-    const raw=await readBounded(request,16000),event=decodeSocial(raw,request.headers.get('Content-Type')||'');
-    if(!event)return Response.json({ok:false,error:'invalid_event'},{status:400});
+    raw=await readBounded(request,16000);
+   }catch(e){
+    return e?.message==='RESPONSE_TOO_LARGE'?socialError('payload_too_large',413):socialError('body_unreadable',400);
+   }
+   const {event,error}=decodeSocialPayload(raw,request.headers.get('Content-Type')||'');
+   if(error)return socialError(error,error==='unsupported_content_type'?415:error==='payload_too_large'?413:400);
+   try{
     return await coordinator(env).fetch('https://internal/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform,event})});
-   }catch{return Response.json({ok:false,error:'social_transport'},{status:503});}
+   }catch{return socialError('social_transport',503);}
   }
   const path=new URL(request.url).pathname,match=path.match(/^\/internal\/radar\/(status|prepare|activate|submit|control|export-pause)$/);
   if(!match)return new Response('Not found',{status:404});
