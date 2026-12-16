@@ -44,7 +44,7 @@ function layout(data){
  y+=noteH+9;
  const references=['ge','ESPN','UOL','Lance!','O Dia','Record','comunicados oficiais dos clubes'];
  const sourceHosts=[...new Set(all.flatMap(r=>{try{return r.sourceUrl?[new URL(r.sourceUrl).hostname.replace(/^www\./,'')]:[];}catch(e){return [];}}))];
- const sourceLines=['Referências citadas no levantamento original: '+references.join(' · ')+'.', 'Origem: arte do administrador atualizada em '+data.asOf.split('-').reverse().join('/')+'; valores aproximados. Mosquera: acordo noticiado, pendente de formalização; valor em reais estimado.', ...(sourceHosts.length?['Domínios com links individuais na base: '+sourceHosts.join(' · ')+'.']:[])].flatMap(s=>wrap(s,180));
+ const sourceLines=['Referências citadas no levantamento original: '+references.join(' · ')+'.', 'Origem: arte do administrador atualizada em '+data.asOf.split('-').reverse().join('/')+'; valores aproximados. Mosquera: contratação informada pelo administrador; anúncio oficial não confirmado nesta base; valor em reais estimado.', ...(sourceHosts.length?['Domínios com links individuais na base: '+sourceHosts.join(' · ')+'.']:[])].flatMap(s=>wrap(s,180));
  const sourceH=38+sourceLines.length*17;rect(margin,y,W-2*margin,sourceH,'#191f27',5);txt(margin+10,y+20,'FONTES DOS VALORES E PESQUISAS',15,'#f4c85e',true);
  sourceLines.forEach((line,i)=>txt(margin+10,y+39+i*17,line,12,'#e0e4e8'));
  y+=sourceH+12;logo(margin,y);txt(W-margin,y+18,'Levantamento do administrador · transcrição ainda sem auditoria individual',11,'#b7bec8',false,'right');H=y+40;
