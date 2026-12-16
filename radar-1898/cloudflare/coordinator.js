@@ -94,11 +94,11 @@ async function hash(s){
 }
 function safeRecord(x){
  if(!x||typeof x.title!=='string'||!Number.isFinite(x.stamp)||typeof x.id!=='string')return null;
- return {id:text(x.id,80),title:text(x.title,700),status:text(x.status,120),category:text(x.category,100),detail:text(x.detail,100),facts:Array.isArray(x.facts)?x.facts.filter(v=>typeof v==='string').slice(0,9).map(v=>text(v,55)):undefined,stamp:x.stamp};
+ return {id:text(x.id,80),title:text(x.title,700),publisher:text(x.publisher,140),site:text(x.site,300),official:x.official===true,status:text(x.status,120),category:text(x.category,100),detail:text(x.detail,100),facts:Array.isArray(x.facts)?x.facts.filter(v=>typeof v==='string').slice(0,9).map(v=>text(v,55)):undefined,stamp:x.stamp};
 }
 function cleanCandidate(x){
  if(!x||!saneUrl(x.url)||typeof x.title!=='string'||!x.title.trim()||!Number.isFinite(x.stamp)||portalExcluded_(x.publisher,x.site,x.url))return null;
- return {id:text(x.id,80),title:text(x.title,700),url:canonical_(x.url),publisher:text(x.publisher,140),stamp:x.stamp,desc:text(x.desc,3500),body:text(x.body,4096),evidence:text(x.evidence,1500),photo:photoUrl_(x.photo),category:text(x.category,100),status:text(x.status,140),dedicated:x.dedicated===true,official:x.official===true,indexed:x.indexed===true,x:x.x===true,ig:x.ig===true,profileOnly:x.profileOnly===true,receivedOnly:x.receivedOnly===true};
+ return {id:text(x.id,80),title:text(x.title,700),url:canonical_(x.url),publisher:text(x.publisher,140),site:text(x.site,300),stamp:x.stamp,desc:text(x.desc,3500),body:text(x.body,4096),evidence:text(x.evidence,1500),photo:photoUrl_(x.photo),category:text(x.category,100),status:text(x.status,140),dedicated:x.dedicated===true,official:x.official===true,indexed:x.indexed===true,x:x.x===true,ig:x.ig===true,profileOnly:x.profileOnly===true,receivedOnly:x.receivedOnly===true};
 }
 function compact(h,now){return h.filter(x=>x.stamp>=now-TTL).slice(-MAX);}
 function defaults(){return {mode:'relay',startAt:0,history:[],pauseCollection:false,pausePublication:false,health:{},uncertain:0,lastDelivery:null};}
@@ -141,19 +141,27 @@ function relatedText(a,b){
  const common=[...sa].filter(k=>sb.has(k)).length;
  return common/Math.min(sa.size,sb.size)>.85&&Math.min(sa.size,sb.size)/Math.max(sa.size,sb.size)>.75;
 }
+function conciseText(n,meta){
+ const title=plain_(n.title).replace(/\s*\[sem link direto\]\s*$/i,'').trim();
+ const raw=[n.body,n.desc,n.evidence,meta.description].map(plain_).filter(Boolean).join(' ');
+ const cleaned=raw.replace(/https?:\/\/\S+/g,' ').replace(/\s+/g,' ').trim();
+ const candidates=cleaned.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
+ const details=[];
+ for(const sentence of candidates){
+  const value=sentence.trim();
+  if(!value||relatedText(title,value)||details.some(x=>relatedText(x,value)))continue;
+  if(/\b(?:leia mais|veja tambem|clique aqui|siga-nos|assine|publicidade)\b/i.test(value))continue;
+  details.push(value);if(details.length===2)break;
+ }
+ return cutText(title,360)+(details.length?'\n\n'+cutText(details.join(' '),700):'');
+}
 export function message(n,meta={}){
  const when=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Belem',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(n.stamp));
  const head='💢 RADAR VASCAÍNO 1898 | '+n.category.toUpperCase()+'\n\n'+(n.updateReason?'🆕 ATUALIZAÇÃO — '+n.updateReason+'\n\n':'');
  const linkLabel=!n.url?'🔗 Fonte: '+(n.site||n.publisher):n.profileOnly?'🔗 Perfil da fonte (link direto indisponível)':n.indexed&&!articleUrl_(n.url)?'🔗 Notícia indexada':'🔗 Link original';
  const excerptNote=n.x||n.ig?'\n📱 Trecho recebido por notificação; confira a publicação na fonte.':'';
  const foot=excerptNote+'\n\n📰 Fonte: '+n.publisher+'\n🔎 '+n.status+'\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+when+'\n\n'+(n.url?linkLabel+':\n'+n.url:linkLabel);
- const parts=[n.body||n.title];
- for(const value of [n.desc,n.evidence,meta.description]){
-  const t=plain_(value);
-  if(!t||parts.some(p=>relatedText(p,t)))continue;
-  parts.push(t);
- }
- return head+cutText(parts.join('\n\n'),4096-head.length-foot.length)+foot;
+ return head+conciseText(n,meta)+foot;
 }
 function publicDescription(html){
  const head=String(html||'').slice(0,200000).split(/<\/head\s*>/i)[0],values={};
@@ -303,6 +311,9 @@ export class RadarCoordinator{
    if(sent>=5||uncertain||rejected||Date.now()-now>40000)break;
    const n=cleanCandidate(raw);
    if(!n||n.stamp<now-R.maxAgeMs||n.stamp>now+300000||(!trusted&&n.stamp<s.startAt)){invalid++;continue;}
+   // Never publish a source-only pill. Opaque indexed URLs have no verified
+   // destination here; a later direct-feed item remains eligible.
+   if(n.indexed&&!articleUrl_(n.url)){invalid++;continue;}
    if(!trusted){const cl=classify_(n);if(!cl){invalid++;continue;}Object.assign(n,cl);n.id=await hash(n.url);}
    if(!n.id||!n.category||!n.status){invalid++;continue;}
    if(duplicate_(n,s.history)){duplicates++;continue;}
