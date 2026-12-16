@@ -1,4 +1,4 @@
-import {socialCandidate} from './social.js';
+import {inspectSocialCandidate} from './social.js';
 import {R,plain_,norm_,esc_,canonical_,isHost_,portalExcluded_,classify_,duplicate_,record_,photoUrl_,httpsKnown_,articleUrl_,ogPhoto_} from './editorial.js';
 
 // Pilot, OFF until migration is explicitly completed. One named object owns the history.
@@ -279,11 +279,11 @@ export class RadarCoordinator{
    const finish=async(payload,status=200)=>{
     const outcome=payload.error||(payload.duplicate||payload.duplicates?'duplicate':payload.sent?'sent':payload.uncertain?'delivery_uncertain':payload.rejected?'delivery_rejected':'invalid_event');
     s.socialEvents={...(s.socialEvents||{}),[platform]:{at:Date.now(),outcome}};
-    await this.save(s);return json(payload,status);
+    await this.save(s);return json({...payload,outcome},status);
    };
    if(s.mode!=='active'||s.pauseCollection||s.pausePublication)return finish({ok:false,error:'paused_or_inactive'},409);
-   const n=socialCandidate(platform,v.event,now);
-   if(!n)return finish({ok:false,error:'not_allowed_or_invalid'},400);
+   const {candidate:n,error}=inspectSocialCandidate(platform,v.event,now);
+   if(error)return finish({ok:false,error},400);
    n.id=await hash(n.idSeed);
    const day=new Date(now).toISOString().slice(0,10);
    if(!s.social||s.social.day!==day)s.social={day,x:0,instagram:0};
