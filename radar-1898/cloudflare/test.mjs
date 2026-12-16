@@ -8,11 +8,12 @@ import {classify_, duplicate_, record_} from './editorial.js';
 // Every request is intercepted. These tests cannot publish to Telegram.
 const realFetch=globalThis.fetch;
 const secret='test-only-'.repeat(4);
+const igSecret='test-instagram-'.repeat(3);
 const event=(text='Vasco negocia contratação do atacante Teste Silva por 5 milhões',extra={})=>({handle:'sergiostn_',kind:'post',public:true,text,...extra});
 function harness({state={},telegram='ok'}={}){
  const stored={mode:'active',startAt:Date.now()-3600000,history:[],health:{},uncertain:0,...state};
  let current=structuredClone(stored);const calls=[];
- const env={TELEGRAM_BOT_TOKEN:'123:test',TELEGRAM_CHAT_ID:'-123',X_PUSH_SECRET:secret,IG_PUSH_SECRET:secret,CF_RELAY_SECRET:secret};
+ const env={TELEGRAM_BOT_TOKEN:'123:test',TELEGRAM_CHAT_ID:'-123',X_PUSH_SECRET:secret,IG_PUSH_SECRET:igSecret,CF_RELAY_SECRET:secret};
  const ctx={storage:{get:async()=>structuredClone(current),put:async(_,v)=>{current=structuredClone(v);}}};
  const c=new RadarCoordinator(ctx,env);
  env.RADAR_COORDINATOR={idFromName:n=>n,get:()=>({fetch:(url,init)=>c.fetch(new Request(url,init))})};
@@ -23,8 +24,9 @@ function harness({state={},telegram='ok'}={}){
   if(telegram==='rejected')return Response.json({ok:false,error_code:400},{status:400});
   return Response.json({ok:true,result:{message_id:1}});
  };
- const post=(v=event(),platform='x',headers={})=>worker.fetch(new Request('https://test/social/'+platform,{method:'POST',headers:{'Content-Type':'application/json','X-Radar-Secret':secret,...headers},body:JSON.stringify(v)}),env);
- return {c,env,calls,post,state:()=>current};
+ const postRaw=(body,platform='x',headers={})=>worker.fetch(new Request('https://test/social/'+platform,{method:'POST',headers:{'Content-Type':'text/plain','X-Radar-Secret':platform==='x'?secret:igSecret,...headers},body}),env);
+ const post=(v=event(),platform='x',headers={})=>postRaw(JSON.stringify(v),platform,{'Content-Type':'application/json',...headers});
+ return {c,env,calls,post,postRaw,state:()=>current};
 }
 test.afterEach(()=>{globalThis.fetch=realFetch;});
 
@@ -93,13 +95,40 @@ test('social text preserves a validated native permalink',()=>{
  assert.equal(ig.url,'https://www.instagram.com/p/Example/');assert.equal(ig.profileOnly,false);
 });
 test('authentication failure never reaches coordinator or Telegram',async()=>{
- const h=harness();assert.equal((await h.post(event(),'x',{'X-Radar-Secret':'wrong'})).status,401);
+ const h=harness();
+ const response=await h.post(event(),'instagram',{'X-Radar-Secret':secret});
+ assert.equal(response.status,401);
+ assert.deepEqual(await response.json(),{ok:false,error:'unauthorized',outcome:'unauthorized'});
  assert.equal(h.calls.length,0);assert.equal(h.state().socialEvents,undefined);
+});
+test('malformed or grouped MacroDroid notifications return safe distinct outcomes',async()=>{
+ const h=harness();
+ for(const [input,headers,status,outcome] of [
+  ['Sérgio Santana\npublic\nconteúdo',{},400,'invalid_event'],
+  ['Novas notificações do post para Canal do Pedrosa e Sergio Santana\npost\npublic\ntexto',{},400,'grouped_notification'],
+  ['{}',{'Content-Type':'application/xml'},415,'unsupported_content_type'],
+  ['a'.repeat(16001),{},413,'payload_too_large'],
+ ]){
+  const response=await h.postRaw(input,'x',headers);
+  assert.equal(response.status,status);
+  assert.deepEqual(await response.json(),{ok:false,error:outcome,outcome});
+ }
+ assert.equal(h.calls.length,0);
+ assert.equal(h.state().socialEvents,undefined);
+});
+test('MacroDroid plain text reaches Telegram by both routes',async()=>{
+ const h=harness();
+ const x=await h.postRaw('Canal do Pedrosa\npost\npublic\nVasco negocia um novo goleiro','x',{'Content-Type':'text/plain; charset=UTF-8'});
+ const ig=await h.postRaw('canaldopedrosa\nreel\npublic\nVasco divulga fotos do treino','instagram');
+ assert.equal((await x.json()).outcome,'sent');
+ assert.equal((await ig.json()).outcome,'sent');
+ assert.equal(h.calls.length,2);
 });
 test('concurrent duplicate notifications send once, persist diagnostic and consume one quota',async()=>{
  const h=harness();const replies=await Promise.all([h.post(),h.post()]);
  const bodies=await Promise.all(replies.map(r=>r.json()));
  assert.equal(bodies.reduce((sum,x)=>sum+x.sent,0),1);assert.equal(h.calls.length,1);
+ assert.deepEqual(bodies.map(x=>x.outcome).sort(),['duplicate','sent']);
  assert.equal(h.state().social.x,1);assert.equal(h.state().socialEvents.x.outcome,'duplicate');
  assert.ok(h.state().lastSocial.at);assert.equal(h.state().history.length,1);
  assert.match(h.calls[0].body.text,/Trecho recebido/);
@@ -111,20 +140,34 @@ test('Instagram pilot uses same publisher and keeps visible source URL',async()=
 });
 test('pause, unknown profile and daily cap have persisted diagnostic',async()=>{
  let h=harness({state:{pausePublication:true}});assert.equal((await h.post()).status,409);assert.equal(h.state().socialEvents.x.outcome,'paused_or_inactive');assert.equal(h.calls.length,0);
- h=harness();assert.equal((await h.post(event(undefined,{handle:'unknown'}))).status,400);assert.equal(h.state().socialEvents.x.outcome,'not_allowed_or_invalid');assert.equal(h.calls.length,0);
+ h=harness();assert.equal((await h.post(event(undefined,{handle:'unknown'}))).status,400);assert.equal(h.state().socialEvents.x.outcome,'source_not_allowed');assert.equal(h.calls.length,0);
  h=harness({state:{social:{day:new Date().toISOString().slice(0,10),x:150,instagram:0}}});assert.equal((await h.post()).status,429);assert.equal(h.state().socialEvents.x.outcome,'daily_cap');assert.equal(h.calls.length,0);
+});
+test('policy rejects irrelevant, private, and stale content without returning request data',async()=>{
+ const h=harness();
+ for(const [body,platform,outcome] of [
+  [event('publicou uma foto',{handle:'canaldopedrosa'}),'instagram','not_relevant'],
+  [event('mensagem direta sobre o Vasco'),'x','non_public_notification'],
+  [event(undefined,{published_at:'2000-01-01'}),'x','post_outside_window'],
+ ]){
+  const response=await h.post(body,platform);
+  assert.equal(response.status,400);
+  assert.deepEqual(await response.json(),{ok:false,error:outcome,outcome});
+  assert.equal(h.state().socialEvents[platform].outcome,outcome);
+ }
+ assert.equal(h.calls.length,0);
 });
 test('known duplicate after daily quota remains a successful no-op',async()=>{
  const h=harness();await h.post();const state=h.state();state.social.x=150;
  const again=harness({state});const r=await (await again.post()).json();assert.equal(r.duplicate,true);assert.equal(again.calls.length,0);
 });
 test('ambiguous Telegram delivery remains reserved and does not resend',async()=>{
- const h=harness({telegram:'uncertain'});assert.equal((await (await h.post()).json()).uncertain,1);
+ const h=harness({telegram:'uncertain'});assert.equal((await (await h.post()).json()).outcome,'delivery_uncertain');
  assert.equal(h.state().socialEvents.x.outcome,'delivery_uncertain');assert.equal(h.state().history.length,1);
  await h.post();assert.equal(h.calls.length,1);
 });
 test('explicit Telegram rejection is diagnosed and does not retain a reservation',async()=>{
- const h=harness({telegram:'rejected'});assert.equal((await (await h.post()).json()).rejected,1);
+ const h=harness({telegram:'rejected'});assert.equal((await (await h.post()).json()).outcome,'delivery_rejected');
  assert.equal(h.state().socialEvents.x.outcome,'delivery_rejected');assert.equal(h.state().history.length,0);
 });
 test('status reports diagnostic without storing notification text or secrets',async()=>{
