@@ -62,10 +62,18 @@ function storyRelated_(n,x){
  const a=storyTokens_(n.title),b=storyTokens_(x.title);
  const shared=a.filter(w=>b.includes(w)),min=Math.min(a.length,b.length),union=new Set(a.concat(b)).size;
  if(min<2||!union||!shared.some(w=>!STORY_GENERIC.has(w)))return false;
+ const marketStory=market.includes(n.category)&&market.includes(x.category);
+ const sharedSpecific=shared.filter(w=>!STORY_GENERIC.has(w));
  return (shared.length>=3&&shared.length/min>=.75&&shared.length/union>=.42)||
-        (shared.length>=2&&shared.length===min&&shared.length/union>=.5&&shared.some(w=>['negoci','contrat','renov','assin','acerto','proposta'].includes(w)));
+        (shared.length>=2&&shared.length===min&&shared.length/union>=.5&&shared.some(w=>['negoci','contrat','renov','assin','acerto','proposta'].includes(w)))||
+        (marketStory&&shared.length>=4&&shared.length/min>=.5&&sharedSpecific.length>=2&&shared.some(w=>['negoci','contrat','renov','assin','acerto','proposta'].includes(w)));
 }
 function editorialStage_(s){return /Desmentido|negativa/.test(s||'')?'denial':/apuração|negociação/.test(s||'')?'rumor':'report';}
+function majorSource_(n){
+ if(n.official)return true;
+ const values=[n.publisher,n.site,n.url].map(v=>norm_(v)).join(' ');
+ return R.domains.some(d=>values.includes(norm_(d)))||/\b(?:ge|sportv|espn brasil|uol|lance|estadao|o globo|itatiaia|cnn brasil|gazeta esportiva|terra|band|r7|o dia|radio tupi|cazetv)\b/.test(values);
+}
 function editorialFacts_(n){
  // Google News descriptions often contain lists of other articles, not summaries.
  // Use the actual headline, social text and direct RSS excerpt only.
@@ -105,8 +113,10 @@ function duplicate_(n,h){
  const last=matches[matches.length-1],oldStage=editorialStage_(last.status);
  const alreadyStage=matches.some(x=>editorialStage_(x.status)===stage);
  const exactPrior=matches.some(x=>norm_(x.title)===norm_(n.title)&&editorialStage_(x.status)===stage);
- if(novel.length){n.updateReason='Novos detalhes na fonte';return false;}
- if(!exactPrior&&!alreadyStage&&(stage==='denial'||(stage==='report'&&oldStage==='rumor'))){
+ const sourceKey=norm_(n.site||n.publisher||'');
+ const newMajorSource=majorSource_(n)&&!matches.some(x=>sourceKey&&sourceKey===norm_(x.site||x.publisher||''));
+ if(novel.length&&newMajorSource){n.updateReason='Fonte relevante trouxe novos detalhes';return false;}
+ if(newMajorSource&&!exactPrior&&!alreadyStage&&(stage==='denial'||(stage==='report'&&oldStage==='rumor'))){
   n.updateReason=stage==='denial'?'Negativa ou desmentido':'Evolução da apuração';return false;
  }
  // Existing same-URL records without evidence remain compatible; preserve new
@@ -114,7 +124,7 @@ function duplicate_(n,h){
  if(n.receivedOnly&&/ANRESF — site institucional/.test(n.publisher||'')&&matches.some(x=>x.id===n.id&&x.detail!==detail_(n.title).slice(0,100)))return false;
  return true;
 }
-function record_(n){return {id:n.id,title:n.title.slice(0,700),status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
+function record_(n){return {id:n.id,title:n.title.slice(0,700),publisher:String(n.publisher||'').slice(0,140),site:String(n.site||'').slice(0,300),official:n.official===true,status:n.status,category:n.category,detail:detail_(n.title).slice(0,100),facts:editorialFacts_(n),stamp:n.stamp};}
 // V3.5: public publisher thumbnails, no paywall bypass or invented images.
 const ARTICLE_HOSTS=[...R.domains,'globoesporte.globo.com','espn.com'];
 const IMAGE_HOSTS=[...ARTICLE_HOSTS,'glbimg.com','espncdn.com','uolcdn.com','globo.com','ytimg.com'];
