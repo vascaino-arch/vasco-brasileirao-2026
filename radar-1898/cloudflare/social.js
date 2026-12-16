@@ -16,29 +16,50 @@ function canonicalHandle_(value,platform){
 }
 
 export function decodeSocial(raw,contentType){
- if(typeof raw!=='string'||raw.length>12000)return null;
- if(contentType.startsWith('application/json')){try{return JSON.parse(raw);}catch{return null;}}
- if(!contentType.startsWith('text/plain'))return null;
+ return decodeSocialPayload(raw,contentType).event||null;
+}
+
+export function decodeSocialPayload(raw,contentType){
+ if(typeof raw!=='string')return {error:'invalid_event'};
+ if(raw.length>12000)return {error:'payload_too_large'};
+ const mediaType=contentType.split(';',1)[0].trim().toLowerCase();
+ if(mediaType==='application/json'){
+  try{
+   const event=JSON.parse(raw);
+   if(event&&typeof event==='object'&&!Array.isArray(event))return {event};
+  }catch{}
+  return {error:'invalid_event'};
+ }
+ if(mediaType!=='text/plain')return {error:'unsupported_content_type'};
  // Plain text avoids JSON escaping problems in the Android client.
  const m=raw.match(/^([^\r\n]{1,100})\r?\n(post|repost|reel)\r?\npublic\r?\n([\s\S]+)$/i);
- if(!m)return null;
+ if(!m)return {error:'invalid_event'};
+ if(/^novas notificacoes do post para\b/.test(norm_(m[1])))return {error:'grouped_notification'};
  const direct=String(m[1]).trim().replace(/^@/,'').toLowerCase();
  const handle=/^[a-z0-9_.]{1,30}$/.test(direct)?direct:X_DISPLAY_ALIASES.get(norm_(m[1]))||'';
- return handle?{handle,kind:m[2].toLowerCase(),public:true,text:m[3]}:null;
+ return handle?{event:{handle,kind:m[2].toLowerCase(),public:true,text:m[3]}}:{error:'source_not_allowed'};
 }
+
 export function socialCandidate(platform,v,now){
- if(!v||v.public!==true||typeof v.text!=='string')return null;
+ return inspectSocialCandidate(platform,v,now).candidate||null;
+}
+
+export function inspectSocialCandidate(platform,v,now){
+ if(!v||typeof v.text!=='string')return {error:'invalid_event'};
+ if(v.public!==true)return {error:'non_public_notification'};
  const handle=canonicalHandle_(v.handle,platform);
  const x=platform==='x',ig=platform==='instagram';
- if(!x&&!ig||!(x?DEFAULT_X:DEFAULT_IG).has(handle))return null;
- if(!(x?['post','repost']:['post','reel']).includes(v.kind))return null;
+ if(!x&&!ig)return {error:'invalid_platform'};
+ if(!(x?DEFAULT_X:DEFAULT_IG).has(handle))return {error:'source_not_allowed'};
+ if(!(x?['post','repost']:['post','reel']).includes(v.kind))return {error:'invalid_post_kind'};
  const full=plain_(v.text).trim();
- if(!full)return null;
+ if(!full)return {error:'empty_post'};
  const title=full.slice(0,650).replace(/[\uD800-\uDBFF]$/,'');
  const body=full.slice(0,4096).replace(/[\uD800-\uDBFF]$/,'');
- if(/\b(mensagem direta|mensagem privada|enviou uma mensagem|enviou-lhe uma mensagem|sent you a message|direct message|reagiu a sua mensagem|solicitacao de mensagem|message request)\b/.test(norm_(full)))return null;
+ if(/\b(mensagem direta|mensagem privada|enviou uma mensagem|enviou-lhe uma mensagem|sent you a message|direct message|reagiu a sua mensagem|solicitacao de mensagem|message request)\b/.test(norm_(full)))return {error:'non_public_notification'};
  const stamp=v.published_at?Date.parse(v.published_at):now;
- if(!Number.isFinite(stamp)||stamp<now-R.maxAgeMs||stamp>now+300000)return null;
+ if(!Number.isFinite(stamp))return {error:'invalid_published_at'};
+ if(stamp<now-R.maxAgeMs||stamp>now+300000)return {error:'post_outside_window'};
  let url='',profile;
  if(x){
   profile='https://x.com/'+handle;
@@ -52,13 +73,13 @@ export function socialCandidate(platform,v,now){
   if(m)url='https://www.instagram.com/'+m[1]+'/'+m[2]+'/';
  }
  const n={title,body,desc:body.length>title.length?body:'',url:url||profile,publisher:(x?'X':'Instagram')+' / @'+handle+' (aviso Android)',stamp,dedicated:false,indexed:false,x,ig,profileOnly:!url,receivedOnly:!v.published_at};
- if(x){const cl=classify_(n);if(!cl)return null;Object.assign(n,cl);}
+ if(x){const cl=classify_(n);if(!cl)return {error:'not_relevant'};Object.assign(n,cl);}
  else{
-  if(!IG_INSTITUTIONAL.has(handle)&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(body)))return null;
+  if(!IG_INSTITUTIONAL.has(handle)&&!/\b(vasco|vascaino[s]?|cruz[- ]maltino[s]?|gigante da colina|sao januario)\b/.test(norm_(body)))return {error:'not_relevant'};
   n.category=['rodrigocapelo','anresf_oficial'].includes(handle)?'SAF e questões jurídicas':(R.topics.find(x=>x[1].test(norm_(title)))||[])[0]||'Comunicados institucionais';
   n.status=IG_INSTITUTIONAL.has(handle)?'Aviso de publicação institucional — conferir perfil ou postagem':'Informação divulgada pela fonte — conferir publicação';
  }
  if(!url)n.title+=' [sem link direto]';
  n.idSeed=url||platform+'|'+handle+'|'+norm_(title);
- return n;
+ return {candidate:n};
 }
