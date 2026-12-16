@@ -42,11 +42,13 @@ export function socialCandidate(platform,v,now){
  let url='',profile;
  if(x){
   profile='https://x.com/'+handle;
-  const m=canonical_(String(v.url||'')).match(/^https:\/\/x\.com\/([a-z0-9_]+)\/status\/(\d+)(?:\?.*)?$/i);
+  const embedded=full.match(/https?:\/\/(?:www\.)?(?:x\.com|twitter\.com|fxtwitter\.com|fixupx\.com)\/[a-z0-9_]+\/status\/\d+(?:\?[^\s]*)?/i)?.[0]||'';
+  const m=canonical_(String(v.url||embedded)).match(/^https:\/\/x\.com\/([a-z0-9_]+)\/status\/(\d+)(?:\?.*)?$/i);
   if(m&&m[1].toLowerCase()===handle)url=profile+'/status/'+m[2];
  }else{
   profile='https://www.instagram.com/'+handle+'/';
-  const m=String(v.url||'').match(/^https:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([a-zA-Z0-9_-]+)\/?(?:\?.*)?$/);
+  const embedded=full.match(/https?:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/[a-zA-Z0-9_-]+\/?(?:\?[^\s]*)?/i)?.[0]||'';
+  const m=String(v.url||embedded).match(/^https:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([a-zA-Z0-9_-]+)\/?(?:\?.*)?$/);
   if(m)url='https://www.instagram.com/'+m[1]+'/'+m[2]+'/';
  }
  const n={title,body,desc:body.length>title.length?body:'',url:url||profile,publisher:(x?'X':'Instagram')+' / @'+handle+' (aviso Android)',stamp,dedicated:false,indexed:false,x,ig,profileOnly:!url,receivedOnly:!v.published_at};
