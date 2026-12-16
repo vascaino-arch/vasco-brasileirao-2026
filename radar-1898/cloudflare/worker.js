@@ -109,7 +109,7 @@ async function scheduledV4(env){
 export default {
  async scheduled(event,env,ctx){ctx.waitUntil(scheduledV4(env));},
  async fetch(request,env){
-  if(!request||new URL(request.url).pathname==='/')return new Response('Radar 1898 — collector v4.5, strict approved YouTube feeds and direct final links.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'4.5'}});
+  if(!request||new URL(request.url).pathname==='/')return new Response('Radar 1898 — collector v4.6, strict deduplication, concise briefs and social permalinks.',{status:200,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Radar-Version':'4.6'}});
   const social=new URL(request.url).pathname.match(/^\/social\/(x|instagram)$/);
   if(social){
    if(request.method!=='POST')return new Response('Method not allowed',{status:405});
