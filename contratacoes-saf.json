@@ -661,16 +661,18 @@
             {
               "player": "Alan Lescano",
               "mode": "C",
-              "original": "US$ 7,5 mi",
-              "brlMillions": 38.4,
-              "status": "identificado"
+              "original": "US$ 7 mi",
+              "brlMillions": 36,
+              "status": "identificado",
+              "sourceUrl": "https://ge.globo.com/futebol/times/vasco/noticia/2026/09/09/vasco-anuncia-contratacao-do-meia-alan-lescano.ghtml"
             },
             {
               "player": "Santiago Sosa",
               "mode": "C",
-              "original": "US$ 7,25 mi",
-              "brlMillions": 36.8,
-              "status": "identificado"
+              "original": "US$ 7,5 mi",
+              "brlMillions": 38,
+              "status": "identificado",
+              "sourceUrl": "https://odia.ig.com.br/esporte/vasco/2026/08/7288184-vasco-aguarda-sosa-no-rio-neste-domingo-para-assinar-contrato.html"
             },
             {
               "player": "Facundo Colidio",
