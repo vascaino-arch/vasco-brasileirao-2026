@@ -13,7 +13,7 @@ const R = {
     ['Jogos e escalações', /\b(jogo|jogos|escalacao|escalado|partida|rodada|placar|gol|gols|campeonato|brasileirao|carioca|libertadores|copa|arbitro|ingressos|classificacao|amistoso)\b/],
     ['Notícias do elenco', /\b(elenco|treino|treinamento|jogador|jogadores|atacante|goleiro|zagueiro|lateral|meia|volante|tecnico|treinador|preparacao|coletiva|entrevista|atleta|capitao)\b/]
   ],
-  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','lance.com.br','estadao.com.br','oglobo.globo.com','itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm']
+  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','lance.com.br','estadao.com.br','oglobo.globo.com','netvasco.com.br','supervasco.com','supervasco.com.br','itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm']
 };
 function p_(){return PropertiesService.getScriptProperties();}
 function norm_(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();}
@@ -24,8 +24,8 @@ function host_(s){const m=String(s||'').match(/^https?:\/\/([^/?#]+)/i);return m
 function isHost_(s,d){const h=host_(s);return h===d||h.endsWith('.'+d);}
 function key_(s){return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(s))).slice(0,25);}
 function canonical_(s){return String(s).replace(/^https?:\/\/(?:www\.)?(?:fxtwitter\.com|fixupx\.com|twitter\.com)\//i,'https://x.com/').replace(/#.*$/,'').replace(/([?&])(?:utm_[^=&]+|fbclid|gclid)=[^&]*/g,'$1').replace(/\?&/,'?').replace(/[?&]+$/,'');}
-// Editorial exclusion chosen by the operator. Portal routes only, not social profiles.
-const EXCLUDED_PORTALS=['netvasco.com.br','supervasco.com','supervasco.com.br'];
+// Portal sources restored at operator request; YouTube allowlist remains.
+// NetVasco and SuperVasco are monitored again; keep the YouTube channel allowlist.
 function portalExcluded_(publisher,site,url){
  const name=norm_(publisher);
  // Admit YouTube only when the channel name itself is on the editorial allowlist.
@@ -35,10 +35,9 @@ function portalExcluded_(publisher,site,url){
   const channel=name.replace(/\s*[-|]\s*youtube\s*$/,'').trim();
   if(!approved.includes(channel))return true;
  }
- const address=v=>/^https?:\/\//i.test(String(v||''))?String(v):'https://'+String(v||'');
- return /^(?:net\s*vasco|super\s*vasco)\b/.test(name)||EXCLUDED_PORTALS.some(d=>isHost_(address(site),d)||isHost_(address(url),d));
+ return false;
 }
-function google_(q){return 'https://news.google.com/rss/search?q='+encodeURIComponent(q+' '+EXCLUDED_PORTALS.map(d=>'-site:'+d).join(' '))+'&hl=pt-BR&gl=BR&ceid=BR:pt-419';}
+function google_(q){return 'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419';}
 function sources_(){
  const pr=p_(), all=[{name:'Google Notícias',url:google_('("Vasco da Gama" OR "Vasco" OR "cruz-maltino") when:1d'),google:true}];
  const group=R.domains.map(d=>'site:'+d).join(' OR ');
@@ -76,7 +75,7 @@ function parse_(xml,s){
   if(!title||!Number.isFinite(stamp))return null;
   const directOfficial=!s.google&&!s.x&&isHost_(u,'vasco.com.br');
   const photo=rssPhoto_(e);
-  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',evidence:!s.google&&!s.x?desc.slice(0,500):'',url:s.x&&typeof xPost_==='function'?(xPost_(canonical_(u),[String(s.handle||'').toLowerCase()])||{url:canonical_(u)}).url:canonical_(u),publisher,stamp,photo,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
+  return {title:title.slice(0,700),desc:s.x?desc.slice(0,900):'',evidence:!s.google&&!s.x?desc.slice(0,1500):'',url:s.x&&typeof xPost_==='function'?(xPost_(canonical_(u),[String(s.handle||'').toLowerCase()])||{url:canonical_(u)}).url:canonical_(u),publisher,stamp,photo,dedicated:!!s.dedicated,x:!!s.x,official:directOfficial||(s.x&&/^vascodagama$/i.test(s.handle||'')),indexed:!!s.google,site:pubsite};
  }).filter(Boolean);
 }
 function classify_(n){
@@ -325,8 +324,8 @@ function telegram_(n){
  if(!token||!chat)throw Error('Configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');
  const meta=publicArticleMeta_(n),preview=meta.link;
  const msg='💢 <b>RADAR VASCAÍNO 1898 | '+esc_(n.category.toUpperCase())+'</b>\n\n'+(n.updateReason?'🆕 <b>ATUALIZAÇÃO — '+esc_(n.updateReason)+'</b>\n\n':'')+'<b>'+esc_(n.title)+'</b>'+
- (n.x&&n.desc&&norm_(n.desc)!==norm_(n.title)?'\n\n'+esc_(n.desc.slice(0,500)):'')+
- (n.updateReason&&n.evidence&&norm_(n.evidence)!==norm_(n.title)?'\n\nTrecho do RSS: '+esc_(n.evidence.slice(0,220))+(n.evidence.length>220?'…':''):'')+
+ (n.x&&n.desc&&norm_(n.desc)!==norm_(n.title)?'\n\n'+esc_(n.desc.slice(0,1100)):'')+
+ (n.evidence&&norm_(n.evidence)!==norm_(n.title)?'\n\nResumo fornecido pela fonte: '+esc_(n.evidence.slice(0,1100))+(n.evidence.length>1100?'…':''):'')+
  '\n\n📰 Fonte: '+esc_(n.publisher)+(n.indexed?' (via Google Notícias)':'')+'\n🔎 '+esc_(n.status)+
  '\n🕒 '+(n.receivedOnly?'Detectado em: ':'')+Utilities.formatDate(new Date(n.stamp),'America/Belem','dd/MM HH:mm')+
  '\n<a href="'+esc_(preview)+'">'+(n.profileOnly?'Abrir perfil':n.indexed&&preview===n.url?'Abrir notícia indexada':'Ler publicação original')+'</a>';
@@ -821,7 +820,7 @@ function ativarRadarV2(){
 }
 const CF_GROUPS={
  geral:['Google Notícias',[]],
- esportes:['ge, ESPN, UOL e grandes mídias esportivas',['ge.globo.com','espn.com.br','uol.com.br','itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm']],
+ esportes:['ge, ESPN, UOL e grandes mídias esportivas',['ge.globo.com','espn.com.br','uol.com.br','netvasco.com.br','supervasco.com','supervasco.com.br','itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm']],
  especializados:['Vasco oficial',['vasco.com.br']],
  imprensa:['Lance!, Estadão e O Globo',['lance.com.br','estadao.com.br','oglobo.globo.com']]
 };
@@ -973,7 +972,7 @@ function atualizarPainelRadar(){
  const pr=p_(),id=pr.getProperty('RADAR_ADMIN_SHEET');if(!id)return;
  const s=SpreadsheetApp.openById(id).getSheetByName('Status');
  let h={};try{h=JSON.parse(pr.getProperty('DIRECT_RSS_STATUS')||'{}');}catch(e){}
- const data=[['Indicador','Valor'],['Atualizado em',new Date()],['Portais excluídos','NetVasco e SuperVasco (buscas indexadas e RSS direto)'],['Domínios jornalísticos monitorados',R.domains.join(', ')],['Perfis X — cadastro Apps Script',xHandles_().length],['Perfis Instagram — cadastro Apps Script',igHandles_().length],['Gatilho Apps Script',ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_')?'Ativo':'Inativo'],['Cloudflare habilitado',pr.getProperty('ENABLE_CF_RELAY')==='true'?'Sim':'Não'],['Último RSS direto válido',pr.getProperty('CF_DIRECT_LAST_OK')?new Date(Number(pr.getProperty('CF_DIRECT_LAST_OK'))):'Não confirmado'],['X Android — rota Apps Script',pr.getProperty('ENABLE_X_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Instagram Android — rota Apps Script',pr.getProperty('ENABLE_IG_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Tempo de gatilhos hoje (min)',Number(pr.getProperty('RUNTIME_MS')||0)/60000]];
+ const data=[['Indicador','Valor'],['Atualizado em',new Date()],['Portais reincluídos','NetVasco e SuperVasco (buscas indexadas; RSS direto a validar)'],['Domínios jornalísticos monitorados',R.domains.join(', ')],['Perfis X — cadastro Apps Script',xHandles_().length],['Perfis Instagram — cadastro Apps Script',igHandles_().length],['Gatilho Apps Script',ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='collect_')?'Ativo':'Inativo'],['Cloudflare habilitado',pr.getProperty('ENABLE_CF_RELAY')==='true'?'Sim':'Não'],['Último RSS direto válido',pr.getProperty('CF_DIRECT_LAST_OK')?new Date(Number(pr.getProperty('CF_DIRECT_LAST_OK'))):'Não confirmado'],['X Android — rota Apps Script',pr.getProperty('ENABLE_X_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Instagram Android — rota Apps Script',pr.getProperty('ENABLE_IG_PUSH')==='true'?'Habilitado (entrega não garantida)':'Inativo'],['Tempo de gatilhos hoje (min)',Number(pr.getProperty('RUNTIME_MS')||0)/60000]];
  let local={},delivery={};try{local=JSON.parse(pr.getProperty('RADAR_LAST_LOCAL')||'{}');delivery=JSON.parse(pr.getProperty('RADAR_LAST_DELIVERY')||'{}');}catch(e){}
  const label={local_budget:'Proteção local de 70 min atingida',paused:'Pausado',processed:'Processado',batch_limit:'Limite de notícias por rodada',delivery_failed:'Falha de entrega',cycle_failed:'Falha de execução'};
  data.push(['Dia do orçamento local (UTC)',pr.getProperty('BUDGET_DAY')||'Não registrado'],['Último ciclo local',local.at?new Date(local.at):'Não registrado'],['Resultado do último ciclo local',label[local.state]||'Não registrado'],['Itens lidos / elegíveis por data',(local.read??'—')+' / '+(local.eligible??'—')],['Filtrados / repetidos',(local.filtered??'—')+' / '+(local.duplicates??'—')],['Envios locais / erros no ciclo',(local.sent??'—')+' / '+(local.errors??'—')],['Última entrega Telegram registrada',delivery.at?new Date(delivery.at):'Ainda não registrada pela V3.6'],['Tipo da última entrega',delivery.kind||'—']);
@@ -1030,18 +1029,14 @@ function testarV32(){
 
 function testarV33(){
  function ok(v,m){if(!v)throw Error(m);}
- ok(portalExcluded_('NETVASCO','','https://news.google.com/rss/articles/a'),'nome');
- ok(portalExcluded_('Super Vasco','','https://news.google.com/rss/articles/b'),'nome com espaço');
- ok(portalExcluded_('Outro','https://www.netvasco.com.br/','https://news.google.com/rss/articles/c'),'domínio fonte');
- ok(portalExcluded_('Outro','supervasco.com.br','https://news.google.com/rss/articles/d'),'domínio sem protocolo');
- ok(portalExcluded_('Outro','','https://www.supervasco.com/noticias/a'),'link direto');
- ok(!portalExcluded_('ge','https://ge.globo.com/','https://news.google.com/rss/articles/e'),'ge preservado');
- ok(!portalExcluded_('Outro','https://netvasco.com.br.example.org','https://news.google.com/rss/articles/f'),'limite de domínio');
- ok(!portalExcluded_('Jornal local','https://example.org','https://example.org/noticias/netvasco'),'menção não bloqueada');
+ ok(!portalExcluded_('NETVASCO','https://netvasco.com.br/','https://news.google.com/rss/articles/a'),'NetVasco permitido');
+ ok(!portalExcluded_('Super Vasco','supervasco.com.br','https://news.google.com/rss/articles/b'),'SuperVasco permitido');
+ ok(!portalExcluded_('ge','https://ge.globo.com/','https://news.google.com/rss/articles/c'),'ge preservado');
+ ok(portalExcluded_('Canal desconhecido - YouTube','https://youtube.com/','https://youtube.com/watch?v=abc'),'YouTube não autorizado');
  const q=decodeURIComponent(google_('Vasco'));
- ok(EXCLUDED_PORTALS.every(d=>q.includes('-site:'+d)),'negativas na busca');
- ok(!Object.keys(DIRECT_RSS_V3).includes('netvasco')&&R.domains.every(d=>!EXCLUDED_PORTALS.includes(d)),'sem rota dedicada');
- console.log('10 verificações V3.3 concluídas.');
+ ok(!q.includes('-site:netvasco')&&!q.includes('-site:supervasco'),'sem exclusões na busca');
+ ok(['netvasco.com.br','supervasco.com'].every(d=>R.domains.includes(d)),'portais no cadastro');
+ console.log('6 verificações V3.3 atualizadas.');
 }
 
 function testarV34(){
@@ -1103,7 +1098,7 @@ function testarV37(){
  if(!directAccepted_({url:'https://www.gazetaesportiva.com/times/vasco/noticia/'},DIRECT_RSS_V3.gazeta))throw Error('Gazeta RSS direto');
  if(directAccepted_({url:'https://gazetaesportiva.com.example.org/noticia'},DIRECT_RSS_V3.gazeta))throw Error('Domínio falso');
  if(!directDiagnostics_([{key:'gazeta',ok:false,reason:'HTTP_503'}]).gazeta)throw Error('Diagnóstico Gazeta');
- if(!portalExcluded_('NetVasco','','')||!portalExcluded_('SuperVasco','',''))throw Error('Exclusões anteriores');
+ if(portalExcluded_('NetVasco','','')||portalExcluded_('SuperVasco','',''))throw Error('Portais devem estar incluídos');
  console.log('6 verificações V3.7 concluídas.');
 }
 
