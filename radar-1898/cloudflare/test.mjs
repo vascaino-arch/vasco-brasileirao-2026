@@ -40,6 +40,7 @@ test('normalization accepts multiline text, accents, quotes and public posts',()
   assert.equal(decodeSocial(name+'\npost\npublic\nVasco anuncia novidade','text/plain').handle,handle);
   assert.equal(decodeSocial(name+' repostou\nrepost\npublic\nVasco anuncia novidade','text/plain').handle,handle);
  }
+ for(const [name,handle] of [['ge','ge_vasco'],['Bruno Murito','brunomurito'],['Colina 1927','colina_1927'],['Tutinha','gustavotutinha'],['Gustavo Tutinha','gustavotutinha'],['ESPN Brasil','espnbrasil'],['Venê Casagrande','venecasagrande']])assert.equal(decodeSocial(name+'\npost\npublic\nVasco anuncia novidade','text/plain').handle,handle);
  assert.equal(socialCandidate('x',event(undefined,{handle:'Canal do Pedrosa'}),Date.now()).publisher,'X / @pedrosa (aviso Android)');
  assert.equal(decodeSocial('Novas notificações do post para Canal do Pedrosa e Sergio Santana\npost\npublic\nResumo agrupado','text/plain'),null);
  assert.equal(decodeSocial('{invalid','application/json'),null);
@@ -50,7 +51,7 @@ test('normalization accepts multiline text, accents, quotes and public posts',()
  assert.equal(socialCandidate('x',event(undefined,{handle:'unknown'}),Date.now()),null);
  assert.equal(socialCandidate('x',event(undefined,{published_at:'2000-01-01'}),Date.now()),null);
  assert.equal(socialCandidate('x',event(undefined,{kind:'reel'}),Date.now()),null);
- assert.equal(SOCIAL_COUNTS.x,92);assert.equal(SOCIAL_COUNTS.instagram,16);
+ assert.equal(SOCIAL_COUNTS.x,94);assert.equal(SOCIAL_COUNTS.instagram,16);
  for(const handle of ['joannadeassis','gatomestre','rjufo','brunoandrd'])assert.ok(socialCandidate('x',event(undefined,{handle}),Date.now()));
  for(const handle of ['datafutebol','vasco_stats','transmissoestv_','r10score'])assert.ok(socialCandidate('x',event(undefined,{handle}),Date.now()));
  for(const handle of ['datafutebol_','brasileirao','sudamericana','forteuniao','transmissoestv_','r10score'])assert.ok(socialCandidate('instagram',event(undefined,{handle}),Date.now()));
