@@ -10,7 +10,7 @@ const R = {
     ['Jogos e escalações', /\b(jogo|jogos|escalacao|escalado|partida|rodada|placar|gol|gols|campeonato|brasileirao|carioca|libertadores|copa|arbitro|ingressos|classificacao|amistoso)\b/],
     ['Notícias do elenco', /\b(elenco|treino|treinamento|jogador|jogadores|atacante|goleiro|zagueiro|lateral|meia|volante|tecnico|treinador|preparacao|coletiva|entrevista|atleta|capitao)\b/]
   ],
-  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','lance.com.br','estadao.com.br','oglobo.globo.com','itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm']
+  domains: ['ge.globo.com','espn.com.br','uol.com.br','vasco.com.br','lance.com.br','estadao.com.br','oglobo.globo.com','netvasco.com.br','supervasco.com','supervasco.com.br','itatiaia.com.br','cnnbrasil.com.br','gazetaesportiva.com','terra.com.br','band.com.br','r7.com','odia.ig.com.br','tupi.fm']
 };
 function norm_(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();}
 function plain_(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();}
@@ -19,8 +19,8 @@ function url_(s){return /^https?:\/\/[^\s<>"']+$/i.test(String(s||''))?String(s)
 function host_(s){const m=String(s||'').match(/^https?:\/\/([^/?#]+)/i);return m?m[1].toLowerCase().replace(/^www\./,''):'';}
 function isHost_(s,d){const h=host_(s);return h===d||h.endsWith('.'+d);}
 function canonical_(s){return String(s).replace(/^https?:\/\/(?:www\.)?(?:fxtwitter\.com|fixupx\.com|twitter\.com)\//i,'https://x.com/').replace(/#.*$/,'').replace(/([?&])(?:utm_[^=&]+|fbclid|gclid)=[^&]*/g,'$1').replace(/\?&/,'?').replace(/[?&]+$/,'');}
-// Editorial exclusion chosen by the operator. Portal routes only, not social profiles.
-const EXCLUDED_PORTALS=['netvasco.com.br','supervasco.com','supervasco.com.br'];
+// Portal sources restored at operator request; YouTube allowlist remains.
+// NetVasco and SuperVasco are monitored again; keep the YouTube channel allowlist.
 function portalExcluded_(publisher,site,url){
  const name=norm_(publisher);
  // Admit YouTube only when the channel name itself is on the editorial allowlist.
@@ -30,8 +30,7 @@ function portalExcluded_(publisher,site,url){
   const channel=name.replace(/\s*[-|]\s*youtube\s*$/,'').trim();
   if(!approved.includes(channel))return true;
  }
- const address=v=>/^https?:\/\//i.test(String(v||''))?String(v):'https://'+String(v||'');
- return /^(?:net\s*vasco|super\s*vasco)\b/.test(name)||EXCLUDED_PORTALS.some(d=>isHost_(address(site),d)||isHost_(address(url),d));
+ return false;
 }
 function classify_(n){
  const t=norm_(n.title+' '+n.desc);
