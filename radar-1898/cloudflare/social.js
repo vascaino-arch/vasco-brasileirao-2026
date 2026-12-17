@@ -1,6 +1,6 @@
 // Explicit, public post notifications only. No general notification forwarding.
 import {R,norm_,plain_,canonical_,classify_} from './editorial.js';
-const DEFAULT_X=new Set(["vascanellas","advsemgravata","sergiostn_","ranking_cbf","sudamericanabr","sudamericana","gabvieira07","felipebmsa","alan_belaciano","amadeuvasco","caueg_rodrigues","plantaovascain0","leolacerdantv","eubsousaoficial","pabloramadas","raphazarko","colina_1927","brazbruno","andresilvagom3s","brunomurito","gergarciagrova","danteskoo","biddovasco","maccavasco","clmerlo","leorezendeadv","gustavotutinha","arouchev","jamerico1969","fabioazevedotv","midiavascaina","sportv","lancenet","cifutbr","sociogigante","crvasco_br","saojanuario","emerson_rocha","forcajovem70","gdavg_","blogdogarone","rodsilverio_","ge_vasco","are_cruzmaltina","joelsilva90","sdmlinks","newsalmirantee","estagiariovasco","vascobase","copadobrasilcbf","brasileirao","forte_uniao","goalbr","podcruzmaltino","lance_vasco","vascodagama","nicookjkh","magodacolina777","jamerico1898","onossovasco1","joaoalmirante2","paponacolina","vascobmg","pedrocobalea_","colina_informa","vascotvoficial","gabrielfrigini","analisevasco","teapertaneguere","giuberti10mr","newscolina","pedrosa","pieronigabriel_","casimiro","alexsandercrvg","wellingcampos","alinenastari","cahemota","juninho_mdg","diogodantas","andrehernan","gilmarferreira","avascainos","rodrigocapelo","joannadeassis","gatomestre","rjufo","brunoandrd","datafutebol","vasco_stats","transmissoestv_","r10score"]);
+const DEFAULT_X=new Set(["vascanellas","advsemgravata","sergiostn_","ranking_cbf","sudamericanabr","sudamericana","gabvieira07","felipebmsa","alan_belaciano","amadeuvasco","caueg_rodrigues","plantaovascain0","leolacerdantv","eubsousaoficial","pabloramadas","raphazarko","colina_1927","brazbruno","andresilvagom3s","brunomurito","gergarciagrova","danteskoo","biddovasco","maccavasco","clmerlo","leorezendeadv","gustavotutinha","arouchev","jamerico1969","fabioazevedotv","midiavascaina","sportv","lancenet","cifutbr","sociogigante","crvasco_br","saojanuario","emerson_rocha","forcajovem70","gdavg_","blogdogarone","rodsilverio_","ge_vasco","are_cruzmaltina","joelsilva90","sdmlinks","newsalmirantee","estagiariovasco","vascobase","copadobrasilcbf","brasileirao","forte_uniao","goalbr","podcruzmaltino","lance_vasco","vascodagama","nicookjkh","magodacolina777","jamerico1898","onossovasco1","joaoalmirante2","paponacolina","vascobmg","pedrocobalea_","colina_informa","vascotvoficial","gabrielfrigini","analisevasco","teapertaneguere","giuberti10mr","newscolina","pedrosa","pieronigabriel_","casimiro","alexsandercrvg","wellingcampos","alinenastari","cahemota","juninho_mdg","diogodantas","andrehernan","gilmarferreira","avascainos","rodrigocapelo","joannadeassis","gatomestre","rjufo","brunoandrd","datafutebol","vasco_stats","transmissoestv_","r10score","espnbrasil","venecasagrande"]);
 const DEFAULT_IG=new Set(["vascodagama","sociogigante","crvasco_br","anresf_oficial","rodrigocapelo","canaldopedrosa","lucaspedrosa94","ge.globo","bruno_murito","cazetv","datafutebol_","brasileirao","sudamericana","forteuniao","transmissoestv_","r10score"]);
 const IG_INSTITUTIONAL=new Set(['vascodagama','sociogigante','crvasco_br','anresf_oficial']);
 const X_DISPLAY_ALIASES=new Map([
@@ -11,11 +11,19 @@ const X_DISPLAY_ALIASES=new Map([
  ['andre hernan','andrehernan'],['andre hernan repostou','andrehernan'],
  ['rodrigo capelo','rodrigocapelo'],['rodrigo capelo repostou','rodrigocapelo'],
  ['bruno andrade','brunoandrd'],['bruno andrade repostou','brunoandrd']
+ ,['ge','ge_vasco'],['ge repostou','ge_vasco'],
+ ['bruno murito','brunomurito'],['bruno murito repostou','brunomurito'],
+ ['colina 1927','colina_1927'],['colina 1927 repostou','colina_1927'],
+ ['tutinha','gustavotutinha'],['tutinha repostou','gustavotutinha'],
+ ['gustavo tutinha','gustavotutinha'],['gustavo tutinha repostou','gustavotutinha'],
+ ['espn','espnbrasil'],['espn repostou','espnbrasil'],['espn brasil','espnbrasil'],['espn brasil repostou','espnbrasil'],
+ ['vene casagrande','venecasagrande'],['vene casagrande repostou','venecasagrande']
 ]);
 export const SOCIAL_COUNTS={x:DEFAULT_X.size,instagram:DEFAULT_IG.size};
 
 function canonicalHandle_(value,platform){
  const raw=String(value||'').trim(),direct=raw.replace(/^@/,'').toLowerCase();
+ if(platform==='x'&&X_DISPLAY_ALIASES.has(norm_(raw)))return X_DISPLAY_ALIASES.get(norm_(raw));
  if((platform==='instagram'?/^[a-z0-9_.]{1,30}$/:/^[a-z0-9_]{1,15}$/).test(direct))return direct;
  return platform==='x'?X_DISPLAY_ALIASES.get(norm_(raw))||'':'';
 }
@@ -41,7 +49,7 @@ export function decodeSocialPayload(raw,contentType){
  if(!m)return {error:'invalid_event'};
  if(/^novas notificacoes do post para\b/.test(norm_(m[1])))return {error:'grouped_notification'};
  const direct=String(m[1]).trim().replace(/^@/,'').toLowerCase();
- const handle=/^[a-z0-9_.]{1,30}$/.test(direct)?direct:X_DISPLAY_ALIASES.get(norm_(m[1]))||'';
+ const handle=X_DISPLAY_ALIASES.get(norm_(m[1]))||(/^[a-z0-9_.]{1,30}$/.test(direct)?direct:'');
  return handle?{event:{handle,kind:m[2].toLowerCase(),public:true,text:m[3]}}:{error:'source_not_allowed'};
 }
 
