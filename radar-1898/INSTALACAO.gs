@@ -1036,7 +1036,11 @@ function testarV33(){
  const q=decodeURIComponent(google_('Vasco'));
  ok(!q.includes('-site:netvasco')&&!q.includes('-site:supervasco'),'sem exclusões na busca');
  ok(['netvasco.com.br','supervasco.com'].every(d=>R.domains.includes(d)),'portais no cadastro');
- console.log('6 verificações V3.3 atualizadas.');
+ ok(!portalExcluded_('Outro','https://www.netvasco.com.br/','https://news.google.com/rss/articles/d'),'subdomínio NetVasco');
+ ok(!portalExcluded_('Outro','https://www.supervasco.com/','https://news.google.com/rss/articles/e'),'subdomínio SuperVasco');
+ ok(!!articleUrl_('https://www.netvasco.com.br/noticias/a'),'artigo NetVasco permitido');
+ ok(CF_GROUPS.esportes[1].includes('netvasco.com.br')&&CF_GROUPS.esportes[1].includes('supervasco.com'),'relay indexado');
+ console.log('10 verificações V3.3 atualizadas.');
 }
 
 function testarV34(){
