@@ -36,6 +36,10 @@ test('normalization accepts multiline text, accents, quotes and public posts',()
  assert.ok(socialCandidate('x',value,Date.now()));
  assert.equal(decodeSocial('Canal do Pedrosa\npost\npublic\nVasco anuncia reforço','text/plain').handle,'pedrosa');
  assert.equal(decodeSocial('Sérgio Santana repostou\nrepost\npublic\nVasco vence partida','text/plain').handle,'sergiostn_');
+ for(const [name,handle] of [['Diogo Dantas','diogodantas'],['Joanna de Assis','joannadeassis'],['André Hernan','andrehernan'],['Rodrigo Capelo','rodrigocapelo'],['Bruno Andrade','brunoandrd']]){
+  assert.equal(decodeSocial(name+'\npost\npublic\nVasco anuncia novidade','text/plain').handle,handle);
+  assert.equal(decodeSocial(name+' repostou\nrepost\npublic\nVasco anuncia novidade','text/plain').handle,handle);
+ }
  assert.equal(socialCandidate('x',event(undefined,{handle:'Canal do Pedrosa'}),Date.now()).publisher,'X / @pedrosa (aviso Android)');
  assert.equal(decodeSocial('Novas notificações do post para Canal do Pedrosa e Sergio Santana\npost\npublic\nResumo agrupado','text/plain'),null);
  assert.equal(decodeSocial('{invalid','application/json'),null);
