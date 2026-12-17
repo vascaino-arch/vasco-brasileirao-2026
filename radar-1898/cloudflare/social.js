@@ -5,7 +5,12 @@ const DEFAULT_IG=new Set(["vascodagama","sociogigante","crvasco_br","anresf_ofic
 const IG_INSTITUTIONAL=new Set(['vascodagama','sociogigante','crvasco_br','anresf_oficial']);
 const X_DISPLAY_ALIASES=new Map([
  ['canal do pedrosa','pedrosa'],['canal do pedrosa repostou','pedrosa'],
- ['sergio santana','sergiostn_'],['sergio santana repostou','sergiostn_']
+ ['sergio santana','sergiostn_'],['sergio santana repostou','sergiostn_'],
+ ['diogo dantas','diogodantas'],['diogo dantas repostou','diogodantas'],
+ ['joanna de assis','joannadeassis'],['joanna de assis repostou','joannadeassis'],
+ ['andre hernan','andrehernan'],['andre hernan repostou','andrehernan'],
+ ['rodrigo capelo','rodrigocapelo'],['rodrigo capelo repostou','rodrigocapelo'],
+ ['bruno andrade','brunoandrd'],['bruno andrade repostou','brunoandrd']
 ]);
 export const SOCIAL_COUNTS={x:DEFAULT_X.size,instagram:DEFAULT_IG.size};
 
