@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-12",
+  "checked": "2026-12-17",
   "coverage": "85 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza e Lyncon, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
@@ -833,6 +833,12 @@
     "lynconLoan": {
       "label": "Vasco Notícias — empréstimo até 30/11/2026, 11/11/2026",
       "url": "https://vasconoticias.com.br/noticias/vasco-recusa-pedido-do-crb-por-lyncon-e-define-plano-para-o-zagueiro/"
+    },
+    "gePablo1712": {
+      "label": "GE — Pablo renova até o fim de 2028 (17/12/2026)",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/17/vasco-renova-o-contrato-do-goleiro-pablo-ate-o-fim-de-2028.ghtml",
+      "status": "Reportagem consultada em 17/12/2026: novo vínculo já assinado, válido até o fim de 2028. Registro BIRA/BID não verificado.",
+      "date": "2026-12-17"
     }
   },
   "rows": [
@@ -2344,17 +2350,18 @@
       "name": "Pablo",
       "position": "Goleiro",
       "end": "2028-12-31",
-      "type": "renovação informada; registro a confirmar",
+      "type": "renovação assinada segundo o GE; registro a confirmar",
       "status": "cruzamento parcial",
       "sources": [
+        "gePablo1712",
         "image",
         "pablo",
         "pablo2",
         "tmPablo",
         "userDates0512"
       ],
-      "note": "Renovação por dois anos noticiada. Novo vencimento em 31/12/2028 informado pelo usuário em 05/12/2026; assinatura e registro BIRA/BID pendentes de verificação direta. Vencimento anteriormente informado: 31/12/2026.",
-      "changeStatus": "renovação informada",
+      "note": "GE de 17/12/2026 informa que Pablo já assinou a renovação até o fim de 2028, por mais duas temporadas. Mantido o vencimento cadastrado em 31/12/2028. Registro BIRA/BID pendente de verificação direta. Vencimento anterior: 31/12/2026.",
+      "changeStatus": "renovação assinada segundo o GE",
       "birthDate": "2003-02-11",
       "ageSources": [
         "dobPablo"
@@ -4090,6 +4097,10 @@
     {
       "date": "2026-12-14",
       "note": "Lyncon incluído na relação principal (dezembro de 2027, dia 31 convencionado), retorno do CRB atualizado na seção de empréstimos; registro oficial pendente."
+    },
+    {
+      "date": "2026-12-17",
+      "note": "Pablo: adicionada reportagem do GE de 17/12/2026, que informa a assinatura da renovação até o fim de 2028. Mantido o vencimento em 31/12/2028 e atualizada a situação da assinatura; registro BIRA/BID ainda não verificado."
     }
   ],
   "ageChecked": "2026-12-06"
