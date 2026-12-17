@@ -18,7 +18,7 @@ const SOURCES={
 // Independent indexed searches: three balanced groups, strict publisher allowlist.
 const indexedGroups=Array.from({length:3},(_,i)=>R.domains.filter((_,j)=>j%3===i));
 for(const [i,hosts] of indexedGroups.entries()){
- const q='("Vasco" OR "cruz-maltino" OR "cruzmaltino") ('+hosts.map(d=>'site:'+d).join(' OR ')+') when:1d -site:netvasco.com.br -site:supervasco.com -site:supervasco.com.br';
+ const q='("Vasco" OR "cruz-maltino" OR "cruzmaltino") ('+hosts.map(d=>'site:'+d).join(' OR ')+') when:1d';
  SOURCES['index'+(i+1)]={name:'Google Notícias — grupo '+(i+1),url:'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419',hosts,indexed:true};
 }
 // Honor temporary refusal and Retry-After. Never switch identities to bypass a block.
@@ -151,9 +151,9 @@ function conciseText(n,meta){
   const value=sentence.trim();
   if(!value||relatedText(title,value)||details.some(x=>relatedText(x,value)))continue;
   if(/\b(?:leia mais|veja tambem|clique aqui|siga-nos|assine|publicidade)\b/i.test(value))continue;
-  details.push(value);if(details.length===2)break;
+  details.push(value);if(details.length===4)break;
  }
- return cutText(title,360)+(details.length?'\n\n'+cutText(details.join(' '),700):'');
+ return cutText(title,360)+(details.length?'\n\n'+cutText(details.join(' '),1500):'');
 }
 export function message(n,meta={}){
  const when=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Belem',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(n.stamp));
@@ -171,7 +171,7 @@ function publicDescription(html){
   const key=String(attrs.property||attrs.name||'').toLowerCase();
   if(['description','og:description','twitter:description'].includes(key)&&!values[key])values[key]=plain_(attrs.content||'');
  }
- return cutText([values.description,values['og:description'],values['twitter:description']].filter(Boolean).sort((a,b)=>b.length-a.length)[0]||'',1000);
+ return cutText([values.description,values['og:description'],values['twitter:description']].filter(Boolean).sort((a,b)=>b.length-a.length)[0]||'',1500);
 }
 async function directMeta(n){
  const photo=photoUrl_(n.photo);
