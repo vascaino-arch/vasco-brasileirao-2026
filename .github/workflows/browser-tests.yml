@@ -14,6 +14,7 @@ on:
       - 'contratos.js'
       - 'contratos-2027.json'
       - 'test_contracts_browser.mjs'
+      - 'test_transfers_browser.mjs'
       - 'test_fifa_alerts_browser.mjs'
 permissions:
   contents: read
