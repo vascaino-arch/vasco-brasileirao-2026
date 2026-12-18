@@ -5,9 +5,10 @@
   "coverage": "85 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza e Lyncon, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
-      "label": "BIRA FERJ — consulta profissional",
-      "url": "https://servicos.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
-      "status": "Formulário acessível; resultado por clube não obtido nesta consulta."
+      "label": "BIRA FERJ — Vasco da Gama SAF, categoria profissional",
+      "url": "https://www.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
+      "checked": "2026-12-17",
+      "status": "Consulta direta em 17/12/2026: 76 datas de fim coincidem com o painel; 3 registros mostram datas anteriores. Selecione Profissional e Vasco da Gama S.A.F. no boletim."
     },
     "image": {
       "label": "Relação Atenção Vascaínos enviada pelo usuário",
@@ -883,13 +884,14 @@
       "position": "Zagueiro",
       "end": "2026-12-31",
       "type": "empréstimo recebido",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "colina",
-        "ge"
+        "ge",
+        "bira"
       ],
-      "note": "Liberação para retorno ao Galatasaray; compra não exercida.",
+      "note": "Liberação para retorno ao Galatasaray; compra não exercida. BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 05/01/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobCarlosCuesta"
       ],
@@ -910,19 +912,27 @@
         "foreignersLance"
       ],
       "exitAfter2026": true,
-      "contractSituation2027": "Saída confirmada: liberado para retornar ao Galatasaray ao fim de 2026; não entra na contagem de 2027."
+      "contractSituation2027": "Saída confirmada: liberado para retornar ao Galatasaray ao fim de 2026; não entra na contagem de 2027.",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2026-01-05",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Cuiabano",
       "position": "Lateral-esquerdo",
       "end": "2026-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "tmCui"
+        "tmCui",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 09/02/2026, consultado em 17/12/2026).",
       "positionSources": [
         "tmCui"
       ],
@@ -942,20 +952,28 @@
       ],
       "preferredAlias": "Cuiabano",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2026-02-09",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Daniel Fuzato",
       "position": "Goleiro",
       "end": "2026-12-31",
       "type": "vínculo",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge",
-        "pablo"
+        "pablo",
+        "bira"
       ],
-      "note": "Saída definida; não renovará.",
+      "note": "Saída definida; não renovará. BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 09/01/2025, consultado em 17/12/2026).",
       "birthDate": "1997-07-04",
       "ageSources": [
         "dobDanielFuzato"
@@ -971,20 +989,28 @@
       ],
       "preferredAlias": "Daniel Fuzato",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2025-01-09",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Jair",
       "position": "Volante",
       "end": "2026-12-31",
       "type": "vínculo",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "Renovação indefinida.",
+      "note": "Renovação indefinida. BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 07/01/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobJair"
       ],
@@ -999,20 +1025,28 @@
       ],
       "preferredAlias": "Jair",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2026-01-07",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Johan Rojas",
       "position": "Meia ofensivo",
       "end": "2026-12-31",
       "type": "empréstimo recebido",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "Liberado; não será renovado.",
+      "note": "Liberado; não será renovado. BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 13/01/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobJohanRojas"
       ],
@@ -1033,20 +1067,28 @@
         "foreignersLance"
       ],
       "exitAfter2026": true,
-      "contractSituation2027": "Saída confirmada: liberado e empréstimo não será renovado ao fim de 2026; não entra na contagem de 2027."
+      "contractSituation2027": "Saída confirmada: liberado e empréstimo não será renovado ao fim de 2026; não entra na contagem de 2027.",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2026-01-13",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Tchê Tchê",
       "position": "Meia/volante",
       "end": "2026-12-31",
       "type": "vínculo",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "Saída definida; não renovará.",
+      "note": "Saída definida; não renovará. BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 08/01/2025, consultado em 17/12/2026).",
       "ageSources": [
         "dobTcheTche"
       ],
@@ -1061,19 +1103,27 @@
       ],
       "preferredAlias": "Tchê Tchê",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2025-01-08",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Francisco Gomes Neto",
       "position": "Atacante",
       "end": "2027-01-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/01/2027 (ato gerado em 05/02/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1092,19 +1142,27 @@
       ],
       "preferredAlias": "Netinho",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-01-31",
+        "recordGenerated": "2026-02-05",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Marcão",
       "position": "Goleiro",
       "end": "2027-01-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/01/2027 (ato gerado em 07/01/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1125,19 +1183,27 @@
       ],
       "preferredAlias": "Marcão",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-01-31",
+        "recordGenerated": "2026-01-07",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Wallace Luiz",
       "position": "Atacante",
       "end": "2027-03-18",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 18/03/2027 (ato gerado em 30/03/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1156,22 +1222,30 @@
       ],
       "preferredAlias": "Wallace Luiz",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-03-18",
+        "recordGenerated": "2026-03-30",
+        "recordType": "Transferência Empréstimo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Euder",
       "position": "Volante",
       "end": "2028-12-31",
       "type": "renovação anunciada oficialmente; registro a confirmar",
-      "status": "anúncio oficial",
+      "status": "prazo diferente no BIRA",
       "sources": [
         "image",
         "vs26",
         "vascoRenovacoes1112",
         "netvascoRenovacoes1112",
-        "geRenovacoes1112"
+        "geRenovacoes1112",
+        "bira"
       ],
-      "note": "Renovação anunciada pelo Vasco em 11/12/2026, até dezembro de 2028. Dia 31 adotado por convenção do painel quando o comunicado informa somente mês/ano; registro BIRA/BID ainda não verificado. Vencimento anteriormente cadastrado: 31/03/2027.",
+      "note": "Renovação até dezembro de 2028 anunciada pelo Vasco em 11/12/2026. O BIRA consultado em 17/12/2026 ainda exibia o vínculo anterior, até 31/03/2027; o registro do novo prazo não foi localizado.",
       "positionSources": [
         "vs26"
       ],
@@ -1192,19 +1266,27 @@
       "preferredAlias": "Euder",
       "nationalityCode": "BR",
       "nationality": "Brasil",
-      "changeStatus": "renovação anunciada oficialmente"
+      "changeStatus": "renovação anunciada oficialmente",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-03-31",
+        "recordGenerated": "2024-04-10",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": false
+      }
     },
     {
       "name": "Gabriel Pereira",
       "position": "Zagueiro",
       "end": "2027-06-30",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 30/06/2027 (ato gerado em 11/09/2026, consultado em 17/12/2026).",
       "positionSources": [
         "vs26"
       ],
@@ -1223,19 +1305,27 @@
       ],
       "preferredAlias": "Gabriel Pereira",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-06-30",
+        "recordGenerated": "2026-09-11",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Davi Gomes",
       "position": "Atacante",
       "end": "2027-07-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/07/2027 (ato gerado em 19/08/2024, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1254,19 +1344,27 @@
       ],
       "preferredAlias": "Davi Gomes",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-07-31",
+        "recordGenerated": "2024-08-19",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lucas Rafael Antunes",
       "position": "Defensor",
       "end": "2027-11-30",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 30/11/2027 (ato gerado em 05/12/2024, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1284,18 +1382,26 @@
       ],
       "preferredAlias": "Lucão",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-11-30",
+        "recordGenerated": "2024-12-05",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Benjamín Garré",
       "position": "Ponta",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
-        "image"
+        "image",
+        "bira"
       ],
-      "note": "Emprestado ao Aris Salônica até o fim de 2026. O GE informou em 28/11/2026 que o Vasco contará com seu retorno; a opção de compra ainda não havia sido formalizada. O clube avalia venda definitiva ou novo empréstimo. Incluído na contagem de estrangeiros com contrato para 2027 enquanto não houver saída formal.",
+      "note": "Emprestado ao Aris Salônica até o fim de 2026. O GE informou em 28/11/2026 que o Vasco contará com seu retorno; a opção de compra ainda não havia sido formalizada. O clube avalia venda definitiva ou novo empréstimo. Incluído na contagem de estrangeiros com contrato para 2027 enquanto não houver saída formal. BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 25/02/2025, consultado em 17/12/2026).",
       "ageSources": [
         "dobBenjaminGarre"
       ],
@@ -1319,19 +1425,27 @@
       "contractSituation2027": "Retorna ao Vasco ao fim do empréstimo com o Aris, em dezembro de 2026. Contrato até 31/12/2027. O clube avalia venda definitiva ou novo empréstimo; permanece na contagem de vínculos para 2027 até eventual saída formal.",
       "loanedOutAt2026": true,
       "returnFromLoan2027": true,
-      "loanStatus2027": "Retorno ao Vasco previsto no encerramento do empréstimo, ao fim de 2026."
+      "loanStatus2027": "Retorno ao Vasco previsto no encerramento do empréstimo, ao fim de 2026.",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2025-02-25",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Bernardo Manes",
       "position": "Meio-campista",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 09/04/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1352,20 +1466,28 @@
       ],
       "preferredAlias": "Bernardo Manes",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2026-04-09",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Cauan Barros",
       "position": "Volante",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge2026",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 13/08/2025, consultado em 17/12/2026).",
       "ageSources": [
         "dobCauanBarros"
       ],
@@ -1381,19 +1503,27 @@
       ],
       "preferredAlias": "Cauan Barros",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2025-08-13",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Gustavo Guimarães",
       "position": "Volante",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 09/01/2026, consultado em 17/12/2026).",
       "positionSources": [
         "vs26"
       ],
@@ -1412,7 +1542,14 @@
       ],
       "preferredAlias": "Gustavo Guimarães",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2026-01-09",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Loide Augusto",
@@ -1425,11 +1562,12 @@
       "position": "Atacante",
       "end": "2027-12-31",
       "type": "vínculo profissional",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "loideContract",
         "loideBID",
-        "foreignersLance"
+        "foreignersLance",
+        "bira"
       ],
       "nameSources": [
         "loideContract"
@@ -1446,20 +1584,28 @@
       "birthDate": "2000-02-26",
       "ageChecked": "2026-12-06",
       "contractSituation2027": "Contrato ativo até 31/12/2027; fora dos planos esportivos para 2027 e com saída em avaliação, mas sem transferência ou rescisão confirmada.",
-      "note": "Contrato reativado no BID após retorno de empréstimo; vínculo até dezembro de 2027. GE informou que o atleta não está nos planos para 2027 e que o Vasco busca uma saída. Até confirmação oficial de transferência ou rescisão, permanece na contagem de contratos."
+      "note": "Contrato reativado no BID após retorno de empréstimo; vínculo até dezembro de 2027. GE informou que o atleta não está nos planos para 2027 e que o Vasco busca uma saída. Até confirmação oficial de transferência ou rescisão, permanece na contagem de contratos. BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 25/08/2026, consultado em 17/12/2026).",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2026-08-25",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lucas Freitas",
       "position": "Zagueiro",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "colina",
-        "vasco"
+        "vasco",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 15/01/2025, consultado em 17/12/2026).",
       "ageSources": [
         "dobLucasFreitas"
       ],
@@ -1474,21 +1620,29 @@
       ],
       "preferredAlias": "Lucas Freitas",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2025-01-15",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Nuno Moreira",
       "position": "Ponta",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge2026",
         "colina",
-        "ge"
+        "ge",
+        "bira"
       ],
-      "note": "Negociável, sem saída confirmada.",
+      "note": "Negociável, sem saída confirmada. BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 26/02/2025, consultado em 17/12/2026).",
       "ageSources": [
         "dobNunoMoreira"
       ],
@@ -1507,14 +1661,21 @@
       "nationality": "Portugal",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2025-02-26",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Phillipe Gabriel",
       "position": "Goleiro",
       "end": "2029-12-31",
-      "type": "renovação anunciada oficialmente; registro a confirmar",
-      "status": "anúncio oficial",
+      "type": "renovação anunciada pelo Vasco e registrada no BIRA",
+      "status": "prazo confirmado no BIRA",
       "sources": [
         "image",
         "uol",
@@ -1522,9 +1683,10 @@
         "pedrosaPhillipe0712",
         "vascoRenovacoes1112",
         "netvascoRenovacoes1112",
-        "geRenovacoes1112"
+        "geRenovacoes1112",
+        "bira"
       ],
-      "note": "Renovação anunciada pelo Vasco em 11/12/2026, até dezembro de 2029. Dia 31 adotado por convenção do painel quando o comunicado informa somente mês/ano; registro BIRA/BID ainda não verificado. Substitui previsão anterior de 31/12/2031, não confirmada no anúncio oficial.",
+      "note": "Renovação anunciada pelo Vasco em 11/12/2026. BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 15/12/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobPhillipeGabriel"
       ],
@@ -1540,21 +1702,29 @@
       "preferredAlias": "Phillipe Gabriel",
       "nationalityCode": "BR",
       "nationality": "Brasil",
-      "changeStatus": "renovação anunciada oficialmente"
+      "changeStatus": "renovação anunciada oficialmente",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-12-15",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Puma Rodríguez",
       "position": "Lateral-direito",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge2026",
         "colina",
-        "vasco"
+        "vasco",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 05/01/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobPumaRodriguez"
       ],
@@ -1574,20 +1744,28 @@
       "nationality": "Uruguai",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2026-01-05",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Thiago Mendes",
       "position": "Volante",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "colina",
-        "vasco"
+        "vasco",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 14/07/2025, consultado em 17/12/2026).",
       "ageSources": [
         "dobThiagoMendes"
       ],
@@ -1602,7 +1780,14 @@
       ],
       "preferredAlias": "Thiago Mendes",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2025-07-14",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Walace Falcão",
@@ -1643,14 +1828,15 @@
       "position": "Zagueiro",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "vs26",
         "wany",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 20/07/2026, consultado em 17/12/2026).",
       "positionSources": [
         "wany",
         "ml20"
@@ -1671,19 +1857,27 @@
       ],
       "preferredAlias": "Wanyson",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2027-12-31",
+        "recordGenerated": "2026-07-20",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lucas de Andrade",
       "position": "Goleiro",
       "end": "2028-01-28",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 28/01/2028 (ato gerado em 02/09/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1702,19 +1896,27 @@
       ],
       "preferredAlias": "Lucas de Andrade",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-01-28",
+        "recordGenerated": "2025-09-02",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Pablo Fellipe",
       "position": "Meia-atacante",
       "end": "2028-01-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "officialBase"
+        "officialBase",
+        "bira"
       ],
-      "note": "Site oficial cita Pablo Felipe até 31/01/2028; grafia da imagem a conferir.",
+      "note": "Site oficial cita Pablo Felipe até 31/01/2028; grafia da imagem a conferir. BIRA/FERJ: data final registrada de 31/01/2028 (ato gerado em 11/09/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobPabloFellipe"
       ],
@@ -1730,19 +1932,27 @@
       ],
       "preferredAlias": "Pablo Fellipe",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-01-31",
+        "recordGenerated": "2026-09-11",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Emanuel Ribeiro",
       "position": "Atacante",
       "end": "2028-03-29",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 29/03/2028 (ato gerado em 19/08/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1761,19 +1971,27 @@
       ],
       "preferredAlias": "Emanuel Ribeiro",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-03-29",
+        "recordGenerated": "2025-08-19",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "João Vitor Cardoso",
       "position": "Atacante",
       "end": "2028-04-30",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 30/04/2028 (ato gerado em 23/05/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1792,19 +2010,27 @@
       ],
       "preferredAlias": "João Vitor Cardoso",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-04-30",
+        "recordGenerated": "2025-05-23",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Cristofer Cauan",
       "position": "Defensor",
       "end": "2028-06-29",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 29/06/2028 (ato gerado em 11/07/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1823,19 +2049,27 @@
       ],
       "preferredAlias": "Cristofer Cauan",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-06-29",
+        "recordGenerated": "2025-07-11",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Kaique Ferreira",
       "position": "Defensor",
       "end": "2028-06-29",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 29/06/2028 (ato gerado em 08/07/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1854,19 +2088,27 @@
       ],
       "preferredAlias": "Kaique Ferreira",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-06-29",
+        "recordGenerated": "2025-07-08",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Diego Minete",
       "position": "Atacante",
       "end": "2028-07-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/07/2028 (ato gerado em 21/08/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1886,22 +2128,30 @@
       ],
       "preferredAlias": "Diego Minete",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-07-31",
+        "recordGenerated": "2025-08-21",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Riquelme Avellar",
       "position": "Lateral-esquerdo",
       "end": "2030-12-31",
-      "type": "renovação anunciada oficialmente; registro a confirmar",
-      "status": "anúncio oficial",
+      "type": "renovação anunciada pelo Vasco e registrada no BIRA",
+      "status": "prazo confirmado no BIRA",
       "sources": [
         "image",
         "vs26",
         "vascoRenovacoes1112",
         "netvascoRenovacoes1112",
-        "geRenovacoes1112"
+        "geRenovacoes1112",
+        "bira"
       ],
-      "note": "Renovação anunciada pelo Vasco em 11/12/2026, até dezembro de 2030. Dia 31 adotado por convenção do painel quando o comunicado informa somente mês/ano; registro BIRA/BID ainda não verificado. Vencimento anteriormente cadastrado: 31/07/2028.",
+      "note": "Renovação anunciada pelo Vasco em 11/12/2026. BIRA/FERJ: data final registrada de 31/12/2030 (ato gerado em 11/12/2026, consultado em 17/12/2026).",
       "positionSources": [
         "vs26"
       ],
@@ -1921,19 +2171,27 @@
       "preferredAlias": "Riquelme Avellar",
       "nationalityCode": "BR",
       "nationality": "Brasil",
-      "changeStatus": "renovação anunciada oficialmente"
+      "changeStatus": "renovação anunciada oficialmente",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2030-12-31",
+        "recordGenerated": "2026-12-11",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Alex Bruno",
       "position": "Atacante",
       "end": "2028-08-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/08/2028 (ato gerado em 02/09/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1952,19 +2210,27 @@
       ],
       "preferredAlias": "Alex Bruno",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-08-31",
+        "recordGenerated": "2025-09-02",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Guilherme Cuquejo",
       "position": "Atacante",
       "end": "2028-09-15",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 15/09/2028 (ato gerado em 01/10/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -1983,19 +2249,27 @@
       ],
       "preferredAlias": "Guilherme Cuquejo",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-09-15",
+        "recordGenerated": "2025-10-01",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lucas Ovídio",
       "position": "Atacante",
       "end": "2028-10-12",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 12/10/2028 (ato gerado em 21/10/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2015,19 +2289,27 @@
       ],
       "preferredAlias": "Lucas Ovídio",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-10-12",
+        "recordGenerated": "2025-10-21",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Breno Sales",
       "position": "Defensor",
       "end": "2028-11-05",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 05/11/2028 (ato gerado em 25/09/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2045,20 +2327,28 @@
       ],
       "preferredAlias": "Breno Sales",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-11-05",
+        "recordGenerated": "2026-09-25",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Adson",
       "position": "Ponta",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "colina",
-        "ge"
+        "ge",
+        "bira"
       ],
-      "note": "Divergência: ColinaTV indica 2027; imagem indica 2028. Negociável.",
+      "note": "Divergência: ColinaTV indica 2027; imagem indica 2028. Negociável. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 26/01/2024, consultado em 17/12/2026).",
       "ageSources": [
         "dobAdson"
       ],
@@ -2073,19 +2363,27 @@
       ],
       "preferredAlias": "Adson",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2024-01-26",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Alan Saldivia",
       "position": "Zagueiro",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "vasco"
+        "vasco",
+        "bira"
       ],
-      "note": "Posição identificada; data ainda não cruzada.",
+      "note": "Posição identificada; data ainda não cruzada. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 14/01/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobAlanSaldivia"
       ],
@@ -2104,19 +2402,27 @@
       "nationality": "Uruguai",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-01-14",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Alison",
       "position": "Lateral-esquerdo",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 20/07/2026, consultado em 17/12/2026).",
       "positionSources": [
         "vs26"
       ],
@@ -2136,19 +2442,27 @@
       ],
       "preferredAlias": "Alison",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-07-20",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Bruno Duarte",
       "position": "Centroavante",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 28/08/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobBrunoDuarte"
       ],
@@ -2163,22 +2477,30 @@
       ],
       "preferredAlias": "Bruno Duarte",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-08-28",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Claudio Spinelli",
       "position": "Centroavante",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "tmSpin",
         "colina",
         "geSpinelli1712",
-        "uolSpinelli1712"
+        "uolSpinelli1712",
+        "bira"
       ],
-      "note": "GE e UOL de 17/12/2026 corroboram vínculo até dezembro de 2028. Dia 31 mantido por convenção de fim de ano; registro BIRA/BID não verificado. Mirassol negocia empréstimo por uma temporada, ainda sem acordo concluído; saída não confirmada.",
+      "note": "GE e UOL de 17/12/2026 corroboram vínculo até dezembro de 2028. Dia 31 mantido por convenção de fim de ano; BID não verificado. Mirassol negocia empréstimo por uma temporada, ainda sem acordo concluído; saída não confirmada. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 10/02/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobClaudioSpinelli"
       ],
@@ -2197,19 +2519,27 @@
       "nationality": "Argentina",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-02-10",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "David",
       "position": "Ponta",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "Divergência: ColinaTV indica 2027; imagem indica 2028.",
+      "note": "Divergência: ColinaTV indica 2027; imagem indica 2028. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 28/02/2025, consultado em 17/12/2026).",
       "ageSources": [
         "dobDavid"
       ],
@@ -2224,7 +2554,14 @@
       ],
       "preferredAlias": "David",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2025-02-28",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Juan Sforza",
@@ -2268,13 +2605,14 @@
       "position": "Lateral-direito",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "tmJV",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 03/03/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobJVFonseca"
       ],
@@ -2292,20 +2630,28 @@
       ],
       "preferredAlias": "Mutano",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-03-03",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lucas Piton",
       "position": "Lateral-esquerdo",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge2026",
-        "vasco"
+        "vasco",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 27/03/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobLucasPiton"
       ],
@@ -2321,19 +2667,27 @@
       ],
       "preferredAlias": "Lucas Piton",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-03-27",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Luiz Carlos Lócio",
       "position": "Atacante",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 28/01/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2351,19 +2705,27 @@
       ],
       "preferredAlias": "Luiz",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-01-28",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lukas Zuccarello",
       "position": "Meia",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "zucca"
+        "zucca",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 10/01/2025, consultado em 17/12/2026).",
       "positionSources": [
         "zucca"
       ],
@@ -2382,23 +2744,31 @@
       ],
       "preferredAlias": "Lukas Zuccarello",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2025-01-10",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Pablo",
       "position": "Goleiro",
       "end": "2028-12-31",
       "type": "renovação assinada segundo o GE; registro a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo diferente no BIRA",
       "sources": [
         "gePablo1712",
         "image",
         "pablo",
         "pablo2",
         "tmPablo",
-        "userDates0512"
+        "userDates0512",
+        "bira"
       ],
-      "note": "GE de 17/12/2026 informa que Pablo já assinou a renovação até o fim de 2028, por mais duas temporadas. Mantido o vencimento cadastrado em 31/12/2028. Registro BIRA/BID pendente de verificação direta. Vencimento anterior: 31/12/2026.",
+      "note": "O GE de 17/12/2026 informa que Pablo assinou a renovação até o fim de 2028. O BIRA consultado em 17/12/2026 ainda exibia o termo aditivo anterior, até 31/12/2026; o registro da renovação não foi localizado.",
       "changeStatus": "renovação assinada segundo o GE",
       "birthDate": "2003-02-11",
       "ageSources": [
@@ -2415,20 +2785,28 @@
       ],
       "preferredAlias": "Pablo",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2025-12-03",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": false
+      }
     },
     {
       "name": "Paulo Henrique",
       "position": "Lateral-direito",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "ge2026",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "Divergência: GE indica 2028; ColinaTV indica 2027.",
+      "note": "Divergência: GE indica 2028; ColinaTV indica 2027. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 24/03/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobPauloHenrique"
       ],
@@ -2444,19 +2822,27 @@
       ],
       "preferredAlias": "PH",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-03-24",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Victor Alemão",
       "position": "Goleiro",
       "end": "2028-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 20/07/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2477,19 +2863,27 @@
       ],
       "preferredAlias": "Victor Alemão",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2028-12-31",
+        "recordGenerated": "2026-07-20",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Bruno André",
       "position": "Zagueiro",
       "end": "2029-01-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/01/2029 (ato gerado em 25/09/2026, consultado em 17/12/2026).",
       "positionSources": [
         "vs26"
       ],
@@ -2507,19 +2901,27 @@
       ],
       "preferredAlias": "Bruno André",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-01-31",
+        "recordGenerated": "2026-09-25",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Léo Vilela",
       "position": "Defensor",
       "end": "2029-01-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml17"
+        "ml17",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/01/2029 (ato gerado em 13/02/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml17"
       ],
@@ -2540,19 +2942,27 @@
       ],
       "preferredAlias": "Léo Vilela",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-01-31",
+        "recordGenerated": "2026-02-13",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lorenzzo Gomes",
       "position": "Defensor",
       "end": "2029-01-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml17"
+        "ml17",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/01/2029 (ato gerado em 13/02/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml17"
       ],
@@ -2573,19 +2983,27 @@
       ],
       "preferredAlias": "Lorenzzo Gomes",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-01-31",
+        "recordGenerated": "2026-02-13",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Renan de Sousa",
       "position": "Defensor",
       "end": "2029-01-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/01/2029 (ato gerado em 20/07/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2604,19 +3022,27 @@
       ],
       "preferredAlias": "Renan de Sousa",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-01-31",
+        "recordGenerated": "2026-07-20",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Jhonny Maicon",
       "position": "Defensor",
       "end": "2029-05-05",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml17"
+        "ml17",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 05/05/2029 (ato gerado em 20/05/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml17"
       ],
@@ -2635,19 +3061,27 @@
       ],
       "preferredAlias": "Jhonny Maicon",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-05-05",
+        "recordGenerated": "2026-05-20",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Miguel Rodrigues",
       "position": "Goleiro",
       "end": "2029-05-14",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml17"
+        "ml17",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 14/05/2029 (ato gerado em 25/09/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml17"
       ],
@@ -2668,19 +3102,27 @@
       ],
       "preferredAlias": "Miguel Rodrigues",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-05-14",
+        "recordGenerated": "2026-09-25",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Matheus Lopes",
       "position": "Meio-campista",
       "end": "2029-05-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/05/2029 (ato gerado em 11/06/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2699,19 +3141,27 @@
       ],
       "preferredAlias": "Matheus Lopes",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-05-31",
+        "recordGenerated": "2026-06-11",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Nathan Andrade",
       "position": "Meio-campista",
       "end": "2029-07-09",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 09/07/2029 (ato gerado em 22/07/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2730,19 +3180,27 @@
       ],
       "preferredAlias": "Nathan Andrade",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-07-09",
+        "recordGenerated": "2026-07-22",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Juninho",
       "position": "Atacante",
       "end": "2029-07-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/07/2029 (ato gerado em 17/11/2025, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2762,19 +3220,27 @@
       ],
       "preferredAlias": "Juninho",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-07-31",
+        "recordGenerated": "2025-11-17",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Yan Falcão",
       "position": "Meio-campista",
       "end": "2029-07-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/07/2029 (ato gerado em 12/08/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -2795,19 +3261,27 @@
       ],
       "preferredAlias": "Yan Falcão",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-07-31",
+        "recordGenerated": "2026-08-12",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Breno Vereza",
       "position": "Lateral-direito",
       "end": "2029-09-30",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 30/09/2029 (ato gerado em 30/10/2025, consultado em 17/12/2026).",
       "positionSources": [
         "vs26"
       ],
@@ -2825,19 +3299,27 @@
       ],
       "preferredAlias": "Breno Vereza",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-09-30",
+        "recordGenerated": "2025-10-30",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Gianluca",
       "position": "Defensor",
       "end": "2029-09-30",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml17"
+        "ml17",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 30/09/2029 (ato gerado em 07/10/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml17"
       ],
@@ -2857,19 +3339,27 @@
       ],
       "preferredAlias": "Gianluca",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-09-30",
+        "recordGenerated": "2026-10-07",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Oséias Pessanha",
       "position": "Goleiro",
       "end": "2029-09-30",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml17"
+        "ml17",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 30/09/2029 (ato gerado em 01/10/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml17"
       ],
@@ -2887,18 +3377,26 @@
       ],
       "preferredAlias": "Oséias",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-09-30",
+        "recordGenerated": "2026-10-01",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Alan Lescano",
       "position": "Meia ofensivo",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
-        "image"
+        "image",
+        "bira"
       ],
-      "note": "Posição conhecida; data ainda não cruzada.",
+      "note": "Posição conhecida; data ainda não cruzada. BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 09/09/2026, consultado em 17/12/2026).",
       "birthDate": "2001-11-11",
       "ageSources": [
         "dobAlanLescano"
@@ -2917,19 +3415,27 @@
       "nationality": "Argentina",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-09-09",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Brenner",
       "position": "Centroavante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 28/01/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobBrenner"
       ],
@@ -2944,19 +3450,27 @@
       ],
       "preferredAlias": "Brenner",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-01-28",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Bruno Lopes",
       "position": "Centroavante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 07/01/2026, consultado em 17/12/2026).",
       "positionSources": [
         "vs26"
       ],
@@ -2975,20 +3489,28 @@
       ],
       "preferredAlias": "Bruno Lopes",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-01-07",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Facundo Colidio",
       "position": "Atacante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "colina",
-        "cap"
+        "cap",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 13/08/2026, consultado em 17/12/2026).",
       "birthDate": "2000-01-04",
       "ageSources": [
         "dobFacundoColidio"
@@ -3007,19 +3529,27 @@
       "nationality": "Argentina",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-08-13",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Gabriel Soares",
       "position": "Atacante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 07/07/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -3037,19 +3567,27 @@
       ],
       "preferredAlias": "Gabriel Soares",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-07-07",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lucas Melim",
       "position": "Defensor",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 25/09/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -3067,19 +3605,27 @@
       ],
       "preferredAlias": "Lucas Melim",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-09-25",
+        "recordType": "Termo Aditivo",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Luis Felipe",
       "position": "Meio-campista",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 12/08/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -3097,19 +3643,27 @@
       ],
       "preferredAlias": "Luis Felipe",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-08-12",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Marino Hinestroza",
       "position": "Ponta",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 28/01/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobMarinoHinestroza"
       ],
@@ -3128,14 +3682,21 @@
       "nationality": "Colômbia",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-01-28",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Mateus Carvalho (Cocão)",
       "position": "Volante",
       "end": "2029-12-31",
-      "type": "renovação anunciada oficialmente; registro a confirmar",
-      "status": "anúncio oficial",
+      "type": "renovação anunciada pelo Vasco e registrada no BIRA",
+      "status": "prazo confirmado no BIRA",
       "sources": [
         "image",
         "mateus",
@@ -3144,9 +3705,10 @@
         "userDates0512",
         "vascoRenovacoes1112",
         "netvascoRenovacoes1112",
-        "geRenovacoes1112"
+        "geRenovacoes1112",
+        "bira"
       ],
-      "note": "Renovação anunciada pelo Vasco em 11/12/2026, até dezembro de 2029. Dia 31 adotado por convenção do painel quando o comunicado informa somente mês/ano; registro BIRA/BID ainda não verificado. Confirma o prazo anteriormente noticiado.",
+      "note": "Renovação anunciada pelo Vasco em 11/12/2026. BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 15/12/2026, consultado em 17/12/2026).",
       "changeStatus": "renovação anunciada oficialmente",
       "ageSources": [
         "dobMateusCarvalhoCocao"
@@ -3163,19 +3725,27 @@
       ],
       "preferredAlias": "Cocão",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-12-15",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Nicolas Tedesco",
       "position": "Meio-campista",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 04/09/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -3194,7 +3764,14 @@
       ],
       "preferredAlias": "Nicolas Tedesco",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-09-04",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Paulinho",
@@ -3234,12 +3811,13 @@
       "position": "Atacante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 14/10/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -3257,19 +3835,27 @@
       ],
       "preferredAlias": "Pedro Augusto",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-10-14",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Santiago Sosa",
       "position": "Volante",
       "end": "2029-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "colina"
+        "colina",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2029 (ato gerado em 13/08/2026, consultado em 17/12/2026).",
       "birthDate": "1999-05-03",
       "ageSources": [
         "dobSantiagoSosa"
@@ -3287,7 +3873,14 @@
       "nationality": "Argentina",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2029-12-31",
+        "recordGenerated": "2026-08-13",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Léo Jardim",
@@ -3321,12 +3914,13 @@
       "position": "Centroavante",
       "end": "2030-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "vs26"
+        "vs26",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2030 (ato gerado em 08/05/2026, consultado em 17/12/2026).",
       "positionSources": [
         "vs26"
       ],
@@ -3345,19 +3939,27 @@
       ],
       "preferredAlias": "Andrey Fernandes",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2030-12-31",
+        "recordGenerated": "2026-05-08",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Léo Félix",
       "position": "Meio-campista",
       "end": "2030-12-31",
       "type": "vínculo a confirmar",
-      "status": "referência não verificada",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2030 (ato gerado em 29/07/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -3377,7 +3979,14 @@
       ],
       "preferredAlias": "Léo Félix",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2030-12-31",
+        "recordGenerated": "2026-07-29",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Ramon Rique",
@@ -3412,7 +4021,7 @@
       "position": "Zagueiro",
       "end": "2030-12-31",
       "type": "contrato definitivo a partir de 2027",
-      "status": "cruzamento parcial",
+      "status": "prazo diferente no BIRA",
       "sources": [
         "image",
         "robert",
@@ -3420,9 +4029,10 @@
         "colina",
         "robertVasco0512",
         "robertGE0412",
-        "geRobert0512"
+        "geRobert0512",
+        "bira"
       ],
-      "note": "Compra anunciada pelo Vasco em 05/12/2026, segundo reportagem do GE consultada em 17/12/2026, com vínculo até dezembro de 2030. Mantido 31/12/2030 por convenção de fim de ano; dia exato e registro BIRA/BID não verificados. Empréstimo anterior até 31/12/2026.",
+      "note": "O GE corrobora a compra anunciada para 2027, com vínculo até dezembro de 2030. O BIRA consultado em 17/12/2026 exibia somente o vínculo com data final de 31/12/2026. O registro do prazo de 2030 não foi localizado; 31/12/2030 segue como convenção de fim de ano.",
       "ageSources": [
         "dobRobertRenan"
       ],
@@ -3437,20 +4047,28 @@
       ],
       "preferredAlias": "Robert Renan",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2026-07-01",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": false
+      }
     },
     {
       "name": "Samuel",
       "position": "Meio-campista",
       "end": "2030-12-31",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "officialBase",
-        "ml20"
+        "ml20",
+        "bira"
       ],
-      "note": "Site do Vasco anuncia Samuel até 31/12/2030; identidade completa a confirmar.",
+      "note": "Site do Vasco anuncia Samuel até 31/12/2030; identidade completa a confirmar. BIRA/FERJ: data final registrada de 31/12/2030 (ato gerado em 11/09/2026, consultado em 17/12/2026).",
       "positionSources": [
         "ml20"
       ],
@@ -3470,20 +4088,28 @@
       ],
       "preferredAlias": "Samuel",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2030-12-31",
+        "recordGenerated": "2026-09-11",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Andrés Gómez",
       "position": "Ponta",
       "end": "2031-01-15",
       "type": "vínculo a confirmar",
-      "status": "cruzamento parcial",
+      "status": "prazo consta no BIRA",
       "sources": [
         "image",
         "colina",
-        "cap"
+        "cap",
+        "bira"
       ],
-      "note": "Divergência: imagem 15/01/2031; ColinaTV e Capology 31/01/2031.",
+      "note": "Divergência: imagem 15/01/2031; ColinaTV e Capology 31/01/2031. BIRA/FERJ: data final registrada de 15/01/2031 (ato gerado em 22/01/2026, consultado em 17/12/2026).",
       "ageSources": [
         "dobAndresGomez"
       ],
@@ -3502,7 +4128,14 @@
       "nationality": "Colômbia",
       "nationalitySources": [
         "foreignersLance"
-      ]
+      ],
+      "bira": {
+        "checked": "2026-12-17",
+        "registeredEnd": "2031-01-15",
+        "recordGenerated": "2026-01-22",
+        "recordType": "Transferência Definitiva",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lyncon",
@@ -4159,6 +4792,10 @@
     {
       "date": "2026-12-17",
       "note": "Conferência de imprensa: Mosquera incluído somente em movimentações, com prazo divergente GE/UOL e assinatura pendente; Spinelli com negociação de empréstimo ao Mirassol sem saída confirmada; Lyncon retirado do acordo com Goiás; prazo de Robert Renan até dezembro de 2030 corroborado pelo GE. BIRA não concluído por resposta ilegível e bloqueio de acesso ao serviço; nenhuma confirmação registral adicionada."
+    },
+    {
+      "date": "2026-12-17",
+      "note": "BIRA/FERJ (consulta profissional, Vasco da Gama SAF): 76 datas finais conferidas por nome completo. Renovações de Cocão e Phillipe Gabriel até 31/12/2029 e de Avellar até 31/12/2030 constam no boletim. Os novos prazos de Pablo, Euder e Robert Renan ainda não aparecem na consulta; prazos anunciados ou noticiados mantidos separadamente."
     }
   ],
   "ageChecked": "2026-12-06"
