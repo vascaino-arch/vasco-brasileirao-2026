@@ -7,8 +7,8 @@
     "bira": {
       "label": "BIRA FERJ — Vasco da Gama SAF, categoria profissional",
       "url": "https://www.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
-      "checked": "2026-12-17",
-      "status": "Consulta direta em 17/12/2026: 76 datas de fim coincidem com o painel; 3 registros mostram datas anteriores. Selecione Profissional e Vasco da Gama S.A.F. no boletim."
+      "checked": "2026-12-18",
+      "status": "Conferência geral direta em 17/12/2026: 76 datas de fim coincidem com o painel e 3 registros mostram datas anteriores. Verificação pontual de Lucas de Andrade Serra em 18/12/2026: o BIRA ainda exibia 28/01/2028; a renovação anunciada até dezembro de 2030 não havia aparecido."
     },
     "image": {
       "label": "Relação Atenção Vascaínos enviada pelo usuário",
@@ -881,6 +881,36 @@
       "label": "Vasco Base — renovação de Lucas Andrade, 18/12/2026",
       "url": "https://x.com/vascobase/status/2133933492559868412",
       "checked": "2026-12-18"
+    },
+    "geJair0712": {
+      "label": "GE — Jair não permanecerá em 2027, 07/12/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/07/jair-nao-fica-no-vasco-em-2027-e-esta-livre-no-mercado.ghtml",
+      "checked": "2026-12-18",
+      "status": "Informação jornalística sobre não renovação; não equivale a registro de saída no BIRA/BID."
+    },
+    "geCuiabano1512": {
+      "label": "GE — acordo e troca de documentos por Cuiabano, 15/12/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/15/vasco-inicia-troca-de-documentos-com-nottingham-forest-para-concluir-compra-de-cuiabano.ghtml",
+      "checked": "2026-12-18",
+      "status": "Acordo e trâmites documentais noticiados; compra e novo prazo ainda sem confirmação oficial/registral."
+    },
+    "lanceNuno1812": {
+      "label": "Lance! — negociação de Nuno Moreira com Santos Laguna, 18/12/2026",
+      "url": "https://www.lance.com.br/vasco/vasco-esta-perto-de-acertar-a-venda-de-meia-atacante-veja-valores.html",
+      "checked": "2026-12-18",
+      "status": "Negociação avançada segundo o veículo; transferência não oficializada."
+    },
+    "netvascoNuno1812": {
+      "label": "NETVASCO/Venê Casagrande — sem proposta formal por Nuno Moreira, 18/12/2026",
+      "url": "https://www.netvasco.com.br/n/398594/santos-laguna-ainda-nao-apresentou-proposta-oficial-do-vasco-por-nuno-moreira",
+      "checked": "2026-12-18",
+      "status": "Relato jornalístico de conversas sem proposta formal apresentada."
+    },
+    "vascoNunoOfficial": {
+      "label": "Vasco — contratação de Nuno Moreira, 25/02/2025",
+      "url": "https://vasco.com.br/vasco/vasco-acerta-a-contratacao-do-atacante-nuno-moreira/",
+      "checked": "2026-12-18",
+      "status": "Fonte oficial do vínculo até dezembro de 2027, com opção de ampliação por mais um ano."
     }
   },
   "rows": [
@@ -931,13 +961,14 @@
       "position": "Lateral-esquerdo",
       "end": "2026-12-31",
       "type": "vínculo a confirmar",
-      "status": "prazo consta no BIRA",
+      "status": "prazo consta no BIRA; compra em tramitação noticiada",
       "sources": [
         "image",
         "tmCui",
-        "bira"
+        "bira",
+        "geCuiabano1512"
       ],
-      "note": "BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 09/02/2026, consultado em 17/12/2026).",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 09/02/2026, consulta geral em 17/12/2026). O GE informou em 15/12/2026 que Vasco e Nottingham Forest chegaram a acordo e iniciaram a troca de documentos para a compra. A aquisição e o novo prazo contratual ainda não foram oficializados nem confirmados no BIRA/BID; o vencimento registrado do empréstimo foi preservado.",
       "positionSources": [
         "tmCui"
       ],
@@ -1008,14 +1039,15 @@
       "position": "Volante",
       "end": "2026-12-31",
       "type": "vínculo",
-      "status": "prazo consta no BIRA",
+      "status": "prazo consta no BIRA; não renovação noticiada",
       "sources": [
         "image",
         "ge",
         "colina",
-        "bira"
+        "bira",
+        "geJair0712"
       ],
-      "note": "Renovação indefinida. BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 07/01/2026, consultado em 17/12/2026).",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 07/01/2026, consulta geral em 17/12/2026). O GE informou em 07/12/2026 que Jair não renovará e deixará o clube ao fim do vínculo. A saída é informação jornalística e não foi marcada como ato registral no BIRA/BID.",
       "ageSources": [
         "dobJair"
       ],
@@ -1639,15 +1671,18 @@
       "position": "Ponta",
       "end": "2027-12-31",
       "type": "vínculo a confirmar",
-      "status": "prazo consta no BIRA",
+      "status": "prazo consta no BIRA; negociação noticiada",
       "sources": [
         "image",
         "ge2026",
         "colina",
         "ge",
-        "bira"
+        "bira",
+        "lanceNuno1812",
+        "netvascoNuno1812",
+        "vascoNunoOfficial"
       ],
-      "note": "Negociável, sem saída confirmada. BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 26/02/2025, consultado em 17/12/2026).",
+      "note": "Vínculo oficial anunciado pelo Vasco e registrado no BIRA/FERJ até dezembro de 2027 (painel: 31/12/2027). Em 18/12/2026, Lance!/ESPN noticiaram negociação avançada com o Santos Laguna, enquanto relato de Venê Casagrande reproduzido pelo NETVASCO informou que não havia proposta formal e que as conversas continuavam. Sem transferência ou saída oficializada; prazo preservado.",
       "ageSources": [
         "dobNunoMoreira"
       ],
@@ -4643,12 +4678,13 @@
       "position": "Lateral-esquerdo",
       "type": "empréstimo recebido",
       "end": "2026-12-31",
-      "status": "cruzamento parcial",
+      "status": "acordo e troca de documentos noticiados; compra não oficializada",
       "sources": [
         "colina",
-        "ge9"
+        "ge9",
+        "geCuiabano1512"
       ],
-      "note": "Não consta na relação principal enviada; verificar vínculo e eventual compra.",
+      "note": "Empréstimo com término registrado em 31/12/2026. O GE informou em 15/12/2026 acordo por 7 milhões de euros e troca de documentos com o Nottingham Forest para concluir a compra. Não substituir este prazo por duração de contrato definitivo enquanto a aquisição e o novo vínculo não forem oficializados/registrados.",
       "ageSources": [
         "dobCuiabano"
       ],
@@ -4812,6 +4848,10 @@
     {
       "date": "2026-12-18",
       "note": "Convenção de exibição: prazos anunciados somente como dezembro usam o último dia do mês. Lucas Andrade aparece com 31/12/2030; o prazo ainda não consta no BIRA."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Revisão pontual de mercado: Jair marcado como não renovação informada pelo GE, sem registrar saída no BIRA/BID; Cuiabano com acordo e troca de documentos noticiados, preservando o fim do empréstimo em 31/12/2026; Nuno Moreira com negociação jornalística divergente e sem proposta formal/saída oficial, preservando 31/12/2027."
     }
   ],
   "ageChecked": "2026-12-06"
