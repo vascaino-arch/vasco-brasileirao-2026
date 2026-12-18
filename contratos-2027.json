@@ -839,6 +839,42 @@
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/17/vasco-renova-o-contrato-do-goleiro-pablo-ate-o-fim-de-2028.ghtml",
       "status": "Reportagem consultada em 17/12/2026: novo vínculo já assinado, válido até o fim de 2028. Registro BIRA/BID não verificado.",
       "date": "2026-12-17"
+    },
+    "geMosquera1612": {
+      "label": "GE — acordo por Henry Mosquera (16/12/2026)",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/16/vasco-acerta-contratacao-de-henry-mosquera.ghtml",
+      "date": "2026-12-16",
+      "status": "Consultada em 17/12/2026; informação jornalística, não comprova registro BIRA/BID."
+    },
+    "uolMosquera1612": {
+      "label": "UOL — acordo por Mosquera (16/12/2026)",
+      "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/16/vasco-acerta-a-contratacao-de-mosquera-do-red-bull-bragantino.ghtm",
+      "date": "2026-12-16",
+      "status": "Consultada em 17/12/2026; informação jornalística, não comprova registro BIRA/BID."
+    },
+    "geSpinelli1712": {
+      "label": "GE — proposta do Mirassol por Spinelli (17/12/2026)",
+      "url": "https://ge.globo.com/sp/tem-esporte/futebol/noticia/2026/12/17/mirassol-faz-proposta-de-emprestimo-por-spinelli-do-vasco.ghtml",
+      "date": "2026-12-17",
+      "status": "Consultada em 17/12/2026; informação jornalística, não comprova registro BIRA/BID."
+    },
+    "uolSpinelli1712": {
+      "label": "UOL — negociação por Spinelli (17/12/2026)",
+      "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/17/mirassol-negocia-com-o-vasco-pelo-emprestimo-de-claudio-spinelli.ghtm",
+      "date": "2026-12-17",
+      "status": "Consultada em 17/12/2026; informação jornalística, não comprova registro BIRA/BID."
+    },
+    "geLyncon1712": {
+      "label": "GE — Lyncon fora do acordo com Goiás (17/12/2026)",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/17/vasco-retira-lyncon-do-acordo-com-goias-por-lucas-rodrigues.ghtml",
+      "date": "2026-12-17",
+      "status": "Consultada em 17/12/2026; informação jornalística, não comprova registro BIRA/BID."
+    },
+    "geRobert0512": {
+      "label": "GE — compra de Robert Renan e prazo até 2030 (05/12/2026)",
+      "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/05/vasco-oficializa-compra-de-robert-renan.ghtml",
+      "date": "2026-12-05",
+      "status": "Consultada em 17/12/2026; informação jornalística, não comprova registro BIRA/BID."
     }
   },
   "rows": [
@@ -2138,9 +2174,11 @@
       "sources": [
         "image",
         "tmSpin",
-        "colina"
+        "colina",
+        "geSpinelli1712",
+        "uolSpinelli1712"
       ],
-      "note": "",
+      "note": "GE e UOL de 17/12/2026 corroboram vínculo até dezembro de 2028. Dia 31 mantido por convenção de fim de ano; registro BIRA/BID não verificado. Mirassol negocia empréstimo por uma temporada, ainda sem acordo concluído; saída não confirmada.",
       "ageSources": [
         "dobClaudioSpinelli"
       ],
@@ -3381,9 +3419,10 @@
         "ge",
         "colina",
         "robertVasco0512",
-        "robertGE0412"
+        "robertGE0412",
+        "geRobert0512"
       ],
-      "note": "Compra exercida; vínculo definitivo a partir de janeiro/2027. Novo vencimento em 31/12/2030 informado em 05/12/2026 pelo usuário com link do Vasco; data ainda pendente de confirmação direta no comunicado e BIRA/BID. Empréstimo anterior até 31/12/2026.",
+      "note": "Compra anunciada pelo Vasco em 05/12/2026, segundo reportagem do GE consultada em 17/12/2026, com vínculo até dezembro de 2030. Mantido 31/12/2030 por convenção de fim de ano; dia exato e registro BIRA/BID não verificados. Empréstimo anterior até 31/12/2026.",
       "ageSources": [
         "dobRobertRenan"
       ],
@@ -3474,9 +3513,10 @@
       "sources": [
         "lynconReturn",
         "lynconContract",
-        "lynconLoan"
+        "lynconLoan",
+        "geLyncon1712"
       ],
-      "note": "Retorno do CRB noticiado pelo GE; vínculo com o Vasco até dezembro de 2027. Dia 31 convencionado para fim de ano; registro BIRA/BID pendente. Guia de janeiro de 2026 indicava prazo anterior de 30/11/2026.",
+      "note": "Retorno do CRB noticiado pelo GE; vínculo com o Vasco até dezembro de 2027. Dia 31 convencionado para fim de ano; registro BIRA/BID pendente. Guia de janeiro de 2026 indicava prazo anterior de 30/11/2026. GE de 17/12/2026 informa que foi retirado da negociação com o Goiás por Lucas Rodrigues e deve ser observado no Carioca; não há saída confirmada.",
       "birthDate": "2005-05-07",
       "ageSources": [
         "dobLyncon"
@@ -4011,6 +4051,20 @@
       "preferredAlias": "Walace Falcão",
       "nationalityCode": "BR",
       "nationality": "Brasil"
+    },
+    {
+      "name": "Henry Mosquera",
+      "position": "Ponta",
+      "type": "contratação acertada segundo a imprensa",
+      "end": null,
+      "status": "assinatura e prazo a confirmar",
+      "sources": [
+        "geMosquera1612",
+        "uolMosquera1612"
+      ],
+      "note": "GE e UOL noticiam acordo com o Bragantino, ainda com assinatura pendente. Divergência de duração: GE informa quatro anos, até o fim de 2030; UOL informa três anos. Vencimento não fixado até confirmação. Registro BIRA/BID não verificado.",
+      "nationalityCode": "CO",
+      "nationality": "Colômbia"
     }
   ],
   "changes": [
@@ -4101,6 +4155,10 @@
     {
       "date": "2026-12-17",
       "note": "Pablo: adicionada reportagem do GE de 17/12/2026, que informa a assinatura da renovação até o fim de 2028. Mantido o vencimento em 31/12/2028 e atualizada a situação da assinatura; registro BIRA/BID ainda não verificado."
+    },
+    {
+      "date": "2026-12-17",
+      "note": "Conferência de imprensa: Mosquera incluído somente em movimentações, com prazo divergente GE/UOL e assinatura pendente; Spinelli com negociação de empréstimo ao Mirassol sem saída confirmada; Lyncon retirado do acordo com Goiás; prazo de Robert Renan até dezembro de 2030 corroborado pelo GE. BIRA não concluído por resposta ilegível e bloqueio de acesso ao serviço; nenhuma confirmação registral adicionada."
     }
   ],
   "ageChecked": "2026-12-06"
