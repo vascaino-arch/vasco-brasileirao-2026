@@ -1827,7 +1827,7 @@ async function bootPortal(){
  if(portalView!=='temporada'&&!Object.values(d?.rounds||{}).some(r=>r.status==='complete'))d=[...older].reverse().find(x=>Object.values(x?.rounds||{}).some(r=>r.status==='complete'))||archive;
  dataOrigin=Number(d?.season)===chosen?chosenOrigin:'local';
  if(!d||!Object.values(d.rounds||{}).some(r=>r.status==='complete')){
-  if(portalView==='temporada'&&selectedSeason>2026){data=d;showPreseason(d);dashboardYear=selectedSeason;const arts=$('artes');$('seasonIntro').after(arts);initSocialArts(true);if(window.renderMatchPreview)await window.renderMatchPreview(d,selectedSeason,activeSeason);if(d)renderLiveBanner();startAutoRefresh();showHomepageRankingAfterSeason();return;}
+  if(portalView==='temporada'&&selectedSeason>2026){data=d;showPreseason(d);showHomepageRankingAfterSeason();dashboardYear=selectedSeason;const arts=$('artes');$('seasonIntro').after(arts);initSocialArts(true);if(window.renderMatchPreview)await window.renderMatchPreview(d,selectedSeason,activeSeason);if(d)renderLiveBanner();startAutoRefresh();return;}
   throw Error('Nenhuma rodada encerrada disponível');
  }
  data=mergeArchive(d,archive);for(const old of older)if(old&&Number(old.season)!==Number(d.season))data=mergeArchive(data,old);dashboardYear=Number(data.season);
