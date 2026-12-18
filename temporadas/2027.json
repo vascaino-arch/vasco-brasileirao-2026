@@ -2,12 +2,20 @@
   "season": 2027,
   "status": "preseason",
   "updated": null,
-  "checked": null,
+  "checked": "2026-12-18",
   "latestComplete": 0,
   "rounds": {},
   "startDate": "2027-01-27",
-  "startDateSource": "Data informada pelo responsável pelo portal; calendário oficial pendente de validação.",
-  "providers": {},
+  "startDateSource": "CBF — calendário oficial do futebol profissional masculino de 2027: Série A de 27/01/2027 a 01/12/2027.",
+  "providers": {
+    "cbf": {
+      "checked": "2026-12-18",
+      "competitionUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2027",
+      "detailedTableUrl": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2027?documento=Tabela+Detalhada",
+      "calendarUrl": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      "status": "Regulamento, PGA e calendário geral publicados; confrontos das 38 rodadas não disponíveis na verificação. Nenhum jogo incluído."
+    }
+  },
   "participantStatus": {
     "asOf": "2026-12-03",
     "confirmed": [
