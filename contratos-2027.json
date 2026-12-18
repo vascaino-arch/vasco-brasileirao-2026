@@ -1874,7 +1874,7 @@
     {
       "name": "Lucas de Andrade",
       "position": "Goleiro",
-      "end": "2030-12",
+      "end": "2030-12-31",
       "type": "renovação anunciada oficialmente; registro a confirmar",
       "status": "renovação confirmada pelo clube",
       "sources": [
@@ -1883,7 +1883,7 @@
         "ml20",
         "bira"
       ],
-      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. Na consulta ao BIRA/FERJ em 18/12, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
+      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Na consulta ao BIRA/FERJ em 18/12, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
       "positionSources": [
         "ml20"
       ],
@@ -4808,6 +4808,10 @@
     {
       "date": "2026-12-18",
       "note": "Lucas Andrade (goleiro): renovação até dezembro de 2030 anunciada oficialmente pelo Vasco Base. Prazo anterior de 28/01/2028 preservado como referência do BIRA/FERJ até a confirmação registral do novo vínculo."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Convenção de exibição: prazos anunciados somente como dezembro usam o último dia do mês. Lucas Andrade aparece com 31/12/2030; o prazo ainda não consta no BIRA."
     }
   ],
   "ageChecked": "2026-12-06"
