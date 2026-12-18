@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "coverage": "85 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza e Lyncon, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
@@ -876,6 +876,11 @@
       "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/05/vasco-oficializa-compra-de-robert-renan.ghtml",
       "date": "2026-12-05",
       "status": "Consultada em 17/12/2026; informação jornalística, não comprova registro BIRA/BID."
+    },
+    "vascoBaseLucas1812": {
+      "label": "Vasco Base — renovação de Lucas Andrade, 18/12/2026",
+      "url": "https://x.com/vascobase/status/2133933492559868412",
+      "checked": "2026-12-18"
     }
   },
   "rows": [
@@ -1869,15 +1874,16 @@
     {
       "name": "Lucas de Andrade",
       "position": "Goleiro",
-      "end": "2028-01-28",
-      "type": "vínculo a confirmar",
-      "status": "prazo consta no BIRA",
+      "end": "2030-12",
+      "type": "renovação anunciada oficialmente; registro a confirmar",
+      "status": "renovação confirmada pelo clube",
       "sources": [
+        "vascoBaseLucas1812",
         "image",
         "ml20",
         "bira"
       ],
-      "note": "BIRA/FERJ: data final registrada de 28/01/2028 (ato gerado em 02/09/2025, consultado em 17/12/2026).",
+      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. Na consulta ao BIRA/FERJ em 18/12, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
       "positionSources": [
         "ml20"
       ],
@@ -1889,21 +1895,23 @@
       "ageChecked": "2026-12-05",
       "fullName": "Lucas de Andrade Serra",
       "aliases": [
+        "Lucas Andrade",
         "Lucas de Andrade"
       ],
       "nameSources": [
         "namesCBFYouth"
       ],
-      "preferredAlias": "Lucas de Andrade",
+      "preferredAlias": "Lucas Andrade",
       "nationalityCode": "BR",
       "nationality": "Brasil",
       "bira": {
-        "checked": "2026-12-17",
+        "checked": "2026-12-18",
         "registeredEnd": "2028-01-28",
         "recordGenerated": "2025-09-02",
         "recordType": "Termo Aditivo",
-        "agreesWithPanel": true
-      }
+        "agreesWithPanel": false
+      },
+      "changeStatus": "renovação anunciada oficialmente"
     },
     {
       "name": "Pablo Fellipe",
@@ -4796,6 +4804,10 @@
     {
       "date": "2026-12-17",
       "note": "BIRA/FERJ (consulta profissional, Vasco da Gama SAF): 76 datas finais conferidas por nome completo. Renovações de Cocão e Phillipe Gabriel até 31/12/2029 e de Avellar até 31/12/2030 constam no boletim. Os novos prazos de Pablo, Euder e Robert Renan ainda não aparecem na consulta; prazos anunciados ou noticiados mantidos separadamente."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Lucas Andrade (goleiro): renovação até dezembro de 2030 anunciada oficialmente pelo Vasco Base. Prazo anterior de 28/01/2028 preservado como referência do BIRA/FERJ até a confirmação registral do novo vínculo."
     }
   ],
   "ageChecked": "2026-12-06"

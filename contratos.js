@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const CONTRACTS_DATA='./contratos-2027.json'; // Caminho legado estável da base única, independente de temporada.
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.split('-').reverse().join('/'):s||'A confirmar';
+const fmt=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.split('-').reverse().join('/'):/^\d{4}-\d{2}$/.test(s||'')?s.slice(5)+'/'+s.slice(0,4):s||'A confirmar';
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let data;
 // Age is calculated from the civil date in Brasília; reported ages retain their evidence date.
