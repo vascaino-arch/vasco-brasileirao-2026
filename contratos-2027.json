@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "coverage": "85 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza e Lyncon, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
@@ -911,6 +911,18 @@
       "url": "https://vasco.com.br/vasco/vasco-acerta-a-contratacao-do-atacante-nuno-moreira/",
       "checked": "2026-12-18",
       "status": "Fonte oficial do vínculo até dezembro de 2027, com opção de ampliação por mais um ano."
+    },
+    "geMarket1912": {
+      "label": "GE — cinco reforços e elenco para 2027, 19/12/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/19/com-cinco-reforcos-para-2027-vasco-tenta-promover-saidas-para-virar-o-ano-com-elenco-menos-inchado.ghtml",
+      "checked": "2026-12-19",
+      "status": "O veículo classificou Robert Renan, Cuiabano, Carlos Vinícius, Lucas Rodrigues e Mosquera como contratações definitivas. Informação jornalística; não substitui anúncio oficial nem registro BIRA/BID."
+    },
+    "geLucas1112": {
+      "label": "GE — negociação por Lucas Rodrigues, 11/12/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/11/vasco-encaminha-contratacao-de-lucas-rodrigues-volante-do-goias.ghtml",
+      "checked": "2026-12-19",
+      "status": "Negociação definitiva noticiada, condicionada a detalhes burocráticos, exames e assinatura; não comprova registro BIRA/BID."
     }
   },
   "rows": [
@@ -4651,12 +4663,13 @@
       "position": "Centroavante",
       "type": "pré-contrato",
       "end": null,
-      "status": "pré-contrato noticiado",
+      "status": "pré-contrato noticiado; vínculo oficial/registral a confirmar",
       "sources": [
         "carlos",
-        "ge"
+        "ge",
+        "geMarket1912"
       ],
-      "note": "Chegada prevista em 2027; duração a verificar.",
+      "note": "O GE informou pré-contrato para chegada em 2027 e, em 19/12/2026, passou a incluir o jogador entre cinco contratações definitivas. Não foi localizado anúncio oficial nem registro BIRA/BID nesta consulta; duração permanece a verificar.",
       "birthDate": "1995-03-25",
       "ageSources": [
         "dobCarlosVincius"
@@ -4682,9 +4695,10 @@
       "sources": [
         "colina",
         "ge9",
-        "geCuiabano1512"
+        "geCuiabano1512",
+        "geMarket1912"
       ],
-      "note": "Empréstimo com término registrado em 31/12/2026. O GE informou em 15/12/2026 acordo por 7 milhões de euros e troca de documentos com o Nottingham Forest para concluir a compra. Não substituir este prazo por duração de contrato definitivo enquanto a aquisição e o novo vínculo não forem oficializados/registrados.",
+      "note": "Empréstimo com término registrado em 31/12/2026. O GE informou em 15/12/2026 acordo por 7 milhões de euros e troca de documentos com o Nottingham Forest; em 19/12 passou a tratar a compra como definitiva. Sem anúncio oficial ou novo vínculo registral localizado, o painel preserva o prazo do empréstimo e não presume a duração da compra.",
       "ageSources": [
         "dobCuiabano"
       ],
@@ -4737,11 +4751,25 @@
       "status": "assinatura e prazo a confirmar",
       "sources": [
         "geMosquera1612",
-        "uolMosquera1612"
+        "uolMosquera1612",
+        "geMarket1912"
       ],
-      "note": "GE e UOL noticiam acordo com o Bragantino, ainda com assinatura pendente. Divergência de duração: GE informa quatro anos, até o fim de 2030; UOL informa três anos. Vencimento não fixado até confirmação. Registro BIRA/BID não verificado.",
+      "note": "GE e UOL noticiaram acordo com o Bragantino, inicialmente com assinatura pendente. Em 19/12/2026, o GE incluiu Mosquera entre cinco contratações definitivas; ainda não foi localizado anúncio oficial nem registro BIRA/BID. Há divergência de duração: GE informa quatro anos, até o fim de 2030; UOL informa três anos. Vencimento não fixado até confirmação.",
       "nationalityCode": "CO",
       "nationality": "Colômbia"
+    },
+    {
+      "name": "Lucas Rodrigues",
+      "position": "Volante",
+      "type": "contratação definitiva noticiada",
+      "end": null,
+      "status": "documentos trocados; assinatura e registro a confirmar",
+      "sources": [
+        "geLucas1112",
+        "geLyncon1712",
+        "geMarket1912"
+      ],
+      "note": "O GE informou negociação definitiva com o Goiás, troca de documentos e expectativa de vínculo até o fim de 2031. Reportagem de 18/12 ainda condicionava a situação à assinatura; em 19/12 o veículo passou a listar a chegada como definitiva. Sem anúncio oficial ou registro BIRA/BID localizado, o painel não fixa vencimento."
     }
   ],
   "changes": [
@@ -4852,6 +4880,10 @@
     {
       "date": "2026-12-18",
       "note": "Revisão pontual de mercado: Jair marcado como não renovação informada pelo GE, sem registrar saída no BIRA/BID; Cuiabano com acordo e troca de documentos noticiados, preservando o fim do empréstimo em 31/12/2026; Nuno Moreira com negociação jornalística divergente e sem proposta formal/saída oficial, preservando 31/12/2027."
+    },
+    {
+      "date": "2026-12-19",
+      "note": "Mercado: incluído Lucas Rodrigues somente em movimentações, sem vencimento, porque assinatura/anúncio oficial/registro seguem pendentes nas fontes detalhadas. Reportagem do GE de 19/12 passou a classificar Robert Renan, Cuiabano, Carlos Vinícius, Lucas Rodrigues e Mosquera como contratações definitivas; a divergência foi registrada sem converter notícia em ato registral nem alterar prazos não confirmados."
     }
   ],
   "ageChecked": "2026-12-06"
