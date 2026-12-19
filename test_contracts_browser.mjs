@@ -13,7 +13,7 @@ try{
    await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'domcontentloaded'});
    const link=page.locator('#seasonNav a').filter({hasText:/^Contratos$/});
    await link.waitFor();assert.equal(await link.getAttribute('href'),'./contratos.html');
-   assert.deepEqual(await page.locator('#seasonNav a').allTextContents().then(a=>a.slice(-3)),['Histórico','Contratos','Contratações Vasco SAF']);
+   assert.deepEqual(await page.locator('#seasonNav a').allTextContents().then(a=>a.slice(-3)),['Contratos','Contratações Vasco SAF','Radar de Viagens']);
   }
   await page.goto('http://127.0.0.1:8765/?ano=2027#contratos',{waitUntil:'domcontentloaded'});
   await page.waitForURL('**/contratos.html');
