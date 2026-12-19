@@ -548,6 +548,7 @@ function renderSeasonNav(){
  '<label class="control">Outras temporadas<select id="seasonPick"><option value="">Escolher ano</option>'+available.filter(y=>!main.includes(y)).map(y=>'<option value="'+y+'" '+(portalView==='temporada'&&selectedSeason===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'+
  ['comparativos','historico'].map(v=>'<a href="'+seasonUrl(activeSeason,v)+'" '+(portalView===v?'aria-current="page"':'')+'>'+(v==='historico'?'Histórico':'Comparativos')+'</a>').join('')+
  '<a href="./contratos.html">Contratos</a>'+
+ '<a href="./radar-viagens.html">Radar de Viagens</a>'+
  '<a href="'+seasonUrl(activeSeason,'contratacoes')+'" '+(portalView==='contratacoes'?'aria-current="page"':'')+'>Contratações Vasco SAF</a>'+
  '<button type="button" id="rankingCbfToggle" class="season-nav__button" '+(portalView==='ranking'?'aria-current="page" ':'')+'aria-expanded="'+String(portalView==='ranking'||homepageRanking)+'" aria-controls="rankingCbfPanel">Ranking CBF</button>'+
  (calendarCbfReleased()?'<button type="button" id="calendar2027Open" class="season-nav__button" '+(portalView==='calendario'?'aria-current="page" ':'')+'aria-controls="calendar2027">Calendário CBF - Atual</button>':'')+

@@ -1,0 +1,3107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111317" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Radar de Viagens · Vascaíno 1898</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d0e10;
+      --background: #111317;
+      --card: #17191d;
+      --panel: #191b20;
+      --content: #24272d;
+      --card-border: #303238;
+      --input-border: #454952;
+      --foreground: #f8f8f9;
+      --muted-foreground: #b7bec8;
+      --placeholder: #858d99;
+      --primary: #e13245;
+      --primary-bg: #a91f31;
+      --primary-foreground: #ffffff;
+      --success: #70dca4;
+      --warning: #ffc876;
+      --error: #ff7888;
+      --link: #ff9ca6;
+      --accent: #8fd3ff;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fb923c;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Portal Header */
+    .portal-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .portal-header img {
+      width: 65px;
+      height: 65px;
+      flex-shrink: 0;
+    }
+    .portal-header h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 43px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .portal-header .brand-red { color: var(--primary); }
+    .eyebrow {
+      color: #f05a68;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .portal-header small {
+      color: var(--muted-foreground);
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+    }
+    #sync-status {
+      color: var(--accent);
+    }
+    #sync-status.is-fallback {
+      color: var(--warning);
+    }
+
+    /* Portal Navigation */
+    nav[aria-label="Navegação do portal"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    nav[aria-label="Navegação do portal"] a {
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: var(--content);
+      color: var(--foreground);
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 15px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    nav[aria-label="Navegação do portal"] a:hover {
+      border-color: var(--primary);
+    }
+    nav[aria-label="Navegação do portal"] a[aria-current="page"] {
+      background: var(--primary-bg);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 650;
+    }
+    nav a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin: 15px 0;
+      padding: 17px;
+      min-width: 0;
+    }
+    .radar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12.5px;
+      min-width: 0;
+    }
+
+    /* Form Controls */
+    button, select, input, textarea {
+      font: inherit;
+      color: var(--foreground);
+    }
+    .ctrl-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--input-border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--content);
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .ctrl-btn--primary {
+      background: var(--primary-bg);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .ctrl-btn--primary:hover:not(:disabled) {
+      background: #c7273b;
+    }
+    .ctrl-input, .ctrl-select {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--input-border);
+      background: var(--card);
+      color: var(--foreground);
+      max-width: 100%;
+    }
+    .ctrl-select { cursor: pointer; }
+    .ctrl-input::placeholder, textarea::placeholder {
+      color: var(--placeholder);
+    }
+    .ctrl-input[type="search"] { width: 158px; }
+    .ctrl-input[type="date"] {
+      padding: 4px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+    .ctrl-input--cpm {
+      width: 52px;
+      padding: 4px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .ctrl-input--quote {
+      width: 82px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--input-border);
+      background: var(--content);
+      color: var(--foreground);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Radar Top Header */
+    .radar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .radar-head-title h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+      color: var(--foreground);
+    }
+    .radar-head-sub {
+      color: var(--muted-foreground);
+      margin-top: 2px;
+      font-size: 12.5px;
+      overflow-wrap: anywhere;
+    }
+    #header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .badge-count {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--muted-foreground);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      border-radius: 7px;
+      border: 1px solid var(--input-border);
+      overflow: hidden;
+      max-width: 100%;
+    }
+    .seg-label {
+      padding: 6px 8px;
+      background: var(--content);
+      color: var(--muted-foreground);
+      border-right: 1px solid var(--input-border);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .seg-btn {
+      padding: 6px 9px;
+      border: 0;
+      border-right: 1px solid var(--input-border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+    .seg-btn:last-child { border-right: 0; }
+    .seg-btn:hover { background: var(--content); }
+    .seg-btn--active {
+      background: var(--primary-bg);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Toasts & Preview */
+    .hidden { display: none !important; }
+    .flex-bar { display: flex !important; }
+
+    #backup-feedback {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      font-size: 12.5px;
+    }
+    #backup-feedback.toast-success {
+      border-color: var(--success);
+      color: var(--success);
+    }
+    #backup-feedback.toast-warning {
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    #backup-feedback.toast-error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .link-close {
+      background: transparent;
+      border: 0;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .link-close:hover {
+      color: var(--foreground);
+      background: var(--content);
+    }
+
+    #image-preview-panel {
+      border-radius: 10px;
+      border: 1px solid var(--warning);
+      background: var(--card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-head p {
+      margin: 0;
+      color: var(--foreground);
+      flex: 1;
+      min-width: 200px;
+    }
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preview-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    #image-preview-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--card-border);
+    }
+
+    /* Filter Rows */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .pills-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--input-border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .pill-btn:hover {
+      color: var(--foreground);
+      border-color: var(--muted-foreground);
+    }
+    .pill-btn.is-active {
+      background: var(--primary-bg);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .filters-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .calc-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+    .budget-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted-foreground);
+    }
+    .budget-wrap input[type="range"] {
+      width: 110px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    #budget-label {
+      min-width: 78px;
+      text-align: right;
+      color: var(--foreground);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Legends */
+    .legends-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+      color: var(--muted-foreground);
+    }
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .legend-title {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-lg {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Selected Summary */
+    #selected-summary {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--primary);
+      background: rgba(169, 31, 49, 0.14);
+    }
+    .sel-summary-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .sel-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--input-border);
+      background: var(--content);
+      color: var(--foreground);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .text-fg { color: var(--foreground); }
+    .text-muted { color: var(--muted-foreground); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+    .text-link { color: var(--link); }
+    .text-accent { color: var(--accent); }
+
+    /* Table & Watermark */
+    .table-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: var(--card);
+    }
+    #table-watermark {
+      pointer-events: none;
+      user-select: none;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.30;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+    table.radar-table {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12.5px;
+    }
+    table.radar-table thead th {
+      padding: 9px 9px;
+      background: rgba(25, 27, 32, 0.88);
+      border-bottom: 1px solid var(--card-border);
+      color: var(--muted-foreground);
+      font-weight: 600;
+      white-space: nowrap;
+      user-select: none;
+    }
+    table.radar-table thead th[data-sort] {
+      cursor: pointer;
+    }
+    table.radar-table thead th[data-sort]:hover {
+      color: var(--foreground);
+    }
+    .sort-ind {
+      margin-left: 3px;
+      opacity: 0.4;
+      font-size: 11px;
+    }
+    .sort-ind.is-active {
+      color: var(--primary);
+      opacity: 1;
+    }
+    table.radar-table tbody > tr {
+      border-bottom: 1px solid rgba(48, 50, 56, 0.85);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    table.radar-table tbody > tr:last-child {
+      border-bottom: 0;
+    }
+    table.radar-table tbody > tr:hover,
+    table.radar-table tbody > tr[data-active="1"] {
+      background-color: rgba(36, 39, 45, 0.52);
+    }
+    table.radar-table td {
+      padding: 8px 9px;
+      vertical-align: middle;
+    }
+    .td-check {
+      width: 34px;
+      text-align: center;
+    }
+    .td-nowrap { white-space: nowrap; }
+    .td-ground {
+      min-width: 290px;
+      white-space: normal;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+      width: 15px;
+      height: 15px;
+      vertical-align: middle;
+    }
+    .team-name {
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .chip-polo {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 11px;
+      vertical-align: middle;
+    }
+    .chip-date {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--warning);
+      background: rgba(255, 200, 118, 0.08);
+      color: var(--warning);
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .chip-flight {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: 11px;
+    }
+    .chip-live {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid var(--success);
+      color: var(--success);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+    }
+    .chip-winner {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--success);
+      color: #0d0e10;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .chip-with-date {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid var(--chart-2);
+      color: var(--chart-2);
+      font-size: 11px;
+    }
+    .fare-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--link);
+      text-decoration: none;
+    }
+    .fare-link:hover { text-decoration: underline; }
+    .ground-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ground-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--card-border);
+      background: rgba(36, 39, 45, 0.72);
+      line-height: 1.35;
+    }
+    .status-select {
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--input-border);
+      background: var(--content);
+      color: var(--foreground);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .empty-row td {
+      padding: 20px 12px;
+      text-align: center;
+      color: var(--muted-foreground);
+      cursor: default;
+    }
+
+    /* Detail Panel */
+    #detail-panel {
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #detail-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    #detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      color: var(--muted-foreground);
+    }
+    .col-span-3 {
+      grid-column: 1 / -1;
+    }
+    .detail-divider {
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+    .range-bar-wrap {
+      position: relative;
+      padding: 16px 0 4px;
+    }
+    .range-pointer {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      color: var(--foreground);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .range-track {
+      display: flex;
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .detail-flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .detail-flex-gap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .hotel-link {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--chart-2);
+      background: var(--content);
+      color: var(--chart-2);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .hotel-link:hover { opacity: 0.85; }
+    .cmp-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+    }
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12.5px;
+    }
+    table.cmp-table thead th {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--card-border);
+      background: var(--panel);
+      color: var(--muted-foreground);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    table.cmp-table tbody td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+    table.cmp-table tbody tr:last-child td { border-bottom: 0; }
+    table.cmp-table tbody tr.is-winner { background: rgba(112, 220, 164, 0.08); }
+    .cmp-link {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .cmp-link:hover { text-decoration: underline; }
+    textarea#detail-note {
+      width: 100%;
+      margin-top: 4px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--input-border);
+      background: var(--content);
+      color: var(--foreground);
+      resize: vertical;
+    }
+
+    /* Footer line */
+    .radar-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted-foreground);
+      font-size: 12px;
+      padding-top: 4px;
+    }
+
+    @media (max-width: 820px) {
+      #detail-grid { grid-template-columns: 1fr; }
+      .col-span-3 { grid-column: 1; }
+    }
+    @media (max-width: 600px) {
+      main { padding: 14px 10px 35px; }
+      .panel { padding: 12px; }
+      .portal-header img { width: 46px; height: 46px; }
+      nav[aria-label="Navegação do portal"] a { padding: 7px 10px; font-size: 13.5px; }
+      .ctrl-input[type="search"] { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="portal-header">
+      <img src="./icon.svg" alt="" />
+      <div>
+        <div class="eyebrow">GESTÃO DE ELENCO · ACOMPANHAMENTO PERMANENTE</div>
+        <h1>Vascaíno <span class="brand-red">1898</span></h1>
+        <small id="portal-subtitle">Central de estatísticas · <span id="sync-status">Verificando histórico…</span></small>
+      </div>
+    </header>
+
+    <nav aria-label="Navegação do portal">
+      <a href="./">Temporada atual</a>
+      <a href="./?ano=2026">Brasileirão 2026</a>
+      <a href="./?ano=2027">Brasileirão 2027</a>
+      <a href="./?aba=comparativos">Comparativos</a>
+      <a href="./?aba=historico">Histórico</a>
+      <a href="./contratos.html">Contratos</a>
+      <a href="./radar-viagens.html" aria-current="page">Radar de Viagens</a>
+      <a href="./?aba=contratacoes">Contratações Vasco SAF</a>
+      <a href="./?aba=ranking">Ranking CBF</a>
+    </nav>
+
+    <section class="panel" aria-label="Radar de Viagens Vascaínas 2027">
+      <div class="radar-stack">
+
+        <!-- Header & Actions -->
+        <div class="radar-head">
+          <div class="radar-head-title">
+            <h2>Radar de Viagens Vascaínas · Brasileirão 2027</h2>
+            <div class="radar-head-sub">Origem: BEL · Sem bagagem despachada · Hosp.: econômica &amp; intermediária · Histórico salvo localmente</div>
+          </div>
+          <div id="header-actions">
+            <span id="count-badge" class="badge-count">19 destinos</span>
+            <button id="copy-image-btn" type="button" class="ctrl-btn" title="Copiar tabela visível como imagem PNG (2x HiDPI)">Copiar imagem</button>
+            <div class="seg-group" role="group" aria-label="Baixar tabela">
+              <span class="seg-label">Baixar:</span>
+              <button id="download-png-btn" type="button" class="seg-btn" aria-label="Baixar tabela como PNG" title="Baixar radar-viagens-vasco-2027.png (2x HiDPI)">.png</button>
+              <button id="download-xlsx-btn" type="button" class="seg-btn" aria-label="Baixar tabela como XLSX" title="Baixar radar-viagens-vasco-2027.xlsx (Excel)">.xlsx</button>
+              <button id="download-pdf-btn" type="button" class="seg-btn" aria-label="Baixar tabela como PDF" title="Baixar radar-viagens-vasco-2027.pdf (A4 paisagem)">.pdf</button>
+            </div>
+            <button id="export-json-btn" type="button" class="ctrl-btn">Exportar JSON</button>
+            <button id="import-json-btn" type="button" class="ctrl-btn">Importar JSON</button>
+            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" aria-label="Selecionar arquivo JSON para importar" />
+            <button id="copy-btn" type="button" class="ctrl-btn ctrl-btn--primary" disabled>Copiar selecionados (0)</button>
+          </div>
+        </div>
+
+        <!-- Backup Feedback Toast -->
+        <div id="backup-feedback" role="status" aria-live="polite" class="hidden">
+          <span id="backup-feedback-text"></span>
+          <button id="backup-feedback-close" type="button" class="link-close">Fechar</button>
+        </div>
+
+        <!-- Image Copy Preview Panel -->
+        <div id="image-preview-panel" class="hidden">
+          <div class="preview-head">
+            <p>Cópia automática indisponível neste navegador/contexto. Clique com o botão direito na imagem → Copiar imagem (alta qualidade).</p>
+            <div class="preview-actions">
+              <button id="preview-download-png-btn" type="button" class="ctrl-btn">Baixar .png</button>
+              <button id="preview-close-btn" type="button" class="ctrl-btn">Fechar</button>
+            </div>
+          </div>
+          <div class="preview-scroll">
+            <img id="image-preview-img" alt="Prévia da tabela Radar de Viagens Vascaínas 2027" />
+          </div>
+        </div>
+
+        <!-- Row 1: Filters & Search -->
+        <div class="toolbar-row">
+          <div class="pills-group" id="flight-pills" role="group" aria-label="Filtrar por tipo de voo">
+            <button type="button" data-filter="all" class="pill-btn">Todos</button>
+            <button type="button" data-filter="direct" class="pill-btn">Direto</button>
+            <button type="button" data-filter="connection" class="pill-btn">Conexão</button>
+            <button type="button" data-filter="combo" class="pill-btn">Combos (2+)</button>
+            <button type="button" data-filter="selected" class="pill-btn">Selecionados (<span id="sel-pill-count">0</span>)</button>
+          </div>
+
+          <div class="filters-group">
+            <select id="plan-select" aria-label="Filtrar por meu plano" class="ctrl-select">
+              <option value="all">Plano: Todos</option>
+              <option value="quero_ir">Quero ir</option>
+              <option value="monitorando">Monitorando</option>
+              <option value="comprado">Comprado</option>
+              <option value="descartado">Descartado</option>
+            </select>
+            <select id="tier-select" aria-label="Filtrar por faixa de preço" class="ctrl-select">
+              <option value="all">Preço: Todos</option>
+              <option value="cheap">🟢 Barato</option>
+              <option value="normal">🟡 Normal</option>
+              <option value="high">🔴 Caro</option>
+            </select>
+            <select id="provider-select" aria-label="Buscador padrão" class="ctrl-select">
+              <option value="google">Link: Google Flights</option>
+              <option value="skiplagged">Link: Skiplagged</option>
+              <option value="kayak">Link: Kayak</option>
+              <option value="voopter">Link: Voopter</option>
+              <option value="maxmilhas">Link: MaxMilhas</option>
+              <option value="zupper">Link: Zupper</option>
+              <option value="melhores">Link: Melhores Destinos</option>
+              <option value="gol">Link: Gol</option>
+              <option value="latam">Link: LATAM</option>
+              <option value="azul">Link: Azul</option>
+            </select>
+            <select id="region-select" aria-label="Filtrar por região" class="ctrl-select">
+              <option value="all">Todas regiões</option>
+              <option value="Nordeste">Nordeste</option>
+              <option value="Centro-Oeste">Centro-Oeste</option>
+              <option value="Sudeste">Sudeste</option>
+              <option value="Sul">Sul</option>
+            </select>
+            <input id="search-input" type="search" placeholder="Buscar time/cidade..." class="ctrl-input" aria-label="Buscar time ou cidade" />
+          </div>
+        </div>
+
+        <!-- Row 2: Trip Cost & Miles Calculator -->
+        <div class="toolbar-row">
+          <div class="detail-flex-gap">
+            <label class="calc-label">
+              Ida
+              <input id="date-out" type="date" class="ctrl-input" />
+            </label>
+            <label class="calc-label">
+              Volta
+              <input id="date-in" type="date" class="ctrl-input" />
+            </label>
+            <label class="calc-label">
+              Noites
+              <select id="nights-select" class="ctrl-select">
+                <option value="0">0 (bate-volta)</option>
+                <option value="1" selected>1 noite</option>
+                <option value="2">2 noites</option>
+              </select>
+            </label>
+            <label class="calc-label">
+              Hotel
+              <select id="hotel-select" class="ctrl-select">
+                <option value="eco">Econômica</option>
+                <option value="mid">Intermediária</option>
+              </select>
+            </label>
+            <div class="seg-group" role="group" aria-label="Moeda de exibição">
+              <button id="mode-brl" type="button" class="seg-btn">R$</button>
+              <button id="mode-miles" type="button" class="seg-btn">Milhas</button>
+            </div>
+            <label id="cpm-wrap" class="calc-label hidden">
+              Milheiro R$
+              <input id="cpm-input" type="number" min="10" max="45" step="1" value="18" class="ctrl-input ctrl-input--cpm" />
+            </label>
+          </div>
+          <label class="budget-wrap">
+            Teto total
+            <input id="budget-range" type="range" min="700" max="4500" step="100" value="4500" />
+            <span id="budget-label">Sem limite</span>
+          </label>
+        </div>
+
+        <!-- Legends -->
+        <div class="legends-row">
+          <div class="legend-group">
+            <span class="legend-title">Transporte:</span>
+            <span class="legend-item"><span class="dot" style="background:var(--chart-1)"></span><span style="color:var(--chart-1)">Carro/app/transfer</span></span>
+            <span class="legend-item"><span class="dot" style="background:var(--chart-2)"></span><span style="color:var(--chart-2)">Metrô/trem/BRT/VLT</span></span>
+            <span class="legend-item"><span class="dot" style="background:var(--chart-3)"></span><span style="color:var(--chart-3)">Ônibus/rodoviário</span></span>
+          </div>
+          <div class="legend-group">
+            <span class="legend-title">Preço proj.:</span>
+            <span class="legend-item"><span class="dot" style="background:var(--success)"></span>Barato</span>
+            <span class="legend-item"><span class="dot" style="background:var(--warning)"></span>Normal</span>
+            <span class="legend-item"><span class="dot" style="background:var(--error)"></span>Caro</span>
+          </div>
+        </div>
+
+        <!-- Selected Summary Bar -->
+        <div id="selected-summary" class="hidden">
+          <div class="sel-summary-left">
+            <strong class="text-fg">Resumo dos Selecionados</strong>
+            <span id="sel-sum-count" class="sel-pill"></span>
+            <span id="sel-sum-total" class="mono text-fg"></span>
+            <span id="sel-sum-savings" class="hidden mono"></span>
+          </div>
+          <button id="clear-selected-btn" type="button" class="link-close">Limpar seleção</button>
+        </div>
+
+        <!-- Sortable Table -->
+        <div class="table-wrap">
+          <div id="table-watermark" aria-hidden="true"></div>
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th class="td-check">
+                  <input id="select-all" type="checkbox" aria-label="Selecionar visíveis" />
+                </th>
+                <th data-sort="airKm">Dist. aérea <span class="sort-ind" data-ind="airKm"></span></th>
+                <th data-sort="team">Time / Cidade <span class="sort-ind" data-ind="team"></span></th>
+                <th data-sort="stadium">Estádio <span class="sort-ind" data-ind="stadium"></span></th>
+                <th>Meu plano</th>
+                <th data-sort="projPrice">Passagem <span class="sort-ind" data-ind="projPrice"></span></th>
+                <th data-sort="totalCost">Total est. <span class="sort-ind" data-ind="totalCost"></span></th>
+                <th data-sort="flightMin">Aeroporto / Voo <span class="sort-ind" data-ind="flightMin"></span></th>
+                <th data-sort="groundKm">Transporte até estádio <span class="sort-ind" data-ind="groundKm"></span></th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Detail Panel -->
+        <div id="detail-panel" class="hidden">
+          <div class="detail-head">
+            <div id="detail-title"></div>
+            <button id="detail-close" type="button" class="link-close">Fechar</button>
+          </div>
+          <div id="detail-grid"></div>
+        </div>
+
+        <div class="radar-foot">
+          <span>Clique nos títulos para ordenar · Clique numa linha para faixa Google Flights, comparador de 10 fontes, hotel, dicas do visitante e anotações.</span>
+          <span class="mono">19 jogos fora · offline no PWA · salvo no navegador</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const WATERMARK_DATA_URL = 'data:image/jpeg;base64,/9j/2wCEAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx4BBQUFBwYHDggIDh4UERQeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHv/AABEIAf4B/AMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/APlbA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigBMD3owPelooATA96MD3paKAEwPejA96WigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoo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FABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAGcdeler/DGGSTw4plKtbuWCg+teT969T+HSlfD1o7eY8Tu3yqfu+9edmn8M78t/iM6ua9vJykIswqEiIMB6cGkZZZ7xbKNxHHb/ADBifvDuKVTeaf5ptnjniiUDGcsxPJI96SOzlhLlZUleRdoH8ShjnJr556nuWON+MXlC1t0SBYykpUOOrDHWvNcngY5r0j4vI0VrawMCyCQsr+vy15vX0eW/wUfPY3+KdZ8LZYYvEUzTRbwtux4GcV6RNPEY4rZigjuosuxHzE9q80+GW/8At9sAAGM7ye6+lemNd2b26u0MYu3yqL/DH6c15mZK1ax6mXfwyW9thusYJCVaMDy2Xvz3rOv7U/YrqW4kAULIH4744qaP7dbXIIUTNj7xGQD6Cs/WFa5heSVpITMHZ1HC8A4FcVP40ddb4GeQsMMfYnH50lOlH7xjjHOKbX1sPhR8vLdhRRRVCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBD0Fes/DaSdfCsflsUBlKE4z8vU4ryYkDn0r1nwBLEnhCDJYEFjlf4ctjP5V52afwz0MtX7w3oBbxxJbxMwjkDGOY/ec0uo7RM8UCOk/kqzNn756YFR3JkTynt4RLb20oKM3BYHrUrQSO0M048hI8u0ueevAr5x7nuM4v4tRTLbWpZ/wByGAVCeRxXnQOBgdB0Neh/FIZ0u0Z5xNI8rHP+z2rzwDAAHSvpct/gI+exy/e3R1HwzbHiMBigXYQ244GDXp0FoLdHe4RCsrEKc8NjpXmHw2CnX/nj3jbjb3NemNYXvyrIyGKDeYo3PLivMzNr2zPTy9Wply0ivHspJpSguD80Sg8IPWsq/S3XRp4b9mYKjOJg3Vj0q1JuJjje58refKCjnC96o3dtbSaVewJcyvFGSASvAwDXDTfvo7KnwM8aIwzf7xoobmRyDkbjRX10PhR8tLdhRRRVCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACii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';
+
+    const DATA = [
+      { id: 'fortaleza', team: 'Fortaleza', city: 'Fortaleza/CE', hotelCity: 'Fortaleza, CE', region: 'Nordeste', polo: null, stadium: 'Castelão', airKm: 1136, airport: 'FOR', flightLabel: '~1h55', flightMin: 115, direct: true, projPrice: 720, pLow: 480, pMidMin: 550, pMidMax: 950, pHigh: 1200, tier: 'cheap', hotelEco: 180, hotelMid: 380, groundCostRT: 70, groundLabel: 'Carro/app (~8 km, 15–20 min) · Ônibus/VLT integrado (~8 km, 25–45 min)', groundKm: 8, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Voo direto diário (BEL→FOR). Meses mais baratos: mar/out.', visitorTip: 'Confira exigência de biometria facial/cadastro prévio no site do clube mandante. Hospedar-se na Aldeota/Meireles facilita segurança e serviços; ir e voltar do Castelão via app.' },
+      { id: 'bahia', team: 'Bahia', city: 'Salvador/BA', hotelCity: 'Salvador, BA', region: 'Nordeste', polo: 'Polo SSA', stadium: 'Arena Fonte Nova', airKm: 1694, airport: 'SSA', flightLabel: '~5h–7h+', flightMin: 300, direct: false, projPrice: 1480, pLow: 850, pMidMin: 1000, pMidMax: 1950, pHigh: 2400, tier: 'normal', hotelEco: 190, hotelMid: 420, groundCostRT: 110, groundLabel: 'Carro/app (~24–25 km, 25–35 min) · Metrô L2→L1 até Campo da Pólvora + caminhada (~25 km, 50 min–1h10)', groundKm: 24.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Normalmente exige conexão (BSB, REC ou Sudeste). Combo possível com Vitória.', visitorTip: 'Verifique cadastro biométrico e acesso visitante na Fonte Nova. Metrô (Campo da Pólvora) evita trânsito na chegada/saída. Regiões: Rio Vermelho, Barra ou próximo ao metrô.' },
+      { id: 'vitoria', team: 'Vitória', city: 'Salvador/BA', hotelCity: 'Salvador, BA', region: 'Nordeste', polo: 'Polo SSA', stadium: 'Barradão', airKm: 1695, airport: 'SSA', flightLabel: '~5h–7h+', flightMin: 300, direct: false, projPrice: 1480, pLow: 850, pMidMin: 1000, pMidMax: 1950, pHigh: 2400, tier: 'normal', hotelEco: 190, hotelMid: 420, groundCostRT: 130, groundLabel: 'Carro/app (~28–30 km, 35–50 min) · Metrô/ônibus integrado (~28–30 km, 1h10–1h40)', groundKm: 29, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Normalmente exige conexão. Combo possível com Bahia.', visitorTip: 'Barradão fica em Canabrava, mais afastado do centro turístico. Em jogos noturnos, prefira saída combinada de carro/app e cheque pontos de embarque seguros.' },
+      { id: 'vilanova', team: 'Vila Nova', city: 'Goiânia/GO', hotelCity: 'Goiânia, GO', region: 'Centro-Oeste', polo: null, stadium: 'OBA / Serra Dourada', airKm: 1704, airport: 'GYN', flightLabel: '~6h30–8h+', flightMin: 390, direct: false, projPrice: 1320, pLow: 850, pMidMin: 1100, pMidMax: 1800, pHigh: 2200, tier: 'normal', hotelEco: 160, hotelMid: 340, groundCostRT: 60, groundLabel: 'Carro/app: OBA (~7–9 km, 15–25 min) e Serra Dourada (~8–10 km, 15–20 min) · Ônibus urbano (~8–10 km, 35–55 min)', groundKm: 8.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Conexão típica em BSB. Meses mais baratos: fev/nov.', visitorTip: 'Confirme qual estádio receberá o jogo (OBA ou Serra Dourada). Bons hotéis executivos no Setor Marista/Oeste com custo baixo e deslocamento rápido de app.' },
+      { id: 'cruzeiro', team: 'Cruzeiro', city: 'Belo Horizonte/MG', hotelCity: 'Belo Horizonte, MG', region: 'Sudeste', polo: 'Polo BH', stadium: 'Mineirão', airKm: 2113, airport: 'CNF', flightLabel: '~3h–3h10', flightMin: 185, direct: true, projPrice: 1650, pLow: 950, pMidMin: 1150, pMidMax: 2200, pHigh: 2600, tier: 'normal', hotelEco: 180, hotelMid: 400, groundCostRT: 180, groundLabel: 'Carro/app (~35–40 km, 35–50 min) · Ônibus Conexão Aeroporto + BRT/ônibus (~33–40 km, 1h10–1h40)', groundKm: 37.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Voo direto regular BEL→CNF. Combo possível com Atlético-MG.', visitorTip: 'Confira cadastro/biometria no Mineirão. Hospedagem na Pampulha reduz o trajeto ao estádio; Savassi/Centro têm mais opções de restaurantes e ônibus do aeroporto.' },
+      { id: 'atleticomg', team: 'Atlético-MG', city: 'Belo Horizonte/MG', hotelCity: 'Belo Horizonte, MG', region: 'Sudeste', polo: 'Polo BH', stadium: 'Arena MRV', airKm: 2119, airport: 'CNF', flightLabel: '~3h–3h10', flightMin: 185, direct: true, projPrice: 1650, pLow: 950, pMidMin: 1150, pMidMax: 2200, pHigh: 2600, tier: 'normal', hotelEco: 180, hotelMid: 400, groundCostRT: 200, groundLabel: 'Carro/app (~45 km, 40–55 min) · Ônibus Conexão Aeroporto + Metrô L1 Eldorado (~42–45 km, 1h20–1h50)', groundKm: 45, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Voo direto regular BEL→CNF. Combo possível com Cruzeiro.', visitorTip: 'Acesso visitante costuma exigir ingresso digital/biometria. Da estação Eldorado há ~1,7 km a pé; considere o transfer oficial em dias de jogo.' },
+      { id: 'mirassol', team: 'Mirassol', city: 'Mirassol/SP', hotelCity: 'São José do Rio Preto, SP', region: 'Sudeste', polo: 'Polo Int. SP', stadium: 'Maião', airKm: 2165, airport: 'SJP', flightLabel: '~6h–10h+', flightMin: 360, direct: false, projPrice: 2090, pLow: 1100, pMidMin: 1700, pMidMax: 2480, pHigh: 3000, tier: 'high', hotelEco: 170, hotelMid: 340, groundCostRT: 90, groundLabel: 'Carro/app pela SP-310 (~17–20 km, 15–20 min) · Ônibus intermunicipal (~17–20 km, 40–60 min)', groundKm: 18.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Sem voo direto regular BEL→SJP. Combo possível com Novorizontino.', visitorTip: 'Hospedar-se em São José do Rio Preto oferece muito mais oferta hoteleira e acesso rápido a Mirassol pela SP-310.' },
+      { id: 'novorizontino', team: 'Novorizontino', city: 'Novo Horizonte/SP', hotelCity: 'Novo Horizonte, SP', region: 'Sudeste', polo: 'Polo Int. SP', stadium: 'Jorjão', airKm: 2235, airport: 'SJP', flightLabel: '~6h–10h+', flightMin: 360, direct: false, projPrice: 2090, pLow: 1100, pMidMin: 1700, pMidMax: 2480, pHigh: 3000, tier: 'high', hotelEco: 160, hotelMid: 300, groundCostRT: 380, groundLabel: 'Carro/táxi rodoviário (~86–93 km, 1h15–1h30) · Ônibus rodoviário (~90 km, 2h–2h30)', groundKm: 89.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Trecho rodoviário longo saindo de SJP. Combo possível com Mirassol.', visitorTip: 'Poucas opções de hotel em Novo Horizonte — reserve cedo ou baseie-se em SJP/Catanduva planejando o retorno rodoviário após o jogo.' },
+      { id: 'bragantino', team: 'Bragantino', city: 'Bragança Paulista/SP', hotelCity: 'Bragança Paulista, SP', region: 'Sudeste', polo: 'Polo SP', stadium: 'Nabi Abi Chedid', airKm: 2408, airport: 'GRU', flightLabel: '~3h30–3h50', flightMin: 220, direct: true, projPrice: 1380, pLow: 670, pMidMin: 1000, pMidMax: 1800, pHigh: 2300, tier: 'normal', hotelEco: 190, hotelMid: 380, groundCostRT: 360, groundLabel: 'Carro/transfer via Dutra/Fernão Dias (~73–86 km, 1h10–1h45) · Ônibus rodoviário via terminal (~80 km, 2h–2h30)', groundKm: 79.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Voo direto para GRU. Combo possível com clubes de SP/Santos.', visitorTip: 'Em jogos noturnos, evite depender apenas de ônibus de volta no mesmo dia — avalie pernoite em Bragança ou transfer combinado até GRU/SP.' },
+      { id: 'flamengo', team: 'Flamengo', city: 'Rio de Janeiro/RJ', hotelCity: 'Rio de Janeiro, RJ', region: 'Sudeste', polo: 'Polo RJ', stadium: 'Maracanã', airKm: 2460, airport: 'GIG / SDU', flightLabel: 'GIG ~3h25–3h40', flightMin: 212, direct: true, projPrice: 1450, pLow: 800, pMidMin: 1100, pMidMax: 1950, pHigh: 2500, tier: 'normal', hotelEco: 220, hotelMid: 520, groundCostRT: 100, groundLabel: 'Carro/app: SDU (~8–10 km, 15–25 min) e GIG (~16–18 km, 25–35 min) · BRT + Metrô L2 saindo de GIG (~17 km, 50 min–1h10)', groundKm: 17, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Direto para GIG; baixa temp. (mar–mai): R$ 800–1.100; jan: R$ 1.150–1.950.', visitorTip: 'Clássico visitante no Maracanã: chegue cedo para a escolta/acesso visitante. Hospedar-se perto de estação de metrô (Centro/Botafogo/Flamengo) facilita ida e volta.' },
+      { id: 'fluminense', team: 'Fluminense', city: 'Rio de Janeiro/RJ', hotelCity: 'Rio de Janeiro, RJ', region: 'Sudeste', polo: 'Polo RJ', stadium: 'Maracanã', airKm: 2460, airport: 'GIG / SDU', flightLabel: 'GIG ~3h25–3h40', flightMin: 212, direct: true, projPrice: 1450, pLow: 800, pMidMin: 1100, pMidMax: 1950, pHigh: 2500, tier: 'normal', hotelEco: 220, hotelMid: 520, groundCostRT: 100, groundLabel: 'Carro/app: SDU (~8–10 km, 15–25 min) e GIG (~16–18 km, 25–35 min) · BRT + Metrô L2 saindo de GIG (~17 km, 50 min–1h10)', groundKm: 17, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Direto para GIG; baixa temp. (mar–mai): R$ 800–1.100; jan: R$ 1.150–1.950.', visitorTip: 'Clássico visitante no Maracanã: cheque regras de biometria/ingresso do mandante. Metrô L2 é o meio mais previsível na saída.' },
+      { id: 'palmeiras', team: 'Palmeiras', city: 'São Paulo/SP', hotelCity: 'São Paulo, SP', region: 'Sudeste', polo: 'Polo SP', stadium: 'Allianz Parque', airKm: 2470, airport: 'GRU / CGH', flightLabel: 'GRU ~3h30–3h50', flightMin: 220, direct: true, projPrice: 1380, pLow: 670, pMidMin: 1000, pMidMax: 1800, pHigh: 2300, tier: 'normal', hotelEco: 210, hotelMid: 480, groundCostRT: 140, groundLabel: 'Carro/app: CGH (~15 km, 25–40 min) e GRU (~30 km, 35–55 min) · Expresso CPTM até Barra Funda de GRU (~30 km, 50 min–1h10)', groundKm: 30, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Direto para GRU. Promos em baixa temporada: R$ 670–900.', visitorTip: 'Allianz costuma exigir biometria facial obrigatória. Estação Barra Funda (metrô/trem) fica a ~10 min a pé; região de Perdizes/Barra Funda é prática para hotel.' },
+      { id: 'corinthians', team: 'Corinthians', city: 'São Paulo/SP', hotelCity: 'São Paulo, SP', region: 'Sudeste', polo: 'Polo SP', stadium: 'Neo Química Arena', airKm: 2474, airport: 'GRU / CGH', flightLabel: 'GRU ~3h30–3h50', flightMin: 220, direct: true, projPrice: 1380, pLow: 670, pMidMin: 1000, pMidMax: 1800, pHigh: 2300, tier: 'normal', hotelEco: 210, hotelMid: 480, groundCostRT: 110, groundLabel: 'Carro/app: GRU (~22–25 km, 30–45 min) e CGH (~29 km, 50 min–1h20) · Trem L13+L12+Metrô L3 de GRU (~24 km, 1h15–1h35)', groundKm: 23.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Chegar por GRU facilita acesso à zona leste (Itaquera).', visitorTip: 'Acesso visitante organizado pela estação Artur Alvim/Itaquera. Confira cadastro biométrico prévio e prefira sair com fluxo de metrô em direção ao centro/Paulista.' },
+      { id: 'saopaulo', team: 'São Paulo', city: 'São Paulo/SP', hotelCity: 'São Paulo, SP', region: 'Sudeste', polo: 'Polo SP', stadium: 'MorumBIS', airKm: 2478, airport: 'GRU / CGH', flightLabel: 'GRU ~3h30–3h50', flightMin: 220, direct: true, projPrice: 1380, pLow: 670, pMidMin: 1000, pMidMax: 1800, pHigh: 2300, tier: 'normal', hotelEco: 210, hotelMid: 480, groundCostRT: 170, groundLabel: 'Carro/app: CGH (~9–11 km, 20–30 min) e GRU (~37–44 km, 45 min–1h15) · Trem L13+Metrô L4 de GRU (~40 km, 1h20–1h40)', groundKm: 40.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'CGH é bem mais perto (~9–11 km), porém exige conexão saindo de BEL.', visitorTip: 'Linha 4-Amarela (Estação São Paulo-Morumbi) é ótima para chegar/sair evitando trânsito. Regiões: Pinheiros, Butantã ou Paulista.' },
+      { id: 'santos', team: 'Santos', city: 'Santos/SP', hotelCity: 'Santos, SP', region: 'Sudeste', polo: 'Polo SP', stadium: 'Vila Belmiro', airKm: 2520, airport: 'CGH / GRU', flightLabel: 'CGH ~5h–8h+ (alt. GRU)', flightMin: 220, direct: true, projPrice: 1380, pLow: 670, pMidMin: 1000, pMidMax: 1800, pHigh: 2300, tier: 'normal', hotelEco: 200, hotelMid: 430, groundCostRT: 320, groundLabel: 'Carro/app via Imigrantes (~68–73 km, 55 min–1h20) · Metrô + ônibus rodoviário via Jabaquara/Tietê (~70 km, 2h–2h30)', groundKm: 70.5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Combo excelente com jogos em SP capital.', visitorTip: 'Hospedar-se no Gonzaga ou perto da orla facilita acesso rápido à Vila Belmiro. Em domingo de sol, considere trânsito intenso na subida da serra (Imigrantes).' },
+      { id: 'coritiba', team: 'Coritiba', city: 'Curitiba/PR', hotelCity: 'Curitiba, PR', region: 'Sul', polo: 'Polo CWB', stadium: 'Couto Pereira', airKm: 2675, airport: 'CWB', flightLabel: '~5h–8h', flightMin: 300, direct: false, projPrice: 1650, pLow: 900, pMidMin: 1400, pMidMax: 1900, pHigh: 2400, tier: 'normal', hotelEco: 170, hotelMid: 360, groundCostRT: 100, groundLabel: 'Carro/app (~18–20 km, 25–40 min) · Ônibus executivo/Ligeirinho (~18–20 km, 45 min–1h10)', groundKm: 19, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Combo possível com Athletico-PR. Baixa temp.: R$ 900–1.000.', visitorTip: 'Couto Pereira fica no Alto da Glória (região central). Hotéis no Centro/Batel têm ótima relação custo-benefício; leve casaco para jogos noturnos.' },
+      { id: 'athleticopr', team: 'Athletico-PR', city: 'Curitiba/PR', hotelCity: 'Curitiba, PR', region: 'Sul', polo: 'Polo CWB', stadium: 'Ligga Arena', airKm: 2678, airport: 'CWB', flightLabel: '~5h–8h', flightMin: 300, direct: false, projPrice: 1650, pLow: 900, pMidMin: 1400, pMidMax: 1900, pHigh: 2400, tier: 'normal', hotelEco: 170, hotelMid: 360, groundCostRT: 100, groundLabel: 'Carro/app (~18 km, 25–40 min) · Ônibus executivo/Ligeirinho (~18 km, 45 min–1h10)', groundKm: 18, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Combo possível com Coritiba. Baixa temp.: R$ 900–1.000.', visitorTip: 'Ligga Arena exige biometria facial rigorosa e tem setor visitante organizado. Regiões Água Verde/Batel permitem até ir a pé ou corrida curta de app.' },
+      { id: 'juventude', team: 'Juventude', city: 'Caxias do Sul/RS', hotelCity: 'Caxias do Sul, RS', region: 'Sul', polo: 'Polo RS', stadium: 'Alfredo Jaconi', airKm: 3103, airport: 'CXJ / POA', flightLabel: 'CXJ ~7h–10h+', flightMin: 420, direct: false, projPrice: 2750, pLow: 1400, pMidMin: 2100, pMidMax: 3400, pHigh: 4000, tier: 'high', hotelEco: 180, hotelMid: 360, groundCostRT: 60, groundLabel: 'De CXJ: carro/app (~4–6 km, 10–15 min) · De POA: carro/transfer (~120–130 km, 1h50–2h30) · De POA: ônibus rodoviário (~130 km, 2h30–3h30)', groundKm: 5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Alt. mais barata: voar até POA (proj. ~R$ 1.750) e subir a serra.', visitorTip: 'Avalie voar para POA + ônibus/carro até Caxias (costuma economizar ~R$ 600–900). No inverno, temperaturas caem abaixo de 10 °C à noite.' },
+      { id: 'gremio', team: 'Grêmio', city: 'Porto Alegre/RS', hotelCity: 'Porto Alegre, RS', region: 'Sul', polo: 'Polo RS', stadium: 'Arena do Grêmio', airKm: 3193, airport: 'POA', flightLabel: '~6h30–9h', flightMin: 390, direct: false, projPrice: 1750, pLow: 900, pMidMin: 1400, pMidMax: 2100, pHigh: 2700, tier: 'normal', hotelEco: 190, hotelMid: 400, groundCostRT: 50, groundLabel: 'Carro/app (~4–6 km, 10–15 min) · Trensurb + caminhada/ônibus (~5 km, 30–50 min)', groundKm: 5, matchDate: null, lastSeenLivePrice: null, remoteQuotes: {}, note: 'Combo possível com Juventude. Baixa temp. (mar/abr): R$ 900–1.000.', visitorTip: 'Arena muito próxima do aeroporto POA. Para hospedagem, prefira Moinhos de Vento, Centro ou próximo ao aeroporto (evite andar a pé nos arredores da arena à noite).' }
+    ];
+
+    const STORAGE_KEY = 'radar_vasco_2027_v1';
+    function loadSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch { return {}; }
+    }
+    const saved = loadSaved();
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+    }
+    function getStatus(id) { return (saved[id] && saved[id].status) || 'monitorando'; }
+    function getNote(id) { return (saved[id] && saved[id].note) || ''; }
+    function setStatus(id, status) {
+      saved[id] = { ...(saved[id] || {}), status };
+      persist();
+    }
+    function setNote(id, note) {
+      saved[id] = { ...(saved[id] || {}), note };
+      persist();
+    }
+
+    function getUserQuotes(id) { return (saved[id] && saved[id].quotes) || {}; }
+    function getMergedQuotes(item) {
+      const remote = (item && item.remoteQuotes) || {};
+      const local = getUserQuotes(item.id);
+      const out = {};
+      for (const k of PROVIDER_ORDER) {
+        if (local[k] && typeof local[k].price === 'number' && local[k].price > 0) {
+          out[k] = { ...local[k], isRemote: false };
+        } else if (remote[k] && typeof remote[k].price === 'number' && remote[k].price > 0) {
+          out[k] = { ...remote[k], isRemote: true };
+        }
+      }
+      return out;
+    }
+    function setQuote(id, providerKey, rawVal) {
+      saved[id] = saved[id] || {};
+      saved[id].quotes = saved[id].quotes || {};
+      const num = Number(rawVal);
+      if (!rawVal || isNaN(num) || num <= 0) {
+        delete saved[id].quotes[providerKey];
+      } else {
+        const now = new Date();
+        const ts = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        saved[id].quotes[providerKey] = { price: Math.round(num), ts };
+      }
+      persist();
+    }
+    function clearQuotes(id) {
+      if (saved[id]) {
+        delete saved[id].quotes;
+        persist();
+      }
+    }
+
+    const state = {
+      filter: 'all',
+      statusFilter: 'all',
+      tier: 'all',
+      region: 'all',
+      provider: 'google',
+      search: '',
+      dateOut: saved._dates?.out || '',
+      dateIn: saved._dates?.in || '',
+      nights: 1,
+      hotel: 'eco',
+      mode: 'brl',
+      cpm: 18,
+      budgetMax: 4500,
+      sortKey: 'airKm',
+      sortDir: 'asc',
+      selected: new Set(Object.keys(saved).filter(id => id !== '_dates' && saved[id]?.selected)),
+      activeId: null,
+      remoteLastCheckedAt: null,
+      remoteSchedulePublished: false
+    };
+
+    const VALID_STATUSES = new Set(['monitorando', 'quero_ir', 'comprado', 'descartado']);
+    const VALID_IDS = new Set(DATA.map(d => d.id));
+
+    const tbody = document.getElementById('table-body');
+    const syncStatusEl = document.getElementById('sync-status');
+    const countBadge = document.getElementById('count-badge');
+    const selPillCount = document.getElementById('sel-pill-count');
+    const copyBtn = document.getElementById('copy-btn');
+    const selectAll = document.getElementById('select-all');
+    const detailPanel = document.getElementById('detail-panel');
+    const detailTitle = document.getElementById('detail-title');
+    const detailGrid = document.getElementById('detail-grid');
+    const selectedSummary = document.getElementById('selected-summary');
+    const selSumCount = document.getElementById('sel-sum-count');
+    const selSumTotal = document.getElementById('sel-sum-total');
+    const selSumSavings = document.getElementById('sel-sum-savings');
+    const clearSelectedBtn = document.getElementById('clear-selected-btn');
+    const exportJsonBtn = document.getElementById('export-json-btn');
+    const importJsonBtn = document.getElementById('import-json-btn');
+    const importJsonInput = document.getElementById('import-json-input');
+    const backupFeedback = document.getElementById('backup-feedback');
+    const backupFeedbackText = document.getElementById('backup-feedback-text');
+    const backupFeedbackClose = document.getElementById('backup-feedback-close');
+    const copyImageBtn = document.getElementById('copy-image-btn');
+    const imagePreviewPanel = document.getElementById('image-preview-panel');
+    const imagePreviewImg = document.getElementById('image-preview-img');
+    const previewDownloadPngBtn = document.getElementById('preview-download-png-btn');
+    const previewCloseBtn = document.getElementById('preview-close-btn');
+    const downloadPngBtn = document.getElementById('download-png-btn');
+    const downloadXlsxBtn = document.getElementById('download-xlsx-btn');
+    const downloadPdfBtn = document.getElementById('download-pdf-btn');
+    const tableWatermark = document.getElementById('table-watermark');
+    if (tableWatermark) {
+      tableWatermark.style.backgroundImage = `url("${WATERMARK_DATA_URL}")`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatIsoDatePTBR(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return '';
+      const m = isoStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+      return isoStr.trim();
+    }
+
+    function formatTimestampIsoPTBR(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return '';
+      const dt = new Date(isoStr);
+      if (isNaN(dt.getTime())) return isoStr;
+      return formatTimestampPTBR(dt);
+    }
+
+    let feedbackTimer = null;
+    function showBackupFeedback(message, kind = 'success') {
+      if (feedbackTimer) {
+        clearTimeout(feedbackTimer);
+        feedbackTimer = null;
+      }
+      backupFeedbackText.textContent = message;
+      backupFeedback.classList.remove('hidden', 'toast-success', 'toast-warning', 'toast-error');
+      backupFeedback.classList.add('flex-bar');
+      if (kind === 'error') {
+        backupFeedback.classList.add('toast-error');
+      } else if (kind === 'warning') {
+        backupFeedback.classList.add('toast-warning');
+      } else {
+        backupFeedback.classList.add('toast-success');
+        feedbackTimer = setTimeout(() => {
+          backupFeedback.classList.remove('flex-bar');
+          backupFeedback.classList.add('hidden');
+        }, 5000);
+      }
+    }
+
+    function getPrimaryIata(item) {
+      if (item.id === 'santos') return 'GRU';
+      return item.airport.split(/[ /]/)[0].trim();
+    }
+
+    const PROVIDER_ORDER = ['google', 'skiplagged', 'kayak', 'voopter', 'zupper', 'maxmilhas', 'melhores', 'gol', 'latam', 'azul'];
+    const PROVIDER_META = {
+      google: {
+        name: 'Google Flights',
+        type: 'Metabusca',
+        dateSupport: true,
+        url: (i, dOut, dIn) => {
+          let q = `Voos de BEL para ${i}`;
+          if (dOut) q += ` saindo ${dOut}`;
+          if (dIn) q += ` voltando ${dIn}`;
+          return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
+        }
+      },
+      skiplagged: {
+        name: 'Skiplagged',
+        type: 'Hidden-city',
+        dateSupport: true,
+        url: (i, dOut, dIn) => {
+          let u = `https://skiplagged.com/flights/BEL/${i}`;
+          if (dOut) u += `/${dOut}`;
+          if (dOut && dIn) u += `/${dIn}`;
+          return u;
+        }
+      },
+      kayak: {
+        name: 'Kayak',
+        type: 'Metabusca',
+        dateSupport: true,
+        url: (i, dOut, dIn) => {
+          let u = `https://www.kayak.com.br/flights/BEL-${i}`;
+          if (dOut) u += `/${dOut}`;
+          if (dOut && dIn) u += `/${dIn}`;
+          return u;
+        }
+      },
+      voopter: { name: 'Voopter', type: 'Metabusca BR', dateSupport: false, url: () => 'https://voopter.com.br/' },
+      zupper: { name: 'Zupper', type: 'Agência', dateSupport: false, url: () => 'https://www.zupper.com.br/' },
+      maxmilhas: { name: 'MaxMilhas', type: 'Milhas/promo', dateSupport: false, url: () => 'https://www.maxmilhas.com.br/' },
+      melhores: { name: 'Melhores Destinos', type: 'Alertas', dateSupport: false, url: () => 'https://www.melhoresdestinos.com.br/passagens-aereas' },
+      gol: { name: 'Gol', type: 'Cia aérea', dateSupport: false, url: () => 'https://www.voegol.com.br/' },
+      latam: { name: 'LATAM', type: 'Cia aérea', dateSupport: false, url: () => 'https://www.latamairlines.com/br/pt' },
+      azul: { name: 'Azul', type: 'Cia aérea', dateSupport: false, url: () => 'https://www.voeazul.com.br/' }
+    };
+
+    const PROVIDER_NAME_TO_KEY = {
+      'google': 'google',
+      'google flights': 'google',
+      'skiplagged': 'skiplagged',
+      'kayak': 'kayak',
+      'voopter': 'voopter',
+      'zupper': 'zupper',
+      'maxmilhas': 'maxmilhas',
+      'melhores': 'melhores',
+      'melhores destinos': 'melhores',
+      'gol': 'gol',
+      'latam': 'latam',
+      'azul': 'azul'
+    };
+
+    function normalizeProviderKey(raw) {
+      if (!raw || typeof raw !== 'string') return null;
+      return PROVIDER_NAME_TO_KEY[raw.trim().toLowerCase()] || null;
+    }
+
+    function getProviderUrl(provider, iata) {
+      return (PROVIDER_META[provider] || PROVIDER_META.google).url(iata, state.dateOut, state.dateIn);
+    }
+
+    function computeTier(item, price) {
+      if (price < item.pMidMin) return 'cheap';
+      if (price > item.pMidMax) return 'high';
+      return 'normal';
+    }
+
+    function mergeRemoteHistory(payload) {
+      if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return 0;
+      const checkedAt = typeof payload.lastCheckedAt === 'string' ? payload.lastCheckedAt : null;
+      state.remoteLastCheckedAt = checkedAt;
+      state.remoteSchedulePublished = Boolean(payload.cbfSchedulePublished);
+      const checkedLabel = checkedAt ? formatTimestampIsoPTBR(checkedAt) : '';
+      const list = Array.isArray(payload.destinations) ? payload.destinations : [];
+      let mergedCount = 0;
+
+      for (const remote of list) {
+        if (!remote || typeof remote !== 'object' || typeof remote.id !== 'string') continue;
+        const target = DATA.find(d => d.id === remote.id);
+        if (!target) continue;
+
+        if (typeof remote.matchDate === 'string' && remote.matchDate.trim()) {
+          target.matchDate = remote.matchDate.trim();
+        } else if (remote.matchDate === null) {
+          target.matchDate = null;
+        }
+        if (typeof remote.baselineLow === 'number' && Number.isFinite(remote.baselineLow) && remote.baselineLow > 0) {
+          target.pLow = Math.round(remote.baselineLow);
+        }
+        if (typeof remote.baselineMidMin === 'number' && Number.isFinite(remote.baselineMidMin) && remote.baselineMidMin > 0) {
+          target.pMidMin = Math.round(remote.baselineMidMin);
+        }
+        if (typeof remote.baselineMidMax === 'number' && Number.isFinite(remote.baselineMidMax) && remote.baselineMidMax > 0) {
+          target.pMidMax = Math.round(remote.baselineMidMax);
+        }
+        if (typeof remote.projPrice === 'number' && Number.isFinite(remote.projPrice) && remote.projPrice > 0) {
+          target.projPrice = Math.round(remote.projPrice);
+          target.pHigh = Math.max(target.pHigh, target.pMidMax + 200, target.projPrice);
+          target.tier = computeTier(target, target.projPrice);
+        }
+        if (typeof remote.hotelEco === 'number' && Number.isFinite(remote.hotelEco) && remote.hotelEco > 0) {
+          target.hotelEco = Math.round(remote.hotelEco);
+        }
+        if (typeof remote.hotelMid === 'number' && Number.isFinite(remote.hotelMid) && remote.hotelMid > 0) {
+          target.hotelMid = Math.round(remote.hotelMid);
+        }
+        if (typeof remote.groundCostRT === 'number' && Number.isFinite(remote.groundCostRT) && remote.groundCostRT >= 0) {
+          target.groundCostRT = Math.round(remote.groundCostRT);
+        }
+        if (typeof remote.visitorTip === 'string' && remote.visitorTip.trim()) {
+          target.visitorTip = remote.visitorTip.trim();
+        }
+        if (typeof remote.lastSeenLivePrice === 'number' && Number.isFinite(remote.lastSeenLivePrice) && remote.lastSeenLivePrice > 0) {
+          target.lastSeenLivePrice = Math.round(remote.lastSeenLivePrice);
+        } else {
+          target.lastSeenLivePrice = null;
+        }
+        if (remote.quotesBySource && typeof remote.quotesBySource === 'object' && !Array.isArray(remote.quotesBySource)) {
+          const clean = {};
+          for (const [rawKey, val] of Object.entries(remote.quotesBySource)) {
+            const pk = normalizeProviderKey(rawKey);
+            if (!pk) continue;
+            if (typeof val === 'number' && Number.isFinite(val) && val > 0) {
+              clean[pk] = { price: Math.round(val), ts: checkedLabel || 'Histórico' };
+            } else if (val && typeof val === 'object') {
+              const p = Number(val.price);
+              if (Number.isFinite(p) && p > 0) {
+                const rawTs = typeof val.ts === 'string' ? val.ts : (typeof val.checkedAt === 'string' ? formatTimestampIsoPTBR(val.checkedAt) : checkedLabel);
+                clean[pk] = { price: Math.round(p), ts: rawTs || 'Histórico' };
+              }
+            }
+          }
+          target.remoteQuotes = clean;
+        }
+        mergedCount += 1;
+      }
+
+      if (syncStatusEl) {
+        syncStatusEl.classList.remove('is-fallback');
+        const cbfTag = state.remoteSchedulePublished ? 'tabela CBF 2027 publicada' : 'aguardando tabela CBF 2027';
+        syncStatusEl.textContent = checkedLabel
+          ? `Histórico sincronizado (${checkedLabel}) · ${cbfTag}`
+          : `Histórico sincronizado (${mergedCount} destinos) · ${cbfTag}`;
+      }
+      return mergedCount;
+    }
+
+    async function loadRemoteHistory() {
+      try {
+        if (typeof fetch !== 'function') throw new Error('NO_FETCH');
+        const res = await fetch('./radar-viagens-historico.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP_' + res.status);
+        const payload = await res.json();
+        mergeRemoteHistory(payload);
+        render();
+        if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId));
+      } catch {
+        if (syncStatusEl) {
+          syncStatusEl.classList.add('is-fallback');
+          syncStatusEl.textContent = 'Base embutida (offline/local · ref. 19/12/2026)';
+        }
+      }
+    }
+
+    function getEffectiveFare(item) {
+      const qs = getMergedQuotes(item);
+      let bestKey = null;
+      let bestPrice = Infinity;
+      let bestTs = null;
+      let bestRemote = false;
+      for (const k of PROVIDER_ORDER) {
+        const entry = qs[k];
+        if (entry && typeof entry.price === 'number' && entry.price > 0 && entry.price < bestPrice) {
+          bestPrice = entry.price;
+          bestKey = k;
+          bestTs = entry.ts || '';
+          bestRemote = Boolean(entry.isRemote);
+        }
+      }
+      if (bestKey) {
+        return {
+          price: bestPrice,
+          sourceKey: bestKey,
+          sourceName: PROVIDER_META[bestKey].name,
+          ts: bestTs,
+          isLive: true,
+          isRemote: bestRemote,
+          tier: computeTier(item, bestPrice)
+        };
+      }
+      return {
+        price: item.projPrice,
+        sourceKey: null,
+        sourceName: 'Projeção hist.',
+        ts: null,
+        isLive: false,
+        isRemote: false,
+        tier: item.tier
+      };
+    }
+
+    function fmtBRL(n) {
+      return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+    }
+
+    function fmtMiles(brl) {
+      const m = Math.round((brl / state.cpm));
+      return m.toLocaleString('pt-BR') + 'k mi';
+    }
+
+    function calcHotelCost(item) {
+      return state.nights * (state.hotel === 'mid' ? item.hotelMid : item.hotelEco);
+    }
+
+    function calcTotalCost(item) {
+      return getEffectiveFare(item).price + calcHotelCost(item) + item.groundCostRT;
+    }
+
+    function tierMeta(tier) {
+      if (tier === 'cheap') return { color: 'var(--success)', label: 'Barato / acessível' };
+      if (tier === 'high') return { color: 'var(--error)', label: 'Caro / acima da média' };
+      return { color: 'var(--warning)', label: 'Normal' };
+    }
+
+    function classifyTransport(seg) {
+      const s = seg.toLowerCase();
+      if (s.includes('ônibus') || s.includes('rodoviário') || s.includes('intermunicipal')) {
+        if (s.includes('metrô') || s.includes('brt') || s.includes('vlt') || s.includes('trensurb')) {
+          if (s.includes('rodoviário')) return { color: 'var(--chart-3)' };
+          return { color: 'var(--chart-2)' };
+        }
+        return { color: 'var(--chart-3)' };
+      }
+      if (s.includes('metrô') || s.includes('trem') || s.includes('cptm') || s.includes('brt') || s.includes('vlt') || s.includes('trensurb')) {
+        return { color: 'var(--chart-2)' };
+      }
+      return { color: 'var(--chart-1)' };
+    }
+
+    function formatGroundHtml(text) {
+      const parts = text.split(' · ').map(p => p.trim()).filter(Boolean);
+      return '<div class="ground-stack">' + parts.map(seg => {
+        const cls = classifyTransport(seg);
+        const match = seg.match(/^([^(]+)(\([^)]+\).*)$/);
+        const modeHtml = match
+          ? `<strong style="color:${cls.color}">${escapeHtml(match[1].trim())}</strong> <span class="text-fg">${escapeHtml(match[2])}</span>`
+          : `<strong style="color:${cls.color}">${escapeHtml(seg)}</strong>`;
+        return `<span class="ground-pill" style="border-left:3px solid ${cls.color}"><span>${modeHtml}</span></span>`;
+      }).join('') + '</div>';
+    }
+
+    function renderPriceRangeHtml(item) {
+      const eff = getEffectiveFare(item);
+      const span = Math.max(100, item.pHigh - item.pLow);
+      const wLow = Math.max(8, Math.round(((item.pMidMin - item.pLow) / span) * 100));
+      const wMid = Math.max(16, Math.round(((item.pMidMax - item.pMidMin) / span) * 100));
+      const wHigh = Math.max(8, 100 - wLow - wMid);
+      const pos = Math.min(98, Math.max(2, Math.round(((eff.price - item.pLow) / span) * 100)));
+      const tm = tierMeta(eff.tier);
+      const hotelCost = calcHotelCost(item);
+      const total = calcTotalCost(item);
+      const liveHint = item.lastSeenLivePrice ? ` · Último preço ao vivo visto: <strong>${fmtBRL(item.lastSeenLivePrice)}</strong>` : '';
+      return `
+        <div class="detail-divider">
+          <div class="detail-flex-between">
+            <span class="text-fg"><strong>Faixa histórica (Google Flights · ida e volta, sem bagagem despachada)</strong></span>
+            <span class="detail-flex-gap mono text-fg">
+              <span class="dot-lg" style="background:${tm.color}"></span>
+              <span>${eff.isLive ? `Menor cotado (${escapeHtml(eff.sourceName)})` : 'Aéreo proj.'}: <strong>${fmtBRL(eff.price)}</strong> (${fmtMiles(eff.price)} a R$ ${state.cpm}/mil)</span>
+            </span>
+          </div>
+          <div class="range-bar-wrap">
+            <div class="range-pointer" style="left:${pos}%">▼</div>
+            <div class="range-track">
+              <div style="width:${wLow}%; background:var(--success)"></div>
+              <div style="width:${wMid}%; background:var(--warning)"></div>
+              <div style="width:${wHigh}%; background:var(--error)"></div>
+            </div>
+          </div>
+          <div class="detail-flex-between mono text-muted">
+            <span class="text-success">Barato: ${fmtBRL(item.pLow)}–${fmtBRL(item.pMidMin)}</span>
+            <span class="text-warning">Normal: ${fmtBRL(item.pMidMin)}–${fmtBRL(item.pMidMax)}</span>
+            <span class="text-error">Caro: &gt; ${fmtBRL(item.pMidMax)}</span>
+          </div>
+          <div class="detail-flex-gap mono text-fg" style="margin-top:6px">
+            <strong>Custo total est.: ${fmtBRL(total)}</strong>
+            <span class="text-muted">= Aéreo ${fmtBRL(eff.price)} + Hotel ${state.nights}n ${state.hotel === 'mid' ? 'intermed.' : 'econ.'} (${fmtBRL(hotelCost)}) + Transp. I/V ~${fmtBRL(item.groundCostRT)}</span>
+          </div>
+          <div class="text-muted" style="margin-top:4px">${eff.isLive ? `Usando ${eff.isRemote ? 'cotação sincronizada' : 'sua menor cotação registrada'} (${escapeHtml(eff.sourceName)}, ${escapeHtml(eff.ts)}).` : 'Base histórica consultada em 19/12/2026. Digite qualquer preço encontrado abaixo para substituir a projeção automaticamente.'}${liveHint}</div>
+        </div>
+      `;
+    }
+
+    function renderBuyLinksHtml(item) {
+      const iata = getPrimaryIata(item);
+      const localQs = getUserQuotes(item.id);
+      const qs = getMergedQuotes(item);
+      const eff = getEffectiveFare(item);
+      const midAvg = (item.pMidMin + item.pMidMax) / 2;
+      const hasAnyLocalQuote = Object.keys(localQs).length > 0;
+      const dateTag = state.dateOut ? ` · ${state.dateOut}${state.dateIn ? ' → ' + state.dateIn : ''}` : '';
+
+      const hotelQ = encodeURIComponent(item.hotelCity);
+      const gHotelsUrl = `https://www.google.com/travel/hotels?q=${hotelQ}${state.dateOut ? '&checkin=' + state.dateOut : ''}${state.dateIn ? '&checkout=' + state.dateIn : ''}`;
+      const bookingUrl = `https://www.booking.com/searchresults.pt-br.html?ss=${hotelQ}${state.dateOut ? '&checkin=' + state.dateOut : ''}${state.dateIn ? '&checkout=' + state.dateIn : ''}`;
+
+      const rowsHtml = PROVIDER_ORDER.map(key => {
+        const meta = PROVIDER_META[key];
+        const q = qs[key];
+        const url = getProviderUrl(key, iata);
+        const isWinner = eff.isLive && eff.sourceKey === key;
+        let statusHtml = '<span class="text-muted">—</span>';
+        if (q && q.price > 0) {
+          const t = computeTier(item, q.price);
+          const tm = tierMeta(t);
+          const diffPct = Math.round(((q.price - midAvg) / midAvg) * 100);
+          const diffTxt = `${diffPct > 0 ? '+' : ''}${diffPct}% vs média`;
+          statusHtml = `<span class="detail-flex-gap mono" style="gap:5px">
+            <span class="dot" style="background:${tm.color}"></span>
+            <span style="color:${tm.color}">${diffTxt}</span>
+            ${isWinner ? '<span class="chip-winner">Menor</span>' : ''}
+            ${q.isRemote ? '<span class="chip-polo" style="margin-left:2px">JSON</span>' : ''}
+          </span>`;
+        }
+        return `
+          <tr class="${isWinner ? 'is-winner' : ''}">
+            <td>
+              <strong class="text-fg">${meta.name}</strong>
+              <span class="text-muted"> · ${meta.type}</span>
+              ${meta.dateSupport && state.dateOut ? '<span class="chip-with-date">com data</span>' : ''}
+            </td>
+            <td>
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="cmp-link">Abrir ↗</a>
+            </td>
+            <td>
+              <input type="number" min="1" step="1" data-quote-src="${key}" value="${q ? q.price : ''}" placeholder="R$" class="ctrl-input--quote" aria-label="Cotação ${meta.name}" />
+            </td>
+            <td>${statusHtml}</td>
+            <td class="text-muted mono">${q ? escapeHtml(q.ts) : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="detail-divider" style="display:flex;flex-direction:column;gap:8px">
+          <div class="detail-flex-between">
+            <strong class="text-fg">Comparador de cotações por fonte (BEL → ${iata}${escapeHtml(dateTag)}):</strong>
+            <div class="detail-flex-gap" style="gap:6px">
+              <a href="${gHotelsUrl}" target="_blank" rel="noopener noreferrer" class="hotel-link">Google Hotels ↗</a>
+              <a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="hotel-link">Booking ↗</a>
+              ${hasAnyLocalQuote ? '<button id="clear-quotes-btn" type="button" class="ctrl-btn">Limpar cotações</button>' : ''}
+            </div>
+          </div>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th>Fonte</th>
+                  <th>Busca</th>
+                  <th>Preço visto (R$)</th>
+                  <th>Vs. histórico</th>
+                  <th>Atualizado</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="text-muted">Preencha os preços encontrados (Enter ou clique fora) para destacar automaticamente a fonte mais barata e atualizar o ranking. Dica Skiplagged: tarifa <em>hidden-city</em> só de ida e sem bagagem despachada.</div>
+        </div>
+      `;
+    }
+
+    function renderDetail(item) {
+      if (!item) {
+        detailPanel.classList.add('hidden');
+        return;
+      }
+      const matchBadge = item.matchDate ? ` · Jogo: ${formatIsoDatePTBR(item.matchDate)}` : '';
+      detailTitle.textContent = `${item.team} — ${item.city} (${item.stadium})${item.polo ? ' · ' + item.polo : ''}${matchBadge}`;
+      detailGrid.innerHTML = `
+        <div><strong class="text-fg">Distância aérea:</strong> ~${item.airKm.toLocaleString('pt-BR')} km (linha reta)</div>
+        <div><strong class="text-fg">Aeroporto / Voo:</strong> ${escapeHtml(item.airport)} · ${escapeHtml(item.flightLabel)} (${item.direct ? 'voo direto disponível' : 'normalmente conexão'})</div>
+        <div><strong class="text-fg">Diária ref.:</strong> Econ. ~${fmtBRL(item.hotelEco)} · Interm. ~${fmtBRL(item.hotelMid)}</div>
+        <div class="col-span-3">${renderPriceRangeHtml(item)}</div>
+        <div class="col-span-3">${renderBuyLinksHtml(item)}</div>
+        <div class="col-span-3"><div class="text-fg" style="margin-bottom:4px"><strong>Terrestre:</strong></div>${formatGroundHtml(item.groundLabel)}</div>
+        <div class="col-span-3 detail-divider" style="display:flex;flex-direction:column;gap:4px">
+          <div><strong class="text-fg">Dicas do visitante:</strong> ${escapeHtml(item.visitorTip)}</div>
+          <div><strong class="text-fg">Observação de rota:</strong> ${escapeHtml(item.note)}</div>
+          ${item.matchDate ? `<div><strong class="text-fg">Data prevista do jogo:</strong> <span class="text-warning mono">${escapeHtml(formatIsoDatePTBR(item.matchDate))}</span></div>` : ''}
+        </div>
+        <div class="col-span-3 detail-divider">
+          <label for="detail-note" class="text-fg"><strong>Minhas anotações para ${escapeHtml(item.team)}:</strong></label>
+          <textarea id="detail-note" rows="2" placeholder="Ex.: dividir Uber com amigo, ficar perto do metrô, esperar feirão de sexta...">${escapeHtml(getNote(item.id))}</textarea>
+        </div>
+      `;
+      detailPanel.classList.remove('hidden');
+      document.getElementById('detail-note').addEventListener('input', e => setNote(item.id, e.target.value));
+      detailPanel.querySelectorAll('input[data-quote-src]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          setQuote(item.id, inp.dataset.quoteSrc, inp.value);
+          renderDetail(item);
+          render();
+        });
+      });
+      const clrBtn = document.getElementById('clear-quotes-btn');
+      if (clrBtn) {
+        clrBtn.addEventListener('click', () => {
+          clearQuotes(item.id);
+          renderDetail(item);
+          render();
+        });
+      }
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return DATA.map(d => {
+        const eff = getEffectiveFare(d);
+        return {
+          ...d,
+          effPrice: eff.price,
+          effTier: eff.tier,
+          effSource: eff.sourceName,
+          effSourceKey: eff.sourceKey,
+          effIsLive: eff.isLive,
+          effIsRemote: eff.isRemote,
+          totalCost: calcTotalCost(d)
+        };
+      }).filter(item => {
+        if (state.filter === 'direct' && !item.direct) return false;
+        if (state.filter === 'connection' && item.direct) return false;
+        if (state.filter === 'combo' && !item.polo) return false;
+        if (state.filter === 'selected' && !state.selected.has(item.id)) return false;
+        if (state.statusFilter !== 'all' && getStatus(item.id) !== state.statusFilter) return false;
+        if (state.tier !== 'all' && item.effTier !== state.tier) return false;
+        if (state.region !== 'all' && item.region !== state.region) return false;
+        if (state.budgetMax < 4500 && item.totalCost > state.budgetMax) return false;
+        if (q) {
+          const hay = (item.team + ' ' + item.city + ' ' + item.stadium + ' ' + item.airport + ' ' + (item.polo || '') + ' ' + (item.matchDate || '')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        const k = state.sortKey === 'projPrice' ? 'effPrice' : state.sortKey;
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        if (typeof a[k] === 'string') return a[k].localeCompare(b[k], 'pt-BR') * dir;
+        return (a[k] - b[k]) * dir;
+      });
+    }
+
+    function updateSelectedSummary() {
+      const picked = DATA.filter(d => state.selected.has(d.id));
+      if (picked.length === 0) {
+        selectedSummary.classList.remove('flex-bar');
+        selectedSummary.classList.add('hidden');
+        return;
+      }
+      selectedSummary.classList.remove('hidden');
+      selectedSummary.classList.add('flex-bar');
+      let totalEst = 0;
+      let baselineDiff = 0;
+      let quotedCount = 0;
+      picked.forEach(d => {
+        const eff = getEffectiveFare(d);
+        totalEst += calcTotalCost(d);
+        if (eff.isLive) {
+          quotedCount += 1;
+          baselineDiff += (d.projPrice - eff.price);
+        }
+      });
+      const hotelLabel = state.hotel === 'mid' ? 'intermed.' : 'econ.';
+      const totalFormatted = state.mode === 'miles' ? fmtMiles(totalEst) : '~' + fmtBRL(totalEst);
+      selSumCount.textContent = `${picked.length} ${picked.length === 1 ? 'destino' : 'destinos'}`;
+      selSumTotal.innerHTML = `Total est. (${state.nights}n · ${hotelLabel}): <strong class="text-fg">${totalFormatted}</strong>`;
+
+      if (quotedCount > 0) {
+        selSumSavings.classList.remove('hidden', 'text-success', 'text-error', 'text-muted');
+        const absDiff = Math.abs(baselineDiff);
+        const diffFormatted = state.mode === 'miles' ? fmtMiles(absDiff) : fmtBRL(absDiff);
+        const tag = quotedCount === 1 ? '1 cotado' : `${quotedCount} cotados`;
+        if (baselineDiff > 0) {
+          selSumSavings.classList.add('text-success');
+          selSumSavings.textContent = `Economia vs. base hist.: ${diffFormatted} (${tag})`;
+        } else if (baselineDiff < 0) {
+          selSumSavings.classList.add('text-error');
+          selSumSavings.textContent = `Acima da base hist.: +${diffFormatted} (${tag})`;
+        } else {
+          selSumSavings.classList.add('text-muted');
+          selSumSavings.textContent = `Na base hist.: ${state.mode === 'miles' ? '0k mi' : 'R$ 0'} (${tag})`;
+        }
+      } else {
+        selSumSavings.classList.add('hidden');
+        selSumSavings.textContent = '';
+      }
+    }
+
+    function updateControlsUI() {
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.filter === state.filter);
+      });
+      document.getElementById('mode-brl').classList.toggle('seg-btn--active', state.mode === 'brl');
+      document.getElementById('mode-miles').classList.toggle('seg-btn--active', state.mode === 'miles');
+      document.getElementById('cpm-wrap').classList.toggle('hidden', state.mode !== 'miles');
+      document.getElementById('budget-label').textContent = state.budgetMax >= 4500 ? 'Sem limite' : '≤ ' + fmtBRL(state.budgetMax);
+      selPillCount.textContent = state.selected.size;
+      copyBtn.textContent = `Copiar selecionados (${state.selected.size})`;
+      copyBtn.disabled = state.selected.size === 0;
+      updateSelectedSummary();
+    }
+
+    function updateSortIndicators() {
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        if (th.dataset.sort === state.sortKey) {
+          th.setAttribute('aria-sort', state.sortDir === 'asc' ? 'ascending' : 'descending');
+        } else {
+          th.removeAttribute('aria-sort');
+        }
+      });
+      document.querySelectorAll('.sort-ind').forEach(el => {
+        if (el.dataset.ind === state.sortKey) {
+          el.textContent = state.sortDir === 'asc' ? '▲' : '▼';
+          el.classList.add('is-active');
+        } else {
+          el.textContent = '↕';
+          el.classList.remove('is-active');
+        }
+      });
+    }
+
+    function render() {
+      const rows = getFiltered();
+      countBadge.textContent = `${rows.length} ${rows.length === 1 ? 'destino' : 'destinos'}`;
+      updateControlsUI();
+      updateSortIndicators();
+
+      selectAll.checked = rows.length > 0 && rows.every(r => state.selected.has(r.id));
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="9">Nenhum destino encontrado com os filtros atuais.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(item => {
+        const checked = state.selected.has(item.id);
+        const isActive = state.activeId === item.id;
+        const badgeColor = item.direct ? 'var(--success)' : 'var(--warning)';
+        const badgeText = item.direct ? 'direto' : 'conexão';
+        const tm = tierMeta(item.effTier);
+        const st = getStatus(item.id);
+        const priceTxt = state.mode === 'miles' ? fmtMiles(item.effPrice) : (item.effIsLive ? '' : '~') + fmtBRL(item.effPrice);
+        const totalTxt = state.mode === 'miles' ? fmtMiles(item.totalCost) : '~' + fmtBRL(item.totalCost);
+        const linkProvider = item.effSourceKey || state.provider;
+        const matchDateHtml = item.matchDate ? `<br><span class="chip-date">Jogo: ${escapeHtml(formatIsoDatePTBR(item.matchDate))}</span>` : '';
+        return `
+          <tr data-id="${item.id}" data-active="${isActive ? '1' : '0'}">
+            <td class="td-check" data-stop="1">
+              <input type="checkbox" data-check="${item.id}" ${checked ? 'checked' : ''} aria-label="Selecionar ${escapeHtml(item.team)}" />
+            </td>
+            <td class="mono td-nowrap text-fg">~${item.airKm.toLocaleString('pt-BR')} km</td>
+            <td class="td-nowrap">
+              <span class="team-name">${escapeHtml(item.team)}</span>
+              <span class="text-muted"> · ${escapeHtml(item.city)}</span>
+              ${item.polo ? `<span class="chip-polo">${escapeHtml(item.polo)}</span>` : ''}
+              ${matchDateHtml}
+            </td>
+            <td class="td-nowrap text-fg">${escapeHtml(item.stadium)}</td>
+            <td class="td-nowrap" data-stop="1">
+              <select data-status="${item.id}" class="status-select" aria-label="Plano para ${escapeHtml(item.team)}">
+                <option value="monitorando" ${st === 'monitorando' ? 'selected' : ''}>Monitorando</option>
+                <option value="quero_ir" ${st === 'quero_ir' ? 'selected' : ''}>Quero ir</option>
+                <option value="comprado" ${st === 'comprado' ? 'selected' : ''}>Comprado</option>
+                <option value="descartado" ${st === 'descartado' ? 'selected' : ''}>Descartado</option>
+              </select>
+            </td>
+            <td class="td-nowrap mono" title="${item.effIsLive ? 'Menor cotado em ' + escapeHtml(item.effSource) : 'Projeção histórica — clique na linha para cotar por fonte'}">
+              <a href="${getProviderUrl(linkProvider, getPrimaryIata(item))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="fare-link">
+                <span class="dot-lg" style="background:${tm.color}"></span>
+                <span>${priceTxt}</span>
+                ${item.effIsLive ? `<span class="chip-live">${escapeHtml(item.effSource.split(' ')[0])}</span>` : ''}
+                <span class="text-muted">↗</span>
+              </a>
+            </td>
+            <td class="td-nowrap mono text-fg" title="Aéreo + ${state.nights}n (${state.hotel === 'mid' ? 'intermediária' : 'econômica'}) + transporte I/V"><strong>${totalTxt}</strong></td>
+            <td class="td-nowrap">
+              <span class="mono text-fg">${escapeHtml(item.airport)}</span>
+              <span class="text-muted"> · ${escapeHtml(item.flightLabel)}</span>
+              <span class="chip-flight" style="color:${badgeColor}">${badgeText}</span>
+            </td>
+            <td class="td-ground">${formatGroundHtml(item.groundLabel)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('input[data-check]').forEach(cb => {
+        cb.addEventListener('change', e => {
+          e.stopPropagation();
+          const id = cb.dataset.check;
+          if (cb.checked) state.selected.add(id);
+          else state.selected.delete(id);
+          saved[id] = { ...(saved[id] || {}), selected: cb.checked };
+          persist();
+          render();
+        });
+      });
+
+      tbody.querySelectorAll('select[data-status]').forEach(sel => {
+        sel.addEventListener('change', e => {
+          e.stopPropagation();
+          setStatus(sel.dataset.status, sel.value);
+          render();
+        });
+      });
+
+      tbody.querySelectorAll('tr[data-id]').forEach(tr => {
+        tr.addEventListener('click', e => {
+          if (e.target.closest('[data-stop]')) return;
+          const id = tr.dataset.id;
+          state.activeId = state.activeId === id ? null : id;
+          renderDetail(DATA.find(x => x.id === state.activeId));
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => { state.filter = btn.dataset.filter; render(); });
+    });
+    document.getElementById('plan-select').addEventListener('change', e => { state.statusFilter = e.target.value; render(); });
+    document.getElementById('tier-select').addEventListener('change', e => { state.tier = e.target.value; render(); });
+    document.getElementById('provider-select').addEventListener('change', e => { state.provider = e.target.value; render(); });
+    document.getElementById('region-select').addEventListener('change', e => { state.region = e.target.value; render(); });
+    document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; render(); });
+    document.getElementById('date-out').value = state.dateOut;
+    document.getElementById('date-in').value = state.dateIn;
+    document.getElementById('date-out').addEventListener('change', e => {
+      state.dateOut = e.target.value;
+      saved._dates = { ...(saved._dates || {}), out: state.dateOut };
+      persist();
+      render();
+      if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId));
+    });
+    document.getElementById('date-in').addEventListener('change', e => {
+      state.dateIn = e.target.value;
+      saved._dates = { ...(saved._dates || {}), in: state.dateIn };
+      persist();
+      render();
+      if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId));
+    });
+    document.getElementById('nights-select').addEventListener('change', e => { state.nights = Number(e.target.value); render(); if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId)); });
+    document.getElementById('hotel-select').addEventListener('change', e => { state.hotel = e.target.value; render(); if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId)); });
+    document.getElementById('mode-brl').addEventListener('click', () => { state.mode = 'brl'; render(); });
+    document.getElementById('mode-miles').addEventListener('click', () => { state.mode = 'miles'; render(); });
+    document.getElementById('cpm-input').addEventListener('input', e => { state.cpm = Math.max(10, Number(e.target.value) || 18); render(); if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId)); });
+    document.getElementById('budget-range').addEventListener('input', e => { state.budgetMax = Number(e.target.value); render(); });
+
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        else { state.sortKey = key; state.sortDir = 'asc'; }
+        render();
+      });
+    });
+
+    selectAll.addEventListener('change', () => {
+      const visible = getFiltered();
+      visible.forEach(r => {
+        if (selectAll.checked) state.selected.add(r.id);
+        else state.selected.delete(r.id);
+        saved[r.id] = { ...(saved[r.id] || {}), selected: selectAll.checked };
+      });
+      persist();
+      render();
+    });
+
+    document.getElementById('detail-close').addEventListener('click', () => {
+      state.activeId = null;
+      renderDetail(null);
+      render();
+    });
+
+    clearSelectedBtn.addEventListener('click', () => {
+      state.selected.clear();
+      DATA.forEach(d => {
+        if (saved[d.id]) saved[d.id].selected = false;
+      });
+      persist();
+      render();
+    });
+
+    backupFeedbackClose.addEventListener('click', () => {
+      backupFeedback.classList.remove('flex-bar');
+      backupFeedback.classList.add('hidden');
+    });
+
+    const STATUS_LABELS = {
+      monitorando: 'Monitorando',
+      quero_ir: 'Quero ir',
+      comprado: 'Comprado',
+      descartado: 'Descartado'
+    };
+
+    function getStatusLabel(status) {
+      return STATUS_LABELS[status] || STATUS_LABELS.monitorando;
+    }
+
+    function tierShortLabel(tier) {
+      if (tier === 'cheap') return 'Barato';
+      if (tier === 'high') return 'Caro';
+      return 'Normal';
+    }
+
+    function formatTimestampPTBR(date = new Date()) {
+      const dd = String(date.getDate()).padStart(2, '0');
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const yyyy = date.getFullYear();
+      const hh = String(date.getHours()).padStart(2, '0');
+      const min = String(date.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function parseColorLuminance(colorStr) {
+      if (!colorStr || typeof colorStr !== 'string') return null;
+      const s = colorStr.trim();
+      if (!s || s === 'transparent' || /^rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*0(?:\.0+)?\s*\)$/i.test(s)) return null;
+      const probe = document.createElement('canvas');
+      probe.width = 1;
+      probe.height = 1;
+      const pctx = probe.getContext && probe.getContext('2d');
+      if (!pctx) return null;
+      pctx.fillStyle = 'rgba(0,0,0,0)';
+      pctx.clearRect(0, 0, 1, 1);
+      pctx.fillStyle = s;
+      pctx.fillRect(0, 0, 1, 1);
+      const img = pctx.getImageData && pctx.getImageData(0, 0, 1, 1);
+      if (!img || !img.data || img.data[3] < 250) return null;
+      const [r, g, b] = img.data;
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    }
+
+    function isValidCanvasColor(candidate) {
+      if (!candidate || typeof candidate !== 'string') return false;
+      const trimmed = candidate.trim();
+      if (!trimmed || trimmed === 'transparent') return false;
+      const probe = document.createElement('canvas');
+      const pctx = probe.getContext && probe.getContext('2d');
+      if (!pctx) return true;
+      const sentinelA = '#010203';
+      const sentinelB = '#fefdfc';
+      pctx.fillStyle = sentinelA;
+      pctx.fillStyle = trimmed;
+      const resA = pctx.fillStyle;
+      pctx.fillStyle = sentinelB;
+      pctx.fillStyle = trimmed;
+      const resB = pctx.fillStyle;
+      return resA === resB;
+    }
+
+    function readCanvasTheme() {
+      const rootStyle = typeof getComputedStyle === 'function' ? getComputedStyle(document.documentElement) : null;
+      const raw = (prop) => rootStyle ? String(rootStyle.getPropertyValue(prop) || '').trim() : '';
+
+      const fallback = {
+        bg: '#0d0e10',
+        card: '#17191d',
+        content: '#24272d',
+        border: '#303238',
+        fg: '#f8f8f9',
+        muted: '#b7bec8',
+        primary: '#e13245',
+        primaryFg: '#ffffff',
+        success: '#70dca4',
+        warning: '#ffc876',
+        error: '#ff7888',
+        link: '#ff9ca6',
+        accent: '#8fd3ff',
+        chart1: '#60a5fa',
+        chart2: '#2dd4bf',
+        chart3: '#fb923c'
+      };
+
+      const pick = (prop, fb) => {
+        const val = raw(prop);
+        return isValidCanvasColor(val) ? val : fb;
+      };
+
+      return {
+        bg: pick('--bg', fallback.bg),
+        card: pick('--card', fallback.card),
+        content: pick('--content', fallback.content),
+        border: pick('--card-border', fallback.border),
+        fg: pick('--foreground', fallback.fg),
+        muted: pick('--muted-foreground', fallback.muted),
+        primary: pick('--primary', fallback.primary),
+        primaryFg: pick('--primary-foreground', fallback.primaryFg),
+        success: pick('--success', fallback.success),
+        warning: pick('--warning', fallback.warning),
+        error: pick('--error', fallback.error),
+        link: pick('--link', fallback.link),
+        accent: pick('--accent', fallback.accent),
+        chart1: pick('--chart-1', fallback.chart1),
+        chart2: pick('--chart-2', fallback.chart2),
+        chart3: pick('--chart-3', fallback.chart3)
+      };
+    }
+
+    function resolveThemeColor(cssVar, theme) {
+      if (cssVar === 'var(--success)') return theme.success;
+      if (cssVar === 'var(--warning)') return theme.warning;
+      if (cssVar === 'var(--error)') return theme.error;
+      if (cssVar === 'var(--chart-1)') return theme.chart1;
+      if (cssVar === 'var(--chart-2)') return theme.chart2;
+      if (cssVar === 'var(--chart-3)') return theme.chart3;
+      return theme.fg;
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      if (words.length === 0) return [''];
+      const lines = [];
+      let current = words[0];
+      for (let i = 1; i < words.length; i++) {
+        const candidate = current + ' ' + words[i];
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          current = candidate;
+        } else {
+          lines.push(current);
+          current = words[i];
+        }
+      }
+      lines.push(current);
+      return lines;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function buildFilterSummaryText(rowCount) {
+      const parts = [];
+      if (state.filter === 'direct') parts.push('Direto');
+      else if (state.filter === 'connection') parts.push('Conexão');
+      else if (state.filter === 'combo') parts.push('Combos (2+)');
+      else if (state.filter === 'selected') parts.push('Selecionados');
+      if (state.statusFilter !== 'all') parts.push(`Plano: ${getStatusLabel(state.statusFilter)}`);
+      if (state.tier !== 'all') parts.push(`Preço: ${tierShortLabel(state.tier)}`);
+      if (state.region !== 'all') parts.push(`Região: ${state.region}`);
+      if (state.budgetMax < 4500) parts.push(`Teto: ≤ ${fmtBRL(state.budgetMax)}`);
+      if (state.search.trim()) parts.push(`Busca: "${state.search.trim()}"`);
+      const hotelLabel = state.hotel === 'mid' ? 'intermediária' : 'econômica';
+      const modeLabel = state.mode === 'miles' ? `Milhas (R$ ${state.cpm}/mil)` : 'R$';
+      const base = `Origem: BEL · ${state.nights}n · Hotel ${hotelLabel} · ${modeLabel} · ${rowCount} ${rowCount === 1 ? 'destino' : 'destinos'}`;
+      return parts.length > 0 ? `${base} · Filtros: ${parts.join(', ')}` : base;
+    }
+
+    let cachedWatermarkImg = null;
+    let watermarkLoadPromise = null;
+
+    function preloadWatermarkImage(timeoutMs = 2000) {
+      if (cachedWatermarkImg && cachedWatermarkImg.complete && cachedWatermarkImg.naturalWidth > 0) {
+        return Promise.resolve(cachedWatermarkImg);
+      }
+      if (watermarkLoadPromise) return watermarkLoadPromise;
+      if (typeof Image === 'undefined') {
+        return Promise.resolve(null);
+      }
+      let settled = false;
+      const promise = new Promise((resolve) => {
+        let timer = null;
+        const finish = (img) => {
+          if (settled) return;
+          settled = true;
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+          if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+            cachedWatermarkImg = img;
+            resolve(img);
+          } else {
+            watermarkLoadPromise = null;
+            resolve(null);
+          }
+        };
+        timer = setTimeout(() => finish(null), timeoutMs);
+        if (timer && typeof timer.unref === 'function') timer.unref();
+        try {
+          const img = new Image();
+          img.onload = () => finish(img);
+          img.onerror = () => finish(null);
+          img.src = WATERMARK_DATA_URL;
+          if (img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+            finish(img);
+          }
+        } catch {
+          finish(null);
+        }
+      });
+      if (!settled) watermarkLoadPromise = promise;
+      return promise;
+    }
+
+    function renderTableToCanvas(rowsInput, watermarkImg) {
+      const rows = Array.isArray(rowsInput) ? rowsInput : getFiltered();
+      const theme = readCanvasTheme();
+      const dpr = 2;
+      const padX = 24;
+      const padY = 20;
+      const cols = [
+        { key: 'dist', label: 'Dist. aérea', width: 96 },
+        { key: 'team', label: 'Time / Cidade', width: 224 },
+        { key: 'stadium', label: 'Estádio', width: 150 },
+        { key: 'plan', label: 'Meu plano', width: 102 },
+        { key: 'fare', label: 'Passagem', width: 146 },
+        { key: 'total', label: 'Total est.', width: 98 },
+        { key: 'flight', label: 'Aeroporto / Voo', width: 204 },
+        { key: 'ground', label: 'Transporte até estádio', width: 392 }
+      ];
+      const tableW = cols.reduce((acc, c) => acc + c.width, 0);
+      const logicalW = tableW + padX * 2;
+      const fontSans = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+      const fontMono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+      const measureCanvas = document.createElement('canvas');
+      const mctx = measureCanvas.getContext('2d');
+      mctx.font = `12px ${fontSans}`;
+
+      const segLineH = 16;
+      const segPadY = 3;
+      const segGap = 4;
+      const rowPadY = 8;
+
+      const rowLayouts = rows.map(item => {
+        const parts = String(item.groundLabel || '').split(' · ').map(p => p.trim()).filter(Boolean);
+        const segLayouts = parts.map(seg => {
+          const lines = wrapCanvasText(mctx, seg, cols[7].width - 26);
+          const height = lines.length * segLineH + segPadY * 2;
+          return { seg, lines, height, color: resolveThemeColor(classifyTransport(seg).color, theme) };
+        });
+        const groundH = segLayouts.reduce((acc, s, i) => acc + s.height + (i > 0 ? segGap : 0), 0);
+        const teamLineH = item.matchDate ? 50 : (item.polo ? 38 : 34);
+        const height = Math.max(teamLineH + rowPadY, groundH + rowPadY * 2);
+        return { item, segLayouts, height };
+      });
+
+      const titleBlockH = 52;
+      const legendH = 26;
+      const tableHeaderH = 34;
+      const bodyH = rowLayouts.length > 0 ? rowLayouts.reduce((acc, r) => acc + r.height, 0) : 52;
+      const footerH = 28;
+      const logicalH = padY + titleBlockH + legendH + tableHeaderH + bodyH + footerH + padY;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(0, 0, logicalW, logicalH);
+
+      const cardX = padX - 8;
+      const cardY = padY - 6;
+      const cardW = tableW + 16;
+      const cardH = logicalH - padY * 2 + 12;
+      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 10);
+      ctx.fillStyle = theme.card;
+      ctx.fill();
+      ctx.strokeStyle = theme.border;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const tsText = `Gerado em ${formatTimestampPTBR()}`;
+      let y = padY + 4;
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = theme.fg;
+      ctx.font = `bold 18px ${fontSans}`;
+      ctx.fillText('Vascaíno 1898 · Radar de Viagens Vascaínas 2027', padX + 4, y);
+
+      ctx.font = `12px ${fontMono}`;
+      ctx.fillStyle = theme.muted;
+      const tsW = ctx.measureText(tsText).width;
+      ctx.fillText(tsText, padX + tableW - tsW - 4, y + 4);
+
+      y += 26;
+      ctx.font = `12px ${fontSans}`;
+      ctx.fillStyle = theme.muted;
+      ctx.fillText(buildFilterSummaryText(rows.length), padX + 4, y);
+
+      y = padY + titleBlockH - 4;
+      ctx.strokeStyle = theme.border;
+      ctx.beginPath();
+      ctx.moveTo(padX, y);
+      ctx.lineTo(padX + tableW, y);
+      ctx.stroke();
+
+      const legendY = y + 8;
+      let lx = padX + 4;
+      ctx.font = `bold 12px ${fontSans}`;
+      ctx.fillStyle = theme.fg;
+      ctx.fillText('Transporte:', lx, legendY);
+      lx += ctx.measureText('Transporte:').width + 10;
+
+      const tLegend = [
+        { label: 'Carro/app/transfer', color: theme.chart1 },
+        { label: 'Metrô/trem/BRT/VLT', color: theme.chart2 },
+        { label: 'Ônibus/rodoviário', color: theme.chart3 }
+      ];
+      ctx.font = `12px ${fontSans}`;
+      for (const leg of tLegend) {
+        ctx.fillStyle = leg.color;
+        ctx.beginPath();
+        ctx.arc(lx + 4, legendY + 7, 4, 0, Math.PI * 2);
+        ctx.fill();
+        lx += 13;
+        ctx.fillText(leg.label, lx, legendY);
+        lx += ctx.measureText(leg.label).width + 16;
+      }
+
+      const pLegend = [
+        { label: 'Caro', color: theme.error },
+        { label: 'Normal', color: theme.warning },
+        { label: 'Barato', color: theme.success }
+      ];
+      let rx = padX + tableW - 4;
+      for (const leg of pLegend) {
+        const lw = ctx.measureText(leg.label).width;
+        rx -= lw;
+        ctx.fillStyle = theme.muted;
+        ctx.fillText(leg.label, rx, legendY);
+        rx -= 12;
+        ctx.fillStyle = leg.color;
+        ctx.beginPath();
+        ctx.arc(rx + 4, legendY + 7, 4, 0, Math.PI * 2);
+        ctx.fill();
+        rx -= 14;
+      }
+      ctx.font = `bold 12px ${fontSans}`;
+      const pTitle = 'Preço proj.:';
+      rx -= ctx.measureText(pTitle).width + 4;
+      ctx.fillStyle = theme.fg;
+      ctx.fillText(pTitle, rx, legendY);
+
+      const tableX = padX;
+      const tableY = padY + titleBlockH + legendH;
+      const tableTotalH = tableHeaderH + bodyH;
+      drawRoundedRect(ctx, tableX, tableY, tableW, tableTotalH, 8);
+      ctx.fillStyle = theme.card;
+      ctx.fill();
+      ctx.strokeStyle = theme.border;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Golden Vasco crest watermark centered behind table rows (contain, alpha 0.28)
+      const wmImg = watermarkImg !== undefined ? watermarkImg : cachedWatermarkImg;
+      if (wmImg && wmImg.naturalWidth > 0 && wmImg.naturalHeight > 0 && typeof ctx.drawImage === 'function') {
+        const areaW = Math.max(0, tableW - 24);
+        const areaH = Math.max(0, bodyH - 24);
+        if (areaW > 0 && areaH > 0) {
+          const imgRatio = wmImg.naturalWidth / wmImg.naturalHeight;
+          const areaRatio = areaW / areaH;
+          let drawW, drawH;
+          if (imgRatio > areaRatio) {
+            drawW = areaW;
+            drawH = areaW / imgRatio;
+          } else {
+            drawH = areaH;
+            drawW = areaH * imgRatio;
+          }
+          const drawX = tableX + (tableW - drawW) / 2;
+          const drawY = tableY + tableHeaderH + (bodyH - drawH) / 2;
+          ctx.save();
+          ctx.globalAlpha = 0.28;
+          ctx.drawImage(wmImg, drawX, drawY, drawW, drawH);
+          ctx.restore();
+        }
+      }
+
+      ctx.fillStyle = theme.content;
+      ctx.fillRect(tableX + 1, tableY + 1, tableW - 2, tableHeaderH - 1);
+      ctx.strokeStyle = theme.border;
+      ctx.beginPath();
+      ctx.moveTo(tableX, tableY + tableHeaderH);
+      ctx.lineTo(tableX + tableW, tableY + tableHeaderH);
+      ctx.stroke();
+
+      let cx = tableX;
+      ctx.font = `bold 12px ${fontSans}`;
+      ctx.fillStyle = theme.muted;
+      for (const col of cols) {
+        const sortMark = (
+          (col.key === 'dist' && state.sortKey === 'airKm') ||
+          (col.key === 'team' && state.sortKey === 'team') ||
+          (col.key === 'stadium' && state.sortKey === 'stadium') ||
+          (col.key === 'fare' && state.sortKey === 'projPrice') ||
+          (col.key === 'total' && state.sortKey === 'totalCost') ||
+          (col.key === 'flight' && state.sortKey === 'flightMin') ||
+          (col.key === 'ground' && state.sortKey === 'groundKm')
+        ) ? (state.sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+        ctx.fillText(col.label + sortMark, cx + 8, tableY + 10);
+        cx += col.width;
+      }
+
+      let ry = tableY + tableHeaderH;
+      if (rowLayouts.length === 0) {
+        ctx.font = `12px ${fontSans}`;
+        ctx.fillStyle = theme.muted;
+        const emptyMsg = 'Nenhum destino encontrado com os filtros atuais.';
+        const ew = ctx.measureText(emptyMsg).width;
+        ctx.fillText(emptyMsg, tableX + (tableW - ew) / 2, ry + 18);
+        ry += bodyH;
+      } else {
+        rowLayouts.forEach((layout, idx) => {
+          const { item, segLayouts, height } = layout;
+          if (idx % 2 === 1) {
+            ctx.fillStyle = theme.content;
+            ctx.globalAlpha = 0.38;
+            ctx.fillRect(tableX + 1, ry, tableW - 2, height);
+            ctx.globalAlpha = 1;
+          }
+          if (idx > 0) {
+            ctx.strokeStyle = theme.border;
+            ctx.beginPath();
+            ctx.moveTo(tableX, ry);
+            ctx.lineTo(tableX + tableW, ry);
+            ctx.stroke();
+          }
+
+          const midY = ry + Math.round((height - 14) / 2);
+          let x = tableX;
+
+          ctx.font = `12px ${fontMono}`;
+          ctx.fillStyle = theme.fg;
+          ctx.fillText(`~${item.airKm.toLocaleString('pt-BR')} km`, x + 8, midY);
+          x += cols[0].width;
+
+          const textBlockH = item.matchDate ? 48 : 32;
+          const textTop = ry + Math.round((height - textBlockH) / 2);
+          ctx.font = `bold 12px ${fontSans}`;
+          ctx.fillStyle = theme.fg;
+          ctx.fillText(item.team, x + 8, textTop);
+          if (item.polo) {
+            const tw = ctx.measureText(item.team).width;
+            ctx.font = `12px ${fontSans}`;
+            const pw = ctx.measureText(item.polo).width + 10;
+            const px = x + 8 + tw + 8;
+            if (px + pw < x + cols[1].width - 4) {
+              drawRoundedRect(ctx, px, textTop - 2, pw, 18, 4);
+              ctx.strokeStyle = theme.accent;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.fillStyle = theme.accent;
+              ctx.fillText(item.polo, px + 5, textTop);
+            }
+          }
+          ctx.font = `12px ${fontSans}`;
+          ctx.fillStyle = theme.muted;
+          ctx.fillText(item.city, x + 8, textTop + 17);
+          if (item.matchDate) {
+            ctx.font = `11px ${fontMono}`;
+            ctx.fillStyle = theme.warning;
+            ctx.fillText(`Jogo: ${formatIsoDatePTBR(item.matchDate)}`, x + 8, textTop + 34);
+          }
+          x += cols[1].width;
+
+          ctx.font = `12px ${fontSans}`;
+          ctx.fillStyle = theme.fg;
+          const stLines = wrapCanvasText(ctx, item.stadium, cols[2].width - 14);
+          const stStart = ry + Math.round((height - stLines.length * 15) / 2);
+          stLines.forEach((ln, li) => ctx.fillText(ln, x + 8, stStart + li * 15));
+          x += cols[2].width;
+
+          ctx.font = `12px ${fontSans}`;
+          ctx.fillStyle = theme.fg;
+          ctx.fillText(getStatusLabel(getStatus(item.id)), x + 8, midY);
+          x += cols[3].width;
+
+          const priceTxt = state.mode === 'miles' ? fmtMiles(item.effPrice) : (item.effIsLive ? '' : '~') + fmtBRL(item.effPrice);
+          const dotColor = resolveThemeColor(tierMeta(item.effTier).color, theme);
+          ctx.fillStyle = dotColor;
+          ctx.beginPath();
+          ctx.arc(x + 13, midY + 7, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = `bold 12px ${fontMono}`;
+          ctx.fillStyle = theme.link;
+          ctx.fillText(priceTxt, x + 23, item.effIsLive ? textTop : midY);
+          if (item.effIsLive) {
+            ctx.font = `12px ${fontSans}`;
+            ctx.fillStyle = theme.success;
+            ctx.fillText(item.effSource, x + 23, textTop + 17);
+          }
+          x += cols[4].width;
+
+          const totalTxt = state.mode === 'miles' ? fmtMiles(item.totalCost) : '~' + fmtBRL(item.totalCost);
+          ctx.font = `bold 12px ${fontMono}`;
+          ctx.fillStyle = theme.fg;
+          ctx.fillText(totalTxt, x + 8, midY);
+          x += cols[5].width;
+
+          ctx.font = `bold 12px ${fontMono}`;
+          ctx.fillStyle = theme.fg;
+          ctx.fillText(item.airport, x + 8, textTop);
+          const badgeTxt = item.direct ? 'direto' : 'conexão';
+          const badgeColor = item.direct ? theme.success : theme.warning;
+          ctx.font = `12px ${fontSans}`;
+          const aw = ctx.measureText(item.airport).width;
+          const bw = ctx.measureText(badgeTxt).width + 12;
+          const bx = x + 8 + aw + 10;
+          drawRoundedRect(ctx, bx, textTop - 2, bw, 18, 9);
+          ctx.strokeStyle = badgeColor;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = badgeColor;
+          ctx.fillText(badgeTxt, bx + 6, textTop);
+
+          ctx.font = `12px ${fontSans}`;
+          ctx.fillStyle = theme.muted;
+          ctx.fillText(item.flightLabel, x + 8, textTop + 17);
+          x += cols[6].width;
+
+          const totalGroundH = segLayouts.reduce((acc, s, i) => acc + s.height + (i > 0 ? segGap : 0), 0);
+          let gy = ry + Math.round((height - totalGroundH) / 2);
+          for (const sl of segLayouts) {
+            const boxX = x + 6;
+            const boxW = cols[7].width - 14;
+            drawRoundedRect(ctx, boxX, gy, boxW, sl.height, 4);
+            ctx.fillStyle = theme.content;
+            ctx.fill();
+            ctx.strokeStyle = theme.border;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+
+            ctx.fillStyle = sl.color;
+            ctx.fillRect(boxX, gy, 4, sl.height);
+
+            ctx.font = `12px ${fontSans}`;
+            ctx.fillStyle = theme.fg;
+            sl.lines.forEach((ln, li) => {
+              ctx.fillText(ln, boxX + 10, gy + segPadY + li * segLineH + 1);
+            });
+            gy += sl.height + segGap;
+          }
+
+          ry += height;
+        });
+      }
+
+      const footY = tableY + tableTotalH + 10;
+      ctx.font = `12px ${fontSans}`;
+      ctx.fillStyle = theme.muted;
+      ctx.fillText('Valores estimados de ida e volta (sem bagagem despachada) · Vascaíno 1898 · Radar de Viagens 2027', padX + 4, footY);
+      const footRight = `${rows.length} / ${DATA.length} jogos fora`;
+      ctx.font = `12px ${fontMono}`;
+      const frw = ctx.measureText(footRight).width;
+      ctx.fillText(footRight, padX + tableW - frw - 4, footY);
+
+      return canvas;
+    }
+
+    function canvasToBlob(canvas, mimeType, quality) {
+      return new Promise((resolve, reject) => {
+        if (typeof canvas.toBlob !== 'function') {
+          reject(new Error('Exportação de imagem indisponível neste navegador.'));
+          return;
+        }
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error('Falha ao gerar arquivo de imagem a partir do canvas.'));
+        }, mimeType, quality);
+      });
+    }
+
+    function dataUrlToBytes(dataUrl) {
+      const comma = String(dataUrl || '').indexOf(',');
+      if (comma === -1) throw new Error('Data URL inválida.');
+      const bin = atob(dataUrl.slice(comma + 1));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC32_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      }
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    function concatUint8(chunks) {
+      const total = chunks.reduce((acc, ch) => acc + ch.length, 0);
+      const out = new Uint8Array(total);
+      let pos = 0;
+      for (const ch of chunks) {
+        out.set(ch, pos);
+        pos += ch.length;
+      }
+      return out;
+    }
+
+    function buildZipStore(entries) {
+      const enc = new TextEncoder();
+      const now = new Date();
+      const dosYear = Math.max(1980, now.getFullYear()) - 1980;
+      const dosDate = ((dosYear & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
+      const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | (Math.floor(now.getSeconds() / 2) & 0x1f);
+
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const dataBytes = typeof entry.content === 'string' ? enc.encode(entry.content) : entry.content;
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, dosTime, true);
+        lv.setUint16(12, dosDate, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+
+        localParts.push(lh, dataBytes);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        centralParts.push(ch);
+        offset += lh.length + dataBytes.length;
+      }
+
+      const centralSize = centralParts.reduce((acc, p) => acc + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return concatUint8([...localParts, ...centralParts, eocd]);
+    }
+
+    function escapeXml(str) {
+      return String(str ?? '')
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function colIndexToLetters(idx) {
+      let n = idx + 1;
+      let s = '';
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        s = String.fromCharCode(65 + rem) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function buildXlsxBytes(rowsInput) {
+      const rows = Array.isArray(rowsInput) ? rowsInput : getFiltered();
+      const headers = [
+        'Dist. aérea',
+        'Time',
+        'Cidade',
+        'Data jogo',
+        'Estádio',
+        'Polo',
+        'Meu plano',
+        'Passagem',
+        'Fonte',
+        'Faixa',
+        'Total est.',
+        'Aeroporto',
+        'Voo',
+        'Direto/Conexão',
+        'Transporte até estádio'
+      ];
+      const colWidths = [12, 16, 22, 13, 22, 14, 14, 12, 16, 12, 12, 12, 20, 16, 62];
+
+      const makeCell = (colIdx, rowNum, value) => {
+        const ref = `${colIndexToLetters(colIdx)}${rowNum}`;
+        if (typeof value === 'number' && Number.isFinite(value)) {
+          return `<c r="${ref}"><v>${value}</v></c>`;
+        }
+        return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(value)}</t></is></c>`;
+      };
+
+      const sheetRows = [];
+      sheetRows.push(`<row r="1">${headers.map((h, ci) => makeCell(ci, 1, h)).join('')}</row>`);
+      rows.forEach((item, ri) => {
+        const rNum = ri + 2;
+        const vals = [
+          item.airKm,
+          item.team,
+          item.city,
+          item.matchDate ? formatIsoDatePTBR(item.matchDate) : '',
+          item.stadium,
+          item.polo || '',
+          getStatusLabel(getStatus(item.id)),
+          item.effPrice,
+          item.effSource,
+          tierShortLabel(item.effTier),
+          item.totalCost,
+          item.airport,
+          item.flightLabel,
+          item.direct ? 'Direto' : 'Conexão',
+          item.groundLabel
+        ];
+        sheetRows.push(`<row r="${rNum}">${vals.map((v, ci) => makeCell(ci, rNum, v)).join('')}</row>`);
+      });
+
+      const lastCol = colIndexToLetters(headers.length - 1);
+      const lastRow = rows.length + 1;
+      const colsXml = colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Radar Vasco 2027" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+</Relationships>`;
+
+      const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <dimension ref="A1:${lastCol}${lastRow}"/>
+  <cols>${colsXml}</cols>
+  <sheetData>${sheetRows.join('')}</sheetData>
+  <autoFilter ref="A1:${lastCol}${lastRow}"/>
+</worksheet>`;
+
+      return buildZipStore([
+        { name: '[Content_Types].xml', content: contentTypesXml },
+        { name: '_rels/.rels', content: rootRelsXml },
+        { name: 'xl/workbook.xml', content: workbookXml },
+        { name: 'xl/_rels/workbook.xml.rels', content: workbookRelsXml },
+        { name: 'xl/worksheets/sheet1.xml', content: sheet1Xml }
+      ]);
+    }
+
+    function buildXlsxBlob(rowsInput) {
+      const bytes = buildXlsxBytes(rowsInput);
+      return new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+
+    function buildPdfBytesFromJpeg(jpegBytes, imgWidth, imgHeight) {
+      const enc = new TextEncoder();
+      const pageW = 841.89;
+      const pageH = 595.28;
+      const margin = 20;
+      const availW = pageW - margin * 2;
+      const availH = pageH - margin * 2;
+      const scale = Math.min(availW / imgWidth, availH / imgHeight);
+      const drawW = imgWidth * scale;
+      const drawH = imgHeight * scale;
+      const offsetX = (pageW - drawW) / 2;
+      const offsetY = (pageH - drawH) / 2;
+
+      const contentStr = `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${offsetX.toFixed(2)} ${offsetY.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+      const contentBytes = enc.encode(contentStr);
+
+      const parts = [];
+      const offsets = [0];
+      let bytePos = 0;
+
+      const pushBytes = (arr) => {
+        parts.push(arr);
+        bytePos += arr.length;
+      };
+      const pushAscii = (str) => pushBytes(enc.encode(str));
+
+      pushAscii('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+      offsets[1] = bytePos;
+      pushAscii('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      offsets[2] = bytePos;
+      pushAscii('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      offsets[3] = bytePos;
+      pushAscii(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+      offsets[4] = bytePos;
+      pushAscii(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${Math.round(imgWidth)} /Height ${Math.round(imgHeight)} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushAscii('\nendstream\nendobj\n');
+
+      offsets[5] = bytePos;
+      pushAscii(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+      pushBytes(contentBytes);
+      pushAscii('endstream\nendobj\n');
+
+      const xrefOffset = bytePos;
+      const objCount = 6;
+      let xref = `xref\n0 ${objCount}\n0000000000 65535 f \n`;
+      for (let i = 1; i < objCount; i++) {
+        xref += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      xref += `trailer\n<< /Size ${objCount} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+      pushAscii(xref);
+
+      return concatUint8(parts);
+    }
+
+    function buildPdfBlobFromCanvas(canvas) {
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+      if (!dataUrl || !dataUrl.startsWith('data:image/jpeg;base64,')) {
+        throw new Error('Falha ao codificar imagem JPEG para gerar o PDF.');
+      }
+      const jpegBytes = dataUrlToBytes(dataUrl);
+      const pdfBytes = buildPdfBytesFromJpeg(jpegBytes, canvas.width, canvas.height);
+      return new Blob([pdfBytes], { type: 'application/pdf' });
+    }
+
+    let lastPreviewCanvas = null;
+    let lastPreviewCount = 0;
+
+    function openImagePreview(canvas, rowCount) {
+      const dataUrl = canvas.toDataURL('image/png');
+      if (!dataUrl || !dataUrl.startsWith('data:image/png')) {
+        throw new Error('Falha ao gerar prévia PNG da tabela.');
+      }
+      lastPreviewCanvas = canvas;
+      lastPreviewCount = rowCount;
+      imagePreviewImg.src = dataUrl;
+      imagePreviewPanel.classList.remove('hidden');
+    }
+
+    function closeImagePreview() {
+      imagePreviewPanel.classList.add('hidden');
+      imagePreviewImg.src = '';
+      lastPreviewCanvas = null;
+      lastPreviewCount = 0;
+    }
+
+    copyImageBtn.addEventListener('click', async () => {
+      const rows = getFiltered();
+      let canvas;
+      try {
+        const wmImg = await preloadWatermarkImage();
+        canvas = renderTableToCanvas(rows, wmImg);
+      } catch (err) {
+        showBackupFeedback('Erro ao renderizar imagem: ' + (err && err.message ? err.message : 'falha desconhecida'), 'error');
+        return;
+      }
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.write !== 'function' || typeof ClipboardItem === 'undefined') {
+          throw new Error('CLIPBOARD_IMAGE_UNSUPPORTED');
+        }
+        const blob = await canvasToBlob(canvas, 'image/png');
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        closeImagePreview();
+        showBackupFeedback(`Imagem PNG copiada (${rows.length} ${rows.length === 1 ? 'destino' : 'destinos'}).`, 'success');
+      } catch {
+        try {
+          openImagePreview(canvas, rows.length);
+          showBackupFeedback('Cópia automática indisponível neste navegador/contexto. Use a prévia abaixo (botão direito → Copiar imagem) ou "Baixar .png".', 'warning');
+        } catch (previewErr) {
+          showBackupFeedback('Cópia de imagem indisponível e erro ao abrir prévia: ' + (previewErr && previewErr.message ? previewErr.message : 'falha desconhecida'), 'error');
+        }
+      }
+    });
+
+    previewDownloadPngBtn.addEventListener('click', async () => {
+      try {
+        const rows = getFiltered();
+        const wmImg = lastPreviewCanvas ? null : await preloadWatermarkImage();
+        const canvas = lastPreviewCanvas || renderTableToCanvas(rows, wmImg);
+        const count = lastPreviewCanvas ? lastPreviewCount : rows.length;
+        const blob = await canvasToBlob(canvas, 'image/png');
+        triggerDownload(blob, 'radar-viagens-vasco-2027.png');
+        showBackupFeedback(`PNG baixado: radar-viagens-vasco-2027.png (${count} ${count === 1 ? 'destino' : 'destinos'}).`, 'success');
+      } catch (err) {
+        showBackupFeedback('Erro ao gerar PNG: ' + (err && err.message ? err.message : 'falha desconhecida'), 'error');
+      }
+    });
+
+    previewCloseBtn.addEventListener('click', closeImagePreview);
+
+    downloadPngBtn.addEventListener('click', async () => {
+      const rows = getFiltered();
+      try {
+        const wmImg = await preloadWatermarkImage();
+        const canvas = renderTableToCanvas(rows, wmImg);
+        const blob = await canvasToBlob(canvas, 'image/png');
+        triggerDownload(blob, 'radar-viagens-vasco-2027.png');
+        showBackupFeedback(`PNG baixado: radar-viagens-vasco-2027.png (${rows.length} ${rows.length === 1 ? 'destino' : 'destinos'}).`, 'success');
+      } catch (err) {
+        showBackupFeedback('Erro ao gerar PNG: ' + (err && err.message ? err.message : 'falha desconhecida'), 'error');
+      }
+    });
+
+    downloadXlsxBtn.addEventListener('click', () => {
+      const rows = getFiltered();
+      try {
+        const blob = buildXlsxBlob(rows);
+        triggerDownload(blob, 'radar-viagens-vasco-2027.xlsx');
+        showBackupFeedback(`Planilha baixada: radar-viagens-vasco-2027.xlsx (${rows.length} ${rows.length === 1 ? 'destino' : 'destinos'}).`, 'success');
+      } catch (err) {
+        showBackupFeedback('Erro ao gerar XLSX: ' + (err && err.message ? err.message : 'falha desconhecida'), 'error');
+      }
+    });
+
+    downloadPdfBtn.addEventListener('click', async () => {
+      const rows = getFiltered();
+      try {
+        const wmImg = await preloadWatermarkImage();
+        const canvas = renderTableToCanvas(rows, wmImg);
+        const blob = buildPdfBlobFromCanvas(canvas);
+        triggerDownload(blob, 'radar-viagens-vasco-2027.pdf');
+        showBackupFeedback(`PDF baixado: radar-viagens-vasco-2027.pdf (${rows.length} ${rows.length === 1 ? 'destino' : 'destinos'}).`, 'success');
+      } catch (err) {
+        showBackupFeedback('Erro ao gerar PDF: ' + (err && err.message ? err.message : 'falha desconhecida'), 'error');
+      }
+    });
+
+    exportJsonBtn.addEventListener('click', () => {
+      try {
+        const payload = {
+          schema: 'radar_vasco_2027_backup_v1',
+          exportedAt: new Date().toISOString(),
+          storageKey: STORAGE_KEY,
+          data: saved
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        triggerDownload(blob, `radar-viagens-2027-backup-${dateStamp}.json`);
+        showBackupFeedback('Backup JSON exportado com sucesso.', 'success');
+      } catch (err) {
+        showBackupFeedback('Erro ao exportar JSON: ' + (err && err.message ? err.message : 'falha desconhecida'), 'error');
+      }
+    });
+
+    importJsonBtn.addEventListener('click', () => {
+      importJsonInput.value = '';
+      importJsonInput.click();
+    });
+
+    function parseAndSanitizeBackup(rawText) {
+      let parsed;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch {
+        throw new Error('Arquivo JSON inválido (erro de sintaxe).');
+      }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Formato inválido: o arquivo deve conter um objeto JSON.');
+      }
+      const source = (parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data)) ? parsed.data : parsed;
+      const sanitized = {};
+      let recordCount = 0;
+
+      if ('_dates' in source) {
+        const d = source._dates;
+        if (!d || typeof d !== 'object' || Array.isArray(d)) {
+          throw new Error('Campo "_dates" inválido no JSON.');
+        }
+        sanitized._dates = {
+          out: typeof d.out === 'string' ? d.out : '',
+          in: typeof d.in === 'string' ? d.in : ''
+        };
+      }
+
+      for (const [key, val] of Object.entries(source)) {
+        if (key === '_dates') continue;
+        if (!VALID_IDS.has(key)) continue;
+        if (!val || typeof val !== 'object' || Array.isArray(val)) {
+          throw new Error(`Registro inválido para "${key}".`);
+        }
+        const entry = {};
+        if (typeof val.status === 'string' && VALID_STATUSES.has(val.status)) {
+          entry.status = val.status;
+        }
+        if (typeof val.note === 'string') {
+          entry.note = val.note;
+        }
+        if (typeof val.selected === 'boolean') {
+          entry.selected = val.selected;
+        }
+        if (val.quotes !== undefined) {
+          if (!val.quotes || typeof val.quotes !== 'object' || Array.isArray(val.quotes)) {
+            throw new Error(`Cotações inválidas para "${key}".`);
+          }
+          const cleanQuotes = {};
+          for (const [pk, qv] of Object.entries(val.quotes)) {
+            if (!PROVIDER_META[pk] || !qv || typeof qv !== 'object' || Array.isArray(qv)) continue;
+            const price = Number(qv.price);
+            if (!isNaN(price) && price > 0) {
+              cleanQuotes[pk] = {
+                price: Math.round(price),
+                ts: typeof qv.ts === 'string' ? qv.ts : ''
+              };
+            }
+          }
+          if (Object.keys(cleanQuotes).length > 0) {
+            entry.quotes = cleanQuotes;
+          }
+        }
+        if (Object.keys(entry).length > 0) {
+          sanitized[key] = entry;
+          recordCount += 1;
+        }
+      }
+
+      const hasKnownKeys = ('_dates' in source) || Object.keys(source).some(k => VALID_IDS.has(k));
+      if (!hasKnownKeys && Object.keys(source).length > 0) {
+        throw new Error('JSON não reconhecido como backup do Radar de Viagens 2027.');
+      }
+
+      return { sanitized, recordCount };
+    }
+
+    importJsonInput.addEventListener('change', async () => {
+      const file = importJsonInput.files && importJsonInput.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const { sanitized, recordCount } = parseAndSanitizeBackup(text);
+        Object.keys(saved).forEach(k => delete saved[k]);
+        Object.assign(saved, sanitized);
+        persist();
+        state.dateOut = saved._dates?.out || '';
+        state.dateIn = saved._dates?.in || '';
+        document.getElementById('date-out').value = state.dateOut;
+        document.getElementById('date-in').value = state.dateIn;
+        state.selected = new Set(Object.keys(saved).filter(id => id !== '_dates' && saved[id]?.selected));
+        render();
+        if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId));
+        showBackupFeedback(`Backup importado com sucesso (${recordCount} ${recordCount === 1 ? 'destino restaurado' : 'destinos restaurados'}).`, 'success');
+      } catch (err) {
+        showBackupFeedback(err && err.message ? err.message : 'Erro ao importar arquivo JSON.', 'error');
+      } finally {
+        importJsonInput.value = '';
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const picked = DATA.filter(d => state.selected.has(d.id)).sort((a, b) => a.airKm - b.airKm);
+      const lines = picked.map(d => {
+        const eff = getEffectiveFare(d);
+        const dtTag = d.matchDate ? ` | Jogo ${formatIsoDatePTBR(d.matchDate)}` : '';
+        return `- ${d.team} (${d.city}, ${d.stadium})${dtTag} | ~${d.airKm.toLocaleString('pt-BR')} km | Aéreo ${eff.isLive ? eff.sourceName + ' ' : '~'}${fmtBRL(eff.price)} | Total est. (${state.nights}n ${state.hotel}) ~${fmtBRL(calcTotalCost(d))} | ${getProviderUrl(eff.sourceKey || state.provider, getPrimaryIata(d))}`;
+      });
+      const text = `Jogos selecionados — Radar de Viagens Vascaínas (Brasileirão 2027, saindo de BEL):\n` + lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(() => { copyBtn.textContent = `Copiar selecionados (${state.selected.size})`; }, 1400);
+      } catch {
+        prompt('Copie a lista abaixo:', text);
+      }
+    });
+
+    render();
+    loadRemoteHistory();
+  </script>
+  <script defer src="./analytics-config.js"></script>
+  <script defer src="./analytics-client.js"></script>
+</body>
+</html>
