@@ -302,7 +302,88 @@ function calendarVenueRecord(team,venue,matches,cutoff){
 }
 function calendarPPG(record){return record?.j?record.points/record.j:null;}
 function calendarBand(score){return score>=62?'hard':score>=42?'medium':'easy';}
+// Pre-season reference: 2026 league results, FotMob's final Série A xG differential,
+// and CBF RNC 2027. Local snapshot; no live calls to FotMob. Missing values are null.
+const CALENDAR_BASE_2027={
+ athleticopr:{"division":"A","position":6,"games":38,"points":58,"homePpg":1.895,"awayPpg":1.158,"rnc":12468,"xgd":5.4},
+ atleticomg:{"division":"A","position":10,"games":38,"points":52,"homePpg":1.895,"awayPpg":0.842,"rnc":13690,"xgd":0.9},
+ bahia:{"division":"A","position":5,"games":38,"points":60,"homePpg":1.737,"awayPpg":1.421,"rnc":12516,"xgd":0.3},
+ bragantino:{"division":"A","position":8,"games":38,"points":53,"homePpg":1.895,"awayPpg":0.895,"rnc":10248,"xgd":7.9},
+ corinthians:{"division":"A","position":12,"games":38,"points":47,"homePpg":1.474,"awayPpg":1,"rnc":14206,"xgd":1},
+ coritiba:{"division":"A","position":13,"games":38,"points":47,"homePpg":1.263,"awayPpg":1.211,"rnc":7611,"xgd":-22.7},
+ cruzeiro:{"division":"A","position":3,"games":38,"points":72,"homePpg":2.105,"awayPpg":1.684,"rnc":12795,"xgd":11.8},
+ flamengo:{"division":"A","position":1,"games":38,"points":82,"homePpg":2.421,"awayPpg":1.895,"rnc":15832,"xgd":33.3},
+ fluminense:{"division":"A","position":4,"games":38,"points":63,"homePpg":2.211,"awayPpg":1.105,"rnc":12894,"xgd":11.1},
+ fortaleza:{"division":"B","position":4,"games":38,"points":65,"homePpg":null,"awayPpg":null,"rnc":9424,"xgd":null},
+ gremio:{"division":"A","position":16,"games":38,"points":44,"homePpg":1.737,"awayPpg":0.579,"rnc":11765,"xgd":-19},
+ juventude:{"division":"B","position":2,"games":38,"points":71,"homePpg":null,"awayPpg":null,"rnc":8798,"xgd":null},
+ mirassol:{"division":"A","position":15,"games":38,"points":44,"homePpg":1.632,"awayPpg":0.684,"rnc":7854,"xgd":-5.7},
+ novorizontino:{"division":"B","position":1,"games":38,"points":73,"homePpg":null,"awayPpg":null,"rnc":5609,"xgd":null},
+ palmeiras:{"division":"A","position":2,"games":38,"points":75,"homePpg":2.316,"awayPpg":1.632,"rnc":15480,"xgd":17.3},
+ santos:{"division":"A","position":7,"games":38,"points":56,"homePpg":1.474,"awayPpg":1.474,"rnc":10272,"xgd":4},
+ saopaulo:{"division":"A","position":11,"games":38,"points":49,"homePpg":1.947,"awayPpg":0.632,"rnc":12442,"xgd":5.5},
+ vasco:{"division":"A","position":9,"games":38,"points":53,"homePpg":1.737,"awayPpg":1.053,"rnc":12950,"xgd":17.3},
+ vilanova:{"division":"B","position":3,"games":38,"points":66,"homePpg":null,"awayPpg":null,"rnc":5128,"xgd":null},
+ vitoria:{"division":"A","position":14,"games":38,"points":44,"homePpg":1.842,"awayPpg":0.474,"rnc":9390,"xgd":-14.6}
+};
+const CALENDAR_MODEL_SOURCES=[
+ ['CBF · Série A 2026','https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026'],
+ ['CBF · Série B 2026','https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-b/2026/2009'],
+ ['CBF · Ranking 2027','https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/cbf-divulga-o-ranking-nacional-de-clubes-e-federacoes-de-2027-confira-a-posicao-do-seu-clube'],
+ ['FotMob · saldo de gols esperados 2026','https://www.fotmob.com/pt-BR/leagues/268/stats/season/1000000388/teams/_xg_diff_team/serie']
+];
+function calendarRatingForm(form){return form.length?form.reduce((n,m)=>n+(m.code==='V'?3:m.code==='E'?1:0),0)/form.length:null;}
+function calendarPrior2027(match,data,matches){
+ const home=teamKey(match.home)==='vasco',opponent=home?match.away:match.home;
+ const op=CALENDAR_BASE_2027[teamKey(opponent)],vas=CALENDAR_BASE_2027.vasco;
+ if(!op)return null;
+ const cutoff=dateKey(match)||match.dateWindow?.[0];
+ // Only accept 2027 results before the fixture, also when the official date is still pending.
+ const trusted=matches.filter(m=>calendarTrustedFinal(m)&&!m.conflict&&(!m.season||+m.season===2027)
+  &&(!cutoff|| (dateKey(m)?dateKey(m)<cutoff:+(m.round||m.r)<+(match.round||match.r))));
+ const profile=(team,prior,venue)=>{
+  const sameTeam=m=>teamKey(m.home)===teamKey(team)||teamKey(m.away)===teamKey(team);
+  const current=trusted.filter(sameTeam).map(m=>resultFor(team,m)).filter(Boolean), count=current.length;
+  const priorPpg=prior.points/prior.games*(prior.division==='B'?.72:1);
+  const ppg=(priorPpg*8+(calendarRatingForm(current)||0)*count)/(8+count);
+  const v=calendarVenueRecord(team,venue,trusted,null),h=prior[venue+'Ppg'];
+  const venuePpg=Number.isFinite(h)?(h*6+v.points)/(6+v.j):v.j>=3?v.points/v.j:null;
+  const form=calendarFormFor(team,trusted,null);
+  return {priorPpg,ppg,count,v,venuePpg,form};
+ };
+ const vp=profile('Vasco',vas,home?'home':'away'),opP=profile(opponent,op,home?'away':'home');
+ const count=Math.min(vp.count,opP.count),recent=Math.min(vp.form.length,opP.form.length);
+ const why=[home?'Vasco como mandante':'Vasco como visitante'];
+ let score=50+(home?-12:12)+27*(opP.ppg-vp.ppg);
+ // Extra weight for genuine title-tier pace; same continuous rule for all clubs.
+ score+=calendarClamp((opP.ppg-1.82)*60,0,10);
+ why.push('CBF 2026: adversário '+op.position+'º na Série '+op.division+(op.division==='B'?' (ajuste de divisão)':'')+'; Vasco '+vas.position+'º na Série A');
+ if(vp.venuePpg!==null&&opP.venuePpg!==null){
+  score+=6*(opP.venuePpg-vp.venuePpg);
+  why.push('Mando: Vasco '+vp.venuePpg.toFixed(2)+' pts/j, adversário '+opP.venuePpg.toFixed(2)+' pts/j');
+ }
+ if(Number.isFinite(op.xgd)&&Number.isFinite(vas.xgd)){
+  score+=calendarClamp(12*(op.xgd/op.games-vas.xgd/vas.games),-11,11)*(10/(10+count));
+  why.push('FotMob 2026: saldo de xG do adversário '+op.xgd.toLocaleString('pt-BR')+', Vasco '+vas.xgd.toLocaleString('pt-BR'));
+ }else why.push('Sem saldo de xG comparável na Série A de 2026');
+ if(op.rnc>0&&vas.rnc>0){
+  score+=calendarClamp(6*Math.log2(op.rnc/vas.rnc),-6,6);
+  why.push('Ranking CBF 2027: '+op.rnc.toLocaleString('pt-BR')+' pontos contra '+vas.rnc.toLocaleString('pt-BR'));
+ }
+ if(recent>0){
+  score+=(calendarRatingForm(opP.form)-calendarRatingForm(vp.form))*5*recent/5;
+  why.push('Forma de 2027: até cinco jogos; '+recent+' por equipe na comparação curta');
+ }
+ score=calendarClamp(score,0,100);
+ const band=calendarBand(score);
+ return {opponent,vascoHome:home,score,band,level:band==='hard'?'Difícil':band==='medium'?'Mais ou menos':'Tranquilo',
+  vascoPosition:vas.position,opponentPosition:op.position,tableRound:latestValidatedCalendarTable(data).round,
+  vascoForm:vp.form,opponentForm:opP.form,vascoVenue:vp.v,opponentVenue:opP.v,reasons:why,
+  model2027:true,currentSample:count,sampleLimited:count<5||vp.venuePpg===null||opP.venuePpg===null||!Number.isFinite(op.xgd)};
+}
 function calendarDifficultyForMatch(match,data,matches){
+ const prior=Number(data?.season??match.season)===2027?calendarPrior2027(match,data,matches):null;
+ if(prior)return prior;
  const vascoHome=teamKey(match.home)==='vasco',opponent=vascoHome?match.away:match.home,cutoff=dateKey(match);
  const standings=latestValidatedCalendarTable(data);
  const vascoRow=standings.table.find(row=>teamKey(row.team)=== 'vasco');
@@ -344,7 +425,7 @@ function upcomingVascoFixtures(matches,now=new Date()){
  }).sort((a,b)=>timeValue(a)-timeValue(b)).slice(0,5);
 }
 function calendarTeamCode(name){
- const codes={athleticopr:'CAP',saopaulo:'SAO',bahia:'BAH',atleticomg:'CAM',bragantino:'RBB',fluminense:'FLU',cruzeiro:'CRU',internacional:'INT',flamengo:'FLA',chapecoense:'CHA',gremio:'GRE',mirassol:'MIR',palmeiras:'PAL',coritiba:'CFC',remo:'REM',corinthians:'COR',santos:'SAN',botafogo:'BOT',vasco:'VAS',vitoria:'VIT'};
+ const codes={athleticopr:'CAP',saopaulo:'SAO',bahia:'BAH',atleticomg:'CAM',bragantino:'RBB',fluminense:'FLU',cruzeiro:'CRU',internacional:'INT',flamengo:'FLA',chapecoense:'CHA',gremio:'GRE',mirassol:'MIR',palmeiras:'PAL',coritiba:'CFC',remo:'REM',corinthians:'COR',novorizontino:'NOV',vilanova:'VNO',juventude:'JUV',fortaleza:'FOR',santos:'SAN',botafogo:'BOT',vasco:'VAS',vitoria:'VIT'};
  return codes[teamKey(name)]||String(name||'').slice(0,3).toUpperCase();
 }
 function calendarVenueSvg(isHome){
@@ -399,8 +480,10 @@ function calendarDifficultyHTML(data,year,matches=null,now=new Date()){
  }).join('');
  const tableRound=latestValidatedCalendarTable(data).round;
  const limited=rated.some(item=>item.sampleLimited);
+ const mixed=rated.every(item=>item.model2027);
+ const breakdown=mixed?'<details class="pm-calendar-difficulty__model"><summary>Como calculamos</summary><p>Índice do painel, não é previsão de resultado. Cruza pontos e mando, saldo de gols esperados (xG) e Ranking CBF. Os resultados de 2027 ganham peso conforme a amostra cresce. A Série B tem ajuste de divisão; sem indicador comparável, o modelo omite esse fator.</p><p>'+CALENDAR_MODEL_SOURCES.map(([name,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>').join(' · ')+'</p><ul>'+rated.map(i=>'<li><b>'+esc(i.opponent)+' · '+esc(i.level)+' ('+Math.round(i.score)+'/100)</b> — '+esc(i.reasons.join('; '))+'</li>').join('')+'</ul></details>':'';
  const note=(tableRound?'Classificação validada até R'+tableRound+'. ':'Sem classificação validada disponível. ')+(limited?'Amostra ainda limitada; avaliação indicativa. ':'Forma pelos últimos cinco jogos, posição e desempenho no mando. ')+'Verde: tranquilo · amarelo: mais ou menos · vermelho: difícil.';
- return '<section class="pm-calendar-difficulty" aria-label="Dificuldade dos próximos jogos do Vasco"><div class="pm-calendar-difficulty__head"><div><b>Dificuldade do calendário</b><span>'+esc(period)+' <strong class="is-'+band+'">'+esc(label)+'</strong></span></div><span class="pm-calendar-difficulty__chevron" aria-hidden="true">›</span></div><div class="pm-calendar-difficulty__items '+(rated.length===1?'is-single':'')+'">'+tiles+'</div><p class="pm-calendar-difficulty__note" title="'+esc(note)+'">'+esc((tableRound?'Base R'+tableRound:'Sem tabela validada')+(limited?' · amostra limitada':'')+' · '+ 'Verde: tranquilo · amarelo: médio · vermelho: difícil')+'</p></section>';
+ return '<section class="pm-calendar-difficulty" aria-label="Dificuldade dos próximos jogos do Vasco"><div class="pm-calendar-difficulty__head"><div><b>Dificuldade do calendário</b><span>'+esc(period)+' <strong class="is-'+band+'">'+esc(label)+'</strong></span></div><span class="pm-calendar-difficulty__chevron" aria-hidden="true">›</span></div><div class="pm-calendar-difficulty__items '+(rated.length===1?'is-single':'')+'">'+tiles+'</div><p class="pm-calendar-difficulty__note" title="'+esc(note)+'">'+esc((mixed?(rated.some(i=>i.currentSample>0)?'2026 + resultados de 2027':'Base: CBF e FotMob (2026)'):(tableRound?'Base R'+tableRound:'Sem tabela validada')+(limited?' · amostra limitada':''))+' · Verde: tranquilo · amarelo: médio · vermelho: difícil')+'</p>'+breakdown+'</section>';
 }
 
 function analysisCutoffs(fixture,seasonMatches){
