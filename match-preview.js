@@ -88,7 +88,7 @@ root.VERIFIED_CRESTS_BY_KEY=VERIFIED_CRESTS_BY_KEY;
 const isScore=m=>Number.isInteger(m?.h)&&Number.isInteger(m?.a);
 const isFinal=m=>m?.status==='complete'&&isScore(m)&&!m.conflict;
 const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function pmRaw(m){return m?.kickoff||m?.dateTime||m?.utcDate||m?.date||'';}
+function pmRaw(m){return typeof globalThis.portalMatchRaw==='function'?globalThis.portalMatchRaw(m):m?.kickoff||m?.dateTime||m?.utcDate||m?.date||'';}
 function pmDate(value){return typeof globalThis.portalDateLabel==='function'?globalThis.portalDateLabel(value):String(value||'Data a confirmar');}
 function pmDateHTML(value){return typeof globalThis.portalDateHTML==='function'?globalThis.portalDateHTML(value):esc(pmDate(value));}
 function dateKey(m){
@@ -111,7 +111,7 @@ function chooseFixture(matches,year,activeYear,now=new Date()){
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
  const live=vasco.filter(m=>['live','paused','suspended','interrupted'].includes(m.status));
  if(live.length)return live.sort((a,b)=>timeValue(a)-timeValue(b))[0];
- const future=vasco.filter(m=>!isFinal(m)&&(!dateKey(m)||dateKey(m)>=today)).sort((a,b)=>timeValue(a)-timeValue(b));
+ const future=vasco.filter(m=>{const end=dateKey(m)||m.dateWindow?.at(-1);return !isFinal(m)&&(!end||end>=today);}).sort((a,b)=>timeValue(a)-timeValue(b));
  if(year>=activeYear&&future.length)return future[0];
  const done=vasco.filter(isFinal).sort((a,b)=>timeValue(a)-timeValue(b));
  return done.at(-1)||future[0]||vasco.at(-1)||null;
@@ -339,7 +339,7 @@ function upcomingVascoFixtures(matches,now=new Date()){
  return matches.filter(match=>{
   const hasVasco=teamKey(match.home)==='vasco'||teamKey(match.away)==='vasco';
   const live=['live','in_progress','paused','suspended','interrupted'].includes(match.status);
-  const key=dateKey(match);
+  const key=dateKey(match)||match.dateWindow?.at(-1);
   return hasVasco&&!isFinal(match)&&!isScore(match)&&!live&&(!key||key>=today);
  }).sort((a,b)=>timeValue(a)-timeValue(b)).slice(0,5);
 }
@@ -353,6 +353,8 @@ function calendarVenueSvg(isHome){
  :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.2-7.6L3 10.2 21 3Z"/><path d="m10.6 13.4 4.2-4.2"/></svg>';
 }
 function calendarShortDate(match){
+ const exact=match?.kickoff||match?.dateTime||match?.utcDate||match?.date;
+ if(!exact&&Array.isArray(match?.dateWindow)&&match.dateWindow.length){const dates=match.dateWindow.map(s=>s.slice(8,10)+'/'+s.slice(5,7));return {date:dates.join(' ou '),weekday:'Data-base CBF',shortDay:'',time:'Horário a definir'};}
  const raw=String(pmRaw(match)||'').trim();
  let p=typeof globalThis.portalDateParts==='function'?globalThis.portalDateParts(raw):null;
  if(!p&&typeof globalThis.portalDateParts!=='function'){
