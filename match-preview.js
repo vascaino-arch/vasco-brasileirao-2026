@@ -333,6 +333,38 @@ const CALENDAR_MODEL_SOURCES=[
  ['FotMob · saldo de gols esperados 2026','https://www.fotmob.com/pt-BR/leagues/268/stats/season/1000000388/teams/_xg_diff_team/serie']
 ];
 function calendarRatingForm(form){return form.length?form.reduce((n,m)=>n+(m.code==='V'?3:m.code==='E'?1:0),0)/form.length:null;}
+// Secondary form uses only sourced, official first-team results from the fixture year.
+let calendarOther2027=[], calendarOtherLoadedAt=0, calendarOtherRequest=null;
+const OTHER_CALENDAR_COMPS=new Set(['estadual','copa-do-brasil','libertadores','sul-americana','supercopa','copa-regional','mundial-de-clubes','recopa']);
+async function loadCalendarOtherResults(year){
+ if(+year!==2027||Date.now()-calendarOtherLoadedAt<300000)return;
+ if(calendarOtherRequest)return calendarOtherRequest;
+ calendarOtherLoadedAt=Date.now();
+ calendarOtherRequest=(async()=>{
+  try{
+   const r=await fetch('./temporadas/resultados-outras-competicoes-2027.json',{cache:'no-store',signal:AbortSignal.timeout(2200)});
+   if(!r.ok)return;
+   const d=await r.json();if(+d.season===2027&&Array.isArray(d.matches))calendarOther2027=d.matches;
+  }catch(_e){/* Keep the last valid snapshot or the league-only model offline. */}
+ })().finally(()=>{calendarOtherRequest=null;});
+ return calendarOtherRequest;
+}
+function calendarOtherForm(team,rows,cutoff){
+ const seen=new Map(),bad=new Set(),k=teamKey(team);
+ for(const m of rows){
+  if(!m||m.status!=='complete'||m.conflict||m.unconfirmed||+m.season!==2027||!OTHER_CALENDAR_COMPS.has(m.competition)||!/^https:\/\//i.test(m.sourceUrl||''))continue;
+  if(!/^2027-\d{2}-\d{2}$/.test(m.date||'')||dateKey(m)!==m.date||!isScore(m)||m.h<0||m.a<0)continue;
+  const day=Date.parse(m.date+'T00:00:00Z');
+  if(!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==m.date||cutoff&&m.date>=cutoff)continue;
+  const h=teamKey(m.home),a=teamKey(m.away);
+  if(!h||!a||h===a||(h!==k&&a!==k))continue;
+  const id=[m.date,m.competition,h,a].join('|'),old=seen.get(id);
+  if(old&&(old.h!==m.h||old.a!==m.a))bad.add(id);
+  seen.set(id,m);
+ }
+ return [...seen].filter(([id])=>!bad.has(id)).map(([,m])=>m).sort((a,b)=>a.date.localeCompare(b.date))
+   .slice(-5).map(m=>resultFor(team,m)).filter(Boolean);
+}
 function calendarPrior2027(match,data,matches){
  const home=teamKey(match.home)==='vasco',opponent=home?match.away:match.home;
  const op=CALENDAR_BASE_2027[teamKey(opponent)],vas=CALENDAR_BASE_2027.vasco;
@@ -353,6 +385,9 @@ function calendarPrior2027(match,data,matches){
  };
  const vp=profile('Vasco',vas,home?'home':'away'),opP=profile(opponent,op,home?'away':'home');
  const count=Math.min(vp.count,opP.count),recent=Math.min(vp.form.length,opP.form.length);
+ const secondary=Array.isArray(data?.officialForm?.matches)?data.officialForm.matches:calendarOther2027;
+ const ownOther=calendarOtherForm('Vasco',secondary,cutoff),oppOther=calendarOtherForm(opponent,secondary,cutoff);
+ const recentOther=Math.min(ownOther.length,oppOther.length);
  const why=[home?'Vasco como mandante':'Vasco como visitante'];
  let score=50+(home?-12:12)+27*(opP.ppg-vp.ppg);
  // Extra weight for genuine title-tier pace; same continuous rule for all clubs.
@@ -370,16 +405,21 @@ function calendarPrior2027(match,data,matches){
   score+=calendarClamp(6*Math.log2(op.rnc/vas.rnc),-6,6);
   why.push('Ranking CBF 2027: '+op.rnc.toLocaleString('pt-BR')+' pontos contra '+vas.rnc.toLocaleString('pt-BR'));
  }
+ // League also drives PPG and venue. Within short form, weigh it 75/25 when both samples exist.
  if(recent>0){
-  score+=(calendarRatingForm(opP.form)-calendarRatingForm(vp.form))*5*recent/5;
-  why.push('Forma de 2027: até cinco jogos; '+recent+' por equipe na comparação curta');
+  score+=(calendarRatingForm(opP.form.slice(-recent))-calendarRatingForm(vp.form.slice(-recent)))*recent*(recentOther>0?.75:1);
+  why.push('Forma no Brasileirão 2027: '+recent+' jogo(s) por time'+(recentOther>0?' (75% da forma recente)':''));
  }
+ if(recentOther>0){
+  score+=(calendarRatingForm(oppOther.slice(-recentOther))-calendarRatingForm(ownOther.slice(-recentOther)))*recentOther*.25;
+  why.push('Outras competições oficiais de 2027: '+recentOther+' jogo(s) por time (peso menor)');
+ }else why.push('Sem amostra comparável de outras competições oficiais de 2027');
  score=calendarClamp(score,0,100);
  const band=calendarBand(score);
  return {opponent,vascoHome:home,score,band,level:band==='hard'?'Difícil':band==='medium'?'Mais ou menos':'Tranquilo',
   vascoPosition:vas.position,opponentPosition:op.position,tableRound:latestValidatedCalendarTable(data).round,
   vascoForm:vp.form,opponentForm:opP.form,vascoVenue:vp.v,opponentVenue:opP.v,reasons:why,
-  model2027:true,currentSample:count,sampleLimited:count<5||vp.venuePpg===null||opP.venuePpg===null||!Number.isFinite(op.xgd)};
+  model2027:true,currentSample:count,otherSample:recentOther,sampleLimited:count<5||vp.venuePpg===null||opP.venuePpg===null||!Number.isFinite(op.xgd)};
 }
 function calendarDifficultyForMatch(match,data,matches){
  const prior=Number(data?.season??match.season)===2027?calendarPrior2027(match,data,matches):null;
@@ -481,9 +521,9 @@ function calendarDifficultyHTML(data,year,matches=null,now=new Date()){
  const tableRound=latestValidatedCalendarTable(data).round;
  const limited=rated.some(item=>item.sampleLimited);
  const mixed=rated.every(item=>item.model2027);
- const breakdown=mixed?'<details class="pm-calendar-difficulty__model"><summary>Como calculamos</summary><p>Índice do painel, não é previsão de resultado. Cruza pontos e mando, saldo de gols esperados (xG) e Ranking CBF. Os resultados de 2027 ganham peso conforme a amostra cresce. A Série B tem ajuste de divisão; sem indicador comparável, o modelo omite esse fator.</p><p>'+CALENDAR_MODEL_SOURCES.map(([name,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>').join(' · ')+'</p><ul>'+rated.map(i=>'<li><b>'+esc(i.opponent)+' · '+esc(i.level)+' ('+Math.round(i.score)+'/100)</b> — '+esc(i.reasons.join('; '))+'</li>').join('')+'</ul></details>':'';
+ const breakdown=mixed?'<details class="pm-calendar-difficulty__model"><summary>Como calculamos</summary><p>Índice do painel, não é previsão de resultado. Cruza pontos e mando, saldo de gols esperados (xG) e Ranking CBF. Na forma recente de 2027, Brasileirão vale 75% e outras competições oficiais 25% quando há dados comparáveis. Estaduais, Copa do Brasil e torneios continentais entram só com placar final verificado; amistosos não entram. Sem dados disponíveis, a base anterior é preservada. A Série B tem ajuste de divisão; sem indicador comparável, o modelo omite esse fator.</p><p>'+CALENDAR_MODEL_SOURCES.map(([name,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>').join(' · ')+'</p><ul>'+rated.map(i=>'<li><b>'+esc(i.opponent)+' · '+esc(i.level)+' ('+Math.round(i.score)+'/100)</b> — '+esc(i.reasons.join('; '))+'</li>').join('')+'</ul></details>':'';
  const note=(tableRound?'Classificação validada até R'+tableRound+'. ':'Sem classificação validada disponível. ')+(limited?'Amostra ainda limitada; avaliação indicativa. ':'Forma pelos últimos cinco jogos, posição e desempenho no mando. ')+'Verde: tranquilo · amarelo: mais ou menos · vermelho: difícil.';
- return '<section class="pm-calendar-difficulty" aria-label="Dificuldade dos próximos jogos do Vasco"><div class="pm-calendar-difficulty__head"><div><b>Dificuldade do calendário</b><span>'+esc(period)+' <strong class="is-'+band+'">'+esc(label)+'</strong></span></div><span class="pm-calendar-difficulty__chevron" aria-hidden="true">›</span></div><div class="pm-calendar-difficulty__items '+(rated.length===1?'is-single':'')+'">'+tiles+'</div><p class="pm-calendar-difficulty__note" title="'+esc(note)+'">'+esc((mixed?(rated.some(i=>i.currentSample>0)?'2026 + resultados de 2027':'Base: CBF e FotMob (2026)'):(tableRound?'Base R'+tableRound:'Sem tabela validada')+(limited?' · amostra limitada':''))+' · Verde: tranquilo · amarelo: médio · vermelho: difícil')+'</p>'+breakdown+'</section>';
+ return '<section class="pm-calendar-difficulty" aria-label="Dificuldade dos próximos jogos do Vasco"><div class="pm-calendar-difficulty__head"><div><b>Dificuldade do calendário</b><span>'+esc(period)+' <strong class="is-'+band+'">'+esc(label)+'</strong></span></div><span class="pm-calendar-difficulty__chevron" aria-hidden="true">›</span></div><div class="pm-calendar-difficulty__items '+(rated.length===1?'is-single':'')+'">'+tiles+'</div><p class="pm-calendar-difficulty__note" title="'+esc(note)+'">'+esc((mixed?(rated.some(i=>i.currentSample>0||i.otherSample>0)?'2026 + resultados oficiais de 2027':'Base: CBF e FotMob (2026)'):(tableRound?'Base R'+tableRound:'Sem tabela validada')+(limited?' · amostra limitada':''))+' · Verde: tranquilo · amarelo: médio · vermelho: difícil')+'</p>'+breakdown+'</section>';
 }
 
 function analysisCutoffs(fixture,seasonMatches){
@@ -563,7 +603,8 @@ let previewGeneration=0;
 async function renderMatchPreview(data,year,activeYear,preferredRound=null){
  const generation=++previewGeneration;
  const root=document.getElementById('preMatch');if(!root)return;
- const seasonMatches=flatSeason(data,year),archive=await loadArchive();
+ const seasonMatches=flatSeason(data,year);
+ const [archive]=await Promise.all([loadArchive(),loadCalendarOtherResults(year)]);
  const archiveMatches=(archive?.matches||[]).map(m=>({...m,round:m.round??m.r}));
  const dedupe=new Map();
  for(const m of [...archiveMatches,...seasonMatches]){const k=[m.season||year,m.round||m.r,teamKey(m.home),teamKey(m.away),m.h,m.a].join('|');dedupe.set(k,m);}
@@ -574,7 +615,7 @@ async function renderMatchPreview(data,year,activeYear,preferredRound=null){
  if(generation!==previewGeneration)return;
  renderFixture(root,data,year,activeYear,seasonMatches,allMatches,fixture,context);
 }
-const api={analysisCutoffs,teamKey,dateKey,formFor,venueRecord,headToHead,modelProbabilities,chooseFixture,flatSeason,upcomingVascoFixtures,calendarDifficultyForMatch,calendarDifficultyHTML,latestValidatedCalendarTable};
+const api={analysisCutoffs,teamKey,dateKey,formFor,venueRecord,headToHead,modelProbabilities,chooseFixture,flatSeason,upcomingVascoFixtures,calendarDifficultyForMatch,calendarDifficultyHTML,latestValidatedCalendarTable,loadCalendarOtherResults};
 root.VascoMatchPreview=api;
 root.renderMatchPreview=renderMatchPreview;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
