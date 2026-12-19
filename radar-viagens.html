@@ -656,7 +656,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--link);
+      color: var(--foreground);
       text-decoration: none;
     }
     .fare-link:hover { text-decoration: underline; }
@@ -1351,9 +1351,13 @@
           target.pMidMax = Math.round(remote.baselineMidMax);
         }
         if (typeof remote.projPrice === 'number' && Number.isFinite(remote.projPrice) && remote.projPrice > 0) {
-          target.projPrice = Math.round(remote.projPrice);
+          const prevProjPrice = target.projPrice;
+          const nextProjPrice = Math.round(remote.projPrice);
+          target.projPrice = nextProjPrice;
           target.pHigh = Math.max(target.pHigh, target.pMidMax + 200, target.projPrice);
-          target.tier = computeTier(target, target.projPrice);
+          if (nextProjPrice !== prevProjPrice && (nextProjPrice < target.pMidMin || nextProjPrice > target.pMidMax)) {
+            target.tier = computeTier(target, target.projPrice);
+          }
         }
         if (typeof remote.hotelEco === 'number' && Number.isFinite(remote.hotelEco) && remote.hotelEco > 0) {
           target.hotelEco = Math.round(remote.hotelEco);
@@ -2462,7 +2466,7 @@
           ctx.arc(x + 13, midY + 7, 4.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.font = `bold 12px ${fontMono}`;
-          ctx.fillStyle = theme.link;
+          ctx.fillStyle = theme.fg;
           ctx.fillText(priceTxt, x + 23, item.effIsLive ? textTop : midY);
           if (item.effIsLive) {
             ctx.font = `12px ${fontSans}`;
