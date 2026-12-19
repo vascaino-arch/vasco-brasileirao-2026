@@ -8,6 +8,29 @@
   <title>Radar de Viagens · Vascaíno 1898</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" />
+  <script>
+    (function () {
+      var raf = 0;
+      var root = document.documentElement;
+      function applyViewportState() {
+        raf = 0;
+        var w = window.innerWidth || root.clientWidth || 0;
+        var h = window.innerHeight || root.clientHeight || 0;
+        root.dataset.device = w < 640 ? 'mobile' : w < 1024 ? 'tablet' : w < 1600 ? 'desktop' : 'ultrawide';
+        root.dataset.orientation = w >= h ? 'landscape' : 'portrait';
+      }
+      function scheduleViewportState() {
+        if (!raf) {
+          raf = window.requestAnimationFrame ? window.requestAnimationFrame(applyViewportState) : 0;
+          if (!raf) applyViewportState();
+        }
+      }
+      applyViewportState();
+      window.addEventListener('resize', scheduleViewportState, { passive: true });
+      window.addEventListener('orientationchange', scheduleViewportState, { passive: true });
+      window.addEventListener('load', scheduleViewportState, { passive: true });
+    })();
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -834,6 +857,121 @@
       .portal-header img { width: 46px; height: 46px; }
       nav[aria-label="Navegação do portal"] a { padding: 7px 10px; font-size: 13.5px; }
       .ctrl-input[type="search"] { width: 100%; }
+    }
+
+    /* Automatic device & orientation fluid layout */
+    main {
+      width: 100%;
+      min-width: 0;
+    }
+    .panel,
+    .radar-head,
+    .toolbar-row,
+    .legends-row,
+    #selected-summary,
+    #detail-panel,
+    .table-wrap,
+    .cmp-table-wrap,
+    .radar-foot {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+    html[data-device="desktop"][data-orientation="landscape"] main,
+    html[data-device="ultrawide"][data-orientation="landscape"] main {
+      width: 100%;
+      max-width: none;
+      padding-inline: clamp(16px, 2.2vw, 40px);
+    }
+    html[data-device="desktop"][data-orientation="landscape"] .table-wrap,
+    html[data-device="ultrawide"][data-orientation="landscape"] .table-wrap,
+    html[data-device="desktop"][data-orientation="landscape"] table.radar-table,
+    html[data-device="ultrawide"][data-orientation="landscape"] table.radar-table,
+    html[data-device="desktop"][data-orientation="landscape"] table.cmp-table,
+    html[data-device="ultrawide"][data-orientation="landscape"] table.cmp-table {
+      width: 100%;
+    }
+    html[data-device="desktop"][data-orientation="portrait"] main,
+    html[data-device="ultrawide"][data-orientation="portrait"] main {
+      width: 100%;
+      max-width: none;
+      padding-inline: clamp(16px, 2.2vw, 32px);
+    }
+    html[data-device="tablet"] main {
+      width: 100%;
+      max-width: none;
+      padding: 18px 16px 40px;
+    }
+    html[data-device="tablet"][data-orientation="landscape"] main {
+      padding: 16px 20px 36px;
+    }
+    html[data-device="tablet"][data-orientation="portrait"] #detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    html[data-device="tablet"][data-orientation="portrait"] .col-span-3 {
+      grid-column: 1 / -1;
+    }
+    html[data-device="mobile"] main {
+      width: 100%;
+      max-width: none;
+      padding: 14px 10px 35px;
+    }
+    html[data-device="mobile"][data-orientation="landscape"] main {
+      padding: 12px 14px 28px;
+    }
+    html[data-device="mobile"] .panel {
+      padding: 12px;
+    }
+    html[data-device="mobile"] .portal-header img {
+      width: 46px;
+      height: 46px;
+    }
+    html[data-device="mobile"] nav[aria-label="Navegação do portal"] a {
+      padding: 7px 10px;
+      font-size: 13.5px;
+    }
+    html[data-device="mobile"] .ctrl-input[type="search"],
+    html[data-device="mobile"] .filters-group,
+    html[data-device="mobile"] .detail-flex-gap {
+      width: 100%;
+    }
+    html[data-device="mobile"] #detail-grid {
+      grid-template-columns: 1fr;
+    }
+    html[data-device="mobile"] .col-span-3 {
+      grid-column: 1;
+    }
+    html[data-device="mobile"] .table-wrap,
+    html[data-device="tablet"] .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    html[data-device="mobile"] .ctrl-btn,
+    html[data-device="mobile"] .seg-btn {
+      white-space: normal;
+    }
+    @media (min-width: 1024px) and (orientation: landscape) {
+      main {
+        width: 100%;
+        max-width: none;
+        padding-inline: clamp(16px, 2.2vw, 40px);
+      }
+      table.radar-table,
+      table.cmp-table {
+        width: 100%;
+      }
+    }
+    @media (min-width: 1200px) and (orientation: landscape) {
+      table.radar-table .td-ground {
+        min-width: 240px;
+      }
+    }
+    @media (max-width: 1023px) {
+      main { width: 100%; max-width: none; }
+    }
+    @media (max-width: 600px) {
+      .filters-group, .detail-flex-gap { width: 100%; }
+      .table-wrap { -webkit-overflow-scrolling: touch; }
     }
   </style>
 </head>

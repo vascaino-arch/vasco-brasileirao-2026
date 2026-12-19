@@ -355,6 +355,194 @@ main,#app,.panel,.pre-match,.pm-head,.pm-grid,.flex,.grid{min-width:0}
 body[data-cbf-view] main> :not(header):not(#seasonNav):not(#rankingCbfPanel):not(#calendar2027):not(#safTransfers):not(#error){display:none!important}
 #safTransfers .saf-art-scroll{overflow:auto;max-width:100%;border:1px solid #363b44;border-radius:8px;background:#101114}#safTransferArt svg{display:block;width:100%;min-width:1080px;height:auto}#safTransfers .saf-art-expanded svg{width:1800px;min-width:1800px;max-width:none}@media (orientation:landscape){body[data-cbf-view="contratacoes"] main.no-sidebar{max-width:none;width:100%;padding-inline:clamp(10px,1.5vw,28px);box-sizing:border-box}#safTransferArt svg{min-width:1500px}#safTransfers .saf-art-expanded svg{width:2200px;min-width:2200px}}#safTransfers[hidden],#rankingCbfPanel[hidden]{display:none!important}#safTransfers .saf-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#safTransfers .saf-tools button{min-height:40px}
 body[data-cbf-view="ranking"] #calendar2027,body[data-cbf-view="calendario"] #rankingCbfPanel{display:none!important}
+/* Automatic viewport & orientation responsive layout */
+html,body{max-width:100%;overflow-x:clip}
+main{width:100%;min-width:0;box-sizing:border-box}
+.calendar-dialog__panel{width:min(1160px,100%)}
+
+/* Desktop & ultrawide landscape: full fluid width without 1440px cap */
+html[data-device="desktop"][data-orientation="landscape"] main,
+html[data-device="desktop"][data-orientation="landscape"] main.no-sidebar,
+html[data-device="ultrawide"][data-orientation="landscape"] main,
+html[data-device="ultrawide"][data-orientation="landscape"] main.no-sidebar{
+ width:100%;
+ max-width:none;
+ margin-left:auto;
+ margin-right:auto;
+ padding-inline:clamp(16px,2.2vw,40px);
+ box-sizing:border-box;
+}
+@media (min-width:1024px) and (orientation:landscape){
+ main,main.no-sidebar{
+  width:100%;
+  max-width:none;
+  margin-left:auto;
+  margin-right:auto;
+  padding-inline:clamp(16px,2.2vw,40px);
+  box-sizing:border-box;
+ }
+ .vasco-mantra--compact,
+ .calendar2027:not(.calendar-dialog__panel),
+ .panel:not(.calendar-dialog__panel){
+  max-width:none;
+ }
+ .stadium-banner img{
+  width:100%;
+  height:auto;
+  aspect-ratio:2.35/1;
+  max-height:clamp(220px,32vh,420px);
+  object-fit:cover;
+  object-position:50% 78%;
+ }
+}
+/* Keep sidebar offset ONLY when .quicknav is visible and >=1200px landscape */
+@media (min-width:1200px) and (orientation:landscape){
+ html[data-device="desktop"][data-orientation="landscape"] main:not(.no-sidebar):has(> .quicknav:not([hidden])),
+ html[data-device="ultrawide"][data-orientation="landscape"] main:not(.no-sidebar):has(> .quicknav:not([hidden])),
+ main:not(.no-sidebar):has(> .quicknav:not([hidden])){
+  margin-left:230px;
+  margin-right:0;
+  width:calc(100% - 230px);
+  max-width:none;
+  padding-inline:clamp(16px,2.2vw,40px);
+ }
+}
+html[data-device="desktop"][data-orientation="landscape"] .vasco-mantra--compact,
+html[data-device="ultrawide"][data-orientation="landscape"] .vasco-mantra--compact,
+html[data-device="desktop"][data-orientation="landscape"] .calendar2027:not(.calendar-dialog__panel),
+html[data-device="ultrawide"][data-orientation="landscape"] .calendar2027:not(.calendar-dialog__panel),
+html[data-device="desktop"][data-orientation="landscape"] .panel:not(.calendar-dialog__panel),
+html[data-device="ultrawide"][data-orientation="landscape"] .panel:not(.calendar-dialog__panel){
+ max-width:none;
+}
+html[data-device="desktop"][data-orientation="landscape"] .stadium-banner img,
+html[data-device="ultrawide"][data-orientation="landscape"] .stadium-banner img{
+ width:100%;
+ height:auto;
+ aspect-ratio:2.35/1;
+ max-height:clamp(220px,32vh,420px);
+ object-fit:cover;
+ object-position:50% 78%;
+}
+
+/* Season nav: keep all buttons cleanly aligned without an orphan Ranking CBF row on wide screens */
+html[data-device="desktop"][data-orientation="landscape"] .season-nav,
+html[data-device="ultrawide"][data-orientation="landscape"] .season-nav{
+ gap:clamp(6px,0.55vw,10px);
+ padding:10px clamp(10px,1vw,16px);
+ align-items:center;
+}
+html[data-device="desktop"][data-orientation="landscape"] .season-nav > a,
+html[data-device="desktop"][data-orientation="landscape"] .season-nav > button.season-nav__button,
+html[data-device="ultrawide"][data-orientation="landscape"] .season-nav > a,
+html[data-device="ultrawide"][data-orientation="landscape"] .season-nav > button.season-nav__button{
+ padding:8px clamp(9px,0.8vw,14px);
+ font-size:clamp(12px,0.82vw,14px);
+ white-space:nowrap;
+ flex:0 0 auto;
+}
+html[data-device="desktop"][data-orientation="landscape"] .season-nav > label.control,
+html[data-device="ultrawide"][data-orientation="landscape"] .season-nav > label.control{
+ flex-direction:row;
+ align-items:center;
+ gap:6px;
+ font-size:clamp(11px,0.78vw,12px);
+ white-space:nowrap;
+}
+html[data-device="desktop"][data-orientation="landscape"] .season-nav > label.control select,
+html[data-device="ultrawide"][data-orientation="landscape"] .season-nav > label.control select{
+ padding:7px 9px;
+ font-size:clamp(12px,0.82vw,13px);
+}
+html[data-device="desktop"][data-orientation="landscape"] .season-nav .season-note,
+html[data-device="ultrawide"][data-orientation="landscape"] .season-nav .season-note{
+ margin-left:auto;
+ white-space:nowrap;
+ font-size:12px;
+}
+@media (min-width:1360px) and (orientation:landscape){
+ main.no-sidebar .season-nav{
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  scrollbar-width:thin;
+ }
+}
+html[data-device="ultrawide"][data-orientation="landscape"] .season-nav{
+ flex-wrap:nowrap;
+ overflow-x:auto;
+ scrollbar-width:thin;
+}
+
+/* Tablet (portrait & landscape) */
+html[data-device="tablet"] main,
+html[data-device="tablet"] main.no-sidebar{
+ width:100%;
+ max-width:none;
+ margin-left:auto;
+ margin-right:auto;
+ padding:16px clamp(12px,2vw,24px) 44px;
+ box-sizing:border-box;
+}
+html[data-device="tablet"] .season-nav{
+ gap:7px;
+ padding:10px;
+ flex-wrap:wrap;
+}
+html[data-device="tablet"] .season-nav > a,
+html[data-device="tablet"] .season-nav > button.season-nav__button{
+ padding:8px 11px;
+ font-size:13px;
+}
+html[data-device="tablet"] .season-nav .season-note{
+ margin-left:0;
+ width:100%;
+}
+html[data-device="tablet"][data-orientation="landscape"] .stadium-banner img{
+ max-height:clamp(160px,34vh,260px);
+ object-fit:cover;
+ object-position:50% 78%;
+}
+
+/* Mobile (portrait & landscape) */
+html[data-device="mobile"] main,
+html[data-device="mobile"] main.no-sidebar{
+ width:100%;
+ max-width:100%;
+ margin-left:auto;
+ margin-right:auto;
+ padding:12px 10px 36px;
+ box-sizing:border-box;
+}
+html[data-device="mobile"] .season-nav{
+ gap:6px;
+ padding:9px;
+ flex-wrap:wrap;
+}
+html[data-device="mobile"] .season-nav > a,
+html[data-device="mobile"] .season-nav > button.season-nav__button{
+ padding:8px 10px;
+ font-size:12px;
+ max-width:100%;
+}
+html[data-device="mobile"] .season-nav > label.control{
+ flex:1 1 100%;
+ min-width:0;
+}
+html[data-device="mobile"] .season-nav .season-note{
+ margin-left:0;
+ width:100%;
+ font-size:11px;
+}
+html[data-device="mobile"] .panel,
+html[data-device="mobile"] .season-intro{
+ padding:12px;
+}
+html[data-device="mobile"][data-orientation="landscape"] .stadium-banner img{
+ aspect-ratio:2.6/1;
+ max-height:190px;
+ object-fit:cover;
+ object-position:50% 78%;
+}
 </style><style id="portal-vasco-table-theme">
 /* Identidade das tabelas: o mesmo fundo branco do Ranking CBF para o Vasco. */
 table tr:is(.vasco,.ranking-vasco,.portal-vasco-row){background:#f3f3f3!important;color:#090a0c!important;font-weight:900}
@@ -374,6 +562,28 @@ table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).z4>td:first-child{border-le
 .match.portal-vasco-match .live-dot{background:#c8102e}
 
 </style>
+<script id="viewport-detector">
+(function(){
+ const root=document.documentElement;
+ let raf=0;
+ function detect(){
+  raf=0;
+  const w=Math.max(0,window.innerWidth||root.clientWidth||0);
+  const h=Math.max(0,window.innerHeight||root.clientHeight||0);
+  const device=w<640?'mobile':w<1024?'tablet':w<1600?'desktop':'ultrawide';
+  const orientation=w>=h?'landscape':'portrait';
+  if(root.dataset.device!==device)root.dataset.device=device;
+  if(root.dataset.orientation!==orientation)root.dataset.orientation=orientation;
+ }
+ function schedule(){
+  if(!raf)raf=requestAnimationFrame(detect);
+ }
+ detect();
+ window.addEventListener('load',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('orientationchange',schedule,{passive:true});
+})();
+</script>
 </head><body><main>
 <header><div class="mark" aria-hidden="true">✠</div><div><div class="eyebrow">Brasileirão Série A · Temporada 2027</div><h1>Vascaíno <span style="color:#e13245">1898</span></h1><div class="sub">Do primeiro jogo ao apito final.</div></div><div class="status" id="status"><span class="tag">Portal v36 recebido; verificando JavaScript…</span></div><button id="install" type="button" class="installHero" aria-controls="installHint"><span aria-hidden="true">↓</span> INSTALAR O APP</button></header>
 <script>
