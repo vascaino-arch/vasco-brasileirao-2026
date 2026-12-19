@@ -25,8 +25,8 @@ try{
     const items=await nav.locator('a, button').allTextContents();
     const start=items.indexOf('Contratos');
     assert.ok(start>=0);
-    assert.deepEqual(items.slice(start,start+3),['Contratos','Contratações Vasco SAF','Ranking CBF']);
-    for(const label of ['Contratos','Contratações Vasco SAF','Ranking CBF'])assert.equal(items.filter(x=>x===label).length,1);
+    assert.deepEqual(items.slice(start,start+4),['Contratos','Contratações Vasco SAF','Radar de Viagens','Ranking CBF']);
+    for(const label of ['Contratos','Contratações Vasco SAF','Radar de Viagens','Ranking CBF'])assert.equal(items.filter(x=>x===label).length,1);
     assert.ok(await nav.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    }
    const ranking=page.locator('#rankingCbfPanel');
