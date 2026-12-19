@@ -71,7 +71,15 @@
           "dateOut": "2027-11-19",
           "dateIn": "2027-11-23",
           "url": "https://www.skyscanner.com.br/transport/flights/bel/for/271119/271123/itinerary/H4sIAAAAAAAA_-Py4_Lh4uLisDQ1Mzc2MTMTgrMNjKW4OV7zC3BLCCuwaRgpwTkcGrpabLrGRqbGhkZQ2orFxMzU0IHRi4ELxTwDYyEks2HmiSuIaCgrwTliGsqY5hlZGpiBzAMAb2yemaAAAAA=?adultsv2=1&cabinclass=economy&rtn=1",
-          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor."
+          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor.",
+          "durationOutMin": 115,
+          "durationInMin": 120,
+          "stopsOut": 0,
+          "stopsIn": 0,
+          "domestic": true,
+          "airportChange": false,
+          "selfTransfer": false,
+          "outArrivalDate": "2027-11-19"
         },
         {
           "currency": "BRL",
@@ -85,7 +93,15 @@
           "dateOut": "2027-11-19",
           "dateIn": "2027-11-23",
           "url": "https://www.skyscanner.com.br/transport/flights/bel/for/271119/271123/itinerary/H4sIAAAAAAAA_-Py4_Lh4uLisDQ1Mzc2MTMTgrMNjKW4OV7zC3BLCCuwaRgpwTkcGrpabLrGRqbGhkZQ2orFxMzU0IHRi4ELxTwDYyEks2HmiSuIaCgrwTliGsqY5hlZGpiBzAMAb2yemaAAAAA=?adultsv2=1&cabinclass=economy&rtn=1",
-          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor."
+          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor.",
+          "durationOutMin": 115,
+          "durationInMin": 120,
+          "stopsOut": 0,
+          "stopsIn": 0,
+          "domestic": true,
+          "airportChange": false,
+          "selfTransfer": false,
+          "outArrivalDate": "2027-11-19"
         },
         {
           "currency": "BRL",
@@ -99,7 +115,15 @@
           "dateOut": "2027-11-19",
           "dateIn": "2027-11-23",
           "url": "https://www.skyscanner.com.br/transport/flights/bel/for/271119/271123/itinerary/H4sIAAAAAAAA_-Py4_Lh4uLisDQ1Mzc2MTMTgrMNjKW4OV7zC3BLCCuwaRgpwTkcGrpabLrGRqbGhkZQ2orFxMzU0IHRi4ELxTwDYyEks2HmiSuIaCgrwTliGsqY5hlZGpiBzAMAb2yemaAAAAA=?adultsv2=1&cabinclass=economy&rtn=1",
-          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor."
+          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor.",
+          "durationOutMin": 115,
+          "durationInMin": 120,
+          "stopsOut": 0,
+          "stopsIn": 0,
+          "domestic": true,
+          "airportChange": false,
+          "selfTransfer": false,
+          "outArrivalDate": "2027-11-19"
         },
         {
           "currency": "BRL",
@@ -113,7 +137,15 @@
           "dateOut": "2027-11-19",
           "dateIn": "2027-11-23",
           "url": "https://www.skyscanner.com.br/transport/flights/bel/for/271119/271123/itinerary/H4sIAAAAAAAA_-Py4_Lh4uLisDQ1Mzc2MTMTgrMNjKW4OV7zC3BLCCuwaRgpwTkcGrpabLrGRqbGhkZQ2orFxMzU0IHRi4ELxTwDYyEks2HmiSuIaCgrwTliGsqY5hlZGpiBzAMAb2yemaAAAAA=?adultsv2=1&cabinclass=economy&rtn=1",
-          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor."
+          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor.",
+          "durationOutMin": 115,
+          "durationInMin": 120,
+          "stopsOut": 0,
+          "stopsIn": 0,
+          "domestic": true,
+          "airportChange": false,
+          "selfTransfer": false,
+          "outArrivalDate": "2027-11-19"
         }
       ]
     },
