@@ -1071,6 +1071,7 @@
               <option value="cheap">🟢 Barato</option>
               <option value="normal">🟡 Normal</option>
               <option value="high">🔴 Caro</option>
+              <option value="unverified">⚪ Sem cotação verificada</option>
             </select>
             <select id="provider-select" aria-label="Buscador padrão" class="ctrl-select">
               <option value="google">Link: Google Flights</option>
@@ -1152,6 +1153,7 @@
             <span class="legend-item"><span class="dot" style="background:var(--success)"></span>Barato</span>
             <span class="legend-item"><span class="dot" style="background:var(--warning)"></span>Normal</span>
             <span class="legend-item"><span class="dot" style="background:var(--error)"></span>Caro</span>
+            <span class="legend-item"><span class="dot" style="background:var(--text-muted,#8b949e)"></span>Sem cotação verificada</span>
           </div>
         </div>
 
@@ -1658,37 +1660,48 @@
     function isRecentRadarQuote(iso){
       const age=Date.now()-Date.parse(iso||'');return Number.isFinite(age)&&age>=-60000&&age<=72*3600000;
     }
+    function practicalRadarFare(v,item,trip) {
+      const arrive=radarDate(v.outArrivalDate), match=radarDate(item.matchDate||item.dateWindow?.[0]);
+      return v.kind==='quote'&&v.dateOut===trip.out&&v.dateIn===trip.back&&isRecentRadarQuote(v.checkedAt)
+        &&[v.durationOutMin,v.durationInMin].every(n=>Number.isInteger(n)&&n>0&&n<=480)
+        &&[v.stopsOut,v.stopsIn].every(n=>Number.isInteger(n)&&n>=0&&n<=1)
+        &&v.domestic===true&&v.airportChange===false&&v.selfTransfer===false
+        &&!!arrive&&!!match&&arrive>=trip.out&&arrive<match;
+    }
     function getEffectiveFare(item) {
-      const trip=flightDates(item), entries=[];
+      const trip=flightDates(item), entries=[], manual=[];
       for(const [key,q] of Object.entries(getUserQuotes(item.id))){
         if(PROVIDER_META[key]&&q.price>0&&q.dateOut===trip.out&&q.dateIn===trip.back&&isRecentRadarQuote(q.checkedAt)){
-          entries.push({price:q.price,sourceKey:key,sourceName:PROVIDER_META[key].name,ts:q.ts,isRemote:false});
+          manual.push({price:q.price,sourceKey:key,sourceName:PROVIDER_META[key].name,ts:q.ts,isRemote:false});
         }
       }
       for(const v of (item.observations||[])){
-        if(v.kind==='quote'&&v.price>0&&v.dateOut===trip.out&&v.dateIn===trip.back&&isRecentRadarQuote(v.checkedAt)){
-          entries.push({price:v.price,sourceKey:v.providerKey||'google',sourceName:v.carrier?v.carrier+' · '+v.source:v.source,ts:formatTimestampIsoPTBR(v.checkedAt),isRemote:true,url:v.url});
+        if(v.price>0&&practicalRadarFare(v,item,trip)){
+          entries.push({price:v.price,sourceKey:v.providerKey||'google',sourceName:v.carrier?v.carrier+' · '+v.source:v.source,ts:formatTimestampIsoPTBR(v.checkedAt),isRemote:true,url:v.url,totalMinutes:v.durationOutMin+v.durationInMin,totalStops:v.stopsOut+v.stopsIn});
         }
       }
-      entries.sort((a,b)=>a.price-b.price);
+      entries.sort((a,b)=>a.price-b.price||a.totalMinutes-b.totalMinutes||a.totalStops-b.totalStops);
       const best=entries[0];
       if(best)return {...best,isLive:true,tier:computeTier(item,best.price)};
-      return {price:item.projPrice,sourceKey:null,sourceName:'Projeção hist.',ts:null,isLive:false,isRemote:false,tier:item.tier};
+      manual.sort((a,b)=>a.price-b.price);
+      if(manual.length)return {...manual[0],isLive:true,tier:'unverified'};
+      return {price:item.projPrice,sourceKey:null,sourceName:'Projeção hist.',ts:null,isLive:false,isRemote:false,tier:'unverified'};
     }
     function radarFareResearch(item){
       const items=item.observations||[];
       const trip=flightDates(item);
       const altAirports=(RADAR_AIRPORTS[item.id]||[]).filter(i=>i!==getPrimaryIata(item));
       const otherLinks=altAirports.map(i=>'<a class="cmp-link" href="'+escapeHtml(getProviderUrl('google',i,item))+'" target="_blank" rel="noopener noreferrer">Comparar '+i+' ↗</a>').join(' ');
-      const ordering={quote:0,segment:1,alternate:2,benchmark:3};
-      const rows=[...items].sort((a,b)=>(ordering[a.kind]??3)-(ordering[b.kind]??3)||a.price-b.price).map(v=>{
+      const ordering={quote:1,segment:2,alternate:3,benchmark:4};
+      const rank=v=>practicalRadarFare(v,item,trip)?0:ordering[v.kind]??5;
+      const rows=[...items].sort((a,b)=>rank(a)-rank(b)||a.price-b.price).map(v=>{
         const same=v.dateOut===trip.out&&v.dateIn===trip.back;
-        const label=v.kind==='benchmark'?'Referência sem a data do jogo':v.kind==='segment'?'Somente um trecho · não entra no menor total':v.kind==='alternate'?(same?'Alternativa nas datas · não entra no menor total':'Alternativa em outras datas'):same?'Nas datas da busca':'Em outras datas';
+        const label=v.kind==='benchmark'?'Referência sem a data do jogo':v.kind==='segment'?'Somente um trecho · não entra no menor total':v.kind==='alternate'?(same?'Alternativa nas datas · não entra no menor total':'Alternativa em outras datas'):same?(practicalRadarFare(v,item,trip)?'Voo dentro dos filtros':!isRecentRadarQuote(v.checkedAt)?'Cotação expirada':'Fora dos filtros ou itinerário não validado'):'Em outras datas';
         const dates=v.dateOut&&v.dateIn?formatIsoDatePTBR(v.dateOut)+' → '+formatIsoDatePTBR(v.dateIn):v.dateOut?'Ida: '+formatIsoDatePTBR(v.dateOut):v.dateIn?'Volta: '+formatIsoDatePTBR(v.dateIn):'Sem datas comparáveis';
         const fresh=isRecentRadarQuote(v.checkedAt);
         return '<tr><td><strong>'+escapeHtml(v.source+(v.carrier?' · '+v.carrier:''))+'</strong><br>'+escapeHtml(label)+(v.kind!=='benchmark'&&!fresh?' · observação antiga':'')+'</td><td>'+escapeHtml(v.route||('BEL → '+getPrimaryIata(item)))+'<br>'+escapeHtml(dates)+'</td><td class="mono"><strong>'+fmtBRL(v.price)+'</strong><br>'+escapeHtml(v.note||'Bagagem a conferir')+'</td><td>'+escapeHtml(formatTimestampIsoPTBR(v.checkedAt))+'<br><a class="cmp-link" href="'+escapeHtml(v.url)+'" target="_blank" rel="noopener noreferrer">Ver fonte ↗</a></td></tr>';
       }).join('');
-      return '<div class="detail-divider radar-research"><div class="detail-flex-between"><strong>Pesquisa de passagens · ida e volta</strong><span>'+otherLinks+'</span></div><p class="text-muted">'+(trip.out?'Busca '+(trip.personal?'personalizada':'sugerida')+': '+formatIsoDatePTBR(trip.out)+' a '+formatIsoDatePTBR(trip.back)+' · ':'')+'1 adulto, econômica, sem incluir mala despachada. Um valor observado não garante disponibilidade; confira tarifa e bagagem na fonte antes de comprar.</p>'+(rows?'<div class="table-wrap"><table class="compare-table"><thead><tr><th>Fonte e tipo</th><th>Trecho e datas</th><th>Preço observado</th><th>Conferência</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="text-muted">Ainda sem cotação por data verificada para esta rodada. Use os links abaixo para comparar.</p>')+'</div>';
+      return '<div class="detail-divider radar-research"><div class="detail-flex-between"><strong>Pesquisa de passagens · ida e volta</strong><span>'+otherLinks+'</span></div><p class="text-muted">'+(trip.out?'Busca '+(trip.personal?'personalizada':'sugerida')+': '+formatIsoDatePTBR(trip.out)+' a '+formatIsoDatePTBR(trip.back)+' · ':'')+'1 adulto, econômica, sem mala despachada. O menor preço considera até 8 h e uma conexão por trecho, sem troca de aeroporto nem conexão por conta própria, com chegada antes do jogo. Preços com mais de 72 h ficam no histórico. Confira o preço final e a bagagem na fonte.</p>'+(rows?'<div class="table-wrap"><table class="compare-table"><thead><tr><th>Fonte e tipo</th><th>Trecho e datas</th><th>Preço observado</th><th>Conferência</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="text-muted">Ainda sem cotação por data verificada para esta rodada. Use os links abaixo para comparar.</p>')+'</div>';
     }
     function fmtBRL(n) {
       return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
@@ -1712,6 +1725,7 @@
     }
 
     function tierMeta(tier) {
+      if (tier === 'unverified') return { color: 'var(--text-muted,#8b949e)', label: 'Sem cotação verificada' };
       if (tier === 'cheap') return { color: 'var(--success)', label: 'Barato / acessível' };
       if (tier === 'high') return { color: 'var(--error)', label: 'Caro / acima da média' };
       return { color: 'var(--warning)', label: 'Normal' };
@@ -1761,7 +1775,7 @@
             <span class="text-fg"><strong>Faixa histórica (Google Flights · ida e volta, sem bagagem despachada)</strong></span>
             <span class="detail-flex-gap mono text-fg">
               <span class="dot-lg" style="background:${tm.color}"></span>
-              <span>${eff.isLive ? `Menor cotado (${escapeHtml(eff.sourceName)})` : 'Aéreo proj.'}: <strong>${fmtBRL(eff.price)}</strong> (${fmtMiles(eff.price)} a R$ ${state.cpm}/mil)</span>
+              <span>${eff.isLive ? `${eff.isRemote ? 'Menor cotado dentro dos filtros' : 'Preço anotado'} (${escapeHtml(eff.sourceName)})` : 'Aéreo proj.'}: <strong>${fmtBRL(eff.price)}</strong> (${fmtMiles(eff.price)} a R$ ${state.cpm}/mil)</span>
             </span>
           </div>
           <div class="range-bar-wrap">
@@ -1773,7 +1787,7 @@
             </div>
           </div>
           <div class="detail-flex-between mono text-muted">
-            <span class="text-success">Barato: ${fmtBRL(item.pLow)}–${fmtBRL(item.pMidMin)}</span>
+            <span class="text-success">Barato: &lt; ${fmtBRL(item.pMidMin)}</span>
             <span class="text-warning">Normal: ${fmtBRL(item.pMidMin)}–${fmtBRL(item.pMidMax)}</span>
             <span class="text-error">Caro: &gt; ${fmtBRL(item.pMidMax)}</span>
           </div>
@@ -1781,7 +1795,7 @@
             <strong>Custo total est.: ${fmtBRL(total)}</strong>
             <span class="text-muted">= Aéreo ${fmtBRL(eff.price)} + Hotel ${radarNights(item)}n ${state.hotel === 'mid' ? 'intermed.' : 'econ.'} (${fmtBRL(hotelCost)}) + Transp. I/V ~${fmtBRL(item.groundCostRT)}</span>
           </div>
-          <div class="text-muted" style="margin-top:4px">${eff.isLive ? `Usando ${eff.isRemote ? 'preço publicado na busca exata (sujeito a alteração)' : 'sua menor cotação registrada'} (${escapeHtml(eff.sourceName)}, ${escapeHtml(eff.ts)}).` : 'Base histórica consultada em 19/12/2026. Digite qualquer preço encontrado abaixo para substituir a projeção automaticamente.'}${liveHint}</div>
+          <div class="text-muted" style="margin-top:4px">${eff.isLive ? `Usando ${eff.isRemote ? 'preço publicado na busca exata (sujeito a alteração)' : 'sua menor cotação registrada'} (${escapeHtml(eff.sourceName)}, ${escapeHtml(eff.ts)}).` : 'Estimativa histórica, não uma cotação. Veja as opções e a data da consulta abaixo.'}${liveHint}</div>
         </div>
       `;
     }
@@ -2074,11 +2088,11 @@
                 <option value="descartado" ${st === 'descartado' ? 'selected' : ''}>Descartado</option>
               </select>
             </td>
-            <td class="td-nowrap mono" title="${item.effIsLive ? 'Menor cotado em ' + escapeHtml(item.effSource) : 'Estimativa histórica, não cotação — abra a linha para comparar'}">
+            <td class="td-nowrap mono" title="${item.effIsLive ? (item.effIsRemote ? 'Menor cotado em ' : 'Preço anotado em ') + escapeHtml(item.effSource) : 'Estimativa histórica, não cotação — abra a linha para comparar'}">
               <a href="${escapeHtml(item.effUrl || getProviderUrl(linkProvider, getPrimaryIata(item), item))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="fare-link">
                 <span class="dot-lg" style="background:${tm.color}"></span>
                 <span>${priceTxt}</span>
-                ${item.effIsLive ? `<span class="chip-live">${escapeHtml(item.effIsRemote ? 'Cotado' : 'Anotado')}</span>` : ''}
+                ${item.effIsLive ? `<span class="chip-live">${escapeHtml(item.effIsRemote ? 'Cotado' : 'Anotado')}</span>` : '<span class="text-muted">Estimativa</span>'}
                 <span class="text-muted">↗</span>
               </a>
             </td>
@@ -2207,6 +2221,7 @@
     }
 
     function tierShortLabel(tier) {
+      if (tier === 'unverified') return 'Sem cotação verificada';
       if (tier === 'cheap') return 'Barato';
       if (tier === 'high') return 'Caro';
       return 'Normal';
