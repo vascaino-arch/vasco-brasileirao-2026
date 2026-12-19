@@ -29,7 +29,7 @@
   },
   "cbfSchedulePublished": true,
   "alertThresholdDropPct": 15,
-  "lastCheckedAt": "2026-12-19T19:23:00-03:00",
+  "lastCheckedAt": "2026-12-19T19:43:00-03:00",
   "note": "Datas-base oficiais da CBF. Valores históricos são referências; cotações datadas indicam buscas de 1 adulto ida e volta, sem adicionar mala despachada. Preços e disponibilidade mudam.",
   "destinations": [
     {
@@ -58,7 +58,64 @@
         "2027-11-21",
         "2027-11-22"
       ],
-      "observations": []
+      "observations": [
+        {
+          "currency": "BRL",
+          "providerKey": "skyscanner",
+          "checkedAt": "2026-12-19T19:43:00-03:00",
+          "kind": "quote",
+          "price": 918,
+          "carrier": "Azul",
+          "source": "Skyscanner / Vai de Promo",
+          "route": "BEL → FOR",
+          "dateOut": "2027-11-19",
+          "dateIn": "2027-11-23",
+          "url": "https://www.skyscanner.com.br/transport/flights/bel/for/271119/271123/itinerary/H4sIAAAAAAAA_-Py4_Lh4uLisDQ1Mzc2MTMTgrMNjKW4OV7zC3BLCCuwaRgpwTkcGrpabLrGRqbGhkZQ2orFxMzU0IHRi4ELxTwDYyEks2HmiSuIaCgrwTliGsqY5hlZGpiBzAMAb2yemaAAAAA=?adultsv2=1&cabinclass=economy&rtn=1",
+          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor."
+        },
+        {
+          "currency": "BRL",
+          "providerKey": "skyscanner",
+          "checkedAt": "2026-12-19T19:43:00-03:00",
+          "kind": "quote",
+          "price": 1648,
+          "carrier": "Azul",
+          "source": "Skyscanner / Decolar",
+          "route": "BEL → FOR",
+          "dateOut": "2027-11-19",
+          "dateIn": "2027-11-23",
+          "url": "https://www.skyscanner.com.br/transport/flights/bel/for/271119/271123/itinerary/H4sIAAAAAAAA_-Py4_Lh4uLisDQ1Mzc2MTMTgrMNjKW4OV7zC3BLCCuwaRgpwTkcGrpabLrGRqbGhkZQ2orFxMzU0IHRi4ELxTwDYyEks2HmiSuIaCgrwTliGsqY5hlZGpiBzAMAb2yemaAAAAA=?adultsv2=1&cabinclass=economy&rtn=1",
+          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor."
+        },
+        {
+          "currency": "BRL",
+          "providerKey": "skyscanner",
+          "checkedAt": "2026-12-19T19:43:00-03:00",
+          "kind": "quote",
+          "price": 1787,
+          "carrier": "Azul",
+          "source": "Skyscanner / Trip.com",
+          "route": "BEL → FOR",
+          "dateOut": "2027-11-19",
+          "dateIn": "2027-11-23",
+          "url": "https://www.skyscanner.com.br/transport/flights/bel/for/271119/271123/itinerary/H4sIAAAAAAAA_-Py4_Lh4uLisDQ1Mzc2MTMTgrMNjKW4OV7zC3BLCCuwaRgpwTkcGrpabLrGRqbGhkZQ2orFxMzU0IHRi4ELxTwDYyEks2HmiSuIaCgrwTliGsqY5hlZGpiBzAMAb2yemaAAAAA=?adultsv2=1&cabinclass=economy&rtn=1",
+          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor."
+        },
+        {
+          "currency": "BRL",
+          "providerKey": "skyscanner",
+          "checkedAt": "2026-12-19T19:43:00-03:00",
+          "kind": "quote",
+          "price": 2227,
+          "carrier": "Azul",
+          "source": "Skyscanner / Azul",
+          "route": "BEL → FOR",
+          "dateOut": "2027-11-19",
+          "dateIn": "2027-11-23",
+          "url": "https://www.skyscanner.com.br/transport/flights/bel/for/271119/271123/itinerary/H4sIAAAAAAAA_-Py4_Lh4uLisDQ1Mzc2MTMTgrMNjKW4OV7zC3BLCCuwaRgpwTkcGrpabLrGRqbGhkZQ2orFxMzU0IHRi4ELxTwDYyEks2HmiSuIaCgrwTliGsqY5hlZGpiBzAMAb2yemaAAAAA=?adultsv2=1&cabinclass=economy&rtn=1",
+          "note": "Mesmo itinerário nos vendedores: direto nos dois trechos. Ida AD4651 06h50–08h45; volta AD2906 20h35–22h35. Preço anunciado com taxas; confirme no vendedor."
+        }
+      ]
     },
     {
       "id": "bahia",
@@ -1233,7 +1290,48 @@
       "dateWindow": [
         "2027-12-01"
       ],
-      "observations": []
+      "observations": [
+        {
+          "currency": "BRL",
+          "providerKey": "skyscanner",
+          "checkedAt": "2026-12-19T19:43:00-03:00",
+          "kind": "segment",
+          "price": 743,
+          "carrier": "Azul",
+          "source": "Skyscanner",
+          "route": "BEL → CGH",
+          "dateOut": "2027-11-30",
+          "url": "https://www.skyscanner.com.br/transport/flights/bel/saoa/271130/?adultsv2=1&cabinclass=economy&rtn=0",
+          "note": "Só ida. 13h30–19h40, conexão em Confins. Traslado a Santos à parte. Volta doméstica em 02/12 não verificada."
+        },
+        {
+          "currency": "BRL",
+          "providerKey": "skyscanner",
+          "checkedAt": "2026-12-19T19:43:00-03:00",
+          "kind": "segment",
+          "price": 804,
+          "carrier": "Azul",
+          "source": "Skyscanner",
+          "route": "BEL → GRU",
+          "dateOut": "2027-11-30",
+          "url": "https://www.skyscanner.com.br/transport/flights/bel/saoa/271130/?adultsv2=1&cabinclass=economy&rtn=0",
+          "note": "Só ida. 06h20–13h10, conexão em Recife. Traslado a Santos à parte. Volta doméstica em 02/12 não verificada."
+        },
+        {
+          "currency": "BRL",
+          "providerKey": "skyscanner",
+          "checkedAt": "2026-12-19T19:43:00-03:00",
+          "kind": "alternate",
+          "price": 8779,
+          "carrier": "Azul + TAP",
+          "source": "Skyscanner",
+          "route": "BEL → GRU",
+          "dateOut": "2027-11-30",
+          "dateIn": "2027-12-02",
+          "url": "https://www.skyscanner.com.br/transport/flights/bel/gru/271130/271202/?adultsv2=1&cabinclass=economy&rtn=1",
+          "note": "Não recomendado: volta de quase 24 h via Lisboa, com conexão não vinculada; chegada em Belém em 03/12. Não substitui a cotação doméstica."
+        }
+      ]
     },
     {
       "id": "coritiba",
