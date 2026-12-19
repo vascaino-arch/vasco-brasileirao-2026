@@ -1680,11 +1680,11 @@
       const trip=flightDates(item);
       const altAirports=(RADAR_AIRPORTS[item.id]||[]).filter(i=>i!==getPrimaryIata(item));
       const otherLinks=altAirports.map(i=>'<a class="cmp-link" href="'+escapeHtml(getProviderUrl('google',i,item))+'" target="_blank" rel="noopener noreferrer">Comparar '+i+' ↗</a>').join(' ');
-      const ordering={quote:0,alternate:1,benchmark:2};
+      const ordering={quote:0,segment:1,alternate:2,benchmark:3};
       const rows=[...items].sort((a,b)=>(ordering[a.kind]??3)-(ordering[b.kind]??3)||a.price-b.price).map(v=>{
-        const same=v.kind==='quote'&&v.dateOut===trip.out&&v.dateIn===trip.back;
-        const label=v.kind==='benchmark'?'Referência sem a data do jogo':same?'Nas datas da busca':'Em outras datas';
-        const dates=v.dateOut&&v.dateIn?formatIsoDatePTBR(v.dateOut)+' → '+formatIsoDatePTBR(v.dateIn):'Sem datas comparáveis';
+        const same=v.dateOut===trip.out&&v.dateIn===trip.back;
+        const label=v.kind==='benchmark'?'Referência sem a data do jogo':v.kind==='segment'?'Somente um trecho · não entra no menor total':v.kind==='alternate'?(same?'Alternativa nas datas · não entra no menor total':'Alternativa em outras datas'):same?'Nas datas da busca':'Em outras datas';
+        const dates=v.dateOut&&v.dateIn?formatIsoDatePTBR(v.dateOut)+' → '+formatIsoDatePTBR(v.dateIn):v.dateOut?'Ida: '+formatIsoDatePTBR(v.dateOut):v.dateIn?'Volta: '+formatIsoDatePTBR(v.dateIn):'Sem datas comparáveis';
         const fresh=isRecentRadarQuote(v.checkedAt);
         return '<tr><td><strong>'+escapeHtml(v.source+(v.carrier?' · '+v.carrier:''))+'</strong><br>'+escapeHtml(label)+(v.kind!=='benchmark'&&!fresh?' · observação antiga':'')+'</td><td>'+escapeHtml(v.route||('BEL → '+getPrimaryIata(item)))+'<br>'+escapeHtml(dates)+'</td><td class="mono"><strong>'+fmtBRL(v.price)+'</strong><br>'+escapeHtml(v.note||'Bagagem a conferir')+'</td><td>'+escapeHtml(formatTimestampIsoPTBR(v.checkedAt))+'<br><a class="cmp-link" href="'+escapeHtml(v.url)+'" target="_blank" rel="noopener noreferrer">Ver fonte ↗</a></td></tr>';
       }).join('');
