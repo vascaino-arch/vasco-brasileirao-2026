@@ -573,6 +573,11 @@
     table.radar-table thead th[data-sort]:hover {
       color: var(--foreground);
     }
+    .radar-calendar-toolbar{align-items:center;gap:10px;flex-wrap:wrap}
+    .radar-calendar-toolbar > span{flex:1 1 255px;font-size:.82rem}
+    .radar-research p{margin:6px 0}
+    .radar-research .table-wrap{overflow:auto}
+    .radar-research .compare-table{min-width:620px}
     .sort-ind {
       margin-left: 3px;
       opacity: 0.4;
@@ -1071,6 +1076,7 @@
               <option value="google">Link: Google Flights</option>
               <option value="skiplagged">Link: Skiplagged</option>
               <option value="kayak">Link: Kayak</option>
+              <option value="skyscanner">Link: Skyscanner</option><option value="expedia">Link: Expedia</option><option value="momondo">Link: momondo</option>
               <option value="voopter">Link: Voopter</option>
               <option value="maxmilhas">Link: MaxMilhas</option>
               <option value="zupper">Link: Zupper</option>
@@ -1104,8 +1110,9 @@
             <label class="calc-label">
               Noites
               <select id="nights-select" class="ctrl-select">
+                <option value="auto" selected>Pela viagem</option>
                 <option value="0">0 (bate-volta)</option>
-                <option value="1" selected>1 noite</option>
+                <option value="1">1 noite</option>
                 <option value="2">2 noites</option>
               </select>
             </label>
@@ -1159,6 +1166,19 @@
           <button id="clear-selected-btn" type="button" class="link-close">Limpar seleção</button>
         </div>
 
+        <div class="toolbar-row radar-calendar-toolbar">
+          <label class="calc-label">Organizar
+            <select id="radar-order" aria-label="Organizar destinos" class="ctrl-select">
+              <option value="round">Por rodada</option><option value="airKm">Por distância</option>
+              <option value="projPrice">Por preço da passagem</option><option value="totalCost">Por custo total</option>
+              <option value="custom" hidden>Ordem da tabela</option>
+            </select>
+          </label>
+          <label class="calc-label">Rodada
+            <select id="radar-round-filter" aria-label="Filtrar por rodada" class="ctrl-select"><option value="">Todas as rodadas fora</option></select>
+          </label>
+          <span class="text-muted">As datas-base ainda podem mudar. As buscas usam ida na véspera do primeiro dia possível e volta após o último, salvo datas escolhidas por você.</span>
+        </div>
         <!-- Sortable Table -->
         <div class="table-wrap">
           <div id="table-watermark" aria-hidden="true"></div>
@@ -1168,9 +1188,10 @@
                 <th class="td-check">
                   <input id="select-all" type="checkbox" aria-label="Selecionar visíveis" />
                 </th>
+                <th data-sort="round">Rodada / Data <span class="sort-ind" data-ind="round"></span></th>
                 <th data-sort="airKm">Dist. aérea <span class="sort-ind" data-ind="airKm"></span></th>
                 <th data-sort="team">Time / Cidade <span class="sort-ind" data-ind="team"></span></th>
-                <th data-sort="stadium">Estádio <span class="sort-ind" data-ind="stadium"></span></th>
+                <th data-sort="stadium">Estádio / ref. <span class="sort-ind" data-ind="stadium"></span></th>
                 <th>Meu plano</th>
                 <th data-sort="projPrice">Passagem <span class="sort-ind" data-ind="projPrice"></span></th>
                 <th data-sort="totalCost">Total est. <span class="sort-ind" data-ind="totalCost"></span></th>
@@ -1192,7 +1213,7 @@
         </div>
 
         <div class="radar-foot">
-          <span>Clique nos títulos para ordenar · Clique numa linha para faixa Google Flights, comparador de 10 fontes, hotel, dicas do visitante e anotações.</span>
+          <span>Clique nos títulos para ordenar · Clique numa linha para faixa Google Flights, comparador por fonte, hotel, dicas do visitante e anotações.</span>
           <span class="mono">19 jogos fora · offline no PWA · salvo no navegador</span>
         </div>
       </div>
@@ -1268,7 +1289,8 @@
       } else {
         const now = new Date();
         const ts = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        saved[id].quotes[providerKey] = { price: Math.round(num), ts };
+        const dates=flightDates(DATA.find(x=>x.id===id)||{});
+        saved[id].quotes[providerKey] = { price: Math.round(num), ts, checkedAt:now.toISOString(), dateOut:dates.out, dateIn:dates.back };
       }
       persist();
     }
@@ -1288,17 +1310,17 @@
       search: '',
       dateOut: saved._dates?.out || '',
       dateIn: saved._dates?.in || '',
-      nights: 1,
+      nights: 'auto',
       hotel: 'eco',
       mode: 'brl',
       cpm: 18,
       budgetMax: 4500,
-      sortKey: 'airKm',
+      sortKey: 'round',
       sortDir: 'asc',
       selected: new Set(Object.keys(saved).filter(id => id !== '_dates' && saved[id]?.selected)),
       activeId: null,
       remoteLastCheckedAt: null,
-      remoteSchedulePublished: false
+      remoteSchedulePublished: true
     };
 
     const VALID_STATUSES = new Set(['monitorando', 'quero_ir', 'comprado', 'descartado']);
@@ -1386,8 +1408,14 @@
       return item.airport.split(/[ /]/)[0].trim();
     }
 
-    const PROVIDER_ORDER = ['google', 'skiplagged', 'kayak', 'voopter', 'zupper', 'maxmilhas', 'melhores', 'gol', 'latam', 'azul'];
+    const PROVIDER_ORDER = ['google', 'kayak', 'skyscanner', 'expedia', 'momondo', 'gol', 'latam', 'azul', 'voopter', 'zupper', 'maxmilhas', 'melhores', 'skiplagged'];
     const PROVIDER_META = {
+      skyscanner: { name: 'Skyscanner', type: 'Metabusca', dateSupport: true,
+        url: (i,o,b) => o&&b ? 'https://www.skyscanner.com.br/transporte/passagens-aereas/bel/'+i.toLowerCase()+'/'+o.slice(2).replace(/-/g,'')+'/'+b.slice(2).replace(/-/g,'')+'/?adultsv2=1&cabinclass=economy&currency=BRL&rtn=1' : 'https://www.skyscanner.com.br/' },
+      expedia: { name: 'Expedia', type: 'Agência', dateSupport: true,
+        url: (i,o,b) => o&&b ? 'https://www.expedia.com.br/Flights-Search?'+new URLSearchParams({trip:'roundtrip',leg1:'from:BEL,to:'+i+',departure:'+formatIsoDatePTBR(o)+'TANYT',leg2:'from:'+i+',to:BEL,departure:'+formatIsoDatePTBR(b)+'TANYT',passengers:'adults:1,children:0,infantinlap:N',mode:'search',options:'cabinclass:economy'}).toString() : 'https://www.expedia.com.br/Voos' },
+      momondo: { name: 'momondo', type: 'Metabusca', dateSupport: true,
+        url: (i,o,b) => 'https://www.momondo.com.br/flight-search/BEL-'+i+(o&&b?'/'+o+'/'+b:'') },
       google: {
         name: 'Google Flights',
         type: 'Metabusca',
@@ -1396,7 +1424,7 @@
           let q = `Voos de BEL para ${i}`;
           if (dOut) q += ` saindo ${dOut}`;
           if (dIn) q += ` voltando ${dIn}`;
-          return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
+          return `https://www.google.com/travel/flights?q=${encodeURIComponent(q+' ida e volta, 1 adulto, econômica')}&hl=pt-BR&curr=BRL`;
         }
       },
       skiplagged: {
@@ -1415,7 +1443,7 @@
         type: 'Metabusca',
         dateSupport: true,
         url: (i, dOut, dIn) => {
-          let u = `https://www.kayak.com.br/flights/BEL-${i}`;
+          let u = `https://www.kayak.com.br/flight-search/BEL-${i}`;
           if (dOut) u += `/${dOut}`;
           if (dOut && dIn) u += `/${dIn}`;
           return u;
@@ -1432,6 +1460,7 @@
 
     const PROVIDER_NAME_TO_KEY = {
       'google': 'google',
+      'skyscanner': 'skyscanner', 'expedia':'expedia', 'momondo':'momondo',
       'google flights': 'google',
       'skiplagged': 'skiplagged',
       'kayak': 'kayak',
@@ -1450,9 +1479,76 @@
       return PROVIDER_NAME_TO_KEY[raw.trim().toLowerCase()] || null;
     }
 
-    function getProviderUrl(provider, iata) {
-      return (PROVIDER_META[provider] || PROVIDER_META.google).url(iata, state.dateOut, state.dateIn);
+    const CBF_SNAPSHOT = {"coritiba":{"round":2,"dateWindow":["2027-02-03","2027-02-04"],"matchDate":null,"stadium":null},"palmeiras":{"round":3,"dateWindow":["2027-02-10","2027-02-11"],"matchDate":null,"stadium":null},"vilanova":{"round":6,"dateWindow":["2027-03-13","2027-03-14","2027-03-15"],"matchDate":null,"stadium":null},"cruzeiro":{"round":8,"dateWindow":["2027-03-31","2027-04-01"],"matchDate":null,"stadium":null},"vitoria":{"round":10,"dateWindow":["2027-04-10","2027-04-11","2027-04-12"],"matchDate":null,"stadium":null},"saopaulo":{"round":12,"dateWindow":["2027-04-24","2027-04-25","2027-04-26"],"matchDate":null,"stadium":null},"fluminense":{"round":14,"dateWindow":["2027-05-08","2027-05-09","2027-05-10"],"matchDate":null,"stadium":null},"mirassol":{"round":16,"dateWindow":["2027-05-22","2027-05-23","2027-05-24"],"matchDate":null,"stadium":null},"juventude":{"round":18,"dateWindow":["2027-06-05","2027-06-06"],"matchDate":null,"stadium":null},"corinthians":{"round":20,"dateWindow":["2027-07-28","2027-07-29"],"matchDate":null,"stadium":null},"novorizontino":{"round":23,"dateWindow":["2027-08-07","2027-08-08","2027-08-09"],"matchDate":null,"stadium":null},"flamengo":{"round":24,"dateWindow":["2027-08-14","2027-08-15","2027-08-16"],"matchDate":null,"stadium":null},"athleticopr":{"round":26,"dateWindow":["2027-09-01","2027-09-02"],"matchDate":null,"stadium":null},"gremio":{"round":28,"dateWindow":["2027-09-11","2027-09-12","2027-09-13"],"matchDate":null,"stadium":null},"atleticomg":{"round":30,"dateWindow":["2027-10-06","2027-10-07"],"matchDate":null,"stadium":null},"bragantino":{"round":32,"dateWindow":["2027-10-16","2027-10-17","2027-10-18"],"matchDate":null,"stadium":null},"bahia":{"round":34,"dateWindow":["2027-10-27","2027-10-28"],"matchDate":null,"stadium":null},"fortaleza":{"round":36,"dateWindow":["2027-11-20","2027-11-21","2027-11-22"],"matchDate":null,"stadium":null},"santos":{"round":38,"dateWindow":["2027-12-01"],"matchDate":null,"stadium":null}};
+    const RADAR_AIRPORTS = {palmeiras:['GRU','CGH'],corinthians:['GRU','CGH'],saopaulo:['GRU','CGH'],santos:['GRU','CGH'],bragantino:['GRU','VCP'],flamengo:['GIG','SDU'],fluminense:['GIG','SDU'],juventude:['CXJ','POA']};
+    const roundSelect = document.getElementById('radar-round-filter');
+    const orderSelect = document.getElementById('radar-order');
+    let roundFilter = 0;
+    const radarToken = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    function radarDate(s){
+      let v=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if(!v){const p=String(s||'').match(/^(\d{2})\/(\d{2})\/(\d{4})/); if(p)v=[p[0],p[3],p[2],p[1]];}
+      if(!v)return null;
+      const iso=v.slice(1,4).join('-'), ms=Date.parse(iso+'T00:00:00Z');
+      return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===iso?iso:null;
     }
+    function radarMatchDate(m){
+      const zoned=[m.kickoff,m.utcDate,m.dateTime].find(v=>/T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(String(v||'')));
+      if(zoned&&Number.isFinite(Date.parse(zoned))){
+        const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(zoned)).map(x=>[x.type,x.value]));
+        return p.year+'-'+p.month+'-'+p.day;
+      }
+      return radarDate(m.date||m.kickoff||m.dateTime);
+    }
+    function readCbfAgenda(payload){
+      if(+payload?.season!==2027)return {};
+      const out={};
+      for(const [n,row] of Object.entries(payload.rounds||{})){
+        const number=+n; if(!Number.isInteger(number)||number<1||number>38)continue;
+        for(const m of row?.matches||[]){
+          if(!['vasco','vascodagama','vascodagamasaf'].includes(radarToken(m.away)))continue;
+          const team=DATA.find(x=>x.id===radarToken(m.home)||radarToken(x.team)===radarToken(m.home));
+          if(!team)continue;
+          const dateWindow=[...new Set((m.dateWindow||row.dateWindow||[]).map(radarDate).filter(Boolean))].sort();
+          const matchDate=radarMatchDate(m);
+          if(!dateWindow.length&&!matchDate)continue;
+          const stadium=[m.stadium,m.venue?.name,m.venue].find(v=>typeof v==='string'&&v.trim()&&!/a definir|TBD|^[-–]$/i.test(v));
+          out[team.id]={round:number,dateWindow,matchDate,stadium:stadium||null};
+        }
+      }
+      return out;
+    }
+    function applyCbfAgenda(agenda){
+      for(const item of DATA){
+        const x=agenda[item.id]; if(!x)continue;
+        item.round=x.round;item.dateWindow=x.dateWindow;item.matchDate=x.matchDate;
+        item.venueConfirmed=Boolean(x.stadium);if(x.stadium)item.stadium=x.stadium;
+      }
+      roundSelect.innerHTML='<option value="">Todas as rodadas fora</option>'+[...DATA].filter(x=>x.round).sort((a,b)=>a.round-b.round).map(x=>'<option value="'+x.round+'">R'+x.round+' · '+escapeHtml(x.team)+'</option>').join('');
+      roundSelect.value=roundFilter?String(roundFilter):'';
+    }
+    function roundDateLabel(item){
+      if(item.matchDate)return formatIsoDatePTBR(item.matchDate)+' · Confirmada';
+      const dates=item.dateWindow||[];
+      return dates.length?dates.map(x=>formatIsoDatePTBR(x).slice(0,5)).join(' ou ')+' · Data-base':'Data a definir';
+    }
+    function shiftRadarDate(day,days){return new Date(Date.parse(day+'T00:00:00Z')+days*86400000).toISOString().slice(0,10);}
+    function suggestedDates(item){
+      const dates=item.matchDate?[item.matchDate]:(item.dateWindow||[]);
+      return dates.length?{out:shiftRadarDate(dates[0],-1),back:shiftRadarDate(dates.at(-1),1)}:{out:'',back:''};
+    }
+    function flightDates(item){
+      const out=radarDate(state.dateOut),back=radarDate(state.dateIn);
+      return out&&back&&back>out?{out,back,personal:true}:suggestedDates(item);
+    }
+    function getProviderUrl(provider,iata,item){
+      const dates=flightDates(item||{});
+      return (PROVIDER_META[provider]||PROVIDER_META.google).url(iata,dates.out,dates.back);
+    }
+    applyCbfAgenda(CBF_SNAPSHOT);
+    roundSelect.addEventListener('change',()=>{roundFilter=+roundSelect.value;render();});
+    orderSelect.addEventListener('change',()=>{state.sortKey=orderSelect.value;state.sortDir='asc';render();});
+
 
     function computeTier(item, price) {
       if (price < item.pMidMin) return 'cheap';
@@ -1464,7 +1560,7 @@
       if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return 0;
       const checkedAt = typeof payload.lastCheckedAt === 'string' ? payload.lastCheckedAt : null;
       state.remoteLastCheckedAt = checkedAt;
-      state.remoteSchedulePublished = Boolean(payload.cbfSchedulePublished);
+      state.remoteSchedulePublished = true;
       const checkedLabel = checkedAt ? formatTimestampIsoPTBR(checkedAt) : '';
       const list = Array.isArray(payload.destinations) ? payload.destinations : [];
       let mergedCount = 0;
@@ -1474,11 +1570,7 @@
         const target = DATA.find(d => d.id === remote.id);
         if (!target) continue;
 
-        if (typeof remote.matchDate === 'string' && remote.matchDate.trim()) {
-          target.matchDate = remote.matchDate.trim();
-        } else if (remote.matchDate === null) {
-          target.matchDate = null;
-        }
+        target.observations = Array.isArray(remote.observations) ? remote.observations.filter(v=>v&&v.currency==='BRL'&&Number.isFinite(v.price)&&v.price>0&&typeof v.source==='string'&&/^https:\/\//i.test(v.url||'')) : [];
         if (typeof remote.baselineLow === 'number' && Number.isFinite(remote.baselineLow) && remote.baselineLow > 0) {
           target.pLow = Math.round(remote.baselineLow);
         }
@@ -1538,7 +1630,7 @@
         syncStatusEl.classList.remove('is-fallback');
         const cbfTag = state.remoteSchedulePublished ? 'tabela CBF 2027 publicada' : 'aguardando tabela CBF 2027';
         syncStatusEl.textContent = checkedLabel
-          ? `Histórico sincronizado (${checkedLabel}) · ${cbfTag}`
+          ? `Datas-base CBF · Referências de preços em ${checkedLabel}`
           : `Histórico sincronizado (${mergedCount} destinos) · ${cbfTag}`;
       }
       return mergedCount;
@@ -1547,7 +1639,9 @@
     async function loadRemoteHistory() {
       try {
         if (typeof fetch !== 'function') throw new Error('NO_FETCH');
-        const res = await fetch('./radar-viagens-historico.json', { cache: 'no-cache' });
+        const [res,season] = await Promise.all([fetch('./radar-viagens-historico.json', { cache: 'no-cache' }), fetch('./temporadas/2027.json', { cache: 'no-cache' }).then(r=>r.ok?r.json():null).catch(()=>null)]);
+        const newest=readCbfAgenda(season);
+        if(Object.keys(newest).length)applyCbfAgenda({...CBF_SNAPSHOT,...newest});
         if (!res.ok) throw new Error('HTTP_' + res.status);
         const payload = await res.json();
         mergeRemoteHistory(payload);
@@ -1556,48 +1650,46 @@
       } catch {
         if (syncStatusEl) {
           syncStatusEl.classList.add('is-fallback');
-          syncStatusEl.textContent = 'Base embutida (offline/local · ref. 19/12/2026)';
+          syncStatusEl.textContent = 'Datas-base salvas · valores históricos, sem consulta ao vivo';
         }
       }
     }
 
+    function isRecentRadarQuote(iso){
+      const age=Date.now()-Date.parse(iso||'');return Number.isFinite(age)&&age>=-60000&&age<=72*3600000;
+    }
     function getEffectiveFare(item) {
-      const qs = getMergedQuotes(item);
-      let bestKey = null;
-      let bestPrice = Infinity;
-      let bestTs = null;
-      let bestRemote = false;
-      for (const k of PROVIDER_ORDER) {
-        const entry = qs[k];
-        if (entry && typeof entry.price === 'number' && entry.price > 0 && entry.price < bestPrice) {
-          bestPrice = entry.price;
-          bestKey = k;
-          bestTs = entry.ts || '';
-          bestRemote = Boolean(entry.isRemote);
+      const trip=flightDates(item), entries=[];
+      for(const [key,q] of Object.entries(getUserQuotes(item.id))){
+        if(PROVIDER_META[key]&&q.price>0&&q.dateOut===trip.out&&q.dateIn===trip.back&&isRecentRadarQuote(q.checkedAt)){
+          entries.push({price:q.price,sourceKey:key,sourceName:PROVIDER_META[key].name,ts:q.ts,isRemote:false});
         }
       }
-      if (bestKey) {
-        return {
-          price: bestPrice,
-          sourceKey: bestKey,
-          sourceName: PROVIDER_META[bestKey].name,
-          ts: bestTs,
-          isLive: true,
-          isRemote: bestRemote,
-          tier: computeTier(item, bestPrice)
-        };
+      for(const v of (item.observations||[])){
+        if(v.kind==='quote'&&v.price>0&&v.dateOut===trip.out&&v.dateIn===trip.back&&isRecentRadarQuote(v.checkedAt)){
+          entries.push({price:v.price,sourceKey:v.providerKey||'google',sourceName:v.carrier?v.carrier+' · '+v.source:v.source,ts:formatTimestampIsoPTBR(v.checkedAt),isRemote:true,url:v.url});
+        }
       }
-      return {
-        price: item.projPrice,
-        sourceKey: null,
-        sourceName: 'Projeção hist.',
-        ts: null,
-        isLive: false,
-        isRemote: false,
-        tier: item.tier
-      };
+      entries.sort((a,b)=>a.price-b.price);
+      const best=entries[0];
+      if(best)return {...best,isLive:true,tier:computeTier(item,best.price)};
+      return {price:item.projPrice,sourceKey:null,sourceName:'Projeção hist.',ts:null,isLive:false,isRemote:false,tier:item.tier};
     }
-
+    function radarFareResearch(item){
+      const items=item.observations||[];
+      const trip=flightDates(item);
+      const altAirports=(RADAR_AIRPORTS[item.id]||[]).filter(i=>i!==getPrimaryIata(item));
+      const otherLinks=altAirports.map(i=>'<a class="cmp-link" href="'+escapeHtml(getProviderUrl('google',i,item))+'" target="_blank" rel="noopener noreferrer">Comparar '+i+' ↗</a>').join(' ');
+      const ordering={quote:0,alternate:1,benchmark:2};
+      const rows=[...items].sort((a,b)=>(ordering[a.kind]??3)-(ordering[b.kind]??3)||a.price-b.price).map(v=>{
+        const same=v.kind==='quote'&&v.dateOut===trip.out&&v.dateIn===trip.back;
+        const label=v.kind==='benchmark'?'Referência sem a data do jogo':same?'Nas datas da busca':'Em outras datas';
+        const dates=v.dateOut&&v.dateIn?formatIsoDatePTBR(v.dateOut)+' → '+formatIsoDatePTBR(v.dateIn):'Sem datas comparáveis';
+        const fresh=isRecentRadarQuote(v.checkedAt);
+        return '<tr><td><strong>'+escapeHtml(v.source+(v.carrier?' · '+v.carrier:''))+'</strong><br>'+escapeHtml(label)+(v.kind!=='benchmark'&&!fresh?' · observação antiga':'')+'</td><td>'+escapeHtml(v.route||('BEL → '+getPrimaryIata(item)))+'<br>'+escapeHtml(dates)+'</td><td class="mono"><strong>'+fmtBRL(v.price)+'</strong><br>'+escapeHtml(v.note||'Bagagem a conferir')+'</td><td>'+escapeHtml(formatTimestampIsoPTBR(v.checkedAt))+'<br><a class="cmp-link" href="'+escapeHtml(v.url)+'" target="_blank" rel="noopener noreferrer">Ver fonte ↗</a></td></tr>';
+      }).join('');
+      return '<div class="detail-divider radar-research"><div class="detail-flex-between"><strong>Pesquisa de passagens · ida e volta</strong><span>'+otherLinks+'</span></div><p class="text-muted">'+(trip.out?'Busca '+(trip.personal?'personalizada':'sugerida')+': '+formatIsoDatePTBR(trip.out)+' a '+formatIsoDatePTBR(trip.back)+' · ':'')+'1 adulto, econômica, sem incluir mala despachada. Um valor observado não garante disponibilidade; confira tarifa e bagagem na fonte antes de comprar.</p>'+(rows?'<div class="table-wrap"><table class="compare-table"><thead><tr><th>Fonte e tipo</th><th>Trecho e datas</th><th>Preço observado</th><th>Conferência</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="text-muted">Ainda sem cotação por data verificada para esta rodada. Use os links abaixo para comparar.</p>')+'</div>';
+    }
     function fmtBRL(n) {
       return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
     }
@@ -1607,8 +1699,12 @@
       return m.toLocaleString('pt-BR') + 'k mi';
     }
 
+    function radarNights(item){
+      if(state.nights!=='auto')return state.nights;
+      const d=flightDates(item);return d.out&&d.back?Math.round((Date.parse(d.back)-Date.parse(d.out))/86400000):1;
+    }
     function calcHotelCost(item) {
-      return state.nights * (state.hotel === 'mid' ? item.hotelMid : item.hotelEco);
+      return radarNights(item) * (state.hotel === 'mid' ? item.hotelMid : item.hotelEco);
     }
 
     function calcTotalCost(item) {
@@ -1683,9 +1779,9 @@
           </div>
           <div class="detail-flex-gap mono text-fg" style="margin-top:6px">
             <strong>Custo total est.: ${fmtBRL(total)}</strong>
-            <span class="text-muted">= Aéreo ${fmtBRL(eff.price)} + Hotel ${state.nights}n ${state.hotel === 'mid' ? 'intermed.' : 'econ.'} (${fmtBRL(hotelCost)}) + Transp. I/V ~${fmtBRL(item.groundCostRT)}</span>
+            <span class="text-muted">= Aéreo ${fmtBRL(eff.price)} + Hotel ${radarNights(item)}n ${state.hotel === 'mid' ? 'intermed.' : 'econ.'} (${fmtBRL(hotelCost)}) + Transp. I/V ~${fmtBRL(item.groundCostRT)}</span>
           </div>
-          <div class="text-muted" style="margin-top:4px">${eff.isLive ? `Usando ${eff.isRemote ? 'cotação sincronizada' : 'sua menor cotação registrada'} (${escapeHtml(eff.sourceName)}, ${escapeHtml(eff.ts)}).` : 'Base histórica consultada em 19/12/2026. Digite qualquer preço encontrado abaixo para substituir a projeção automaticamente.'}${liveHint}</div>
+          <div class="text-muted" style="margin-top:4px">${eff.isLive ? `Usando ${eff.isRemote ? 'preço publicado na busca exata (sujeito a alteração)' : 'sua menor cotação registrada'} (${escapeHtml(eff.sourceName)}, ${escapeHtml(eff.ts)}).` : 'Base histórica consultada em 19/12/2026. Digite qualquer preço encontrado abaixo para substituir a projeção automaticamente.'}${liveHint}</div>
         </div>
       `;
     }
@@ -1697,7 +1793,8 @@
       const eff = getEffectiveFare(item);
       const midAvg = (item.pMidMin + item.pMidMax) / 2;
       const hasAnyLocalQuote = Object.keys(localQs).length > 0;
-      const dateTag = state.dateOut ? ` · ${state.dateOut}${state.dateIn ? ' → ' + state.dateIn : ''}` : '';
+      const trip=flightDates(item);
+      const dateTag=trip.out?' · '+formatIsoDatePTBR(trip.out)+' → '+formatIsoDatePTBR(trip.back):'';
 
       const hotelQ = encodeURIComponent(item.hotelCity);
       const gHotelsUrl = `https://www.google.com/travel/hotels?q=${hotelQ}${state.dateOut ? '&checkin=' + state.dateOut : ''}${state.dateIn ? '&checkout=' + state.dateIn : ''}`;
@@ -1706,8 +1803,9 @@
       const rowsHtml = PROVIDER_ORDER.map(key => {
         const meta = PROVIDER_META[key];
         const q = qs[key];
-        const url = getProviderUrl(key, iata);
-        const isWinner = eff.isLive && eff.sourceKey === key;
+        const inputQuote=localQs[key];
+        const url = getProviderUrl(key, iata, item);
+        const isWinner = eff.isLive && !eff.isRemote && eff.sourceKey === key;
         let statusHtml = '<span class="text-muted">—</span>';
         if (q && q.price > 0) {
           const t = computeTier(item, q.price);
@@ -1726,13 +1824,13 @@
             <td>
               <strong class="text-fg">${meta.name}</strong>
               <span class="text-muted"> · ${meta.type}</span>
-              ${meta.dateSupport && state.dateOut ? '<span class="chip-with-date">com data</span>' : ''}
+              ${meta.dateSupport && trip.out ? '<span class="chip-with-date">com data</span>' : ''}
             </td>
             <td>
               <a href="${url}" target="_blank" rel="noopener noreferrer" class="cmp-link">Abrir ↗</a>
             </td>
             <td>
-              <input type="number" min="1" step="1" data-quote-src="${key}" value="${q ? q.price : ''}" placeholder="R$" class="ctrl-input--quote" aria-label="Cotação ${meta.name}" />
+              <input type="number" min="1" step="1" data-quote-src="${key}" value="${inputQuote ? inputQuote.price : ''}" placeholder="R$" class="ctrl-input--quote" aria-label="Cotação ${meta.name}" />
             </td>
             <td>${statusHtml}</td>
             <td class="text-muted mono">${q ? escapeHtml(q.ts) : '—'}</td>
@@ -1743,7 +1841,7 @@
       return `
         <div class="detail-divider" style="display:flex;flex-direction:column;gap:8px">
           <div class="detail-flex-between">
-            <strong class="text-fg">Comparador de cotações por fonte (BEL → ${iata}${escapeHtml(dateTag)}):</strong>
+            <strong class="text-fg">Buscar por fonte / anotar preços (BEL → ${iata}${escapeHtml(dateTag)}):</strong>
             <div class="detail-flex-gap" style="gap:6px">
               <a href="${gHotelsUrl}" target="_blank" rel="noopener noreferrer" class="hotel-link">Google Hotels ↗</a>
               <a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="hotel-link">Booking ↗</a>
@@ -1774,19 +1872,19 @@
         detailPanel.classList.add('hidden');
         return;
       }
-      const matchBadge = item.matchDate ? ` · Jogo: ${formatIsoDatePTBR(item.matchDate)}` : '';
+      const matchBadge = ' · R'+(item.round||'—')+' · '+roundDateLabel(item);
       detailTitle.textContent = `${item.team} — ${item.city} (${item.stadium})${item.polo ? ' · ' + item.polo : ''}${matchBadge}`;
       detailGrid.innerHTML = `
         <div><strong class="text-fg">Distância aérea:</strong> ~${item.airKm.toLocaleString('pt-BR')} km (linha reta)</div>
         <div><strong class="text-fg">Aeroporto / Voo:</strong> ${escapeHtml(item.airport)} · ${escapeHtml(item.flightLabel)} (${item.direct ? 'voo direto disponível' : 'normalmente conexão'})</div>
         <div><strong class="text-fg">Diária ref.:</strong> Econ. ~${fmtBRL(item.hotelEco)} · Interm. ~${fmtBRL(item.hotelMid)}</div>
         <div class="col-span-3">${renderPriceRangeHtml(item)}</div>
-        <div class="col-span-3">${renderBuyLinksHtml(item)}</div>
+        <div class="col-span-3">${radarFareResearch(item)}${renderBuyLinksHtml(item)}</div>
         <div class="col-span-3"><div class="text-fg" style="margin-bottom:4px"><strong>Terrestre:</strong></div>${formatGroundHtml(item.groundLabel)}</div>
         <div class="col-span-3 detail-divider" style="display:flex;flex-direction:column;gap:4px">
           <div><strong class="text-fg">Dicas do visitante:</strong> ${escapeHtml(item.visitorTip)}</div>
           <div><strong class="text-fg">Observação de rota:</strong> ${escapeHtml(item.note)}</div>
-          ${item.matchDate ? `<div><strong class="text-fg">Data prevista do jogo:</strong> <span class="text-warning mono">${escapeHtml(formatIsoDatePTBR(item.matchDate))}</span></div>` : ''}
+          <div><strong class="text-fg">Rodada ${item.round||'—'}:</strong> <span class="text-warning mono">${escapeHtml(roundDateLabel(item))}</span> · ${item.venueConfirmed?'Estádio confirmado':'Estádio de referência, a confirmar'}.</div>
         </div>
         <div class="col-span-3 detail-divider">
           <label for="detail-note" class="text-fg"><strong>Minhas anotações para ${escapeHtml(item.team)}:</strong></label>
@@ -1824,6 +1922,7 @@
           effSourceKey: eff.sourceKey,
           effIsLive: eff.isLive,
           effIsRemote: eff.isRemote,
+          effUrl: eff.url,
           totalCost: calcTotalCost(d)
         };
       }).filter(item => {
@@ -1831,12 +1930,13 @@
         if (state.filter === 'connection' && item.direct) return false;
         if (state.filter === 'combo' && !item.polo) return false;
         if (state.filter === 'selected' && !state.selected.has(item.id)) return false;
+        if (roundFilter && item.round!==roundFilter)return false;
         if (state.statusFilter !== 'all' && getStatus(item.id) !== state.statusFilter) return false;
         if (state.tier !== 'all' && item.effTier !== state.tier) return false;
         if (state.region !== 'all' && item.region !== state.region) return false;
         if (state.budgetMax < 4500 && item.totalCost > state.budgetMax) return false;
         if (q) {
-          const hay = (item.team + ' ' + item.city + ' ' + item.stadium + ' ' + item.airport + ' ' + (item.polo || '') + ' ' + (item.matchDate || '')).toLowerCase();
+          const hay = ('R'+item.round+' '+roundDateLabel(item)+' '+item.team + ' ' + item.city + ' ' + item.stadium + ' ' + item.airport + ' ' + (item.polo || '') + ' ' + (item.matchDate || '')).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1871,7 +1971,7 @@
       const hotelLabel = state.hotel === 'mid' ? 'intermed.' : 'econ.';
       const totalFormatted = state.mode === 'miles' ? fmtMiles(totalEst) : '~' + fmtBRL(totalEst);
       selSumCount.textContent = `${picked.length} ${picked.length === 1 ? 'destino' : 'destinos'}`;
-      selSumTotal.innerHTML = `Total est. (${state.nights}n · ${hotelLabel}): <strong class="text-fg">${totalFormatted}</strong>`;
+      selSumTotal.innerHTML = `Total est. (${state.nights==='auto'?'noites pela viagem':state.nights+'n'} · ${hotelLabel}): <strong class="text-fg">${totalFormatted}</strong>`;
 
       if (quotedCount > 0) {
         selSumSavings.classList.remove('hidden', 'text-success', 'text-error', 'text-muted');
@@ -1909,6 +2009,7 @@
     }
 
     function updateSortIndicators() {
+      orderSelect.value=['round','airKm','projPrice','totalCost'].includes(state.sortKey)?state.sortKey:'custom';
       document.querySelectorAll('th[data-sort]').forEach(th => {
         if (th.dataset.sort === state.sortKey) {
           th.setAttribute('aria-sort', state.sortDir === 'asc' ? 'ascending' : 'descending');
@@ -1936,7 +2037,7 @@
       selectAll.checked = rows.length > 0 && rows.every(r => state.selected.has(r.id));
 
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="9">Nenhum destino encontrado com os filtros atuais.</td></tr>';
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="10">Nenhum destino encontrado com os filtros atuais.</td></tr>';
         return;
       }
 
@@ -1950,12 +2051,13 @@
         const priceTxt = state.mode === 'miles' ? fmtMiles(item.effPrice) : (item.effIsLive ? '' : '~') + fmtBRL(item.effPrice);
         const totalTxt = state.mode === 'miles' ? fmtMiles(item.totalCost) : '~' + fmtBRL(item.totalCost);
         const linkProvider = item.effSourceKey || state.provider;
-        const matchDateHtml = item.matchDate ? `<br><span class="chip-date">Jogo: ${escapeHtml(formatIsoDatePTBR(item.matchDate))}</span>` : '';
+        const matchDateHtml = '';
         return `
           <tr data-id="${item.id}" data-active="${isActive ? '1' : '0'}">
             <td class="td-check" data-stop="1">
               <input type="checkbox" data-check="${item.id}" ${checked ? 'checked' : ''} aria-label="Selecionar ${escapeHtml(item.team)}" />
             </td>
+            <td class="td-nowrap"><strong class="text-fg">R${item.round || '—'}</strong><br><span class="chip-date">${escapeHtml(roundDateLabel(item))}</span></td>
             <td class="mono td-nowrap text-fg">~${item.airKm.toLocaleString('pt-BR')} km</td>
             <td class="td-nowrap">
               <span class="team-name">${escapeHtml(item.team)}</span>
@@ -1963,7 +2065,7 @@
               ${item.polo ? `<span class="chip-polo">${escapeHtml(item.polo)}</span>` : ''}
               ${matchDateHtml}
             </td>
-            <td class="td-nowrap text-fg">${escapeHtml(item.stadium)}</td>
+            <td class="td-nowrap text-fg">${escapeHtml(item.stadium)}${item.venueConfirmed?'':' <small class="text-muted">(ref.)</small>'}</td>
             <td class="td-nowrap" data-stop="1">
               <select data-status="${item.id}" class="status-select" aria-label="Plano para ${escapeHtml(item.team)}">
                 <option value="monitorando" ${st === 'monitorando' ? 'selected' : ''}>Monitorando</option>
@@ -1972,15 +2074,15 @@
                 <option value="descartado" ${st === 'descartado' ? 'selected' : ''}>Descartado</option>
               </select>
             </td>
-            <td class="td-nowrap mono" title="${item.effIsLive ? 'Menor cotado em ' + escapeHtml(item.effSource) : 'Projeção histórica — clique na linha para cotar por fonte'}">
-              <a href="${getProviderUrl(linkProvider, getPrimaryIata(item))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="fare-link">
+            <td class="td-nowrap mono" title="${item.effIsLive ? 'Menor cotado em ' + escapeHtml(item.effSource) : 'Estimativa histórica, não cotação — abra a linha para comparar'}">
+              <a href="${escapeHtml(item.effUrl || getProviderUrl(linkProvider, getPrimaryIata(item), item))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="fare-link">
                 <span class="dot-lg" style="background:${tm.color}"></span>
                 <span>${priceTxt}</span>
-                ${item.effIsLive ? `<span class="chip-live">${escapeHtml(item.effSource.split(' ')[0])}</span>` : ''}
+                ${item.effIsLive ? `<span class="chip-live">${escapeHtml(item.effIsRemote ? 'Cotado' : 'Anotado')}</span>` : ''}
                 <span class="text-muted">↗</span>
               </a>
             </td>
-            <td class="td-nowrap mono text-fg" title="Aéreo + ${state.nights}n (${state.hotel === 'mid' ? 'intermediária' : 'econômica'}) + transporte I/V"><strong>${totalTxt}</strong></td>
+            <td class="td-nowrap mono text-fg" title="Aéreo + ${radarNights(item)}n (${state.hotel === 'mid' ? 'intermediária' : 'econômica'}) + transporte I/V"><strong>${totalTxt}</strong></td>
             <td class="td-nowrap">
               <span class="mono text-fg">${escapeHtml(item.airport)}</span>
               <span class="text-muted"> · ${escapeHtml(item.flightLabel)}</span>
@@ -2046,7 +2148,7 @@
       render();
       if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId));
     });
-    document.getElementById('nights-select').addEventListener('change', e => { state.nights = Number(e.target.value); render(); if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId)); });
+    document.getElementById('nights-select').addEventListener('change', e => { state.nights = e.target.value==='auto'?'auto':Number(e.target.value); render(); if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId)); });
     document.getElementById('hotel-select').addEventListener('change', e => { state.hotel = e.target.value; render(); if (state.activeId) renderDetail(DATA.find(x => x.id === state.activeId)); });
     document.getElementById('mode-brl').addEventListener('click', () => { state.mode = 'brl'; render(); });
     document.getElementById('mode-miles').addEventListener('click', () => { state.mode = 'miles'; render(); });
@@ -2271,7 +2373,7 @@
       if (state.search.trim()) parts.push(`Busca: "${state.search.trim()}"`);
       const hotelLabel = state.hotel === 'mid' ? 'intermediária' : 'econômica';
       const modeLabel = state.mode === 'miles' ? `Milhas (R$ ${state.cpm}/mil)` : 'R$';
-      const base = `Origem: BEL · ${state.nights}n · Hotel ${hotelLabel} · ${modeLabel} · ${rowCount} ${rowCount === 1 ? 'destino' : 'destinos'}`;
+      const base = `Origem: BEL · ${state.nights==='auto'?'noites pela viagem':state.nights+'n'} · Hotel ${hotelLabel} · ${modeLabel} · ${rowCount} ${rowCount === 1 ? 'destino' : 'destinos'}`;
       return parts.length > 0 ? `${base} · Filtros: ${parts.join(', ')}` : base;
     }
 
@@ -2360,7 +2462,7 @@
           return { seg, lines, height, color: resolveThemeColor(classifyTransport(seg).color, theme) };
         });
         const groundH = segLayouts.reduce((acc, s, i) => acc + s.height + (i > 0 ? segGap : 0), 0);
-        const teamLineH = item.matchDate ? 50 : (item.polo ? 38 : 34);
+        const teamLineH = item.round ? 55 : (item.polo ? 38 : 34);
         const height = Math.max(teamLineH + rowPadY, groundH + rowPadY * 2);
         return { item, segLayouts, height };
       });
@@ -2556,7 +2658,7 @@
           ctx.fillText(`~${item.airKm.toLocaleString('pt-BR')} km`, x + 8, midY);
           x += cols[0].width;
 
-          const textBlockH = item.matchDate ? 48 : 32;
+          const textBlockH = item.round ? 48 : 32;
           const textTop = ry + Math.round((height - textBlockH) / 2);
           ctx.font = `bold 12px ${fontSans}`;
           ctx.fillStyle = theme.fg;
@@ -2578,10 +2680,10 @@
           ctx.font = `12px ${fontSans}`;
           ctx.fillStyle = theme.muted;
           ctx.fillText(item.city, x + 8, textTop + 17);
-          if (item.matchDate) {
+          if (item.round) {
             ctx.font = `11px ${fontMono}`;
             ctx.fillStyle = theme.warning;
-            ctx.fillText(`Jogo: ${formatIsoDatePTBR(item.matchDate)}`, x + 8, textTop + 34);
+            ctx.fillText(('R'+item.round+' · '+roundDateLabel(item)).replace(' · Data-base',''), x + 8, textTop + 34, cols[1].width-16);
           }
           x += cols[1].width;
 
@@ -2833,7 +2935,8 @@
         'Dist. aérea',
         'Time',
         'Cidade',
-        'Data jogo',
+        'Rodada',
+        'Data do jogo / data-base',
         'Estádio',
         'Polo',
         'Meu plano',
@@ -2846,7 +2949,7 @@
         'Direto/Conexão',
         'Transporte até estádio'
       ];
-      const colWidths = [12, 16, 22, 13, 22, 14, 14, 12, 16, 12, 12, 12, 20, 16, 62];
+      const colWidths = [12, 16, 22, 10, 34, 22, 14, 14, 12, 16, 12, 12, 12, 20, 16, 62];
 
       const makeCell = (colIdx, rowNum, value) => {
         const ref = `${colIndexToLetters(colIdx)}${rowNum}`;
@@ -2864,7 +2967,8 @@
           item.airKm,
           item.team,
           item.city,
-          item.matchDate ? formatIsoDatePTBR(item.matchDate) : '',
+          item.round || '',
+          roundDateLabel(item),
           item.stadium,
           item.polo || '',
           getStatusLabel(getStatus(item.id)),
@@ -3177,7 +3281,9 @@
             if (!isNaN(price) && price > 0) {
               cleanQuotes[pk] = {
                 price: Math.round(price),
-                ts: typeof qv.ts === 'string' ? qv.ts : ''
+                ts: typeof qv.ts === 'string' ? qv.ts : '',
+                checkedAt: Number.isFinite(Date.parse(qv.checkedAt)) ? qv.checkedAt : null,
+                dateOut: radarDate(qv.dateOut), dateIn: radarDate(qv.dateIn)
               };
             }
           }
@@ -3224,11 +3330,11 @@
     });
 
     copyBtn.addEventListener('click', async () => {
-      const picked = DATA.filter(d => state.selected.has(d.id)).sort((a, b) => a.airKm - b.airKm);
+      const picked = DATA.filter(d => state.selected.has(d.id)).sort((a,b)=>(a.round||99)-(b.round||99));
       const lines = picked.map(d => {
         const eff = getEffectiveFare(d);
-        const dtTag = d.matchDate ? ` | Jogo ${formatIsoDatePTBR(d.matchDate)}` : '';
-        return `- ${d.team} (${d.city}, ${d.stadium})${dtTag} | ~${d.airKm.toLocaleString('pt-BR')} km | Aéreo ${eff.isLive ? eff.sourceName + ' ' : '~'}${fmtBRL(eff.price)} | Total est. (${state.nights}n ${state.hotel}) ~${fmtBRL(calcTotalCost(d))} | ${getProviderUrl(eff.sourceKey || state.provider, getPrimaryIata(d))}`;
+        const dtTag = ' | R'+(d.round||'—')+' · '+roundDateLabel(d);
+        return `- ${d.team} (${d.city}, ${d.stadium})${dtTag} | ~${d.airKm.toLocaleString('pt-BR')} km | Aéreo ${eff.isLive ? eff.sourceName + ' ' : '~'}${fmtBRL(eff.price)} | Total est. (${radarNights(d)}n ${state.hotel}) ~${fmtBRL(calcTotalCost(d))} | ${getProviderUrl(eff.sourceKey || state.provider, getPrimaryIata(d), d)}`;
       });
       const text = `Jogos selecionados — Radar de Viagens Vascaínas (Brasileirão 2027, saindo de BEL):\n` + lines.join('\n');
       try {
