@@ -306,9 +306,23 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal(await panel.isVisible(),true,'returning to the home page shows the global ranking');
    assert.equal(await page.locator('#calendar2027').isVisible(),true,'calendar stays on the season home until 24/01');
   });
-  await check(label+' 2027 preseason difficulty placeholder',async()=>{
-   assert.match(await page.locator('#seasonIntro').innerText(),/Calendário de jogos ainda não publicado para 2027/);
+  await check(label+' 2027 table and ranking filters',async()=>{
+   assert.match(await page.locator('#seasonIntro').innerText(),/Tabela básica da CBF: 38 jogos do Vasco/);
    assert.match(await page.locator('#seasonIntro .pm-calendar-difficulty').innerText(),/Dificuldade do calendário/);
+   const ranking=page.locator('#rankingTabelaBasica2027');
+   assert.equal(await ranking.isVisible(),true);
+   await page.waitForFunction(()=>document.querySelectorAll('#rankingBasicRows tr').length===20);
+   assert.match(await ranking.locator('#rankingBasicRows tr').first().innerText(),/Fluminense/);
+   await ranking.locator('#rankingBasicSort').selectOption('pause');
+   await ranking.locator('#rankingBasicDirection').selectOption('desc');
+   assert.match(await ranking.locator('#rankingBasicRows tr').first().innerText(),/Fortaleza/);
+   await ranking.locator('#rankingBasicGroup').selectOption('top');
+   assert.equal(await ranking.locator('#rankingBasicRows tr').count(),5);
+   await ranking.locator('#rankingBasicSearch').fill('Vasco');
+   assert.equal(await ranking.locator('#rankingBasicRows tr').count(),0);
+   await ranking.locator('#rankingBasicGroup').selectOption('all');
+   assert.equal(await ranking.locator('#rankingBasicRows tr').count(),1);
+   assert.match(await ranking.locator('#rankingBasicRows tr').first().innerText(),/Vasco/);
   });
   await check(label+' no JavaScript errors after 2027 view',async()=>assert.deepEqual(errors,[]));
   await page.clock.setFixedTime(new Date('2027-01-24T03:00:00Z'));
