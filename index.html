@@ -558,7 +558,7 @@ html[data-device="mobile"][data-orientation="landscape"] .stadium-banner img{
 .ranking-basic-actions a:hover,.ranking-basic-actions button:hover,.ranking-basic-actions a:focus-visible,.ranking-basic-actions button:focus-visible{border-color:#f2556e;outline-color:#f2556e}
 .ranking-basic-actions button:disabled{opacity:.6;cursor:wait}
 .ranking-basic-preview{display:block;max-width:1100px;margin:16px auto 0;background:#0c0c10;border:1px solid #49414a;border-radius:10px;overflow:hidden}
-.ranking-basic-preview img{display:block;width:100%;height:auto}
+.ranking-basic-preview img{display:block;width:100%;height:auto}.ranking-basic-preview[aria-busy="true"] img{opacity:.35}
 @media(max-width:760px){.ranking-basic-actions a,.ranking-basic-actions button{flex:1 1 calc(50% - 9px)}.ranking-basic-preview{max-width:100%}}
 
 .ranking-basic-filter{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 10px}
@@ -922,6 +922,7 @@ function rankingBasicSourceImage(){
 async function renderRankingBasicImage(rows,sortLabel,orderLabel,groupLabel,search){
  const id=++rankingBasicRenderId,button=$('rankingBasicPng'),status=$('rankingBasicImageStatus');
  button.removeAttribute('href');button.setAttribute('aria-disabled','true');
+ $('rankingBasicPreview').setAttribute('aria-busy','true');
  status.textContent='Preparando imagem: '+sortLabel+' · '+orderLabel.toLowerCase()+'…';
  const source=await rankingBasicSourceImage();if(id!==rankingBasicRenderId)return;
  const canvas=document.createElement('canvas');canvas.width=2800;canvas.height=3070;
@@ -955,7 +956,7 @@ async function renderRankingBasicImage(rows,sortLabel,orderLabel,groupLabel,sear
  rankingBasicCurrentBlob=blob;rankingBasicCurrentUrl=next;
  const preview=$('rankingBasicPreview'),image=$('rankingBasicPreviewImage');preview.href=next;image.src=next;
  image.alt='Ranking da tabela básica 2027. Ordenação atual: '+sortLabel+', '+orderLabel+'. '+rows.length+' clubes exibidos.';
- button.href=next;button.download='Ranking_Tabela_Basica_2027_'+$('rankingBasicSort').value+'_'+$('rankingBasicDirection').value+'.png';button.removeAttribute('aria-disabled');
+ button.href=next;button.download='Ranking_Tabela_Basica_2027_'+$('rankingBasicSort').value+'_'+$('rankingBasicDirection').value+'.png';button.removeAttribute('aria-disabled');preview.removeAttribute('aria-busy');
  status.textContent='Imagem HD atualizada: '+sortLabel+' · '+orderLabel.toLowerCase()+' · '+rows.length+' clubes.';
  if(old)URL.revokeObjectURL(old);
 }
