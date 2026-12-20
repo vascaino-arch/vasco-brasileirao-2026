@@ -573,9 +573,9 @@ html[data-device="mobile"][data-orientation="landscape"] .stadium-banner img{
 .ranking-basic-table tbody tr.ranking-basic-top{background:#173729;color:#87edaa}
 .ranking-basic-table tbody tr.ranking-basic-bottom{background:#401d28;color:#ff7389}
 .ranking-basic-table tbody tr.ranking-basic-vasco{background:#f7f7f8;color:#14151a;font-weight:800}.ranking-basic-table .ranking-basic-crest{width:26px;height:28px;object-fit:contain;vertical-align:middle;margin-right:7px;background:#fff}
-.ranking-basic-table .ranking-basic-sorted{background:rgba(242,83,112,.21);box-shadow:inset 2px 0 #f25370,inset -2px 0 #f25370;font-weight:800}
-.ranking-basic-table thead .ranking-basic-sorted{background:#a52b46;color:#fff}
-.ranking-basic-table tbody tr.ranking-basic-vasco .ranking-basic-sorted{background:#f2dce1;color:#14151a}
+.ranking-basic-table .ranking-basic-sorted{background:rgba(255,255,255,.10);font-weight:800}
+.ranking-basic-table thead .ranking-basic-sorted{background:rgba(255,255,255,.16);color:#fff}
+.ranking-basic-table tbody tr.ranking-basic-vasco .ranking-basic-sorted{background:rgba(20,21,26,.08);color:#14151a}
 </style><style id="portal-vasco-table-theme">
 /* Identidade das tabelas: o mesmo fundo branco do Ranking CBF para o Vasco. */
 table tr:is(.vasco,.ranking-vasco,.portal-vasco-row){background:#f3f3f3!important;color:#090a0c!important;font-weight:900}
@@ -660,7 +660,7 @@ table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).z4>td:first-child{border-le
  </div>
  <p id="rankingBasicCount" class="sub" role="status" aria-live="polite">Carregando ranking interativo…</p>
  <div class="ranking-basic-table-wrap" tabindex="0" role="region" aria-label="Ranking interativo com rolagem horizontal"><table class="ranking-basic-table"><thead><tr><th>Ordem</th><th>Clube</th><th>Índice</th><th>Km fora</th><th>Poupa</th><th>Pior 5</th><th>Rodadas</th><th>Início 5</th><th>Fim 5</th><th>Km seq.</th><th>Casa 10</th><th>Volta</th><th>Osc.</th><th>Km líq.</th></tr></thead><tbody id="rankingBasicRows"></tbody></table></div>
- <p id="rankingBasicImageStatus" class="sub" role="status" aria-live="polite">Preparando imagem com a ordenação atual…</p><p class="sub">A coluna destacada em vermelho determina a ordenação. Verde: cinco primeiros da ordenação atual. Vermelho: cinco últimos. O Vasco permanece em branco com escudo. PNG e imagem acompanham a seleção; PDF, XLSX e CSV preservam a ordem original.</p>
+ <p id="rankingBasicImageStatus" class="sub" role="status" aria-live="polite">Preparando imagem com a ordenação atual…</p><p class="sub">A coluna destacada em branco suave determina a ordenação. Verde: cinco primeiros da ordenação atual. Vermelho: cinco últimos. O Vasco permanece em branco com escudo. PNG e imagem acompanham a seleção; PDF, XLSX e CSV preservam a ordem original.</p>
  <a id="rankingBasicPreview" class="ranking-basic-preview" href="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png" target="_blank" rel="noopener" aria-label="Abrir imagem do ranking em resolução completa"><img id="rankingBasicPreviewImage" src="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png" alt="Ranking projetado da tabela básica do Brasileirão 2027 com os 20 clubes, índice, deslocamento, dificuldade, legenda e aviso metodológico" width="2800" height="3700" loading="lazy" decoding="async"></a>
  <p class="sub">Toque na imagem para ampliar. Este ranking é uma análise independente, distinta do Ranking Nacional de Clubes oficial da CBF.</p>
 </section><section id="fifaDate2027" class="transfer-window" data-event="fifa" hidden aria-labelledby="fifaDate2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="fifaDate2027Title"></h2><p id="fifaDate2027Period"></p></div></div><strong id="fifaDate2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><section id="womenWorldCup2027" class="transfer-window" data-event="women" hidden aria-labelledby="womenWorldCup2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="womenWorldCup2027Title"></h2><p id="womenWorldCup2027Period"></p></div></div><strong id="womenWorldCup2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><div id="calendar2027Dialog" class="calendar-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="calendar2027Title">
@@ -946,15 +946,14 @@ async function renderRankingBasicImage(rows,sortLabel,orderLabel,groupLabel,sear
  const fields=['index','annual','opti','worst','window','first','last','seqkm','home10','pause','variation','effective'];
  const sortKey=$('rankingBasicSort').value,selectedIndex=fields.indexOf(sortKey);
  const selectedX=x[selectedIndex+2]-13,selectedWidth=(x[selectedIndex+3]||2715)-selectedX-12;
- ctx.fillStyle='#a52b46';ctx.fillRect(selectedX,615,selectedWidth,55);
+ ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(selectedX,615,selectedWidth,55);
  ctx.textBaseline='alphabetic';ctx.font='bold 25px sans-serif';ctx.fillStyle='#c6c1c8';
  labels.forEach((label,i)=>ctx.fillText(label,x[i],655));
  rows.forEach((row,i)=>{
   const y=683+i*69,vasco=row.team==='Vasco da Gama';
   ctx.fillStyle=vasco?'#f7f7f8':row.sortPosition<=5?'#183729':row.sortPosition>=16?'#401d28':'#1a1a1f';
   ctx.fillRect(85,y,2630,64);
-  ctx.fillStyle=vasco?'rgba(165,43,70,.14)':'rgba(242,83,112,.19)';ctx.fillRect(selectedX,y,selectedWidth,64);
-  ctx.fillStyle='#f25370';ctx.fillRect(selectedX,y,3,64);ctx.fillRect(selectedX+selectedWidth-3,y,3,64);
+  ctx.fillStyle=vasco?'rgba(20,21,26,.08)':'rgba(255,255,255,.10)';ctx.fillRect(selectedX,y,selectedWidth,64);
   if(vasco){ctx.strokeStyle='#f7f7f8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(85,y-3);ctx.lineTo(2715,y-3);ctx.moveTo(85,y+66);ctx.lineTo(2715,y+66);ctx.stroke();ctx.drawImage(crest,180,y+3,55,58);}
   ctx.fillStyle=vasco?'#14151a':row.sortPosition<=5?'#86edaf':row.sortPosition>=16?'#f25370':'#fff';
   ctx.font='bold 30px sans-serif';ctx.fillText(String(row.sortPosition).padStart(2,'0'),100,y+43);
@@ -968,7 +967,7 @@ async function renderRankingBasicImage(rows,sortLabel,orderLabel,groupLabel,sear
  ctx.fillStyle='#0c0c10';ctx.fillRect(0,2075,2800,1625);
  ctx.fillStyle='#29252d';ctx.fillRect(85,2110,2630,1035);
  ctx.fillStyle='#f25370';ctx.font='bold 52px sans-serif';ctx.fillText('LEGENDA · O QUE SIGNIFICA CADA COLUNA',130,2180);
- ctx.fillStyle='#f7f7f8';ctx.font='36px sans-serif';ctx.fillText('A coluna destacada em vermelho é a escolhida para ordenar a tabela.',130,2250);
+ ctx.fillStyle='#f7f7f8';ctx.font='36px sans-serif';ctx.fillText('A coluna destacada em branco suave é a escolhida para ordenar a tabela.',130,2250);
  ctx.fillText('Verde: 5 primeiros · Vermelho: 5 últimos · Vasco: branco, em qualquer posição.',130,2305);
  const legend=[
   [['ÍNDICE','Nota combinada do modelo; menor = calendário mais favorável.'],['KM FORA','Idas e voltas estimadas, em linha reta.'],['POUPA','Km que podem ser evitados ao ficar fora entre jogos.'],['PIOR 5','Maior dificuldade média em cinco rodadas seguidas.'],['RODADAS','Início e fim da janela da coluna PIOR 5.'],['INÍCIO 5','Dificuldade média das cinco primeiras rodadas.']],
