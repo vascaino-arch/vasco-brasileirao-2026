@@ -316,6 +316,9 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    await ranking.locator('#rankingBasicSort').selectOption('pause');
    await ranking.locator('#rankingBasicDirection').selectOption('desc');
    assert.match(await ranking.locator('#rankingBasicRows tr').first().innerText(),/Fortaleza/);
+   await page.waitForFunction(()=>document.querySelector('#rankingBasicPreviewImage')?.src.startsWith('blob:')&&document.querySelector('#rankingBasicImageStatus')?.textContent.includes('Volta da pausa'));
+   assert.match(await ranking.locator('#rankingBasicPreviewImage').getAttribute('alt'),/Volta da pausa, Maior primeiro/);
+   assert.match(await ranking.locator('#rankingBasicPng').getAttribute('download'),/pause_desc\.png$/);
    await ranking.locator('#rankingBasicGroup').selectOption('top');
    assert.equal(await ranking.locator('#rankingBasicRows tr').count(),5);
    await ranking.locator('#rankingBasicSearch').fill('Vasco');
