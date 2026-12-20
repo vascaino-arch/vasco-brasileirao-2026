@@ -560,6 +560,19 @@ html[data-device="mobile"][data-orientation="landscape"] .stadium-banner img{
 .ranking-basic-preview{display:block;max-width:1100px;margin:16px auto 0;background:#0c0c10;border:1px solid #49414a;border-radius:10px;overflow:hidden}
 .ranking-basic-preview img{display:block;width:100%;height:auto}
 @media(max-width:760px){.ranking-basic-actions a,.ranking-basic-actions button{flex:1 1 calc(50% - 9px)}.ranking-basic-preview{max-width:100%}}
+
+.ranking-basic-filter{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 10px}
+.ranking-basic-filter label{display:flex;flex:1 1 190px;flex-direction:column;gap:5px;color:#e1dce0;font-size:12px;font-weight:700}
+.ranking-basic-filter select,.ranking-basic-filter input{width:100%;min-height:40px;border:1px solid #5b4a52;border-radius:7px;background:#212127;color:#fff;padding:8px;font:inherit}
+.ranking-basic-table-wrap{max-width:100%;overflow:auto;border:1px solid #53434c;border-radius:9px}
+.ranking-basic-table{width:100%;min-width:1200px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12px}
+.ranking-basic-table th,.ranking-basic-table td{padding:9px 7px;border-bottom:1px solid #39343a;text-align:right;white-space:nowrap}
+.ranking-basic-table th:nth-child(2),.ranking-basic-table td:nth-child(2){text-align:left;font-weight:700}
+.ranking-basic-table thead{background:#262329;color:#e9e5e7}
+.ranking-basic-table tbody tr{background:#1a1a1f;color:#f7f7f8}
+.ranking-basic-table tbody tr.ranking-basic-top{background:#173729;color:#87edaa}
+.ranking-basic-table tbody tr.ranking-basic-bottom{background:#401d28;color:#ff7389}
+.ranking-basic-table tbody tr.ranking-basic-vasco{background:#832139;color:#fff;font-weight:800}
 </style><style id="portal-vasco-table-theme">
 /* Identidade das tabelas: o mesmo fundo branco do Ranking CBF para o Vasco. */
 table tr:is(.vasco,.ranking-vasco,.portal-vasco-row){background:#f3f3f3!important;color:#090a0c!important;font-weight:900}
@@ -636,6 +649,15 @@ table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).z4>td:first-child{border-le
   <a download="Dados_Ranking_Tabela_Basica_2027.csv" href="./assets/ranking-tabela-basica-2027/dados-ranking-2027.csv">↓ Dados (.csv)</a>
  </div>
  <p id="rankingBasicCopyStatus" class="sub" role="status" aria-live="polite"></p>
+ <div class="ranking-basic-filter" aria-label="Filtros e ordenação do ranking">
+  <label>Ordenar por<select id="rankingBasicSort"><option value="index">Índice principal</option><option value="annual">Km fora</option><option value="opti">Poupança potencial</option><option value="worst">Pior sequência de 5</option><option value="window">Rodada da pior sequência</option><option value="first">Primeiras 5</option><option value="last">Últimas 5</option><option value="seqkm">Km em sequências fora</option><option value="home10">Mandos nas últimas 10</option><option value="pause">Volta da pausa</option><option value="variation">Oscilação</option><option value="effective">Km líquido</option></select></label>
+  <label>Ordem<select id="rankingBasicDirection"><option value="asc">Menor primeiro</option><option value="desc">Maior primeiro</option></select></label>
+  <label>Faixa<select id="rankingBasicGroup"><option value="all">Todos os 20 clubes</option><option value="top">5 primeiros no índice</option><option value="middle">Posições 6 a 15</option><option value="bottom">5 últimos no índice</option></select></label>
+  <label>Buscar clube<input id="rankingBasicSearch" type="search" placeholder="Nome do clube" autocomplete="off"></label>
+ </div>
+ <p id="rankingBasicCount" class="sub" role="status" aria-live="polite">Carregando ranking interativo…</p>
+ <div class="ranking-basic-table-wrap" tabindex="0" role="region" aria-label="Ranking interativo com rolagem horizontal"><table class="ranking-basic-table"><thead><tr><th>Ordem</th><th>Clube</th><th>Índice</th><th>Km fora</th><th>Poupa</th><th>Pior 5</th><th>Rodadas</th><th>Início 5</th><th>Fim 5</th><th>Km seq.</th><th>Casa 10</th><th>Volta</th><th>Osc.</th><th>Km líq.</th></tr></thead><tbody id="rankingBasicRows"></tbody></table></div>
+ <p class="sub">A ordenação e os filtros mudam somente esta tabela interativa; os arquivos para download preservam o ranking original do modelo.</p>
  <a class="ranking-basic-preview" href="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png" target="_blank" rel="noopener" aria-label="Abrir imagem do ranking em resolução completa"><img src="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png" alt="Ranking projetado da tabela básica do Brasileirão 2027 com os 20 clubes, índice, deslocamento, dificuldade, legenda e aviso metodológico" width="2800" height="3070" loading="lazy" decoding="async"></a>
  <p class="sub">Toque na imagem para ampliar. Este ranking é uma análise independente, distinta do Ranking Nacional de Clubes oficial da CBF.</p>
 </section><section id="fifaDate2027" class="transfer-window" data-event="fifa" hidden aria-labelledby="fifaDate2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="fifaDate2027Title"></h2><p id="fifaDate2027Period"></p></div></div><strong id="fifaDate2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><section id="womenWorldCup2027" class="transfer-window" data-event="women" hidden aria-labelledby="womenWorldCup2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="womenWorldCup2027Title"></h2><p id="womenWorldCup2027Period"></p></div></div><strong id="womenWorldCup2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><div id="calendar2027Dialog" class="calendar-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="calendar2027Title">
@@ -798,6 +820,7 @@ function renderSeasonNav(){
  '<span class="season-note">Em destaque: '+primarySeason+'</span>';
  const basicRanking=$('rankingTabelaBasica2027');
  if(basicRanking)basicRanking.hidden=!(portalView==='temporada'&&selectedSeason===2027);
+ if(basicRanking&&!basicRanking.hidden)loadRankingBasicInteractive();
  const inlineCalendar=$('calendar2027');
  if(inlineCalendar)inlineCalendar.hidden=!(portalView==='calendario'||(portalView==='temporada'&&selectedSeason===2027&&!calendarCbfReleased()));
  if($('quicknav')?.dataset.mode==='preseason')syncPreseasonQuicknav(true);
@@ -888,6 +911,50 @@ async function loadRankingCbf(force=false){
  }
  renderRankingCbfRows(rankingCbfData,$('rankingCbfSearch')?.value||'');
 }
+let rankingBasicPromise=null,rankingBasicRowsData=null;
+function formatRankingBasic(value,key){
+ if(key==='team')return value;
+ if(key==='index')return (value>=0?'+':'')+Number(value).toFixed(2).replace('.',',');
+ if(['annual','opti','seqkm','effective'].includes(key))return Math.round(value).toLocaleString('pt-BR');
+ if(key==='window')return value+'–'+(value+4);
+ if(['worst','first','last','pause','variation'].includes(key))return Number(value).toFixed(1).replace('.',',');
+ return String(value);
+}
+function renderRankingBasicInteractive(){
+ const body=$('rankingBasicRows');if(!body||!rankingBasicRowsData)return;
+ const sort=$('rankingBasicSort').value,dir=$('rankingBasicDirection').value==='desc'?-1:1;
+ const group=$('rankingBasicGroup').value,query=$('rankingBasicSearch').value.trim().toLocaleLowerCase('pt-BR');
+ const filtered=rankingBasicRowsData.filter(row=>{
+  if(group==='top'&&row.pos>5||group==='middle'&&(row.pos<6||row.pos>15)||group==='bottom'&&row.pos<16)return false;
+  return row.team.toLocaleLowerCase('pt-BR').includes(query);
+ });
+ filtered.sort((a,b)=>dir*(a[sort]-b[sort])||a.pos-b.pos);
+ const keys=['team','index','annual','opti','worst','window','first','last','seqkm','home10','pause','variation','effective'];
+ const frag=document.createDocumentFragment();
+ for(let i=0;i<filtered.length;i++){
+  const row=filtered[i],tr=document.createElement('tr');
+  if(row.team==='Vasco da Gama')tr.className='ranking-basic-vasco';
+  else if(row.pos<=5)tr.className='ranking-basic-top';
+  else if(row.pos>=16)tr.className='ranking-basic-bottom';
+  const order=document.createElement('td');order.textContent=String(i+1);tr.append(order);
+  for(const key of keys){const cell=document.createElement('td');cell.textContent=formatRankingBasic(row[key],key);tr.append(cell);}
+  frag.append(tr);
+ }
+ body.replaceChildren(frag);
+ $('rankingBasicCount').textContent=filtered.length+' clube'+(filtered.length===1?'':'s')+' exibido'+(filtered.length===1?'':'s')+' · ordenado por '+$('rankingBasicSort').selectedOptions[0].textContent.toLowerCase()+'.';
+}
+async function loadRankingBasicInteractive(){
+ if(rankingBasicRowsData){renderRankingBasicInteractive();return;}
+ if(!rankingBasicPromise)rankingBasicPromise=(async()=>{
+  const res=await fetch('./assets/ranking-tabela-basica-2027/ranking-2027.json');
+  if(!res.ok)throw Error('Dados do ranking indisponíveis.');
+  const rows=await res.json();if(!Array.isArray(rows)||rows.length!==20)throw Error('Base incompleta.');
+  rankingBasicRowsData=rows;renderRankingBasicInteractive();
+ })().catch(error=>{$('rankingBasicCount').textContent=error.message;rankingBasicPromise=null;});
+ await rankingBasicPromise;
+}
+document.addEventListener('input',event=>{if(['rankingBasicSort','rankingBasicDirection','rankingBasicGroup','rankingBasicSearch'].includes(event.target?.id))renderRankingBasicInteractive();});
+document.addEventListener('change',event=>{if(['rankingBasicSort','rankingBasicDirection','rankingBasicGroup'].includes(event.target?.id))renderRankingBasicInteractive();});
 document.addEventListener('click',async event=>{
  const button=event.target.closest?.('#rankingBasicCopy');if(!button)return;
  const status=$('rankingBasicCopyStatus');button.disabled=true;

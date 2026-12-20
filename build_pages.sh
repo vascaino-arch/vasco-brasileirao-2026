@@ -6,6 +6,9 @@ cp sao-januario-aerea.jpg public/
 cp calendario-2027.svg contratos.html contratos.js contratos-2027.json contratacoes-saf.json contratacoes-saf.js public/
 cp radar-viagens.html radar-viagens-historico.json public/
 cp analytics-client.js analytics-config.js public/
+cp -r assets public/
+test -s public/assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png
+test -s public/assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.xlsx
 cp -r temporadas public/
 # Mirror the exact FotMob PNGs used by the dashboard into the same Pages origin.
 # No credentials, no third-party proxy, no changes to season data or live scores.
