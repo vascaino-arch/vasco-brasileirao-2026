@@ -326,12 +326,23 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    await page.waitForFunction(()=>document.querySelector('#rankingBasicPreviewImage')?.src.startsWith('blob:')&&document.querySelector('#rankingBasicImageStatus')?.textContent.startsWith('Imagem HD atualizada: Volta da pausa'));
    assert.match(await ranking.locator('#rankingBasicPreviewImage').getAttribute('alt'),/Volta da pausa, Maior primeiro/);
    assert.match(await ranking.locator('#rankingBasicPng').getAttribute('download'),/pause_desc\.png$/);
+   assert.equal(await ranking.locator('.ranking-basic-table thead .ranking-basic-sorted').innerText(),'Volta');
+   assert.equal(await ranking.locator('#rankingBasicRows td.ranking-basic-sorted').count(),20);
+   assert.equal(await ranking.locator('.ranking-basic-table thead .ranking-basic-sorted').getAttribute('aria-sort'),'descending');
+   assert.equal(await ranking.locator('#rankingBasicPreviewImage').evaluate(async img=>{await img.decode();return img.naturalHeight;}),3700);
+   assert.equal(await ranking.locator('#rankingBasicPreviewImage').evaluate(async img=>{
+    const picture=new Image();picture.src=img.src;await picture.decode();
+    const canvas=document.createElement('canvas');canvas.width=2800;canvas.height=3700;
+    const ctx=canvas.getContext('2d');ctx.drawImage(picture,0,0);
+    const [r,g,b]=ctx.getImageData(100,2130,1,1).data;return `${r},${g},${b}`;
+   }),'41,37,45','the enlarged legend panel must be inside the exported PNG');
    await ranking.locator('#rankingBasicSort').selectOption('index');
    await page.waitForFunction(()=>document.querySelector('#rankingBasicImageStatus')?.textContent.startsWith('Imagem HD atualizada: Índice principal'));
    assert.equal(await ranking.locator('#rankingBasicRows tr.ranking-basic-top').count(),5);
    assert.equal(await ranking.locator('#rankingBasicRows tr.ranking-basic-bottom').count(),5);
    assert.match(await ranking.locator('#rankingBasicRows tr').first().innerText(),/Fortaleza/);
    assert.match(await ranking.locator('#rankingBasicRows tr').last().innerText(),/Fluminense/);
+   assert.equal(await ranking.locator('.ranking-basic-table thead .ranking-basic-sorted').innerText(),'Índice');
    await ranking.locator('#rankingBasicSort').selectOption('pause');
    await ranking.locator('#rankingBasicGroup').selectOption('top');
    assert.equal(await ranking.locator('#rankingBasicRows tr').count(),5);
