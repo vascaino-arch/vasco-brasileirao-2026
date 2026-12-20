@@ -645,8 +645,8 @@ table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).z4>td:first-child{border-le
  <h2 id="rankingBasicTitle">Ranking Tabela Básica CBF</h2>
  <p>Projeção independente sobre calendário, adversários e deslocamentos dos 20 clubes. Índice menor representa cenário mais favorável no modelo.</p>
  <div class="ranking-basic-actions" aria-label="Exportar ranking da tabela básica">
-  <a id="rankingBasicPng" class="primary" download="Ranking_Tabela_Basica_2027_HD.png" aria-disabled="true">↓ Imagem HD · 2800 px</a>
-  <button type="button" id="rankingBasicCopy">Copiar imagem</button>
+  <a id="rankingBasicPng" class="primary" download="Ranking_Tabela_Basica_2027_HD.png" aria-disabled="true">↓ PNG HD com legenda</a>
+  <button type="button" id="rankingBasicCopy" disabled>Copiar imagem com legenda</button>
   <a download="Ranking_Tabela_Basica_2027.pdf" href="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.pdf">↓ PDF</a>
   <a download="Ranking_Tabela_Basica_2027.xlsx" href="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.xlsx">↓ Excel (.xlsx)</a>
   <a download="Dados_Ranking_Tabela_Basica_2027.csv" href="./assets/ranking-tabela-basica-2027/dados-ranking-2027.csv">↓ Dados (.csv)</a>
@@ -660,8 +660,8 @@ table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).z4>td:first-child{border-le
  </div>
  <p id="rankingBasicCount" class="sub" role="status" aria-live="polite">Carregando ranking interativo…</p>
  <div class="ranking-basic-table-wrap" tabindex="0" role="region" aria-label="Ranking interativo com rolagem horizontal"><table class="ranking-basic-table"><thead><tr><th>Ordem</th><th>Clube</th><th>Índice</th><th>Km fora</th><th>Poupa</th><th>Pior 5</th><th>Rodadas</th><th>Início 5</th><th>Fim 5</th><th>Km seq.</th><th>Casa 10</th><th>Volta</th><th>Osc.</th><th>Km líq.</th></tr></thead><tbody id="rankingBasicRows"></tbody></table></div>
- <p id="rankingBasicImageStatus" class="sub" role="status" aria-live="polite">Preparando imagem com a ordenação atual…</p><p class="sub">A coluna destacada em branco suave determina a ordenação. Verde: cinco primeiros da ordenação atual. Vermelho: cinco últimos. O Vasco permanece em branco com escudo. PNG e imagem acompanham a seleção; PDF, XLSX e CSV preservam a ordem original.</p>
- <a id="rankingBasicPreview" class="ranking-basic-preview" href="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png" target="_blank" rel="noopener" aria-label="Abrir imagem do ranking em resolução completa"><img id="rankingBasicPreviewImage" src="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png" alt="Ranking projetado da tabela básica do Brasileirão 2027 com os 20 clubes, índice, deslocamento, dificuldade, legenda e aviso metodológico" width="2800" height="3700" loading="lazy" decoding="async"></a>
+ <p id="rankingBasicImageStatus" class="sub" role="status" aria-live="polite">Preparando imagem com a ordenação atual…</p><p class="sub">A coluna destacada em branco suave determina a ordenação. Verde: cinco primeiros da ordenação atual. Vermelho: cinco últimos. O Vasco permanece em branco com escudo. O PNG e a cópia incluem as 12 explicações e seguem a seleção atual. PDF, XLSX e CSV preservam a ordem original.</p>
+ <a id="rankingBasicPreview" class="ranking-basic-preview" aria-disabled="true" target="_blank" rel="noopener" aria-label="Abrir imagem do ranking em resolução completa"><img id="rankingBasicPreviewImage" src="./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png" alt="Ranking projetado da tabela básica do Brasileirão 2027 com os 20 clubes, índice, deslocamento, dificuldade, legenda e aviso metodológico" width="2800" height="3700" loading="lazy" decoding="async"></a>
  <p class="sub">Toque na imagem para ampliar. Este ranking é uma análise independente, distinta do Ranking Nacional de Clubes oficial da CBF.</p>
 </section><section id="fifaDate2027" class="transfer-window" data-event="fifa" hidden aria-labelledby="fifaDate2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="fifaDate2027Title"></h2><p id="fifaDate2027Period"></p></div></div><strong id="fifaDate2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><section id="womenWorldCup2027" class="transfer-window" data-event="women" hidden aria-labelledby="womenWorldCup2027Title"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="womenWorldCup2027Title"></h2><p id="womenWorldCup2027Period"></p></div></div><strong id="womenWorldCup2027Countdown" aria-live="polite"></strong><small>Calendário-base CBF/FIFA 2027</small></section><div id="calendar2027Dialog" class="calendar-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="calendar2027Title">
 <button type="button" class="calendar-dialog__backdrop" data-calendar-close aria-label="Fechar calendário"></button>
@@ -915,23 +915,26 @@ async function loadRankingCbf(force=false){
  renderRankingCbfRows(rankingCbfData,$('rankingCbfSearch')?.value||'');
 }
 let rankingBasicPromise=null,rankingBasicRowsData=null;
-let rankingBasicImageSourcePromise=null,rankingBasicCrestImagePromise=null,rankingBasicRenderPromise=null,rankingBasicCurrentBlob=null,rankingBasicCurrentUrl=null,rankingBasicRenderId=0;
+let rankingBasicImageSourcePromise=null,rankingBasicCrestImagePromise=null,rankingBasicCurrentBlob=null,rankingBasicCurrentUrl=null,rankingBasicRenderId=0;
 function rankingBasicSourceImage(){
  if(!rankingBasicImageSourcePromise)rankingBasicImageSourcePromise=new Promise((resolve,reject)=>{
   const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('A arte original não carregou.'));image.src='./assets/ranking-tabela-basica-2027/ranking-tabela-basica-2027.png';
- });
+ }).catch(error=>{rankingBasicImageSourcePromise=null;throw error;});
  return rankingBasicImageSourcePromise;
 }
 function rankingBasicCrestImage(){
  if(!rankingBasicCrestImagePromise)rankingBasicCrestImagePromise=new Promise((resolve,reject)=>{
   const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('O escudo do Vasco não carregou.'));image.src='./assets/ranking-tabela-basica-2027/escudo-vasco.png';
- });
+ }).catch(error=>{rankingBasicCrestImagePromise=null;throw error;});
  return rankingBasicCrestImagePromise;
 }
-async function renderRankingBasicImage(rows,sortLabel,orderLabel,groupLabel,search){
+async function renderRankingBasicImage(rows,sortKey,direction,sortLabel,orderLabel,groupLabel,search){
  const id=++rankingBasicRenderId,button=$('rankingBasicPng'),status=$('rankingBasicImageStatus');
+ const preview=$('rankingBasicPreview'),image=$('rankingBasicPreviewImage'),copy=$('rankingBasicCopy');
+ rankingBasicCurrentBlob=null;copy.disabled=true;$('rankingBasicCopyStatus').textContent='';
  button.removeAttribute('href');button.setAttribute('aria-disabled','true');
- $('rankingBasicPreview').setAttribute('aria-busy','true');
+ preview.removeAttribute('href');preview.setAttribute('aria-disabled','true');preview.setAttribute('aria-busy','true');
+ try{
  status.textContent='Preparando imagem: '+sortLabel+' · '+orderLabel.toLowerCase()+'…';
  const [source,crest]=await Promise.all([rankingBasicSourceImage(),rankingBasicCrestImage()]);if(id!==rankingBasicRenderId)return;
  const canvas=document.createElement('canvas');canvas.width=2800;canvas.height=3700;
@@ -944,7 +947,7 @@ async function renderRankingBasicImage(rows,sortLabel,orderLabel,groupLabel,sear
  const x=[100,180,650,798,977,1137,1300,1470,1625,1770,1940,2110,2260,2425];
  const labels=['#','CLUBE','ÍNDICE','KM FORA','POUPA','PIOR 5','RODADAS','INÍCIO 5','FIM 5','KM SEQ.','CASA 10','VOLTA','OSCIL.','KM LÍQUIDO'];
  const fields=['index','annual','opti','worst','window','first','last','seqkm','home10','pause','variation','effective'];
- const sortKey=$('rankingBasicSort').value,selectedIndex=fields.indexOf(sortKey);
+ const selectedIndex=fields.indexOf(sortKey);
  const selectedX=x[selectedIndex+2]-13,selectedWidth=(x[selectedIndex+3]||2715)-selectedX-12;
  ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(selectedX,615,selectedWidth,55);
  ctx.textBaseline='alphabetic';ctx.font='bold 25px sans-serif';ctx.fillStyle='#c6c1c8';
@@ -991,11 +994,16 @@ async function renderRankingBasicImage(rows,sortLabel,orderLabel,groupLabel,sear
  canvas.width=canvas.height=0;if(id!==rankingBasicRenderId)return;
  const next=URL.createObjectURL(blob),old=rankingBasicCurrentUrl;
  rankingBasicCurrentBlob=blob;rankingBasicCurrentUrl=next;
- const preview=$('rankingBasicPreview'),image=$('rankingBasicPreviewImage');preview.href=next;image.src=next;
+ preview.href=next;preview.removeAttribute('aria-disabled');image.src=next;
  image.alt='Ranking da tabela básica 2027. Ordenação atual: '+sortLabel+', '+orderLabel+'. '+rows.length+' clubes exibidos.';
- button.href=next;button.download='Ranking_Tabela_Basica_2027_'+$('rankingBasicSort').value+'_'+$('rankingBasicDirection').value+'.png';button.removeAttribute('aria-disabled');preview.removeAttribute('aria-busy');
+ button.href=next;button.download='Ranking_Tabela_Basica_2027_'+sortKey+'_'+direction+'.png';button.removeAttribute('aria-disabled');preview.removeAttribute('aria-busy');copy.disabled=false;
  status.textContent='Imagem HD atualizada: '+sortLabel+' · '+orderLabel.toLowerCase()+' · '+rows.length+' clubes.';
  if(old)URL.revokeObjectURL(old);
+ }catch(error){
+  if(id!==rankingBasicRenderId)return;
+  preview.removeAttribute('aria-busy');
+  status.textContent=error.message||'Falha ao preparar a imagem.';
+ }
 }
 
 function formatRankingBasic(value,key){
@@ -1031,7 +1039,7 @@ function renderRankingBasicInteractive(){
  }
  body.replaceChildren(frag);
  $('rankingBasicCount').textContent=filtered.length+' clube'+(filtered.length===1?'':'s')+' exibido'+(filtered.length===1?'':'s')+' · ordenado por '+$('rankingBasicSort').selectedOptions[0].textContent.toLowerCase()+'.';
- rankingBasicRenderPromise=renderRankingBasicImage(filtered,$('rankingBasicSort').selectedOptions[0].textContent,$('rankingBasicDirection').selectedOptions[0].textContent,$('rankingBasicGroup').selectedOptions[0].textContent,$('rankingBasicSearch').value.trim()).catch(error=>{$('rankingBasicImageStatus').textContent=error.message||'Falha ao preparar a imagem.';});
+ renderRankingBasicImage(filtered,sort,$('rankingBasicDirection').value,$('rankingBasicSort').selectedOptions[0].textContent,$('rankingBasicDirection').selectedOptions[0].textContent,$('rankingBasicGroup').selectedOptions[0].textContent,$('rankingBasicSearch').value.trim());
 }
 async function loadRankingBasicInteractive(){
  if(rankingBasicRowsData){renderRankingBasicInteractive();return;}
@@ -1048,16 +1056,15 @@ document.addEventListener('change',event=>{if(['rankingBasicSort','rankingBasicD
 document.addEventListener('click',event=>{if(event.target.closest?.('#rankingBasicPng[aria-disabled="true"]'))event.preventDefault();});
 document.addEventListener('click',async event=>{
  const button=event.target.closest?.('#rankingBasicCopy');if(!button)return;
- const status=$('rankingBasicCopyStatus');button.disabled=true;
+ const status=$('rankingBasicCopyStatus'),revision=rankingBasicRenderId;button.disabled=true;
  try{
-  if(rankingBasicRenderPromise)await rankingBasicRenderPromise;
   const blob=rankingBasicCurrentBlob;
   if(!blob)throw Error('A imagem atual ainda não está pronta. Aguarde e tente novamente.');
-  if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Este navegador não permite copiar imagens. Use “Imagem HD”.');
+  if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Este navegador não permite copiar imagens. Use “PNG HD com legenda”.');
   await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
-  status.textContent='Imagem copiada. Agora é só colar onde desejar.';
- }catch(error){status.textContent=error.message||'Não foi possível copiar. Baixe a imagem HD.';}
- finally{button.disabled=false;}
+  if(revision===rankingBasicRenderId)status.textContent='Imagem com legenda copiada. Agora é só colar onde desejar.';
+ }catch(error){if(revision===rankingBasicRenderId)status.textContent=error.message||'Não foi possível copiar. Baixe a imagem HD.';}
+ finally{if(revision===rankingBasicRenderId)button.disabled=!rankingBasicCurrentBlob;}
 });
 function toggleRankingCbf(){if(homepageRanking||portalView==='ranking'){const panel=$('rankingCbfPanel');panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});return;}location.href=seasonUrl(activeSeason,'ranking');}
 document.addEventListener('click',e=>{if(e.target.closest?.('#rankingCbfToggle')){e.preventDefault();toggleRankingCbf();return;}if(e.target.closest?.('#rankingCbfRefresh')){e.preventDefault();loadRankingCbf(true);return;}if(e.target.closest?.('#calendar2027Open')){e.preventDefault();if(calendarCbfReleased())location.href=portalView==='calendario'?seasonUrl(2027):seasonUrl(2027,'calendario');}});
@@ -2077,7 +2084,8 @@ function installPortalImageExports(){
  const coach=$('coachPerformance');if(coach&&!coach.hidden)for(const card of coach.querySelectorAll('section'))if(card.querySelector('table'))add(card,card.querySelector('h3')?.textContent||'Treinador',card.querySelector('h3')?.nextElementSibling);
  // Export each independent table when the enclosing panel has multiple tables.
  for(const table of document.querySelectorAll('table')){
-  if(table.closest('.portal-image-export-root,#classificacao,#coachPerformance')||!table.getBoundingClientRect().width)continue;
+  // The dedicated ranking export includes the glossary; never offer a bare table image.
+  if(table.closest('.portal-image-export-root,#classificacao,#coachPerformance,#rankingTabelaBasica2027')||!table.getBoundingClientRect().width)continue;
   const panel=table.closest('section.panel');if(!panel||panel.hidden)continue;
   const wrap=table.closest('.scroll')||table;
   const title=(wrap.previousElementSibling?.matches('h2,h3')?wrap.previousElementSibling.textContent:table.querySelector('caption')?.textContent)||((panel.querySelector('h2')?.textContent||'Tabela')+' · '+([...panel.querySelectorAll('table')].indexOf(table)+1));

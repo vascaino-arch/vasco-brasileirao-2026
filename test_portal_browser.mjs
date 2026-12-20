@@ -330,12 +330,51 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal(await ranking.locator('#rankingBasicRows td.ranking-basic-sorted').count(),20);
    assert.equal(await ranking.locator('.ranking-basic-table thead .ranking-basic-sorted').getAttribute('aria-sort'),'descending');
    assert.equal(await ranking.locator('#rankingBasicPreviewImage').evaluate(async img=>{await img.decode();return img.naturalHeight;}),3700);
-   assert.equal(await ranking.locator('#rankingBasicPreviewImage').evaluate(async img=>{
-    const picture=new Image();picture.src=img.src;await picture.decode();
-    const canvas=document.createElement('canvas');canvas.width=2800;canvas.height=3700;
-    const ctx=canvas.getContext('2d');ctx.drawImage(picture,0,0);
-    const [r,g,b]=ctx.getImageData(100,2130,1,1).data;return `${r},${g},${b}`;
-   }),'41,37,45','the enlarged legend panel must be inside the exported PNG');
+   assert.equal(await ranking.locator('.image-export-actions').count(),0,'the bare table must not get duplicate PNG controls');
+   await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+   const [download]=await Promise.all([page.waitForEvent('download'),ranking.locator('#rankingBasicPng').click()]);
+   assert.match(download.suggestedFilename(),/pause_desc\.png$/);
+   const downloaded=readFileSync(await download.path()).toString('base64');
+   await ranking.locator('#rankingBasicCopy').click();
+   await page.waitForFunction(()=>document.getElementById('rankingBasicCopyStatus').textContent.startsWith('Imagem com legenda copiada'));
+   const pngChecks=await page.evaluate(async base64=>{
+    const copiedItems=await navigator.clipboard.read();
+    const clipboard=copiedItems.find(item=>item.types.includes('image/png'));
+    if(!clipboard)throw Error('O botão não gravou um PNG na área de transferência.');
+    const downloaded=await (await fetch('data:image/png;base64,'+base64)).blob();
+    async function inspect(blob){
+     const bitmap=await createImageBitmap(blob),canvas=new OffscreenCanvas(bitmap.width,bitmap.height);
+     const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();
+     function hasInk(x,y,w,h){
+      const pixels=ctx.getImageData(x,y,w,h).data;let count=0;
+      for(let i=0;i<pixels.length;i+=4)if(pixels[i]>190&&pixels[i+1]>185&&pixels[i+2]>185)count++;
+      return count>180;
+     }
+     const definitions=[130,1430].flatMap(x=>Array.from({length:6},(_,i)=>hasInk(x,2412+i*122,1220,42)));
+     return {size:[canvas.width,canvas.height],definitions,disclaimer:hasInk(120,3408,2530,82)};
+    }
+    return await Promise.all([inspect(downloaded),inspect(await clipboard.getType('image/png'))]);
+   },downloaded);
+   for(const result of pngChecks){
+    assert.deepEqual(result.size,[2800,3700]);
+    assert.equal(result.definitions.length,12);
+    assert.ok(result.definitions.every(Boolean),'all twelve definition lines must be visible in both actual exports');
+    assert.equal(result.disclaimer,true);
+   }
+   // A late canvas failure must not leave the preceding selection available to copy or download.
+   await page.evaluate(()=>{
+    window.previousRankingToBlob=HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob=function(callback,...args){
+     if(this.width===2800&&this.height===3700){queueMicrotask(()=>callback(null));return;}
+     return window.previousRankingToBlob.call(this,callback,...args);
+    };
+   });
+   await ranking.locator('#rankingBasicSort').selectOption('annual');
+   await page.waitForFunction(()=>document.getElementById('rankingBasicImageStatus').textContent.includes('Não foi possível gerar o PNG.'));
+   assert.equal(await ranking.locator('#rankingBasicPng').getAttribute('href'),null);
+   assert.equal(await ranking.locator('#rankingBasicPreview').getAttribute('href'),null);
+   assert.equal(await ranking.locator('#rankingBasicCopy').isDisabled(),true);
+   await page.evaluate(()=>{HTMLCanvasElement.prototype.toBlob=window.previousRankingToBlob;delete window.previousRankingToBlob;});
    await ranking.locator('#rankingBasicSort').selectOption('index');
    await page.waitForFunction(()=>document.querySelector('#rankingBasicImageStatus')?.textContent.startsWith('Imagem HD atualizada: Índice principal'));
    assert.equal(await ranking.locator('#rankingBasicRows tr.ranking-basic-top').count(),5);
