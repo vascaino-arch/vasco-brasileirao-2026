@@ -956,7 +956,23 @@ async function renderRankingBasicImage(rows,sortLabel,orderLabel,groupLabel,sear
   fields.forEach((field,j)=>ctx.fillText(formatRankingBasic(row[field],field),x[j+2],y+43));
  });
  if(!rows.length){ctx.fillStyle='#fff';ctx.font='34px sans-serif';ctx.fillText('Nenhum clube corresponde aos filtros selecionados.',100,753);}
- ctx.fillStyle='#c6c1c8';ctx.font='24px sans-serif';ctx.fillText('Cores seguem a ordenação atual: cinco primeiros em verde, cinco últimos em vermelho; Vasco em branco.',85,2678);
+ // Rebuild the image legend so the downloaded and copied PNG is self-explanatory.
+ ctx.fillStyle='#0c0c10';ctx.fillRect(80,2080,2640,663);
+ ctx.fillStyle='#29252d';ctx.fillRect(85,2100,2630,568);
+ ctx.fillStyle='#f25370';ctx.font='bold 35px sans-serif';ctx.fillText('COMO LER ESTA TABELA',115,2155);
+ ctx.fillStyle='#f7f7f8';ctx.font='26px sans-serif';ctx.fillText('A posição (#) e as cores acompanham o índice escolhido acima; o valor do ÍNDICE PRINCIPAL não muda.',115,2200,2560);
+ ctx.fillText('Verde = 5 primeiros da ordenação atual; vermelho = 5 últimos; Vasco = branco, em qualquer posição.',115,2237,2560);
+ const legend=[
+  [['ÍNDICE','Nota combinada do modelo; menor = calendário mais favorável.'],['KM FORA','Idas e voltas estimadas, em linha reta.'],['POUPA','Km que podem ser evitados ao ficar fora entre jogos.'],['PIOR 5','Maior dificuldade média em cinco rodadas seguidas.'],['RODADAS','Início e fim da janela da coluna PIOR 5.'],['INÍCIO 5','Dificuldade média das cinco primeiras rodadas.']],
+  [['FIM 5','Dificuldade média das cinco últimas rodadas.'],['KM SEQ.','Distância nas sequências com dois ou mais jogos fora.'],['CASA 10','Número de mandos nas dez rodadas finais.'],['VOLTA','Dificuldade média das rodadas 20 a 24.'],['OSCIL.','Variação da dificuldade entre blocos de cinco jogos.'],['KM LÍQUIDO','Km fora menos a poupança potencial.']]
+ ];
+ legend.forEach((column,c)=>column.forEach(([label,meaning],i)=>{
+  const left=c?1410:115,y=2305+i*53;
+  ctx.fillStyle='#f25370';ctx.font='bold 26px sans-serif';ctx.fillText(label,left,y);
+  ctx.fillStyle='#f7f7f8';ctx.font='24px sans-serif';ctx.fillText(meaning,left+190,y,c?1080:1085);
+ }));
+ ctx.fillStyle='#c6c1c8';ctx.font='24px sans-serif';ctx.fillText('Dificuldade = pontos do adversário em 2026 (+10 fora); promovidos = 44 pontos. Deslocamentos e poupança são estimativas.',115,2642,2550);
+ ctx.fillText('Índice principal = combinação ponderada dos fatores da tabela. O modelo é independente e não é o ranking oficial da CBF.',85,2710,2600);
  const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(Error('Não foi possível gerar o PNG.')),'image/png'));
  canvas.width=canvas.height=0;if(id!==rankingBasicRenderId)return;
  const next=URL.createObjectURL(blob),old=rankingBasicCurrentUrl;
