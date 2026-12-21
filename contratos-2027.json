@@ -4494,12 +4494,14 @@
       "end": "2026-12-31",
       "position": "Lateral-esquerdo",
       "type": "observação de retorno",
-      "status": "referência não verificada",
+      "status": "vínculo no BIRA confirmado; natureza do retorno não esclarecida",
       "sources": [
         "image",
-        "riq"
+        "riq",
+        "bira",
+        "vascoRiquelme2022"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "note": "A referência histórica de retorno enviada pelo usuário permanece sem natureza esclarecida. O vínculo profissional com o Vasco até 31/12/2026 consta no BIRA/FERJ (ato gerado em 24/08/2026, consultado em 21/12/2026). Consulte o registro principal em Contratos; não há transferência ao CRB confirmada nesta consulta.",
       "positionSources": [
         "riq"
       ],
@@ -4508,7 +4510,7 @@
         "dobRiquelme"
       ],
       "birthDate": "2002-08-28",
-      "ageChecked": "2026-12-05",
+      "ageChecked": "2026-12-21",
       "fullName": "Riquelme de Carvalho Araujo Viana",
       "aliases": [
         "Riquelme",
