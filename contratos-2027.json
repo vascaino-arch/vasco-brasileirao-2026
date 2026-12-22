@@ -983,6 +983,24 @@
       "url": "https://m.supervasco.com/noticias/cria-do-vasco-acerta-com-o-atletico-go-462300.html",
       "checked": "2026-12-22",
       "status": "Noticia anúncio de Ray Breno pelo Atlético-GO para 2027 (cita vínculo com o Vasco até 2028 e 11 jogos pelo Juventude em 2026). Sem confirmação de rescisão, modalidade (definitivo ou empréstimo) ou registro BIRA/BID nesta consulta."
+    },
+    "geRayAtleticoGO2212": {
+      "label": "GE — acerto de Ray Breno com o Atlético-GO (22/12/2026)",
+      "url": "https://ge.globo.com/go/futebol/times/atletico-go/noticia/2026/12/22/atletico-go-acerta-contratacao-de-volante-bruno-matias-e-meia-ray-breno.ghtml",
+      "checked": "2026-12-22",
+      "status": "Noticia acerto em definitivo para 2027; o Atlético-GO precisa resolver o transfer ban para registrar os reforços. Informação jornalística, não registro de transferência."
+    },
+    "esporteGoianoRay2212": {
+      "label": "Esporte Goiano — negociação de Ray Breno (22/12/2026)",
+      "url": "https://esportegoiano.com.br/volante-ex-chapecoense-meia-juventude-devem-reforcar-atletico-2027/",
+      "checked": "2026-12-22",
+      "status": "Noticia negociação avançada por empréstimo; diverge do GE quanto à modalidade."
+    },
+    "biraRay2212": {
+      "label": "BIRA/FERJ — Ray Breno, consulta profissional do Vasco (22/12/2026)",
+      "url": "https://servicos.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
+      "checked": "2026-12-22",
+      "status": "Linha de Ray Breno Silva Valentim, CBF 695470, registro 215426P. Ato de 07/01/2026, observação de empréstimo à Federação do Rio Grande do Sul de 26/12/2025 a 30/11/2026. A linha não confirma prazo final do vínculo com o Vasco, baixa ou registro no Atlético-GO."
     }
   },
   "rows": [
@@ -4437,9 +4455,12 @@
         "ray",
         "lanceRayReturn2026",
         "lanceRayVeres2026",
-        "supervascoRayAtleticoGO"
+        "supervascoRayAtleticoGO",
+        "geRayAtleticoGO2212",
+        "esporteGoianoRay2212",
+        "biraRay2212"
       ],
-      "note": "GE (01/08/2023) noticiou renovação até 2028 (sem detalhar o mês na frase principal; resumos de 2023 também mencionam agosto de 2028), com multa para o exterior de 40 milhões de euros. Reportagens do Lance! em 2026 informam contrato até dezembro de 2028 (dia 31 convencionado para fim de ano); registro BIRA/BID pendente. Emprestado a Pouso Alegre-MG e Nova Iguaçu-RJ em 2025 e ao Juventude-RS em 2026 (11 jogos na campanha de acesso à Série A). Em setembro de 2026 recebeu proposta do Veres Rivne (Ucrânia). Em dezembro de 2026 o SuperVasco noticiou anúncio pelo Atlético-GO para 2027, sem detalhar modalidade (empréstimo ou definitivo) nem confirmar rescisão/registro no BIRA/BID; mantido na contagem até eventual baixa formal.",
+      "note": "GE (01/08/2023) noticiou renovação até 2028 (sem detalhar o mês na frase principal; resumos de 2023 também mencionam agosto de 2028), com multa para o exterior de 40 milhões de euros. Reportagens do Lance! em 2026 informam contrato até dezembro de 2028 (dia 31 convencionado para fim de ano); registro BIRA/BID pendente. Emprestado a Pouso Alegre-MG e Nova Iguaçu-RJ em 2025 e ao Juventude-RS em 2026 (11 jogos na campanha de acesso à Série A). Em setembro de 2026 recebeu proposta do Veres Rivne (Ucrânia). Em dezembro de 2026 o SuperVasco noticiou anúncio pelo Atlético-GO para 2027, sem detalhar modalidade (empréstimo ou definitivo) nem confirmar rescisão/registro no BIRA/BID; mantido na contagem até eventual baixa formal. GE (22/12/2026) noticia acerto em definitivo com o Atlético-GO, com registro condicionado à resolução de transfer ban; Esporte Goiano, na mesma data, fala em negociação por empréstimo. Modalidade divergente e baixa/registro pendentes de confirmação oficial. BIRA/FERJ consultado em 22/12/2026 exibe empréstimo à Federação do Rio Grande do Sul de 26/12/2025 a 30/11/2026 (CBF 695470, registro 215426P, ato de 07/01/2026), sem confirmar novo destino nem o fim do vínculo com o Vasco.",
       "positionSources": [
         "geRay2023",
         "ray"
@@ -4461,8 +4482,8 @@
       "nationality": "Brasil",
       "returnFromLoan2027": true,
       "loanedOutAt2026": true,
-      "loanStatus2027": "Empréstimo ao Juventude encerrado ao fim de 2026; anúncio pelo Atlético-GO para 2027 noticiado em dezembro de 2026 (modalidade/registro BIRA/BID pendentes).",
-      "contractSituation2027": "Contrato com o Vasco até 2028 (dezembro de 2028 segundo o Lance! em 2026; multa de € 40 milhões segundo o GE em 2023). Retorno do Juventude noticiado ao fim de 2026 e anúncio pelo Atlético-GO para 2027 noticiado pelo SuperVasco; modalidade e registro BIRA/BID pendentes."
+      "loanStatus2027": "BIRA/FERJ registra o período do empréstimo ao RS até 30/11/2026. Acerto com Atlético-GO noticiado em 22/12; fontes divergem sobre modalidade e registro ainda pendente.",
+      "contractSituation2027": "Prazo com o Vasco até 2028 noticiado (dezembro de 2028 segundo o Lance! em 2026; 31/12 convenção, sem prazo registral confirmado). Retorno do Juventude e acerto com Atlético-GO noticiados; GE informa definitivo, Esporte Goiano menciona empréstimo. Modalidade, baixa e novo registro ainda pendentes."
     }
   ],
   "returns": [
@@ -4812,16 +4833,19 @@
       "start": "2025-12-26",
       "end": "2026-11-30",
       "position": "Meia",
-      "type": "empréstimo encerrado em 2026",
-      "status": "retorno noticiado; novo destino noticiado (Atlético-GO)",
+      "type": "empréstimo com período encerrado em 2026",
+      "status": "período previsto no BIRA até 30/11/2026; acerto noticiado (Atlético-GO), modalidade e registro pendentes",
       "sources": [
         "image",
         "ray",
         "geRay2023",
         "lanceRayReturn2026",
-        "supervascoRayAtleticoGO"
+        "supervascoRayAtleticoGO",
+        "geRayAtleticoGO2212",
+        "esporteGoianoRay2212",
+        "biraRay2212"
       ],
-      "note": "Emprestado ao Juventude para 2026 (após empréstimos a Pouso Alegre-MG e Nova Iguaçu-RJ em 2025). Retorno ao Vasco noticiado pelo Lance! ao fim de 2026; vínculo com o Vasco até 2028 (dezembro de 2028 segundo o Lance!, multa de € 40 milhões segundo o GE de 01/08/2023). Em dezembro de 2026 o SuperVasco noticiou anúncio pelo Atlético-GO para 2027, sem detalhar modalidade nem confirmar registro BIRA/BID.",
+      "note": "Emprestado ao Juventude para 2026 (após empréstimos a Pouso Alegre-MG e Nova Iguaçu-RJ em 2025). Retorno ao Vasco noticiado pelo Lance! ao fim de 2026; vínculo com o Vasco até 2028 (dezembro de 2028 segundo o Lance!, multa de € 40 milhões segundo o GE de 01/08/2023). Em dezembro de 2026 o SuperVasco noticiou anúncio pelo Atlético-GO para 2027, sem detalhar modalidade nem confirmar registro BIRA/BID. GE (22/12/2026) noticia acerto em definitivo com o Atlético-GO, com registro condicionado à resolução de transfer ban; Esporte Goiano, na mesma data, fala em negociação por empréstimo. Modalidade divergente e baixa/registro pendentes de confirmação oficial. BIRA/FERJ consultado em 22/12/2026 exibe empréstimo à Federação do Rio Grande do Sul de 26/12/2025 a 30/11/2026 (CBF 695470, registro 215426P, ato de 07/01/2026), sem confirmar novo destino nem o fim do vínculo com o Vasco.",
       "positionSources": [
         "ray",
         "geRay2023"
@@ -5132,6 +5156,10 @@
     {
       "date": "2026-12-22",
       "note": "Ray Breno incluído na relação principal (89 registros): meia revelado na base, renovação até 2028 com multa de € 40 milhões segundo GE (01/08/2023); Lance! em 2026 informa dezembro de 2028 (dia 31 convencionado para fim de ano, divergência com resumos de 2023 que citam agosto de 2028 registrada). Passagens por Pouso Alegre-MG e Nova Iguaçu-RJ (2025), Juventude-RS (2026) e anúncio pelo Atlético-GO para 2027 noticiado pelo SuperVasco registrados; modalidade e baixa/registro no BIRA/BID pendentes. Registro correspondente na seção de empréstimos atualizado."
+    },
+    {
+      "date": "2026-12-22",
+      "note": "Ray Breno: consulta BIRA/FERJ confirma período de empréstimo à Federação do RS até 30/11/2026, sem confirmar fim do vínculo vascaíno ou baixa. GE noticia acerto definitivo com Atlético-GO condicionado à resolução de transfer ban; Esporte Goiano noticia empréstimo. Mantido o prazo jornalístico anterior, pendentes modalidade e registro oficiais."
     }
   ],
   "ageChecked": "2026-12-06"
