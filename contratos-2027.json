@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-21",
-  "coverage": "89 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza, Lyncon, Yuri Domingues, Allan Santos, Rodrigo Júnior e Riquelme de Carvalho Araújo Viana, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
+  "checked": "2026-12-19",
+  "coverage": "89 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza, Lyncon, Yuri Domingues, Allan Santos, Rodrigo Júnior e Ray Breno, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
       "label": "BIRA FERJ — Vasco da Gama SAF, categoria profissional",
-      "url": "https://servicos.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
-      "checked": "2026-12-21",
-      "status": "Conferência geral direta em 17/12/2026: 76 datas de fim coincidem com o painel e 3 registros mostram datas anteriores. Verificação pontual de Lucas de Andrade Serra em 18/12/2026: o BIRA ainda exibia 28/01/2028; a renovação anunciada até dezembro de 2030 não havia aparecido. Conferência geral direta em 19/12/2026: 82 dos 85 atletas da base anterior identificados; três sem correspondência direta (Walace Falcão, Juan Sforza e Lyncon), sem inferir ausência de vínculo. Novo registro de Pablo até 31/12/2028; prazos de Paulinho, Léo Jardim e Ramon Rique confirmados; três contratos profissionais da base incluídos. Lucas Andrade permanece com ato anterior até 28/01/2028. Conferência direta em 21/12/2026: Lucas de Andrade Serra ainda tem ato de 02/09/2025 até 28/01/2028; Riquelme de Carvalho Araújo Viana tem registro gerado em 24/08/2026 até 31/12/2026. Nenhum ato posterior a 18/12/2026 apareceu na relação profissional consultada."
+      "url": "https://www.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
+      "checked": "2026-12-19",
+      "status": "Conferência geral direta em 17/12/2026: 76 datas de fim coincidem com o painel e 3 registros mostram datas anteriores. Verificação pontual de Lucas de Andrade Serra em 18/12/2026: o BIRA ainda exibia 28/01/2028; a renovação anunciada até dezembro de 2030 não havia aparecido. Conferência geral direta em 19/12/2026: 82 dos 85 atletas da base anterior identificados; três sem correspondência direta (Walace Falcão, Juan Sforza e Lyncon), sem inferir ausência de vínculo. Novo registro de Pablo até 31/12/2028; prazos de Paulinho, Léo Jardim e Ramon Rique confirmados; três contratos profissionais da base incluídos. Lucas Andrade permanece com ato anterior até 28/01/2028."
     },
     "image": {
       "label": "Relação Atenção Vascaínos enviada pelo usuário",
@@ -960,23 +960,29 @@
       "checked": "2026-12-19",
       "status": "Anúncio atribuído a Vasco Base, até agosto de 2029; dia exato consta no BIRA."
     },
-    "vascoRiquelme2022": {
-      "label": "Vasco — renovação de Riquelme até dezembro de 2026",
-      "url": "https://vasco.com.br/vasco/vasco-renova-contrato-de-riquelme-ate-2026/",
-      "checked": "2026-12-21",
-      "status": "Anúncio do clube à época; registro atual conferido separadamente no BIRA."
+    "geRay2023": {
+      "label": "GE — renovação do meia Ray Breno, 01/08/2023",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2023/08/01/vasco-vai-renovar-contrato-do-meia-ray-veja-multa-e-mais-detalhes.ghtml",
+      "checked": "2026-12-22",
+      "status": "Informa renovação até 2028 (sem detalhar o mês na frase principal), vínculo anterior até agosto de 2024 e multa para o exterior de 40 milhões de euros. Registro BIRA/BID não verificado."
     },
-    "crbFutebol2112": {
-      "label": "CRB — comunicados de futebol",
-      "url": "https://www.crboficial.com.br/futebol",
-      "checked": "2026-12-21",
-      "status": "Sem anúncio de Riquelme encontrado na página consultada; não comprova ausência de negociação."
+    "lanceRayReturn2026": {
+      "label": "Lance! — retorno de Ray Breno após empréstimo ao Juventude",
+      "url": "https://www.lance.com.br/vasco/promessa-da-base-retorna-ao-vasco-apos-periodo-emprestado-ao-juventude.html",
+      "checked": "2026-12-22",
+      "status": "Relata retorno após empréstimo ao Juventude, contrato com o Vasco até dezembro de 2028 e multa rescisória de 40 milhões de euros (cerca de R$ 250 milhões). Informação jornalística; não comprova registro BIRA/BID."
     },
-    "supervascoRiquelme2112": {
-      "label": "SuperVasco — acerto com CRB noticiado, 21/12/2026",
-      "url": "https://www.supervasco.com/noticias/com-contrato-acabando-riquelme-deixa-o-vasco-e-acerta-com-o-crb-462270.html",
-      "checked": "2026-12-21",
-      "status": "URL informada por Juan; acesso à reportagem indisponível nesta consulta. Informação jornalística não é anúncio oficial nem registro."
+    "lanceRayVeres2026": {
+      "label": "Lance! — proposta do Veres Rivne (Ucrânia) por Ray Breno",
+      "url": "https://www.lance.com.br/vasco/jogador-pelo-vasco-ao-juventude-ray-breno-recebe-proposta-de-time-ucraniano.html",
+      "checked": "2026-12-22",
+      "status": "Relata proposta de clube ucraniano durante o empréstimo ao Juventude; reforça vínculo com o Vasco até o fim de 2028 e multa de 40 milhões de euros."
+    },
+    "supervascoRayAtleticoGO": {
+      "label": "SuperVasco — anúncio de Ray Breno no Atlético-GO para 2027",
+      "url": "https://m.supervasco.com/noticias/cria-do-vasco-acerta-com-o-atletico-go-462300.html",
+      "checked": "2026-12-22",
+      "status": "Noticia anúncio de Ray Breno pelo Atlético-GO para 2027 (cita vínculo com o Vasco até 2028 e 11 jogos pelo Juventude em 2026). Sem confirmação de rescisão, modalidade (definitivo ou empréstimo) ou registro BIRA/BID nesta consulta."
     }
   },
   "rows": [
@@ -1984,7 +1990,7 @@
         "ml20",
         "bira"
       ],
-      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19 e 21/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
+      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18 e 19/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
       "positionSources": [
         "ml20"
       ],
@@ -2006,7 +2012,7 @@
       "nationalityCode": "BR",
       "nationality": "Brasil",
       "bira": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-19",
         "registeredEnd": "2028-01-28",
         "recordGenerated": "2025-09-02",
         "recordType": "Termo Aditivo",
@@ -4421,41 +4427,42 @@
       }
     },
     {
-      "name": "Riquelme",
-      "position": "Lateral-esquerdo",
-      "end": "2026-12-31",
-      "type": "vínculo",
-      "status": "prazo confirmado no BIRA; possível saída noticiada, sem transferência confirmada",
+      "name": "Ray Breno",
+      "position": "Meia",
+      "end": "2028-12-31",
+      "type": "vínculo profissional; retorno de empréstimo",
+      "status": "cruzamento parcial",
       "sources": [
-        "vascoRiquelme2022",
-        "bira",
-        "crbFutebol2112",
-        "supervascoRiquelme2112"
+        "geRay2023",
+        "ray",
+        "lanceRayReturn2026",
+        "lanceRayVeres2026",
+        "supervascoRayAtleticoGO"
       ],
-      "note": "Vasco anunciou vínculo até dezembro de 2026. BIRA/FERJ: 31/12/2026, registro gerado em 24/08/2026, consultado em 21/12/2026. Notícia de 21/12 relatou acerto com o CRB e viagem para assinatura; não foi localizado anúncio oficial dos clubes nem ato de transferência nesta consulta. Não confundir com Riquelme Avellar da Silva Fortes.",
-      "birthDate": "2002-08-28",
+      "note": "GE (01/08/2023) noticiou renovação até 2028 (sem detalhar o mês na frase principal; resumos de 2023 também mencionam agosto de 2028), com multa para o exterior de 40 milhões de euros. Reportagens do Lance! em 2026 informam contrato até dezembro de 2028 (dia 31 convencionado para fim de ano); registro BIRA/BID pendente. Emprestado a Pouso Alegre-MG e Nova Iguaçu-RJ em 2025 e ao Juventude-RS em 2026 (11 jogos na campanha de acesso à Série A). Em setembro de 2026 recebeu proposta do Veres Rivne (Ucrânia). Em dezembro de 2026 o SuperVasco noticiou anúncio pelo Atlético-GO para 2027, sem detalhar modalidade (empréstimo ou definitivo) nem confirmar rescisão/registro no BIRA/BID; mantido na contagem até eventual baixa formal.",
+      "positionSources": [
+        "geRay2023",
+        "ray"
+      ],
+      "birthDate": "2004-08-31",
       "ageSources": [
-        "dobRiquelme"
+        "dobRayBreno"
       ],
-      "ageChecked": "2026-12-21",
-      "fullName": "Riquelme de Carvalho Araujo Viana",
+      "ageChecked": "2026-12-05",
+      "fullName": "Ray Breno Silva Valentim",
       "aliases": [
-        "Riquelme"
+        "Ray Breno"
       ],
       "nameSources": [
-        "vascoRiquelme2022",
-        "bira"
+        "nameRayBreno"
       ],
-      "preferredAlias": "Riquelme",
+      "preferredAlias": "Ray Breno",
       "nationalityCode": "BR",
       "nationality": "Brasil",
-      "bira": {
-        "checked": "2026-12-21",
-        "registeredEnd": "2026-12-31",
-        "recordGenerated": "2026-08-24",
-        "recordType": "Registro",
-        "agreesWithPanel": true
-      }
+      "returnFromLoan2027": true,
+      "loanedOutAt2026": true,
+      "loanStatus2027": "Empréstimo ao Juventude encerrado ao fim de 2026; anúncio pelo Atlético-GO para 2027 noticiado em dezembro de 2026 (modalidade/registro BIRA/BID pendentes).",
+      "contractSituation2027": "Contrato com o Vasco até 2028 (dezembro de 2028 segundo o Lance! em 2026; multa de € 40 milhões segundo o GE em 2023). Retorno do Juventude noticiado ao fim de 2026 e anúncio pelo Atlético-GO para 2027 noticiado pelo SuperVasco; modalidade e registro BIRA/BID pendentes."
     }
   ],
   "returns": [
@@ -4494,14 +4501,12 @@
       "end": "2026-12-31",
       "position": "Lateral-esquerdo",
       "type": "observação de retorno",
-      "status": "vínculo no BIRA confirmado; natureza do retorno não esclarecida",
+      "status": "referência não verificada",
       "sources": [
         "image",
-        "riq",
-        "bira",
-        "vascoRiquelme2022"
+        "riq"
       ],
-      "note": "A referência histórica de retorno enviada pelo usuário permanece sem natureza esclarecida. O vínculo profissional com o Vasco até 31/12/2026 consta no BIRA/FERJ (ato gerado em 24/08/2026, consultado em 21/12/2026). Consulte o registro principal em Contratos; não há transferência ao CRB confirmada nesta consulta.",
+      "note": "Sentido e natureza do retorno a conferir no BIRA.",
       "positionSources": [
         "riq"
       ],
@@ -4510,7 +4515,7 @@
         "dobRiquelme"
       ],
       "birthDate": "2002-08-28",
-      "ageChecked": "2026-12-21",
+      "ageChecked": "2026-12-05",
       "fullName": "Riquelme de Carvalho Araujo Viana",
       "aliases": [
         "Riquelme",
@@ -4803,19 +4808,23 @@
     },
     {
       "name": "Ray Breno",
-      "destination": "Rio Grande do Sul",
+      "destination": "Juventude (RS)",
       "start": "2025-12-26",
       "end": "2026-11-30",
       "position": "Meia",
-      "type": "empréstimo indicado",
-      "status": "referência não verificada",
+      "type": "empréstimo encerrado em 2026",
+      "status": "retorno noticiado; novo destino noticiado (Atlético-GO)",
       "sources": [
         "image",
-        "ray"
+        "ray",
+        "geRay2023",
+        "lanceRayReturn2026",
+        "supervascoRayAtleticoGO"
       ],
-      "note": "Retorno efetivo não confirmado.",
+      "note": "Emprestado ao Juventude para 2026 (após empréstimos a Pouso Alegre-MG e Nova Iguaçu-RJ em 2025). Retorno ao Vasco noticiado pelo Lance! ao fim de 2026; vínculo com o Vasco até 2028 (dezembro de 2028 segundo o Lance!, multa de € 40 milhões segundo o GE de 01/08/2023). Em dezembro de 2026 o SuperVasco noticiou anúncio pelo Atlético-GO para 2027, sem detalhar modalidade nem confirmar registro BIRA/BID.",
       "positionSources": [
-        "ray"
+        "ray",
+        "geRay2023"
       ],
       "birthDate": "2004-08-31",
       "ageSources": [
@@ -5121,8 +5130,8 @@
       "note": "BIRA/FERJ — consulta geral direta: Pablo, ato de 18/12/2026, novo prazo registrado 31/12/2028 (vínculo anterior preservado); confirmados prazos de Paulinho (31/12/2029), Léo Jardim (30/12/2030) e Ramon Rique (31/12/2030). Acrescentados três profissionais da base com registros e identidade cruzada: Yuri Domingues (30/11/2029, ato 18/12), Allan Santos (31/08/2029) e Rodrigo Júnior (30/09/2029). Lucas Andrade permanece com o ato anterior, sem confirmar registro da renovação anunciada. Nenhum vínculo excluído."
     },
     {
-      "date": "2026-12-21",
-      "note": "Riquelme de Carvalho Araújo Viana incluído com prazo de 31/12/2026 confirmado no BIRA/FERJ (ato de 24/08/2026), distinguido de Riquelme Avellar. Possível ida ao CRB permanece notícia sem confirmação oficial/registral. Lucas Andrade segue sem novo ato no BIRA: preservados 28/01/2028 registral e renovação anunciada até dezembro de 2030."
+      "date": "2026-12-22",
+      "note": "Ray Breno incluído na relação principal (89 registros): meia revelado na base, renovação até 2028 com multa de € 40 milhões segundo GE (01/08/2023); Lance! em 2026 informa dezembro de 2028 (dia 31 convencionado para fim de ano, divergência com resumos de 2023 que citam agosto de 2028 registrada). Passagens por Pouso Alegre-MG e Nova Iguaçu-RJ (2025), Juventude-RS (2026) e anúncio pelo Atlético-GO para 2027 noticiado pelo SuperVasco registrados; modalidade e baixa/registro no BIRA/BID pendentes. Registro correspondente na seção de empréstimos atualizado."
     }
   ],
   "ageChecked": "2026-12-06"
