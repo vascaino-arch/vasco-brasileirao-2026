@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-19",
-  "coverage": "89 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza, Lyncon, Yuri Domingues, Allan Santos, Rodrigo Júnior e Ray Breno, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
+  "checked": "2026-12-22",
+  "coverage": "90 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza, Lyncon, Yuri Domingues, Allan Santos, Rodrigo Júnior, Ray Breno e Kaio Ernani, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
       "label": "BIRA FERJ — Vasco da Gama SAF, categoria profissional",
-      "url": "https://www.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
-      "checked": "2026-12-19",
-      "status": "Conferência geral direta em 17/12/2026: 76 datas de fim coincidem com o painel e 3 registros mostram datas anteriores. Verificação pontual de Lucas de Andrade Serra em 18/12/2026: o BIRA ainda exibia 28/01/2028; a renovação anunciada até dezembro de 2030 não havia aparecido. Conferência geral direta em 19/12/2026: 82 dos 85 atletas da base anterior identificados; três sem correspondência direta (Walace Falcão, Juan Sforza e Lyncon), sem inferir ausência de vínculo. Novo registro de Pablo até 31/12/2028; prazos de Paulinho, Léo Jardim e Ramon Rique confirmados; três contratos profissionais da base incluídos. Lucas Andrade permanece com ato anterior até 28/01/2028."
+      "url": "https://servicos.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
+      "checked": "2026-12-22",
+      "status": "Conferência geral direta em 17/12/2026: 76 datas de fim coincidem com o painel e 3 registros mostram datas anteriores. Verificação pontual de Lucas de Andrade Serra em 18/12/2026: o BIRA ainda exibia 28/01/2028; a renovação anunciada até dezembro de 2030 não havia aparecido. Conferência geral direta em 19/12/2026: 82 dos 85 atletas da base anterior identificados; três sem correspondência direta (Walace Falcão, Juan Sforza e Lyncon), sem inferir ausência de vínculo. Novo registro de Pablo até 31/12/2028; prazos de Paulinho, Léo Jardim e Ramon Rique confirmados; três contratos profissionais da base incluídos. Lucas Andrade permanece com ato anterior até 28/01/2028. Consulta direta em 22/12/2026: 101 registros profissionais e 7 em exigências; único ato profissional gerado após 19/12 foi Kaio Ernani (22/12, até 30/11/2029). Lucas Andrade ainda mostra 28/01/2028; Ray Breno permanece na seção de exigências com empréstimo ao RS, sem registro de destino novo."
     },
     "image": {
       "label": "Relação Atenção Vascaínos enviada pelo usuário",
@@ -1001,6 +1001,17 @@
       "url": "https://servicos.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
       "checked": "2026-12-22",
       "status": "Linha de Ray Breno Silva Valentim, CBF 695470, registro 215426P. Ato de 07/01/2026, observação de empréstimo à Federação do Rio Grande do Sul de 26/12/2025 a 30/11/2026. A linha não confirma prazo final do vínculo com o Vasco, baixa ou registro no Atlético-GO."
+    },
+    "kaioCBF": {
+      "label": "CBF — ficha de Kaio Ernani",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20-b/2026/765474",
+      "checked": "2026-12-22"
+    },
+    "kaioFormacaoVasco": {
+      "label": "Vasco — contrato de formação de Kaio Ernani",
+      "url": "https://vasco.com.br/vasco/cinco-atletas-da-base-assinam-contrato-de-formacao-com-o-vasco/",
+      "checked": "2026-12-22",
+      "status": "Fonte histórica para identidade e posição; prazo profissional obtido no BIRA."
     }
   },
   "rows": [
@@ -2008,7 +2019,7 @@
         "ml20",
         "bira"
       ],
-      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18 e 19/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
+      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19 e 22/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
       "positionSources": [
         "ml20"
       ],
@@ -2030,7 +2041,7 @@
       "nationalityCode": "BR",
       "nationality": "Brasil",
       "bira": {
-        "checked": "2026-12-19",
+        "checked": "2026-12-22",
         "registeredEnd": "2028-01-28",
         "recordGenerated": "2025-09-02",
         "recordType": "Termo Aditivo",
@@ -4484,6 +4495,42 @@
       "loanedOutAt2026": true,
       "loanStatus2027": "BIRA/FERJ registra o período do empréstimo ao RS até 30/11/2026. Acerto com Atlético-GO noticiado em 22/12; fontes divergem sobre modalidade e registro ainda pendente.",
       "contractSituation2027": "Prazo com o Vasco até 2028 noticiado (dezembro de 2028 segundo o Lance! em 2026; 31/12 convenção, sem prazo registral confirmado). Retorno do Juventude e acerto com Atlético-GO noticiados; GE informa definitivo, Esporte Goiano menciona empréstimo. Modalidade, baixa e novo registro ainda pendentes."
+    },
+    {
+      "name": "Kaio Ernani",
+      "fullName": "Kaio Ernani Laender Marcondes de Souza",
+      "registeredName": "KAIO ERNANI LAENDER MARCONDES DE SOUZA",
+      "position": "Volante",
+      "birthDate": "2010-04-23",
+      "end": "2029-11-30",
+      "sources": [
+        "bira",
+        "yuriClube1412",
+        "kaioCBF",
+        "kaioFormacaoVasco"
+      ],
+      "note": "O Vasco comunicou contrato profissional para Kaio Ernani em dezembro de 2026, sem prazo no anúncio consultado. BIRA/FERJ consultado em 22/12/2026: profissionalização, contrato nº 2952327, vigência de 01/12/2026 a 30/11/2029, ato gerado em 22/12/2026 às 12h52. Registro de formação anterior consta na observação do BIRA.",
+      "type": "contrato profissional",
+      "status": "prazo consta no BIRA",
+      "aliases": [
+        "Kaio Ernani",
+        "Kaio"
+      ],
+      "preferredAlias": "Kaio Ernani",
+      "ageSources": [
+        "kaioCBF"
+      ],
+      "ageChecked": "2026-12-22",
+      "bira": {
+        "checked": "2026-12-22",
+        "registeredEnd": "2029-11-30",
+        "recordGenerated": "2026-12-22",
+        "recordType": "Profissionalização",
+        "agreesWithPanel": true,
+        "registeredStart": "2026-12-01",
+        "contractNumber": "2952327",
+        "cbfId": "765474"
+      }
     }
   ],
   "returns": [
@@ -5160,6 +5207,10 @@
     {
       "date": "2026-12-22",
       "note": "Ray Breno: consulta BIRA/FERJ confirma período de empréstimo à Federação do RS até 30/11/2026, sem confirmar fim do vínculo vascaíno ou baixa. GE noticia acerto definitivo com Atlético-GO condicionado à resolução de transfer ban; Esporte Goiano noticia empréstimo. Mantido o prazo jornalístico anterior, pendentes modalidade e registro oficiais."
+    },
+    {
+      "date": "2026-12-22",
+      "note": "Consulta direta ao BIRA/FERJ: Kaio Ernani Laender Marcondes de Souza incluído uma vez com profissionalização gerada em 22/12/2026 e prazo registral até 30/11/2029; identidade e posição cruzadas com Vasco e CBF. Lucas Andrade continua com prazo registral anterior de 28/01/2028, distinto da renovação anunciada até dezembro de 2030. Ray Breno segue sem ato de transferência confirmado no BIRA."
     }
   ],
   "ageChecked": "2026-12-06"
