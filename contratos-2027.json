@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "coverage": "90 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza, Lyncon, Yuri Domingues, Allan Santos, Rodrigo Júnior, Ray Breno e Kaio Ernani, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
       "label": "BIRA FERJ — Vasco da Gama SAF, categoria profissional",
       "url": "https://servicos.fferj.com.br/durt/bira/ConsultaBIRAAcumulado.aspx",
-      "checked": "2026-12-22",
-      "status": "Conferência geral direta em 17/12/2026: 76 datas de fim coincidem com o painel e 3 registros mostram datas anteriores. Verificação pontual de Lucas de Andrade Serra em 18/12/2026: o BIRA ainda exibia 28/01/2028; a renovação anunciada até dezembro de 2030 não havia aparecido. Conferência geral direta em 19/12/2026: 82 dos 85 atletas da base anterior identificados; três sem correspondência direta (Walace Falcão, Juan Sforza e Lyncon), sem inferir ausência de vínculo. Novo registro de Pablo até 31/12/2028; prazos de Paulinho, Léo Jardim e Ramon Rique confirmados; três contratos profissionais da base incluídos. Lucas Andrade permanece com ato anterior até 28/01/2028. Consulta direta em 22/12/2026: 101 registros profissionais e 7 em exigências; único ato profissional gerado após 19/12 foi Kaio Ernani (22/12, até 30/11/2029). Lucas Andrade ainda mostra 28/01/2028; Ray Breno permanece na seção de exigências com empréstimo ao RS, sem registro de destino novo."
+      "checked": "2026-12-23",
+      "status": "Conferência geral direta em 17/12/2026: 76 datas de fim coincidem com o painel e 3 registros mostram datas anteriores. Verificação pontual de Lucas de Andrade Serra em 18/12/2026: o BIRA ainda exibia 28/01/2028; a renovação anunciada até dezembro de 2030 não havia aparecido. Conferência geral direta em 19/12/2026: 82 dos 85 atletas da base anterior identificados; três sem correspondência direta (Walace Falcão, Juan Sforza e Lyncon), sem inferir ausência de vínculo. Novo registro de Pablo até 31/12/2028; prazos de Paulinho, Léo Jardim e Ramon Rique confirmados; três contratos profissionais da base incluídos. Lucas Andrade permanece com ato anterior até 28/01/2028. Consulta direta em 22/12/2026: 101 registros profissionais e 7 em exigências; único ato profissional gerado após 19/12 foi Kaio Ernani (22/12, até 30/11/2029). Lucas Andrade ainda mostra 28/01/2028; Ray Breno permanece na seção de exigências com empréstimo ao RS, sem registro de destino novo. Consulta direta em 23/12/2026: 100 registros profissionais e 7 em exigências; nenhum ato gerado em 23/12 localizado. Lucas Andrade permanece com prazo anterior de 28/01/2028; Riquelme de Carvalho consta até 31/12/2026 com retorno em 24/08/2026; Ray Breno permanece em exigências. A variação do total não permite inferir baixa."
     },
     "image": {
       "label": "Relação Atenção Vascaínos enviada pelo usuário",
@@ -1012,6 +1012,23 @@
       "url": "https://vasco.com.br/vasco/cinco-atletas-da-base-assinam-contrato-de-formacao-com-o-vasco/",
       "checked": "2026-12-22",
       "status": "Fonte histórica para identidade e posição; prazo profissional obtido no BIRA."
+    },
+    "vascoRiquelme2022": {
+      "label": "Vasco — renovação de Riquelme até 2026",
+      "url": "https://vasco.com.br/vasco/vasco-renova-contrato-de-riquelme-ate-2026/",
+      "status": "Anúncio histórico indicado pelo usuário; a URL redirecionou para a página de notícias na consulta de 23/12/2026. O prazo está confirmado independentemente no BIRA."
+    },
+    "geRiquelme2312": {
+      "label": "GE — Riquelme anunciado pelo CRB (23/12/2026)",
+      "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/23/cria-do-vasco-riquelme-mira-retomada-na-carreira-no-crb-para-voltar-a-jogar-depois-de-dois-anos.ghtml",
+      "checked": "2026-12-23",
+      "status": "Relato de contratação definitiva até o fim de 2027 e encerramento do vínculo vascaíno; não comprova baixa ou novo registro."
+    },
+    "crbRiquelme2112": {
+      "label": "CRB — anúncio de Riquelme em 21/12 (reprodução do comunicado)",
+      "url": "https://www.tribunadosertao.com.br/esportes/2026/12/21/1050575-crb-anuncia-contratacao-do-ex-vasco-riquelme",
+      "checked": "2026-12-23",
+      "status": "Reproduz comunicado do CRB de 21/12; publicação original https://www.instagram.com/p/DhOOtlfScxx/ não recuperada diretamente. Anúncio não equivale a registro."
     }
   },
   "rows": [
@@ -2019,7 +2036,7 @@
         "ml20",
         "bira"
       ],
-      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19 e 22/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
+      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19, 22 e 23/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
       "positionSources": [
         "ml20"
       ],
@@ -2041,7 +2058,7 @@
       "nationalityCode": "BR",
       "nationality": "Brasil",
       "bira": {
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "registeredEnd": "2028-01-28",
         "recordGenerated": "2025-09-02",
         "recordType": "Termo Aditivo",
@@ -4568,13 +4585,17 @@
       "name": "Riquelme",
       "end": "2026-12-31",
       "position": "Lateral-esquerdo",
-      "type": "observação de retorno",
-      "status": "referência não verificada",
+      "type": "retorno registrado; contratação pelo CRB anunciada segundo imprensa",
+      "status": "prazo registrado no BIRA; baixa e novo registro pendentes",
       "sources": [
         "image",
-        "riq"
+        "riq",
+        "vascoRiquelme2022",
+        "bira",
+        "geRiquelme2312",
+        "crbRiquelme2112"
       ],
-      "note": "Sentido e natureza do retorno a conferir no BIRA.",
+      "note": "BIRA/FERJ consultado diretamente em 23/12/2026: Riquelme de Carvalho Araujo Viana, registro FERJ 204672P, contrato 1928369, prazo final 31/12/2026, ato gerado em 24/08/2026, com observação de retorno ao clube de origem nessa data. Vasco anunciara vínculo até 2026; a data final está confirmada no BIRA. O CRB anunciou a contratação em 21/12 segundo reprodução do comunicado pela imprensa; GE de 23/12 relata acerto definitivo até o fim de 2027. Não foi localizado ato de baixa ou novo registro no BIRA/BID nesta consulta. Mantido o prazo vascaíno comprovado; não confundir com Riquelme Avellar.",
       "positionSources": [
         "riq"
       ],
@@ -4594,7 +4615,14 @@
       ],
       "preferredAlias": "Riquelme",
       "nationalityCode": "BR",
-      "nationality": "Brasil"
+      "nationality": "Brasil",
+      "bira": {
+        "checked": "2026-12-23",
+        "registeredEnd": "2026-12-31",
+        "recordGenerated": "2026-08-24",
+        "recordType": "Registro",
+        "agreesWithPanel": true
+      }
     },
     {
       "name": "Lucas Eduardo",
@@ -5211,6 +5239,10 @@
     {
       "date": "2026-12-22",
       "note": "Consulta direta ao BIRA/FERJ: Kaio Ernani Laender Marcondes de Souza incluído uma vez com profissionalização gerada em 22/12/2026 e prazo registral até 30/11/2029; identidade e posição cruzadas com Vasco e CBF. Lucas Andrade continua com prazo registral anterior de 28/01/2028, distinto da renovação anunciada até dezembro de 2030. Ray Breno segue sem ato de transferência confirmado no BIRA."
+    },
+    {
+      "date": "2026-12-23",
+      "note": "BIRA/FERJ: reconsulta direta de 23/12 confirma Riquelme de Carvalho até 31/12/2026, com retorno registrado em 24/08/2026. CRB anunciou a contratação segundo comunicado reproduzido pela imprensa; GE noticia acerto definitivo até o fim de 2027. Baixa e novo registro pendentes. Histórico e Riquelme Avellar preservados. Lucas Andrade permanece com ato anterior."
     }
   ],
   "ageChecked": "2026-12-06"
