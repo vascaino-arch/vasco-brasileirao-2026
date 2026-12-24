@@ -29,7 +29,7 @@
   },
   "cbfSchedulePublished": true,
   "alertThresholdDropPct": 15,
-  "lastCheckedAt": "2026-12-23T19:14:27-03:00",
+  "lastCheckedAt": "2026-12-24T10:11:10-03:00",
   "note": "Datas-base oficiais da CBF. Valores históricos são referências; cotações datadas indicam buscas de 1 adulto ida e volta, sem adicionar mala despachada. Preços e disponibilidade mudam.",
   "destinations": [
     {
@@ -471,9 +471,29 @@
       "hotelMid": 340,
       "groundCostRT": 60,
       "visitorTip": "Confirme qual estádio receberá o jogo (OBA ou Serra Dourada). Bons hotéis executivos no Setor Marista/Oeste com custo baixo e deslocamento rápido de app.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 759,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 759,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-03-12",
+          "dateIn": "2027-03-16",
+          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GYN%20saindo%202027-03-12%20voltando%202027-03-16"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "provider": "google",
+          "price": 759,
+          "carrier": "LATAM",
+          "dateOut": "2027-03-12",
+          "dateIn": "2027-03-16"
+        }
+      ],
       "round": 6,
       "dateWindow": [
         "2027-03-13",
@@ -1168,9 +1188,29 @@
       "hotelMid": 480,
       "groundCostRT": 140,
       "visitorTip": "Allianz costuma exigir biometria facial obrigatória. Estação Barra Funda (metrô/trem) fica a ~10 min a pé; região de Perdizes/Barra Funda é prática para hotel.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 919,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 919,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-02-09",
+          "dateIn": "2027-02-12",
+          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GRU%20saindo%202027-02-09%20voltando%202027-02-12"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "provider": "google",
+          "price": 919,
+          "carrier": "LATAM",
+          "dateOut": "2027-02-09",
+          "dateIn": "2027-02-12"
+        }
+      ],
       "round": 3,
       "dateWindow": [
         "2027-02-10",
@@ -1624,9 +1664,29 @@
       "hotelMid": 360,
       "groundCostRT": 100,
       "visitorTip": "Couto Pereira fica no Alto da Glória (região central). Hotéis no Centro/Batel têm ótima relação custo-benefício; leve casaco para jogos noturnos.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1273,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1273,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-02-02",
+          "dateIn": "2027-02-05",
+          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20CWB%20saindo%202027-02-02%20voltando%202027-02-05"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "provider": "google",
+          "price": 1273,
+          "carrier": "LATAM",
+          "dateOut": "2027-02-02",
+          "dateIn": "2027-02-05"
+        }
+      ],
       "round": 2,
       "dateWindow": [
         "2027-02-03",
