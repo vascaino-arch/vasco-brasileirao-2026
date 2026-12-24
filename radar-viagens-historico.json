@@ -29,7 +29,7 @@
   },
   "cbfSchedulePublished": true,
   "alertThresholdDropPct": 15,
-  "lastCheckedAt": "2026-12-24T10:11:10-03:00",
+  "lastCheckedAt": "2026-12-24T10:12:32-03:00",
   "note": "Datas-base oficiais da CBF. Valores históricos são referências; cotações datadas indicam buscas de 1 adulto ida e volta, sem adicionar mala despachada. Preços e disponibilidade mudam.",
   "destinations": [
     {
@@ -166,9 +166,29 @@
       "hotelMid": 420,
       "groundCostRT": 110,
       "visitorTip": "Verifique cadastro biométrico e acesso visitante na Fonte Nova. Metrô (Campo da Pólvora) evita trânsito na chegada/saída. Regiões: Rio Vermelho, Barra ou próximo ao metrô.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1214,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1214,
+          "currency": "BRL",
+          "carrier": "Gol",
+          "dateOut": "2027-10-26",
+          "dateIn": "2027-10-29",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20SSA%20saindo%202027-10-26%20voltando%202027-10-29"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1214,
+          "carrier": "Gol",
+          "dateOut": "2027-10-26",
+          "dateIn": "2027-10-29"
+        }
+      ],
       "round": 34,
       "dateWindow": [
         "2027-10-27",
@@ -288,9 +308,29 @@
       "hotelMid": 420,
       "groundCostRT": 130,
       "visitorTip": "Barradão fica em Canabrava, mais afastado do centro turístico. Em jogos noturnos, prefira saída combinada de carro/app e cheque pontos de embarque seguros.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 913,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 913,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-04-09",
+          "dateIn": "2027-04-13",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20SSA%20saindo%202027-04-09%20voltando%202027-04-13"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 913,
+          "carrier": "LATAM",
+          "dateOut": "2027-04-09",
+          "dateIn": "2027-04-13"
+        }
+      ],
       "round": 10,
       "dateWindow": [
         "2027-04-10",
@@ -480,7 +520,7 @@
           "carrier": "LATAM",
           "dateOut": "2027-03-12",
           "dateIn": "2027-03-16",
-          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
           "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GYN%20saindo%202027-03-12%20voltando%202027-03-16"
         }
       },
@@ -613,9 +653,29 @@
       "hotelMid": 400,
       "groundCostRT": 180,
       "visitorTip": "Confira cadastro/biometria no Mineirão. Hospedagem na Pampulha reduz o trajeto ao estádio; Savassi/Centro têm mais opções de restaurantes e ônibus do aeroporto.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 956,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 956,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-03-30",
+          "dateIn": "2027-04-02",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20CNF%20saindo%202027-03-30%20voltando%202027-04-02"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 956,
+          "carrier": "LATAM",
+          "dateOut": "2027-03-30",
+          "dateIn": "2027-04-02"
+        }
+      ],
       "round": 8,
       "dateWindow": [
         "2027-03-31",
@@ -721,9 +781,29 @@
       "hotelMid": 400,
       "groundCostRT": 200,
       "visitorTip": "Acesso visitante costuma exigir ingresso digital/biometria. Da estação Eldorado há ~1,7 km a pé; considere o transfer oficial em dias de jogo.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1801,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1801,
+          "currency": "BRL",
+          "carrier": "Gol",
+          "dateOut": "2027-10-05",
+          "dateIn": "2027-10-08",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20CNF%20saindo%202027-10-05%20voltando%202027-10-08"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1801,
+          "carrier": "Gol",
+          "dateOut": "2027-10-05",
+          "dateIn": "2027-10-08"
+        }
+      ],
       "round": 30,
       "dateWindow": [
         "2027-10-06",
@@ -777,9 +857,29 @@
       "hotelMid": 340,
       "groundCostRT": 90,
       "visitorTip": "Hospedar-se em São José do Rio Preto oferece muito mais oferta hoteleira e acesso rápido a Mirassol pela SP-310.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1242,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1242,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-05-21",
+          "dateIn": "2027-05-25",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20SJP%20saindo%202027-05-21%20voltando%202027-05-25"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1242,
+          "carrier": "LATAM",
+          "dateOut": "2027-05-21",
+          "dateIn": "2027-05-25"
+        }
+      ],
       "round": 16,
       "dateWindow": [
         "2027-05-22",
@@ -862,9 +962,29 @@
       "hotelMid": 300,
       "groundCostRT": 380,
       "visitorTip": "Poucas opções de hotel em Novo Horizonte — reserve cedo ou baseie-se em SJP/Catanduva planejando o retorno rodoviário após o jogo.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1403,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1403,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-08-06",
+          "dateIn": "2027-08-10",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20SJP%20saindo%202027-08-06%20voltando%202027-08-10"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1403,
+          "carrier": "LATAM",
+          "dateOut": "2027-08-06",
+          "dateIn": "2027-08-10"
+        }
+      ],
       "round": 23,
       "dateWindow": [
         "2027-08-07",
@@ -961,9 +1081,29 @@
       "hotelMid": 380,
       "groundCostRT": 360,
       "visitorTip": "Em jogos noturnos, evite depender apenas de ônibus de volta no mesmo dia — avalie pernoite em Bragança ou transfer combinado até GRU/SP.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1226,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1226,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-10-15",
+          "dateIn": "2027-10-19",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GRU%20saindo%202027-10-15%20voltando%202027-10-19"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1226,
+          "carrier": "LATAM",
+          "dateOut": "2027-10-15",
+          "dateIn": "2027-10-19"
+        }
+      ],
       "round": 32,
       "dateWindow": [
         "2027-10-16",
@@ -1032,9 +1172,29 @@
       "hotelMid": 520,
       "groundCostRT": 100,
       "visitorTip": "Clássico visitante no Maracanã: chegue cedo para a escolta/acesso visitante. Hospedar-se perto de estação de metrô (Centro/Botafogo/Flamengo) facilita ida e volta.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1461,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1461,
+          "currency": "BRL",
+          "carrier": "Gol",
+          "dateOut": "2027-08-13",
+          "dateIn": "2027-08-17",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GIG%20saindo%202027-08-13%20voltando%202027-08-17"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1461,
+          "carrier": "Gol",
+          "dateOut": "2027-08-13",
+          "dateIn": "2027-08-17"
+        }
+      ],
       "round": 24,
       "dateWindow": [
         "2027-08-14",
@@ -1103,9 +1263,29 @@
       "hotelMid": 520,
       "groundCostRT": 100,
       "visitorTip": "Clássico visitante no Maracanã: cheque regras de biometria/ingresso do mandante. Metrô L2 é o meio mais previsível na saída.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1156,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1156,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-05-07",
+          "dateIn": "2027-05-11",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GIG%20saindo%202027-05-07%20voltando%202027-05-11"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1156,
+          "carrier": "LATAM",
+          "dateOut": "2027-05-07",
+          "dateIn": "2027-05-11"
+        }
+      ],
       "round": 14,
       "dateWindow": [
         "2027-05-08",
@@ -1197,7 +1377,7 @@
           "carrier": "LATAM",
           "dateOut": "2027-02-09",
           "dateIn": "2027-02-12",
-          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
           "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GRU%20saindo%202027-02-09%20voltando%202027-02-12"
         }
       },
@@ -1414,9 +1594,29 @@
       "hotelMid": 480,
       "groundCostRT": 110,
       "visitorTip": "Acesso visitante organizado pela estação Artur Alvim/Itaquera. Confira cadastro biométrico prévio e prefira sair com fluxo de metrô em direção ao centro/Paulista.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1684,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1684,
+          "currency": "BRL",
+          "carrier": "Gol",
+          "dateOut": "2027-07-27",
+          "dateIn": "2027-07-30",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GRU%20saindo%202027-07-27%20voltando%202027-07-30"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1684,
+          "carrier": "Gol",
+          "dateOut": "2027-07-27",
+          "dateIn": "2027-07-30"
+        }
+      ],
       "round": 20,
       "dateWindow": [
         "2027-07-28",
@@ -1512,9 +1712,29 @@
       "hotelMid": 480,
       "groundCostRT": 170,
       "visitorTip": "Linha 4-Amarela (Estação São Paulo-Morumbi) é ótima para chegar/sair evitando trânsito. Regiões: Pinheiros, Butantã ou Paulista.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 939,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 939,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-04-23",
+          "dateIn": "2027-04-27",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20GRU%20saindo%202027-04-23%20voltando%202027-04-27"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 939,
+          "carrier": "LATAM",
+          "dateOut": "2027-04-23",
+          "dateIn": "2027-04-27"
+        }
+      ],
       "round": 12,
       "dateWindow": [
         "2027-04-24",
@@ -1673,7 +1893,7 @@
           "carrier": "LATAM",
           "dateOut": "2027-02-02",
           "dateIn": "2027-02-05",
-          "checkedAt": "2026-12-24T10:11:10-03:00",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
           "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20CWB%20saindo%202027-02-02%20voltando%202027-02-05"
         }
       },
@@ -1868,9 +2088,29 @@
       "hotelMid": 360,
       "groundCostRT": 100,
       "visitorTip": "Ligga Arena exige biometria facial rigorosa e tem setor visitante organizado. Regiões Água Verde/Batel permitem até ir a pé ou corrida curta de app.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1582,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1582,
+          "currency": "BRL",
+          "carrier": "Gol",
+          "dateOut": "2027-08-31",
+          "dateIn": "2027-09-03",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20CWB%20saindo%202027-08-31%20voltando%202027-09-03"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1582,
+          "carrier": "Gol",
+          "dateOut": "2027-08-31",
+          "dateIn": "2027-09-03"
+        }
+      ],
       "round": 26,
       "dateWindow": [
         "2027-09-01",
@@ -1952,9 +2192,29 @@
       "hotelMid": 360,
       "groundCostRT": 60,
       "visitorTip": "Avalie voar para POA + ônibus/carro até Caxias (costuma economizar ~R$ 600–900). No inverno, temperaturas caem abaixo de 10 °C à noite.",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1379,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1379,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-06-04",
+          "dateIn": "2027-06-07",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20CXJ%20saindo%202027-06-04%20voltando%202027-06-07"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1379,
+          "carrier": "LATAM",
+          "dateOut": "2027-06-04",
+          "dateIn": "2027-06-07"
+        }
+      ],
       "round": 18,
       "dateWindow": [
         "2027-06-05",
@@ -2090,9 +2350,29 @@
       "hotelMid": 400,
       "groundCostRT": 50,
       "visitorTip": "Arena muito próxima do aeroporto POA. Para hospedagem, prefira Moinhos de Vento, Centro ou próximo ao aeroporto (evite andar a pé nos arredores da arena à noite).",
-      "lastSeenLivePrice": null,
-      "quotesBySource": {},
-      "history": [],
+      "lastSeenLivePrice": 1467,
+      "quotesBySource": {
+        "google": {
+          "source": "Google Flights (SerpApi)",
+          "price": 1467,
+          "currency": "BRL",
+          "carrier": "LATAM",
+          "dateOut": "2027-09-10",
+          "dateIn": "2027-09-14",
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20POA%20saindo%202027-09-10%20voltando%202027-09-14"
+        }
+      },
+      "history": [
+        {
+          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "provider": "google",
+          "price": 1467,
+          "carrier": "LATAM",
+          "dateOut": "2027-09-10",
+          "dateIn": "2027-09-14"
+        }
+      ],
       "round": 28,
       "dateWindow": [
         "2027-09-11",
