@@ -43,3 +43,30 @@ for route in 'contratos.html' 'contratos/'; do
   done
 done
 echo "Página pública e rota alternativa de Contratos acessíveis."
+
+# A página do Pages pode responder com HTML antigo, ainda estruturalmente válido.
+# Confira também a base exata do commit implantado (JSON público e JSON embutido).
+verified=0
+for attempt in 1 2 3 4 5; do
+  nonce="${GITHUB_SHA:-local}-${attempt}"
+  if curl -fLSs --max-time 20 -H 'Cache-Control: no-cache' "$base/contratos-2027.json?verificacao=$nonce" -o /tmp/contracts-current.json &&
+     curl -fLSs --max-time 20 -H 'Cache-Control: no-cache' "$base/contratos.html?verificacao=$nonce" -o /tmp/contracts-current.html &&
+     node - <<'NODE'
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const expected = JSON.parse(fs.readFileSync('public/contratos-2027.json', 'utf8'));
+const actual = JSON.parse(fs.readFileSync('/tmp/contracts-current.json', 'utf8'));
+const html = fs.readFileSync('/tmp/contracts-current.html', 'utf8');
+const embedded = html.match(/<script id="contracts-embedded" type="application\/json">([\s\S]*?)<\/script>/);
+assert.ok(embedded, 'JSON de contratos ausente no HTML público');
+assert.deepEqual(actual, expected, 'JSON público não coincide com a versão implantada');
+assert.deepEqual(JSON.parse(embedded[1]), expected, 'HTML público não coincide com a versão implantada');
+console.log('Base pública e HTML embutido conferidos integralmente:', expected.rows.length, 'registros');
+NODE
+  then
+    verified=1
+    break
+  fi
+  sleep 3
+done
+test "$verified" = 1
