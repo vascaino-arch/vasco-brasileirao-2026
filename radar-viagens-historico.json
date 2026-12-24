@@ -29,7 +29,7 @@
   },
   "cbfSchedulePublished": true,
   "alertThresholdDropPct": 15,
-  "lastCheckedAt": "2026-12-24T10:12:32-03:00",
+  "lastCheckedAt": "2026-12-24T20:27:50-03:00",
   "note": "Datas-base oficiais da CBF. Valores históricos são referências; cotações datadas indicam buscas de 1 adulto ida e volta, sem adicionar mala despachada. Preços e disponibilidade mudam.",
   "destinations": [
     {
@@ -1884,16 +1884,16 @@
       "hotelMid": 360,
       "groundCostRT": 100,
       "visitorTip": "Couto Pereira fica no Alto da Glória (região central). Hotéis no Centro/Batel têm ótima relação custo-benefício; leve casaco para jogos noturnos.",
-      "lastSeenLivePrice": 1273,
+      "lastSeenLivePrice": 1296,
       "quotesBySource": {
         "google": {
           "source": "Google Flights (SerpApi)",
-          "price": 1273,
+          "price": 1296,
           "currency": "BRL",
           "carrier": "LATAM",
           "dateOut": "2027-02-02",
           "dateIn": "2027-02-05",
-          "checkedAt": "2026-12-24T10:12:32-03:00",
+          "checkedAt": "2026-12-24T20:27:50-03:00",
           "url": "https://www.google.com/travel/flights?q=Voos%20de%20BEL%20para%20CWB%20saindo%202027-02-02%20voltando%202027-02-05"
         }
       },
@@ -1902,6 +1902,14 @@
           "checkedAt": "2026-12-24T10:11:10-03:00",
           "provider": "google",
           "price": 1273,
+          "carrier": "LATAM",
+          "dateOut": "2027-02-02",
+          "dateIn": "2027-02-05"
+        },
+        {
+          "checkedAt": "2026-12-24T20:27:50-03:00",
+          "provider": "google",
+          "price": 1296,
           "carrier": "LATAM",
           "dateOut": "2027-02-02",
           "dateIn": "2027-02-05"
