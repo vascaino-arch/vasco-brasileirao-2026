@@ -1,0 +1,54 @@
+name: Radar de Viagens Vascaínas (2x por dia)
+
+on:
+  schedule:
+    # 08h e 20h no horário de Brasília (UTC-3)
+    - cron: '0 11,23 * * *'
+  workflow_dispatch:
+    inputs:
+      max_destinations:
+        description: 'Quantos próximos jogos consultar nesta execução (1 a 19)'
+        required: false
+        default: '1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-viagens-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Consultar preços verificáveis (API oficial)
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
+          AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
+          AMADEUS_ENV: ${{ secrets.AMADEUS_ENV || 'test' }}
+          MAX_DESTINATIONS: ${{ github.event.inputs.max_destinations || '1' }}
+        run: node sync_radar_viagens.mjs
+
+      - name: Validar JSON e publicar se houver mudança
+        run: |
+          if git diff --quiet -- radar-viagens-historico.json; then
+            echo "Sem alterações em radar-viagens-historico.json."
+            exit 0
+          fi
+          node -e "JSON.parse(require('fs').readFileSync('radar-viagens-historico.json','utf8'))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radar-viagens-historico.json
+          git commit -m "chore(radar): atualizar cotacoes (2x/dia)"
+          git push
