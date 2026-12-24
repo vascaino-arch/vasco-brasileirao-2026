@@ -1029,6 +1029,60 @@
       "url": "https://www.tribunadosertao.com.br/esportes/2026/12/21/1050575-crb-anuncia-contratacao-do-ex-vasco-riquelme",
       "checked": "2026-12-23",
       "status": "Reproduz comunicado do CRB de 21/12; publicação original https://www.instagram.com/p/DhOOtlfScxx/ não recuperada diretamente. Anúncio não equivale a registro."
+    },
+    "geSpinelli2212": {
+      "label": "GE — empréstimo de Spinelli encaminhado (22/12/2026)",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/22/vasco-encaminha-emprestimo-de-spinelli-ao-mirassol.ghtml",
+      "date": "2026-12-22",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "lanceSpinelli2212": {
+      "label": "Lance! — Spinelli aceita empréstimo, exames pendentes (22/12/2026)",
+      "url": "https://www.lance.com.br/vasco/vasco-encaminha-saida-de-spinelli-para-o-mirassol.html",
+      "date": "2026-12-22",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "gePuma2012": {
+      "label": "GE — interesse em renovar com Puma (20/12/2026)",
+      "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/20/vasco-tem-interesse-em-renovar-contrato-de-puma-rodriguez.ghtml",
+      "date": "2026-12-20",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "lancePuma2112": {
+      "label": "Lance! — intenção de renovação de Puma (21/12/2026)",
+      "url": "https://www.lance.com.br/vasco/puma-rodriguez-projeta-2027-no-vasco-e-admite-incomodo-com-jejum-de-titulos.html",
+      "date": "2026-12-21",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "geFuzato2112": {
+      "label": "GE — acerto de Fuzato com Portuguesa-SP (21/12/2026)",
+      "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/21/apos-nao-renovar-com-o-vasco-daniel-fuzato-acerta-com-a-portuguesa.ghtml",
+      "date": "2026-12-21",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "lanceFuzato2112": {
+      "label": "Lance! — Fuzato na Portuguesa-SP (21/12/2026)",
+      "url": "https://www.lance.com.br/vasco/sem-renovacao-com-o-vasco-daniel-fuzato-acerta-com-a-portuguesa-para-2027.html",
+      "date": "2026-12-21",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "netlusaFuzato2312": {
+      "label": "NETLUSA — presidente da SAF comenta acerto de Fuzato (23/12/2026)",
+      "url": "https://netlusa.com.br/noticias-da-portuguesa/bourgeois-explica-chegada-de-daniel-fuzato-e-cita-convocacao-para-a-selecao",
+      "date": "2026-12-23",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "lanceLucas2212": {
+      "label": "Lance! — garantias financeiras pendentes por Lucas Rodrigues (22/12/2026)",
+      "url": "https://www.lance.com.br/vasco/acertado-com-o-vasco-lucas-rodrigues-segue-treinando-no-goias-a-espera-de-desfecho.html",
+      "date": "2026-12-22",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "diarioGoiasLucas2312": {
+      "label": "Diário de Goiás — impasse sobre garantias por Lucas Rodrigues (23/12/2026)",
+      "url": "https://diariodegoias.com.br/goias-endurece-negociacao-com-o-vasco-e-athletico-pr-intensifica-investida-por-lucas-rodrigues/560344/",
+      "date": "2026-12-23",
+      "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
     }
   },
   "rows": [
@@ -1125,9 +1179,12 @@
         "image",
         "ge",
         "pablo",
-        "bira"
+        "bira",
+        "geFuzato2112",
+        "lanceFuzato2112",
+        "netlusaFuzato2312"
       ],
-      "note": "Saída definida; não renovará. BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 09/01/2025, consultado em 17/12/2026).",
+      "note": "Saída definida; não renovará. BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 09/01/2025, consultado em 17/12/2026). GE e Lance! (21/12) noticiam acerto com a Portuguesa-SP e vínculo até o fim de 2027. NETLUSA (23/12) relata declaração do presidente da SAF da Portuguesa indicando prazo de três meses e ausência de anúncio oficial. Duração do novo vínculo divergente, sem confirmação registral. Preservado 31/12/2026 no Vasco.",
       "birthDate": "1997-07-04",
       "ageSources": [
         "dobDanielFuzato"
@@ -1880,9 +1937,11 @@
         "ge2026",
         "colina",
         "vasco",
-        "bira"
+        "bira",
+        "gePuma2012",
+        "lancePuma2112"
       ],
-      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 05/01/2026, consultado em 17/12/2026).",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2027 (ato gerado em 05/01/2026, consultado em 17/12/2026). GE (20/12) e Lance! (21/12) noticiam interesse mútuo em ampliar o vínculo por duas temporadas; proposta ainda a formalizar. Sem anúncio de renovação ou novo registro verificado, preservado 31/12/2027.",
       "ageSources": [
         "dobPumaRodriguez"
       ],
@@ -2659,9 +2718,11 @@
         "colina",
         "geSpinelli1712",
         "uolSpinelli1712",
-        "bira"
+        "bira",
+        "geSpinelli2212",
+        "lanceSpinelli2212"
       ],
-      "note": "GE e UOL de 17/12/2026 corroboram vínculo até dezembro de 2028. Dia 31 mantido por convenção de fim de ano; BID não verificado. Mirassol negocia empréstimo por uma temporada, ainda sem acordo concluído; saída não confirmada. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 10/02/2026, consultado em 17/12/2026).",
+      "note": "GE e UOL de 17/12/2026 corroboram vínculo até dezembro de 2028. Dia 31 mantido por convenção de fim de ano; BID não verificado. Em 17/12 foi noticiada a proposta de empréstimo do Mirassol; saída registral não confirmada. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 10/02/2026, consultado em 17/12/2026). GE e Lance! (22/12) informam que o jogador aceitou o empréstimo ao Mirassol até o fim de 2027, condicionado aos exames e formalização. Não localizado comunicado oficial novo; registro não reconsultado em 24/12. Mantido o vínculo registral vascaíno de 31/12/2028.",
       "ageSources": [
         "dobClaudioSpinelli"
       ],
@@ -5100,15 +5161,17 @@
     {
       "name": "Lucas Rodrigues",
       "position": "Volante",
-      "type": "contratação definitiva noticiada",
+      "type": "negociação de contratação definitiva",
       "end": null,
-      "status": "documentos trocados; assinatura e registro a confirmar",
+      "status": "acordo de valores noticiado; garantias financeiras e assinatura pendentes",
       "sources": [
         "geLucas1112",
         "geLyncon1712",
-        "geMarket1912"
+        "geMarket1912",
+        "lanceLucas2212",
+        "diarioGoiasLucas2312"
       ],
-      "note": "O GE informou negociação definitiva com o Goiás, troca de documentos e expectativa de vínculo até o fim de 2031. Reportagem de 18/12 ainda condicionava a situação à assinatura; em 19/12 o veículo passou a listar a chegada como definitiva. Sem anúncio oficial ou registro BIRA/BID localizado, o painel não fixa vencimento."
+      "note": "O GE informou negociação definitiva com o Goiás, troca de documentos e expectativa de vínculo até o fim de 2031. Reportagem de 18/12 ainda condicionava a situação à assinatura; em 19/12 o veículo passou a listar a chegada como definitiva. Sem anúncio oficial ou registro BIRA/BID localizado, o painel não fixa vencimento. Lance! (22/12) e Diário de Goiás (23/12) relatam que o atleta continua treinando no Goiás e que a negociação ainda depende de resolver as garantias financeiras. A inclusão anterior como definitiva pelo GE não confirma formalização. Prazo não definido no painel."
     }
   ],
   "changes": [
@@ -5243,6 +5306,10 @@
     {
       "date": "2026-12-23",
       "note": "BIRA/FERJ: reconsulta direta de 23/12 confirma Riquelme de Carvalho até 31/12/2026, com retorno registrado em 24/08/2026. CRB anunciou a contratação segundo comunicado reproduzido pela imprensa; GE noticia acerto definitivo até o fim de 2027. Baixa e novo registro pendentes. Histórico e Riquelme Avellar preservados. Lucas Andrade permanece com ato anterior."
+    },
+    {
+      "date": "2026-12-24",
+      "note": "Atualização jornalística: Spinelli aceita empréstimo ao Mirassol, pendentes exames/formalização; interesse de renovação de Puma sem novo prazo; acerto de Fuzato com Portuguesa-SP com divergência sobre duração; Lucas Rodrigues segue em negociação com garantias financeiras pendentes. Mantidos os prazos registrados e datas das consultas BIRA anteriores. BIRA/BID não reconsultados nesta execução."
     }
   ],
   "ageChecked": "2026-12-06"
