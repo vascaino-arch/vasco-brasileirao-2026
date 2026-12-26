@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "coverage": "90 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza, Lyncon, Yuri Domingues, Allan Santos, Rodrigo Júnior, Ray Breno e Kaio Ernani, vínculos complementares identificados em fontes públicas). O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
@@ -1083,6 +1083,15 @@
       "url": "https://diariodegoias.com.br/goias-endurece-negociacao-com-o-vasco-e-athletico-pr-intensifica-investida-por-lucas-rodrigues/560344/",
       "date": "2026-12-23",
       "status": "Consultada em 24/12/2026; cobertura jornalística; não comprova registro BIRA/BID."
+    },
+    "veneLyncon2612": {
+      "label": "Venê Casagrande — renovação de Lyncon (link informado pelo usuário)",
+      "url": "https://x.com/venecasagrande/status/2136942179893277020",
+      "status": "Prazo informado pelo usuário; publicação não recuperada diretamente. Registro BIRA/BID não verificado."
+    },
+    "geLynconInter2512": {
+      "label": "GE — empréstimo encaminhado ao Internacional, 25/12/2026",
+      "url": "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/25/vasco-encaminha-emprestimo-de-lyncon-ao-internacional.ghtml"
     }
   },
   "rows": [
@@ -4396,17 +4405,19 @@
     },
     {
       "name": "Lyncon",
-      "end": "2027-12-31",
+      "end": "2028-12-31",
       "position": "Zagueiro",
       "type": "vínculo profissional; retorno de empréstimo",
-      "status": "cruzamento parcial",
+      "status": "renovação noticiada; registro pendente",
       "sources": [
         "lynconReturn",
         "lynconContract",
         "lynconLoan",
-        "geLyncon1712"
+        "geLyncon1712",
+        "veneLyncon2612",
+        "geLynconInter2512"
       ],
-      "note": "Retorno do CRB noticiado pelo GE; vínculo com o Vasco até dezembro de 2027. Dia 31 convencionado para fim de ano; registro BIRA/BID pendente. Guia de janeiro de 2026 indicava prazo anterior de 30/11/2026. GE de 17/12/2026 informa que foi retirado da negociação com o Goiás por Lucas Rodrigues e deve ser observado no Carioca; não há saída confirmada.",
+      "note": "Renovação até 31/12/2028 informada pelo usuário com link de Venê Casagrande. Post não recuperado diretamente; assinatura e registro BIRA/BID não verificados. GE de 25/12 noticia empréstimo encaminhado ao Internacional até o fim de 2027, com exames e assinatura pendentes. Prazo do eventual empréstimo distinto do vínculo com o Vasco. Prazo anterior exibido: 31/12/2027.",
       "birthDate": "2005-05-07",
       "ageSources": [
         "dobLyncon"
@@ -4428,7 +4439,7 @@
       "returnFromLoan2027": true,
       "loanedOutAt2026": true,
       "loanStatus2027": "Retorno do CRB noticiado",
-      "contractSituation2027": "Retorno do CRB noticiado pelo GE; vínculo com o Vasco até dezembro de 2027. Dia 31 convencionado para fim de ano; registro BIRA/BID pendente. Guia de janeiro de 2026 indicava prazo anterior de 30/11/2026."
+      "contractSituation2027": "Renovação até 31/12/2028 informada pelo usuário com link de Venê Casagrande. Post não recuperado diretamente; assinatura e registro BIRA/BID não verificados. GE de 25/12 noticia empréstimo encaminhado ao Internacional até o fim de 2027, com exames e assinatura pendentes. Prazo do eventual empréstimo distinto do vínculo com o Vasco. Prazo anterior exibido: 31/12/2027."
     },
     {
       "name": "Yuri Domingues",
@@ -5310,6 +5321,10 @@
     {
       "date": "2026-12-24",
       "note": "Atualização jornalística: Spinelli aceita empréstimo ao Mirassol, pendentes exames/formalização; interesse de renovação de Puma sem novo prazo; acerto de Fuzato com Portuguesa-SP com divergência sobre duração; Lucas Rodrigues segue em negociação com garantias financeiras pendentes. Mantidos os prazos registrados e datas das consultas BIRA anteriores. BIRA/BID não reconsultados nesta execução."
+    },
+    {
+      "date": "2026-12-26",
+      "note": "Lyncon: prazo com o Vasco alterado de 31/12/2027 para 31/12/2028 conforme informação do usuário e link de Venê Casagrande. Post não recuperado diretamente e BIRA/BID pendentes. GE de 25/12 noticia empréstimo encaminhado ao Internacional; assinatura pendente."
     }
   ],
   "ageChecked": "2026-12-06"
