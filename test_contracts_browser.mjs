@@ -20,6 +20,12 @@ try{
   await page.goto('http://127.0.0.1:8765/contratos.html?ano=2028');
   await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
   assert.equal(await page.locator('.player').count(),expected.rows.length);
+  const info=page.locator('#contracts-info');assert.equal(await info.evaluate(el=>el.open),false,'descrição da base começa recolhida');
+  assert.match(await page.locator('.contracts-birth-note').innerText(),/D.N. = data de nascimento/);
+  await info.locator('summary').click();assert.equal(await info.evaluate(el=>el.open),true,'seta abre descrição da base');
+  assert.match(await page.locator('#coverage').innerText(),/registros de contrato/);
+  await info.locator('summary').click();assert.equal(await info.evaluate(el=>el.open),false,'seta recolhe descrição da base');
+
   assert.equal(await page.locator('#foreigners-list .foreigner-card').count(),expectedForeigners.length);
   assert.equal(await page.locator('#foreigners-summary .foreigner-stat').nth(1).locator('strong').textContent(),String(expectedForeigners.length));
   assert.match(await page.locator('#foreigners-exits').innerText(),/Nuno Moreira|Nuno Gonçalo/);
