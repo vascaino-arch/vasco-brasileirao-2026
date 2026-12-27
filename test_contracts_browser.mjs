@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 const expected=JSON.parse(readFileSync('contratos-2027.json','utf8'));
-const expectedForeigners=expected.rows.filter(r=>r.nationalityCode&&r.nationalityCode!=='BR'&&r.end&&r.end>'2026-12-31'&&!r.exitAfter2026).sort((a,b)=>a.end.localeCompare(b.end)||a.name.localeCompare(b.name,'pt-BR'));
+const expectedForeigners=expected.rows.filter(r=>r.nationalityCode&&r.nationalityCode!=='BR'&&r.end&&r.end>'2026-12-31'&&!r.exitAfter2026&&!r.projectedOut2027).sort((a,b)=>a.end.localeCompare(b.end)||a.name.localeCompare(b.name,'pt-BR'));
 const browser=await chromium.launch({headless:true});
 try{
  for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
@@ -21,6 +21,11 @@ try{
   await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
   assert.equal(await page.locator('.player').count(),expected.rows.length);
   assert.equal(await page.locator('#foreigners-list .foreigner-card').count(),expectedForeigners.length);
+  assert.equal(await page.locator('#foreigners-summary .foreigner-stat').nth(1).locator('strong').textContent(),String(expectedForeigners.length));
+  assert.match(await page.locator('#foreigners-exits').innerText(),/Nuno Moreira|Nuno Gonçalo/);
+  assert.match(await page.locator('#foreigners-exits').innerText(),/Spinelli/);
+  assert.match(await page.locator('#foreigners-exits').innerText(),/Mirassol/);
+  assert.match(await page.locator('#foreigners-exits').innerText(),/Santos Laguna/);
   const foreignerGroups=await page.locator('#foreigners-list .foreigner-year').evaluateAll(nodes=>nodes.map(node=>({year:node.dataset.year,players:[...node.querySelectorAll('.foreigner-card')].map(card=>card.dataset.playerName),dates:[...node.querySelectorAll('.foreigner-contract-end')].map(el=>el.dataset.end)})));
   const expectedYears=[...new Set(expectedForeigners.map(r=>r.end.slice(0,4)))].sort();
   assert.deepEqual(foreignerGroups.map(g=>g.year),expectedYears,'estrangeiros agrupados por ano de vencimento');
