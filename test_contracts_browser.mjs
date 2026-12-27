@@ -21,7 +21,7 @@ try{
   await page.waitForFunction(()=>!document.getElementById('xlsx').disabled);
   assert.equal(await page.locator('.player').count(),expected.rows.length);
   const info=page.locator('#contracts-info');assert.equal(await info.evaluate(el=>el.open),false,'descrição da base começa recolhida');
-  assert.match(await page.locator('.contracts-birth-note').innerText(),/D.N. = data de nascimento/);
+  assert.equal(await page.locator('.contracts-birth-note').count(),0);
   await info.locator('summary').click();assert.equal(await info.evaluate(el=>el.open),true,'seta abre descrição da base');
   assert.match(await page.locator('#coverage').innerText(),/registros de contrato/);
   await info.locator('summary').click();assert.equal(await info.evaluate(el=>el.open),false,'seta recolhe descrição da base');
