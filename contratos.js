@@ -22,7 +22,7 @@ function groups(rows){const g={};for(const r of rows)(g[r.end?.slice(0,4)||'Sem 
 const FOREIGNER_CUTOFF="2026-12-31";
 function isForeign(r){return Boolean(r.nationalityCode&&r.nationalityCode!=="BR");}
 function renderForeigners(){
- if(!$('foreigners-export')){const el=document.createElement('div');el.id='foreigners-export';el.innerHTML=scopeActions('foreign');$('foreigners-list').before(el);}
+
  const active=data.rows.filter(r=>isForeign(r)&&r.end&&r.end>FOREIGNER_CUTOFF&&!r.exitAfter2026).sort((a,b)=>(a.end||"9999-12-31").localeCompare(b.end||"9999-12-31")||a.name.localeCompare(b.name,"pt-BR"));
  const exits=data.rows.filter(r=>isForeign(r)&&r.exitAfter2026).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
  const returning=active.filter(r=>r.returnFromLoan2027);
@@ -36,7 +36,11 @@ function renderForeigners(){
  $("foreigners-rules").innerHTML='<b>CBF 2027:</b> até 8 estrangeiros relacionados na súmula de cada partida. <b>CONMEBOL:</b> sem limite de estrangeiros. <span class="muted">A projeção exclui Nuno (venda acordada) e Spinelli (empréstimo encaminhado), ambos pendentes de formalização. Os vínculos até 2027 ou depois ainda incluem os dois. Garré e Sforza entram na projeção como retornos. O retorno ao clube não significa permanência definitiva no elenco: ambos podem ser negociados. O teto da CBF é por jogo, não limita a quantidade de atletas sob contrato.</span> <a href="https://ge.globo.com/futebol/times/vasco/noticia/2026/11/28/vasco-avalia-futuro-de-quatro-atletas-que-retornam-de-emprestimo-entenda-cada-situacao.ghtml" target="_blank" rel="noopener">GE — retornos de empréstimo, 28/11/2026</a> · <a href="https://www.cbf.com.br/a-cbf/noticias/a-cbf-noticias/por-dentro-cbf-noticias/cbf-e-clubes-aprovam-reducao-do-numero-de-jogadores-estrangeiros-e-novos-horarios-de-transmissao-no-futebol-brasileiro" target="_blank" rel="noopener">Comunicado CBF</a> · <a href="https://www.lance.com.br/futebol-nacional/campeoes-brasileiros-da-libertadores-ja-cumpriam-novo-limite-de-estrangeiros-da-cbf.html" target="_blank" rel="noopener">Regra continental</a>';
 }
 function render(){const rows=data.rows.filter(r=>norm([r.name,r.registeredName,r.fullName,r.preferredAlias,...(r.aliases||[])].filter(Boolean).join(' ')).includes(norm($('search').value))&&(!$('year').value||r.end?.startsWith($('year').value))&&(!$('position').value||(r.position||'A confirmar')===$('position').value));$('years').innerHTML=Object.entries(groups(rows)).map(([y,rs])=>'<div class="year"><h3><span>'+esc(y)+'</span><small>'+rs.length+' contrato(s)</small></h3>'+scopeActions('year',y)+rs.map(r=>'<div class="player"><div class="player-identity"><time class="contract-end">Venc.: '+esc(fmt(r.end))+'</time><b>'+playerHTML(r)+'</b></div><small>'+esc(r.position||'Posição a confirmar')+' · <span class="'+(r.status==='cruzamento parcial'?'status-partial':'pending')+'">'+esc(r.status)+'</span></small><details><summary>'+esc(r.type)+'</summary><p>'+esc((r.registeredName?'Nome na relação: '+r.registeredName+'. ':'')+(r.note||'Sem observação adicional.'))+(r.proposedEnd?' Proposta: '+esc(fmt(r.proposedEnd)):'')+'</p><p>Identificação: '+refs({sources:r.nameSources||[]})+'</p><p>'+esc(ageEvidence(r))+' · '+refs({sources:r.ageSources||[]})+'</p><p>Nacionalidade: '+esc(r.nationality||'Brasil')+' · '+refs({sources:r.nationalitySources||[]})+'</p><p>'+refs(r)+'</p></details></div>').join('')+'</div>').join('')||'<p>Nenhum registro.</p>'}
-function table(rs){return '<table><thead><tr><th>Jogador / posição</th><th>Vínculo / situação</th><th>Vencimento / período do vínculo</th><th>Observação / fontes</th></tr></thead><tbody>'+rs.map(r=>'<tr><td><b>'+playerHTML(r)+'</b><br>'+esc(r.position||'A confirmar')+'</td><td>'+esc(r.type)+'<br><span class="'+(r.status==='cruzamento parcial'?'status-partial':'pending')+'">'+esc(r.status)+'</span></td><td>'+(r.start?esc(fmt(r.start))+' a ':'')+esc(fmt(r.end))+(r.proposedEnd?'<br>Proposta: '+esc(fmt(r.proposedEnd)):'')+'</td><td>'+esc((r.destination?r.destination+' · ':'')+(r.note||''))+'<br>'+refs(r)+'<br>Nacionalidade: '+esc(r.nationality||'Brasil')+' · '+refs({sources:r.nationalitySources||[]})+'<br>'+esc(ageEvidence(r))+' · '+refs({sources:r.ageSources||[]})+'</td></tr>').join('')+'</tbody></table>'}
+function table(rs){
+ const desktop='<table><thead><tr><th>Jogador / posição</th><th>Vínculo / situação</th><th>Vencimento / período do vínculo</th><th>Observação / fontes</th></tr></thead><tbody>'+rs.map(r=>'<tr><td><b>'+playerHTML(r)+'</b><br>'+esc(r.position||'A confirmar')+'</td><td>'+esc(r.type)+'<br><span class="'+(r.status==='cruzamento parcial'?'status-partial':'pending')+'">'+esc(r.status)+'</span></td><td>'+(r.start?esc(fmt(r.start))+' a ':'')+esc(fmt(r.end))+(r.proposedEnd?'<br>Proposta: '+esc(fmt(r.proposedEnd)):'')+'</td><td>'+esc((r.destination?r.destination+' · ':'')+(r.note||''))+'<br>'+refs(r)+'<br>Nacionalidade: '+esc(r.nationality||'Brasil')+' · '+refs({sources:r.nationalitySources||[]})+'<br>'+esc(ageEvidence(r))+' · '+refs({sources:r.ageSources||[]})+'</td></tr>').join('')+'</tbody></table>';
+ const cards=rs.map(r=>'<article class="movement-card"><b>'+playerHTML(r)+'</b><div class="movement-position">'+esc(r.position||'A confirmar')+'</div><div class="movement-type">'+esc(r.type)+' · <span class="pending">'+esc(r.status)+'</span></div><div class="movement-date">Venc.: '+esc(fmt(r.end))+(r.start?' · Início: '+esc(fmt(r.start)):'')+(r.proposedEnd?' · Proposta: '+esc(fmt(r.proposedEnd)):'')+'</div><details><summary>Observação e fontes</summary><p>'+esc((r.destination?r.destination+' · ':'')+(r.note||'Sem observação adicional.'))+'</p><p>'+refs(r)+'</p><p>Nacionalidade: '+esc(r.nationality||'Brasil')+' · '+refs({sources:r.nationalitySources||[]})+'</p><p>'+esc(ageEvidence(r))+' · '+refs({sources:r.ageSources||[]})+'</p></details></article>').join('');
+ return '<div class="contract-table">'+desktop+'</div><div class="movement-cards">'+(cards||'<p>Nenhum registro.</p>')+'</div>';
+}
 function cross(c,x,y,size,color,inner='#fff'){c.save();c.translate(x,y);c.scale(size/100,size/100);c.translate(-50,-50);c.fillStyle=color;c.beginPath();const p=[[25,0],[75,0],[63,12],[63,37],[88,37],[100,25],[100,75],[88,63],[63,63],[63,88],[75,100],[25,100],[37,88],[37,63],[12,63],[0,75],[0,25],[12,37],[37,37],[37,12]];p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.closePath();c.fill();c.fillStyle=inner;c.fillRect(43.5,12.5,13,75);c.fillRect(12.5,43.5,75,13);c.restore()}
 function drawNationalityFlag(c,code,x,y,w=20,h=14){
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
@@ -84,7 +88,7 @@ $('xlsx').onclick=()=>{try{save(xlsx(),'vascaino-1898-contratos.xlsx')}catch(e){
 $('copy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);$('message').textContent='Imagem integral copiada.'}catch(e){$('message').textContent='Seu navegador não permite copiar imagem. Use Baixar PNG.'}};
 $('copytext').onclick=async()=>{try{await navigator.clipboard.writeText(sheets().map(([n,rs])=>n+'\n'+rs.map(r=>r.map(v=>String(v??'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')).join('\n\n'));$('message').textContent='Dados integrais copiados.'}catch(e){$('message').textContent='Cópia bloqueada pelo navegador; use Excel.'}};
 try{schedulePreview()}catch(e){console.warn('Prévia indisponível',e)};}catch(e){$('contracts-info').open=true;$('coverage').textContent='Não foi possível carregar a base de contratos: '+e.message;const retry=document.createElement('button');retry.textContent='Tentar novamente';retry.onclick=()=>location.reload();$('coverage').append(' ',retry)}}
-if(typeof document!=='undefined')init();
+
 // Exportações independentes de imagens dos contratos.
 function scopeActions(kind,year=''){
  const label=kind==='foreign'?'todos os contratos de estrangeiros':'contratos de '+year;
@@ -179,7 +183,7 @@ function scopeNotice(msg){
  if(!n){n=document.createElement('div');n.id='scope-notice';n.setAttribute('role','status');n.className='scope-notice';document.body.append(n);}
  n.textContent=msg;n.hidden=false;clearTimeout(scopeToastTimer);scopeToastTimer=setTimeout(()=>n.hidden=true,4500);
 }
-document.addEventListener('click',async e=>{
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('click',async e=>{
  const button=e.target.closest('[data-scope-action]');if(!button||!data)return;
  const bar=button.closest('[data-scope]'),kind=bar.dataset.scope,year=bar.dataset.year,action=button.dataset.scopeAction;
  button.disabled=true;
@@ -194,3 +198,5 @@ document.addEventListener('click',async e=>{
  }catch(err){scopeNotice(action==='copy'?'Não foi possível copiar. Use Baixar PNG.':err.message||'Falha ao gerar PNG.');}
  finally{button.disabled=false;}
 });
+
+if(typeof document!=='undefined')init();
