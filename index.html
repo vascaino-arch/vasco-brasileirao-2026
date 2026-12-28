@@ -741,7 +741,7 @@ const homepageRanking=portalView==='temporada'&&!portalParams.has('ano');
 const dedicatedCbfView=portalView==='ranking'||portalView==='calendario'||portalView==='contratacoes';
 let dashboardYear=2026;
 const localSeasonPath=y=>y===2026?'./data.json':'./temporadas/'+y+'.json';
-const workerUrl='https://vascaino1898-live.juanpatrickmagalhaesazevedo.workers.dev/data.json';
+const workerUrl='https://vascaino1898-live.vascaino1898.workers.dev/data.json';
 let dataOrigin='local';
 const seasonUrl=(year,view='temporada')=>'?'+new URLSearchParams(view==='temporada'?{ano:String(year)}:{aba:view}).toString();
 // Compatibilidade com links antigos da seção de contratos.
