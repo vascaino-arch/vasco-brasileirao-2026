@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "coverage": "90 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza, Lyncon, Yuri Domingues, Allan Santos, Rodrigo Júnior, Ray Breno e Kaio Ernani, vínculos complementares identificados em fontes públicas). A projeção do elenco para 2027 exclui Nuno (venda acertada, pendente assinatura) e Spinelli (empréstimo encaminhado, pendente formalização), mas ambos permanecem no número de vínculos até confirmação registral. O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
@@ -1237,7 +1237,7 @@
         "bira",
         "geJair0712"
       ],
-      "note": "BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 07/01/2026, consulta geral em 17/12/2026). O GE informou em 07/12/2026 que Jair não renovará e deixará o clube ao fim do vínculo. A saída é informação jornalística e não foi marcada como ato registral no BIRA/BID.",
+      "note": "BIRA/FERJ: data final registrada de 31/12/2026 (ato gerado em 07/01/2026, consulta geral em 17/12/2026). O GE informou em 07/12/2026 que Jair não renovará e deixará o clube ao fim do vínculo. A saída é informação jornalística e não foi marcada como ato registral no BIRA/BID. Consulta direta ao BIRA/FERJ em 28/12/2026: registro exibido até 31/12/2026. BID não conferido, consulta exige verificação por imagem.",
       "ageSources": [
         "dobJair"
       ],
@@ -1254,7 +1254,7 @@
       "nationalityCode": "BR",
       "nationality": "Brasil",
       "bira": {
-        "checked": "2026-12-17",
+        "checked": "2026-12-28",
         "registeredEnd": "2026-12-31",
         "recordGenerated": "2026-01-07",
         "recordType": "Registro",
@@ -1873,7 +1873,7 @@
         "vascoNunoOfficial",
         "geNunoSale2612"
       ],
-      "note": "Vínculo oficial anunciado pelo Vasco e registrado no BIRA/FERJ até dezembro de 2027 (painel: 31/12/2027). Em 18/12/2026, Lance!/ESPN noticiaram negociação avançada com o Santos Laguna, enquanto relato de Venê Casagrande reproduzido pelo NETVASCO informou que não havia proposta formal e que as conversas continuavam. Sem transferência ou saída oficializada; prazo preservado. Atualização de 26/12/2026: GE noticia venda acertada ao Santos Laguna por US$ 2 milhões, restando assinaturas e detalhes burocráticos. Não é empréstimo; vínculo registrado no Vasco mantido até confirmação da transferência.",
+      "note": "Vínculo oficial anunciado pelo Vasco e registrado no BIRA/FERJ até dezembro de 2027 (painel: 31/12/2027). Em 18/12/2026, Lance!/ESPN noticiaram negociação avançada com o Santos Laguna, enquanto relato de Venê Casagrande reproduzido pelo NETVASCO informou que não havia proposta formal e que as conversas continuavam. Sem transferência ou saída oficializada; prazo preservado. Atualização de 26/12/2026: GE noticia venda acertada ao Santos Laguna por US$ 2 milhões, restando assinaturas e detalhes burocráticos. Não é empréstimo; vínculo registrado no Vasco mantido até confirmação da transferência. Consulta direta ao BIRA/FERJ em 28/12/2026: registro exibido até 31/12/2027. BID não conferido, consulta exige verificação por imagem.",
       "ageSources": [
         "dobNunoMoreira"
       ],
@@ -1894,7 +1894,7 @@
         "foreignersLance"
       ],
       "bira": {
-        "checked": "2026-12-17",
+        "checked": "2026-12-28",
         "registeredEnd": "2027-12-31",
         "recordGenerated": "2025-02-26",
         "recordType": "Registro",
@@ -2113,7 +2113,7 @@
         "ml20",
         "bira"
       ],
-      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19, 22 e 23/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado.",
+      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19, 22 e 23/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado. Consulta direta ao BIRA/FERJ em 28/12/2026: registro exibido até 28/01/2028. BID não conferido, consulta exige verificação por imagem.",
       "positionSources": [
         "ml20"
       ],
@@ -2135,7 +2135,7 @@
       "nationalityCode": "BR",
       "nationality": "Brasil",
       "bira": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-28",
         "registeredEnd": "2028-01-28",
         "recordGenerated": "2025-09-02",
         "recordType": "Termo Aditivo",
@@ -2740,7 +2740,7 @@
         "geSpinelli2212",
         "lanceSpinelli2212"
       ],
-      "note": "GE e UOL de 17/12/2026 corroboram vínculo até dezembro de 2028. Dia 31 mantido por convenção de fim de ano; BID não verificado. Em 17/12 foi noticiada a proposta de empréstimo do Mirassol; saída registral não confirmada. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 10/02/2026, consultado em 17/12/2026). GE e Lance! (22/12) informam que o jogador aceitou o empréstimo ao Mirassol até o fim de 2027, condicionado aos exames e formalização. Não localizado comunicado oficial novo; registro não reconsultado em 24/12. Mantido o vínculo registral vascaíno de 31/12/2028. Atualização de 27/12/2026: não localizado anúncio oficial ou novo registro; saída projetada, sem baixa do contrato com o Vasco.",
+      "note": "GE e UOL de 17/12/2026 corroboram vínculo até dezembro de 2028. Dia 31 mantido por convenção de fim de ano; BID não verificado. Em 17/12 foi noticiada a proposta de empréstimo do Mirassol; saída registral não confirmada. BIRA/FERJ: data final registrada de 31/12/2028 (ato gerado em 10/02/2026, consultado em 17/12/2026). GE e Lance! (22/12) informam que o jogador aceitou o empréstimo ao Mirassol até o fim de 2027, condicionado aos exames e formalização. Não localizado comunicado oficial novo; registro não reconsultado em 24/12. Mantido o vínculo registral vascaíno de 31/12/2028. Atualização de 27/12/2026: não localizado anúncio oficial ou novo registro; saída projetada, sem baixa do contrato com o Vasco. Consulta direta ao BIRA/FERJ em 28/12/2026: registro exibido até 31/12/2028. BID não conferido, consulta exige verificação por imagem.",
       "ageSources": [
         "dobClaudioSpinelli"
       ],
@@ -2761,7 +2761,7 @@
         "foreignersLance"
       ],
       "bira": {
-        "checked": "2026-12-17",
+        "checked": "2026-12-28",
         "registeredEnd": "2028-12-31",
         "recordGenerated": "2026-02-10",
         "recordType": "Registro",
@@ -5356,6 +5356,10 @@
     {
       "date": "2026-12-27",
       "note": "Estrangeiros 2027: Nuno Moreira com venda ao Santos Laguna acordada segundo GE de 26/12 (não empréstimo; assinatura e baixa pendentes); Spinelli com empréstimo ao Mirassol até dezembro de 2027 encaminhado (formalização/registro pendentes). Ambos fora da projeção de elenco, ainda incluídos entre vínculos registrados até confirmação. Sem reconsulta BIRA/BID nesta atualização."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Consulta direta ao BIRA/FERJ do Vasco para Jair, Nuno Moreira, Claudio Spinelli e Lucas de Andrade Serra. Prazos preservados. BID não consultado por exigência de verificação por imagem."
     }
   ],
   "ageChecked": "2026-12-06"
