@@ -22,6 +22,7 @@ function groups(rows){const g={};for(const r of rows)(g[r.end?.slice(0,4)||'Sem 
 const FOREIGNER_CUTOFF="2026-12-31";
 function isForeign(r){return Boolean(r.nationalityCode&&r.nationalityCode!=="BR");}
 function renderForeigners(){
+ if(!$('foreigners-export')){const el=document.createElement('div');el.id='foreigners-export';el.innerHTML=scopeActions('foreign');$('foreigners-list').before(el);}
  const active=data.rows.filter(r=>isForeign(r)&&r.end&&r.end>FOREIGNER_CUTOFF&&!r.exitAfter2026).sort((a,b)=>(a.end||"9999-12-31").localeCompare(b.end||"9999-12-31")||a.name.localeCompare(b.name,"pt-BR"));
  const exits=data.rows.filter(r=>isForeign(r)&&r.exitAfter2026).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
  const returning=active.filter(r=>r.returnFromLoan2027);
@@ -34,13 +35,9 @@ function renderForeigners(){
  $("foreigners-exits").innerHTML=(pending.length?'<div class="foreigner-exits"><b>Saídas para 2027 — pendentes de formalização</b>'+pending.map(r=>'<div>'+flagHTML(r.nationalityCode,r.nationality)+' <b>'+esc(nameLabel(r))+'</b> · '+esc(r.contractSituation2027||'Saída em apuração')+'</div>').join('')+'</div>':'')+(exits.length?'<div class="foreigner-exits"><b>Saídas confirmadas ao fim de 2026 — fora do contador de 2027</b>'+exits.map(r=>'<div>'+flagHTML(r.nationalityCode,r.nationality)+' <b>'+esc(nameLabel(r))+'</b> · '+esc(r.nationality)+' · '+esc(r.contractSituation2027||'Vínculo encerrado ao fim de 2026')+'</div>').join('')+'</div>':'');
  $("foreigners-rules").innerHTML='<b>CBF 2027:</b> até 8 estrangeiros relacionados na súmula de cada partida. <b>CONMEBOL:</b> sem limite de estrangeiros. <span class="muted">A projeção exclui Nuno (venda acordada) e Spinelli (empréstimo encaminhado), ambos pendentes de formalização. Os vínculos até 2027 ou depois ainda incluem os dois. Garré e Sforza entram na projeção como retornos. O retorno ao clube não significa permanência definitiva no elenco: ambos podem ser negociados. O teto da CBF é por jogo, não limita a quantidade de atletas sob contrato.</span> <a href="https://ge.globo.com/futebol/times/vasco/noticia/2026/11/28/vasco-avalia-futuro-de-quatro-atletas-que-retornam-de-emprestimo-entenda-cada-situacao.ghtml" target="_blank" rel="noopener">GE — retornos de empréstimo, 28/11/2026</a> · <a href="https://www.cbf.com.br/a-cbf/noticias/a-cbf-noticias/por-dentro-cbf-noticias/cbf-e-clubes-aprovam-reducao-do-numero-de-jogadores-estrangeiros-e-novos-horarios-de-transmissao-no-futebol-brasileiro" target="_blank" rel="noopener">Comunicado CBF</a> · <a href="https://www.lance.com.br/futebol-nacional/campeoes-brasileiros-da-libertadores-ja-cumpriam-novo-limite-de-estrangeiros-da-cbf.html" target="_blank" rel="noopener">Regra continental</a>';
 }
-function render(){const rows=data.rows.filter(r=>norm([r.name,r.registeredName,r.fullName,r.preferredAlias,...(r.aliases||[])].filter(Boolean).join(' ')).includes(norm($('search').value))&&(!$('year').value||r.end?.startsWith($('year').value))&&(!$('position').value||(r.position||'A confirmar')===$('position').value));$('years').innerHTML=Object.entries(groups(rows)).map(([y,rs])=>'<div class="year"><h3><span>'+esc(y)+'</span><small>'+rs.length+' contrato(s)</small></h3>'+rs.map(r=>'<div class="player"><div class="player-identity"><time class="contract-end">Venc.: '+esc(fmt(r.end))+'</time><b>'+playerHTML(r)+'</b></div><small>'+esc(r.position||'Posição a confirmar')+' · <span class="'+(r.status==='cruzamento parcial'?'status-partial':'pending')+'">'+esc(r.status)+'</span></small><details><summary>'+esc(r.type)+'</summary><p>'+esc((r.registeredName?'Nome na relação: '+r.registeredName+'. ':'')+(r.note||'Sem observação adicional.'))+(r.proposedEnd?' Proposta: '+esc(fmt(r.proposedEnd)):'')+'</p><p>Identificação: '+refs({sources:r.nameSources||[]})+'</p><p>'+esc(ageEvidence(r))+' · '+refs({sources:r.ageSources||[]})+'</p><p>Nacionalidade: '+esc(r.nationality||'Brasil')+' · '+refs({sources:r.nationalitySources||[]})+'</p><p>'+refs(r)+'</p></details></div>').join('')+'</div>').join('')||'<p>Nenhum registro.</p>'}
+function render(){const rows=data.rows.filter(r=>norm([r.name,r.registeredName,r.fullName,r.preferredAlias,...(r.aliases||[])].filter(Boolean).join(' ')).includes(norm($('search').value))&&(!$('year').value||r.end?.startsWith($('year').value))&&(!$('position').value||(r.position||'A confirmar')===$('position').value));$('years').innerHTML=Object.entries(groups(rows)).map(([y,rs])=>'<div class="year"><h3><span>'+esc(y)+'</span><small>'+rs.length+' contrato(s)</small></h3>'+scopeActions('year',y)+rs.map(r=>'<div class="player"><div class="player-identity"><time class="contract-end">Venc.: '+esc(fmt(r.end))+'</time><b>'+playerHTML(r)+'</b></div><small>'+esc(r.position||'Posição a confirmar')+' · <span class="'+(r.status==='cruzamento parcial'?'status-partial':'pending')+'">'+esc(r.status)+'</span></small><details><summary>'+esc(r.type)+'</summary><p>'+esc((r.registeredName?'Nome na relação: '+r.registeredName+'. ':'')+(r.note||'Sem observação adicional.'))+(r.proposedEnd?' Proposta: '+esc(fmt(r.proposedEnd)):'')+'</p><p>Identificação: '+refs({sources:r.nameSources||[]})+'</p><p>'+esc(ageEvidence(r))+' · '+refs({sources:r.ageSources||[]})+'</p><p>Nacionalidade: '+esc(r.nationality||'Brasil')+' · '+refs({sources:r.nationalitySources||[]})+'</p><p>'+refs(r)+'</p></details></div>').join('')+'</div>').join('')||'<p>Nenhum registro.</p>'}
 function table(rs){return '<table><thead><tr><th>Jogador / posição</th><th>Vínculo / situação</th><th>Vencimento / período do vínculo</th><th>Observação / fontes</th></tr></thead><tbody>'+rs.map(r=>'<tr><td><b>'+playerHTML(r)+'</b><br>'+esc(r.position||'A confirmar')+'</td><td>'+esc(r.type)+'<br><span class="'+(r.status==='cruzamento parcial'?'status-partial':'pending')+'">'+esc(r.status)+'</span></td><td>'+(r.start?esc(fmt(r.start))+' a ':'')+esc(fmt(r.end))+(r.proposedEnd?'<br>Proposta: '+esc(fmt(r.proposedEnd)):'')+'</td><td>'+esc((r.destination?r.destination+' · ':'')+(r.note||''))+'<br>'+refs(r)+'<br>Nacionalidade: '+esc(r.nationality||'Brasil')+' · '+refs({sources:r.nationalitySources||[]})+'<br>'+esc(ageEvidence(r))+' · '+refs({sources:r.ageSources||[]})+'</td></tr>').join('')+'</tbody></table>'}
 function cross(c,x,y,size,color,inner='#fff'){c.save();c.translate(x,y);c.scale(size/100,size/100);c.translate(-50,-50);c.fillStyle=color;c.beginPath();const p=[[25,0],[75,0],[63,12],[63,37],[88,37],[100,25],[100,75],[88,63],[63,63],[63,88],[75,100],[25,100],[37,88],[37,63],[12,63],[0,75],[0,25],[12,37],[37,37],[37,12]];p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.closePath();c.fill();c.fillStyle=inner;c.fillRect(43.5,12.5,13,75);c.fillRect(12.5,43.5,75,13);c.restore()}
-function draw(scale=2,canvas=$('art')){const g=groups(data.rows),ys=Object.keys(g),cols=[[],[],[],[]];if(ys.join(',')==='2026,2027,2028,2029,2030,2031'){cols[0]=['2026','2030','2031'];cols[1]=['2027'];cols[2]=['2028'];cols[3]=['2029']}else ys.forEach(y=>cols[cols.map(a=>a.reduce((n,k)=>n+g[k].length+2,0)).indexOf(Math.min(...cols.map(a=>a.reduce((n,k)=>n+g[k].length+2,0))))].push(y));
-const W=1800,pad=38,gap=15,cw=(W-pad*2-gap*3)/4,row=96,top=162;const heights=cols.map(a=>a.reduce((n,k)=>n+44+g[k].length*row+15,0));const specials=[['MOVIMENTAÇÕES E RENOVAÇÕES',[...data.movements,...data.rows.filter(r=>r.proposedEnd||r.note&&/saída|compra|liberad/i.test(r.note))]],['OBSERVAÇÕES DE RETORNO',data.returns],['EMPRÉSTIMOS INDICADOS',data.loans]];const lower=top+Math.max(...heights)+24;const H=lower+Math.max(...specials.map(a=>a[1].length))*124+150;canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);const c=canvas.getContext('2d');if(!c)throw Error('Imagem indisponível neste navegador');c.scale(scale,scale);c.fillStyle='#111317';c.fillRect(0,0,W,H);c.fillStyle='#d32940';c.fillRect(0,0,W,9);
-const txt=(s,x,y,size=18,color='#fff',weight=600,align='left',max)=>{c.fillStyle=color;c.font=weight+' '+size+'px system-ui,sans-serif';c.textAlign=align;if(max)c.fillText(String(s),x,y,max);else c.fillText(String(s),x,y)};
-const stamp=(x,y)=>{c.fillStyle='#fff';c.fillRect(x,y,44,44);cross(c,x+22,y+22,33,'#d32940');txt('VASCAÍNO 1898',x+55,y+20,23,'#fff',800);txt('Central de estatísticas',x+55,y+39,15,'#b7bec8')};
 function drawNationalityFlag(c,code,x,y,w=20,h=14){
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
  const k=String(code||"BR").toUpperCase();
@@ -59,6 +56,11 @@ function drawNationalityFlag(c,code,x,y,w=20,h=14){
  }else{c.fillStyle="#315b83";c.fillRect(x,y,w,h);c.fillStyle="#fff";c.fillRect(x+w*.42,y+h*.18,w*.16,h*.64);}
  c.restore();c.save();c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=.7;c.strokeRect(x,y,w,h);c.restore();
 }
+function draw(scale=2,canvas=$('art')){const g=groups(data.rows),ys=Object.keys(g),cols=[[],[],[],[]];if(ys.join(',')==='2026,2027,2028,2029,2030,2031'){cols[0]=['2026','2030','2031'];cols[1]=['2027'];cols[2]=['2028'];cols[3]=['2029']}else ys.forEach(y=>cols[cols.map(a=>a.reduce((n,k)=>n+g[k].length+2,0)).indexOf(Math.min(...cols.map(a=>a.reduce((n,k)=>n+g[k].length+2,0))))].push(y));
+const W=1800,pad=38,gap=15,cw=(W-pad*2-gap*3)/4,row=96,top=162;const heights=cols.map(a=>a.reduce((n,k)=>n+44+g[k].length*row+15,0));const specials=[['MOVIMENTAÇÕES E RENOVAÇÕES',[...data.movements,...data.rows.filter(r=>r.proposedEnd||r.note&&/saída|compra|liberad/i.test(r.note))]],['OBSERVAÇÕES DE RETORNO',data.returns],['EMPRÉSTIMOS INDICADOS',data.loans]];const lower=top+Math.max(...heights)+24;const H=lower+Math.max(...specials.map(a=>a[1].length))*124+150;canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);const c=canvas.getContext('2d');if(!c)throw Error('Imagem indisponível neste navegador');c.scale(scale,scale);c.fillStyle='#111317';c.fillRect(0,0,W,H);c.fillStyle='#d32940';c.fillRect(0,0,W,9);
+const txt=(s,x,y,size=18,color='#fff',weight=600,align='left',max)=>{c.fillStyle=color;c.font=weight+' '+size+'px system-ui,sans-serif';c.textAlign=align;if(max)c.fillText(String(s),x,y,max);else c.fillText(String(s),x,y)};
+const stamp=(x,y)=>{c.fillStyle='#fff';c.fillRect(x,y,44,44);cross(c,x+22,y+22,33,'#d32940');txt('VASCAÍNO 1898',x+55,y+20,23,'#fff',800);txt('Central de estatísticas',x+55,y+39,15,'#b7bec8')};
+
 c.globalAlpha=.32;cross(c,W/2,H/2,Math.min(W*.76,H*.7),'#e12639','#ffffff');c.globalAlpha=1;
 txt('Contratos',pad,61,45,'#fff',850);txt('Gestão de elenco · '+data.rows.length+' registros de referência · '+fmt(data.checked),pad,99,22,'#b7bec8');txt('Idades em '+fmt(ageDay())+' · D.N. = nascimento · Venc. = contrato/vínculo · * idade publicada',pad,129,18,'#ffc876');stamp(W-330,32);
 cols.forEach((a,i)=>{let y=top;const x=pad+i*(cw+gap);a.forEach(year=>{c.fillStyle='#a91f31';c.fillRect(x,y,cw,44);txt(year+'  ·  '+g[year].length,x+12,y+30,25,'#fff',800);y+=44;g[year].forEach((r,j)=>{c.fillStyle=j%2?'rgba(35,38,44,.61)':'rgba(22,24,29,.61)';c.fillRect(x,y,cw,row);drawNationalityFlag(c,r.nationalityCode||'BR',x+10,y+7,20,14);txt(r.fullName||r.name,x+38,y+20,18,'#fff',750,'left',cw-48);txt(preferredAlias(r)?'('+preferredAlias(r)+')':'',x+38,y+40,15,'#fff',600,'left',cw-48);txt('('+ageLabel(r)+' – D.N.: '+birthLabel(r)+')',x+38,y+60,15,'#c4cbd4',500,'left',cw-48);txt((r.position||'Posição a confirmar')+' · Venc.: '+fmt(r.end),x+38,y+82,15,r.status==='referência não verificada'?'#ffc876':'#c4cbd4',500,'left',cw-48);y+=row});y+=15})});
@@ -83,3 +85,112 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardIt
 $('copytext').onclick=async()=>{try{await navigator.clipboard.writeText(sheets().map(([n,rs])=>n+'\n'+rs.map(r=>r.map(v=>String(v??'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')).join('\n\n'));$('message').textContent='Dados integrais copiados.'}catch(e){$('message').textContent='Cópia bloqueada pelo navegador; use Excel.'}};
 try{schedulePreview()}catch(e){console.warn('Prévia indisponível',e)};}catch(e){$('contracts-info').open=true;$('coverage').textContent='Não foi possível carregar a base de contratos: '+e.message;const retry=document.createElement('button');retry.textContent='Tentar novamente';retry.onclick=()=>location.reload();$('coverage').append(' ',retry)}}
 if(typeof document!=='undefined')init();
+// Exportações independentes de imagens dos contratos.
+function scopeActions(kind,year=''){
+ const label=kind==='foreign'?'todos os contratos de estrangeiros':'contratos de '+year;
+ return '<div class="scope-actions" data-scope="'+kind+'" data-year="'+esc(year)+'"><button type="button" data-scope-action="copy" aria-label="Copiar imagem de '+esc(label)+'">Copiar imagem</button><button type="button" data-scope-action="download" aria-label="Baixar PNG de '+esc(label)+'">Baixar PNG HD</button></div>';
+}
+function scopeRows(kind,year){
+ return kind==='foreign'?data.rows.filter(isForeign):data.rows.filter(r=>(r.end?.slice(0,4)||'Sem data')===year);
+}
+function scopeImage(kind,year,scale){
+ const rows=scopeRows(kind,year);
+ if(!rows.length)throw Error('Nenhum contrato neste grupo.');
+ const grouped=groups(rows), years=Object.keys(grouped);
+ const W=1600,P=34,G=16,cols=rows.length<=4?1:rows.length<=12?2:rows.length<=30?3:4;
+ const cw=(W-2*P-(cols-1)*G)/cols;
+ const probe=document.createElement('canvas').getContext('2d');
+ if(!probe)throw Error('Canvas indisponível.');
+ function wrap(value,size,weight,width){
+  probe.font=weight+' '+size+'px system-ui,sans-serif';
+  const lines=[];let line='';
+  for(const word of String(value||'').split(/\s+/)){
+   if(line&&probe.measureText(line+' '+word).width>width){lines.push(line);line='';}
+   if(probe.measureText(word).width>width){
+    if(line){lines.push(line);line='';}
+    let part='';for(const ch of word){if(part&&probe.measureText(part+ch).width>width){lines.push(part);part='';}part+=ch;}line=part;
+   }else line=line?line+' '+word:word;
+  }
+  if(line)lines.push(line);return lines;
+ }
+ const blocks=[];
+ for(const y of years){
+  blocks.push({header:y,count:grouped[y].length});
+  for(const r of grouped[y]){
+   const width=cw-30;
+   const title=wrap(nameLabel(r),23,750,width-36);
+   const meta=wrap('('+ageLabel(r)+' – D.N.: '+birthLabel(r)+')',18,500,width);
+   const info=wrap((r.position||'Posição a confirmar')+' · Venc.: '+fmt(r.end),18,550,width);
+   const status=wrap(r.type+' · '+r.status,17,500,width);
+   blocks.push({r,title,meta,info,status,h:26+title.length*28+meta.length*23+info.length*23+status.length*22});
+  }
+ }
+ const columns=Array.from({length:cols},()=>[]),heights=Array(cols).fill(0);
+ // Preserve a reading order from top to bottom in each column.
+ const total=blocks.reduce((n,b)=>n+(b.h||46)+10,0), target=total/cols;
+ let col=0;
+ for(let i=0;i<blocks.length;i++){
+  const b=blocks[i],h=(b.h||46)+10;
+  if(col<cols-1&&heights[col]>0&&heights[col]+h>target&& !b.header){col++;}
+  columns[col].push(b);heights[col]+=h;
+ }
+ const H=148+Math.max(...heights)+42;
+ if(W*scale>8192||H*scale>8192||W*H*scale*scale>32000000)throw Error('Imagem grande demais para este dispositivo.');
+ const canvas=document.createElement('canvas');canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ const c=canvas.getContext('2d');if(!c)throw Error('Canvas indisponível.');c.scale(scale,scale);
+ const txt=(t,x,y,size,color,weight=600)=>{c.font=weight+' '+size+'px system-ui,sans-serif';c.fillStyle=color;c.textAlign='left';c.fillText(String(t),x,y);};
+ const box=(x,y,w,h,rad,color)=>{c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,rad);c.fill();};
+ c.fillStyle='#111317';c.fillRect(0,0,W,H);c.fillStyle='#d32940';c.fillRect(0,0,W,8);
+ txt(kind==='foreign'?'Contratos de estrangeiros':'Contratos · '+year,P,57,40,'#fff',800);
+ txt(rows.length+' contrato(s) · Base consultada: '+fmt(data.checked),P,92,23,'#b7bec8');
+ txt('D.N. = nascimento · Venc. = vencimento do vínculo · Idades em '+fmt(ageDay()),P,123,18,'#ffc876');
+ cross(c,W-P-24,53,40,'#d32940','#ffffff');
+ columns.forEach((items,i)=>{
+  const x=P+i*(cw+G);let y=148;
+  for(const b of items){
+   if(b.header){
+    box(x,y,cw,44,9,'#a91f31');txt(b.header,x+12,y+30,23,'#fff',800);
+    txt(b.count+' contrato(s)',x+cw-145,y+29,17,'#fff',600);y+=54;continue;
+   }
+   box(x,y,cw,b.h,9,'#202329');
+   drawNationalityFlag(c,b.r.nationalityCode||'BR',x+12,y+12,24,16);
+   let yy=y+28;
+   b.title.forEach(t=>{txt(t,x+44,yy,23,'#fff',750);yy+=28;});
+   b.meta.forEach(t=>{txt(t,x+12,yy,18,'#c4cbd4',500);yy+=23;});
+   b.info.forEach(t=>{txt(t,x+12,yy,18,'#ffc876',550);yy+=23;});
+   b.status.forEach(t=>{txt(t,x+12,yy,17,'#aeb5c0',500);yy+=22;});
+   y+=b.h+10;
+  }
+ });
+ return canvas;
+}
+async function scopePng(kind,year){
+ let last;
+ for(const scale of [2,1.5,1]){
+  let canvas;
+  try{canvas=scopeImage(kind,year,scale);return await canvasBlob(canvas);}
+  catch(e){last=e;}finally{if(canvas){canvas.width=1;canvas.height=1;}}
+ }
+ throw last||Error('Não foi possível gerar a imagem.');
+}
+let scopeToastTimer;
+function scopeNotice(msg){
+ let n=document.getElementById('scope-notice');
+ if(!n){n=document.createElement('div');n.id='scope-notice';n.setAttribute('role','status');n.className='scope-notice';document.body.append(n);}
+ n.textContent=msg;n.hidden=false;clearTimeout(scopeToastTimer);scopeToastTimer=setTimeout(()=>n.hidden=true,4500);
+}
+document.addEventListener('click',async e=>{
+ const button=e.target.closest('[data-scope-action]');if(!button||!data)return;
+ const bar=button.closest('[data-scope]'),kind=bar.dataset.scope,year=bar.dataset.year,action=button.dataset.scopeAction;
+ button.disabled=true;
+ try{
+  if(action==='copy'){
+   if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw Error('Cópia de imagem indisponível. Use Baixar PNG.');
+   await navigator.clipboard.write([new ClipboardItem({'image/png':scopePng(kind,year)})]);
+   scopeNotice('Imagem copiada.');
+  }else{
+   const blob=await scopePng(kind,year);save(blob,'vascaino-1898-contratos-'+(kind==='foreign'?'estrangeiros':year)+'.png');scopeNotice('PNG gerado.');
+  }
+ }catch(err){scopeNotice(action==='copy'?'Não foi possível copiar. Use Baixar PNG.':err.message||'Falha ao gerar PNG.');}
+ finally{button.disabled=false;}
+});
