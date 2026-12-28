@@ -2,6 +2,10 @@ name: Publicar painel
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["Radar de Viagens Vascaínas (2x por dia)"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 concurrency:
   group: vascaino1898-pages
@@ -13,12 +17,15 @@ permissions:
   id-token: write
 jobs:
   deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
       - name: Verificar JavaScript
         run: |
           node --check extras.js
