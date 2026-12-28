@@ -69,7 +69,7 @@ const stamp=(x,y)=>{c.fillStyle='#fff';c.fillRect(x,y,44,44);cross(c,x+22,y+22,3
 c.globalAlpha=.32;cross(c,W/2,H/2,Math.min(W*.76,H*.7),'#e12639','#ffffff');c.globalAlpha=1;
 txt('Contratos',pad,61,45,'#fff',850);txt('Gestão de elenco · '+data.rows.length+' registros de referência · '+fmt(data.checked),pad,99,22,'#b7bec8');txt('Idades em '+fmt(ageDay())+' · D.N. = nascimento · Venc. = contrato/vínculo · * idade publicada',pad,129,18,'#ffc876');paintPanelBrand(c,W-pad-230,32);
 paintForeignMetrics(c,pad,154,W-2*pad);
-cols.forEach((a,i)=>{let y=top;const x=pad+i*(cw+gap);a.forEach(year=>{c.fillStyle='#a91f31';c.fillRect(x,y,cw,44);txt(year+'  ·  '+g[year].length,x+12,y+30,25,'#fff',800);y+=44;g[year].forEach((r,j)=>{c.fillStyle=j%2?'rgba(35,38,44,.61)':'rgba(22,24,29,.61)';c.fillRect(x,y,cw,row);drawNationalityFlag(c,r.nationalityCode||'BR',x+10,y+7,20,14);txt(r.fullName||r.name,x+38,y+20,18,'#fff',750,'left',cw-48);txt(preferredAlias(r)?'('+preferredAlias(r)+')':'',x+38,y+40,15,'#fff',600,'left',cw-48);txt('('+ageLabel(r)+' – D.N.: '+birthLabel(r)+')',x+38,y+60,15,'#c4cbd4',500,'left',cw-48);txt((r.position||'Posição a confirmar')+' · Venc.: '+fmt(r.end),x+38,y+82,15,r.status==='referência não verificada'?'#ffc876':'#c4cbd4',500,'left',cw-48);y+=row});y+=15})});
+cols.forEach((a,i)=>{let y=top;const x=pad+i*(cw+gap);a.forEach(year=>{c.fillStyle='#a91f31';c.fillRect(x,y,cw,44);txt(year,x+12,y+30,25,'#fff',800);c.save();c.textAlign='right';c.font='600 17px system-ui,sans-serif';c.fillStyle='#fff';c.fillText(g[year].length+' contrato(s)',x+cw-43,y+28);c.restore();paintYearCross(c,x+cw-21,y+22,14);y+=44;g[year].forEach((r,j)=>{c.fillStyle=j%2?'rgba(35,38,44,.61)':'rgba(22,24,29,.61)';c.fillRect(x,y,cw,row);drawNationalityFlag(c,r.nationalityCode||'BR',x+10,y+7,20,14);txt(r.fullName||r.name,x+38,y+20,18,'#fff',750,'left',cw-48);txt(preferredAlias(r)?'('+preferredAlias(r)+')':'',x+38,y+40,15,'#fff',600,'left',cw-48);txt('('+ageLabel(r)+' – D.N.: '+birthLabel(r)+')',x+38,y+60,15,'#c4cbd4',500,'left',cw-48);txt((r.position||'Posição a confirmar')+' · Venc.: '+fmt(r.end),x+38,y+82,15,r.status==='referência não verificada'?'#ffc876':'#c4cbd4',500,'left',cw-48);y+=row});y+=15})});
 const sw=(W-pad*2-2*gap)/3;specials.forEach(([title,rs],i)=>{const x=pad+i*(sw+gap);let y=lower;c.fillStyle='#a91f31';c.fillRect(x,y,sw,44);txt(title,x+10,y+29,18,'#fff',800,'left',sw-20);y+=44;rs.forEach((r,j)=>{c.fillStyle=j%2?'rgba(35,38,44,.83)':'rgba(22,24,29,.83)';c.fillRect(x,y,sw,124);drawNationalityFlag(c,r.nationalityCode||'BR',x+10,y+7,20,14);txt(r.fullName||r.name,x+38,y+21,19,'#fff',750,'left',sw-48);txt(preferredAlias(r)?'('+preferredAlias(r)+')':'',x+38,y+42,16,'#fff',600,'left',sw-48);txt('('+ageLabel(r)+' – D.N.: '+birthLabel(r)+')',x+38,y+64,16,'#c4cbd4',500,'left',sw-48);txt((r.position||'Posição a confirmar')+' · Venc.: '+fmt(r.end),x+38,y+86,16,'#c4cbd4',500,'left',sw-48);txt(r.proposedEnd?'Previsão: '+fmt(r.proposedEnd)+' · '+r.changeStatus:r.destination||r.status,x+10,y+108,15,'#ffc876',500,'left',sw-20);y+=124})});
 paintPanelBrand(c,pad,H-54);txt('Referências: BIRA/FERJ, GE, Vasco, ESPN, Transfermarkt e fontes secundárias.',W-pad,H-67,17,'#b7bec8',500,'right');txt('Consulte as evidências e divergências na aba CONTRATOS.',W-pad,H-40,17,'#b7bec8',500,'right');}
 function save(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
@@ -100,6 +100,13 @@ function scopeRows(kind,year){
  return kind==='foreign'?data.rows.filter(isForeign):data.rows.filter(r=>(r.end?.slice(0,4)||'Sem data')===year);
 }
 
+
+
+function paintYearCross(c,cx,cy,r=15){
+ c.save();c.fillStyle='#ffffff';c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fill();
+ c.translate(cx-r*.68,cy-r*.68);c.scale(r*1.36/100,r*1.36/100);
+ c.fillStyle='#cc0030';c.beginPath();c.moveTo(18,0);c.lineTo(82,0);c.lineTo(63,38);c.lineTo(100,22);c.lineTo(100,78);c.lineTo(63,62);c.lineTo(82,100);c.lineTo(18,100);c.lineTo(37,62);c.lineTo(0,78);c.lineTo(0,22);c.lineTo(37,38);c.closePath();c.fill();c.restore();
+}
 
 function paintPanelBrand(c,x,y){
  c.save();c.globalAlpha=.85;c.textAlign='left';c.textBaseline='alphabetic';
@@ -201,7 +208,7 @@ function scopeImage(kind,year,scale){
   for(const b of items){
    if(b.header){
     box(x,y,cw,44,9,'#a91f31');txt(b.header,x+12,y+30,23,'#fff',800);
-    txt(b.count+' contrato(s)',x+cw-145,y+29,17,'#fff',600);y+=54;continue;
+    c.save();c.textAlign='right';c.font='600 17px system-ui,sans-serif';c.fillStyle='#fff';c.fillText(b.count+' contrato(s)',x+cw-45,y+29);c.restore();paintYearCross(c,x+cw-23,y+22,15);y+=54;continue;
    }
    box(x,y,cw,b.h,9,'#202329');
    drawNationalityFlag(c,b.r.nationalityCode||'BR',x+12,y+12,24,16);
