@@ -62,12 +62,13 @@ function drawNationalityFlag(c,code,x,y,w=20,h=14){
  c.restore();c.save();c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=.7;c.strokeRect(x,y,w,h);c.restore();
 }
 function draw(scale=2,canvas=$('art')){const g=groups(data.rows),ys=Object.keys(g),cols=[[],[],[],[]];if(ys.join(',')==='2026,2027,2028,2029,2030,2031'){cols[0]=['2026','2030','2031'];cols[1]=['2027'];cols[2]=['2028'];cols[3]=['2029']}else ys.forEach(y=>cols[cols.map(a=>a.reduce((n,k)=>n+g[k].length+2,0)).indexOf(Math.min(...cols.map(a=>a.reduce((n,k)=>n+g[k].length+2,0))))].push(y));
-const W=1800,pad=38,gap=15,cw=(W-pad*2-gap*3)/4,row=96,top=162;const heights=cols.map(a=>a.reduce((n,k)=>n+44+g[k].length*row+15,0));const specials=[['MOVIMENTAÇÕES E RENOVAÇÕES',[...data.movements,...data.rows.filter(r=>r.proposedEnd||r.note&&/saída|compra|liberad/i.test(r.note))]],['OBSERVAÇÕES DE RETORNO',data.returns],['EMPRÉSTIMOS INDICADOS',data.loans]];const lower=top+Math.max(...heights)+24;const H=lower+Math.max(...specials.map(a=>a[1].length))*124+150;canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);const c=canvas.getContext('2d');if(!c)throw Error('Imagem indisponível neste navegador');c.scale(scale,scale);c.fillStyle='#111317';c.fillRect(0,0,W,H);c.fillStyle='#d32940';c.fillRect(0,0,W,9);
+const W=1800,pad=38,gap=15,cw=(W-pad*2-gap*3)/4,row=96,top=322;const heights=cols.map(a=>a.reduce((n,k)=>n+44+g[k].length*row+15,0));const specials=[['MOVIMENTAÇÕES E RENOVAÇÕES',[...data.movements,...data.rows.filter(r=>r.proposedEnd||r.note&&/saída|compra|liberad/i.test(r.note))]],['OBSERVAÇÕES DE RETORNO',data.returns],['EMPRÉSTIMOS INDICADOS',data.loans]];const lower=top+Math.max(...heights)+24;const H=lower+Math.max(...specials.map(a=>a[1].length))*124+150;canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);const c=canvas.getContext('2d');if(!c)throw Error('Imagem indisponível neste navegador');c.scale(scale,scale);c.fillStyle='#111317';c.fillRect(0,0,W,H);c.fillStyle='#d32940';c.fillRect(0,0,W,9);
 const txt=(s,x,y,size=18,color='#fff',weight=600,align='left',max)=>{c.fillStyle=color;c.font=weight+' '+size+'px system-ui,sans-serif';c.textAlign=align;if(max)c.fillText(String(s),x,y,max);else c.fillText(String(s),x,y)};
 const stamp=(x,y)=>{c.fillStyle='#fff';c.fillRect(x,y,44,44);cross(c,x+22,y+22,33,'#d32940');txt('VASCAÍNO 1898',x+55,y+20,23,'#fff',800);txt('Central de estatísticas',x+55,y+39,15,'#b7bec8')};
 
 c.globalAlpha=.32;cross(c,W/2,H/2,Math.min(W*.76,H*.7),'#e12639','#ffffff');c.globalAlpha=1;
 txt('Contratos',pad,61,45,'#fff',850);txt('Gestão de elenco · '+data.rows.length+' registros de referência · '+fmt(data.checked),pad,99,22,'#b7bec8');txt('Idades em '+fmt(ageDay())+' · D.N. = nascimento · Venc. = contrato/vínculo · * idade publicada',pad,129,18,'#ffc876');stamp(W-330,32);
+paintForeignMetrics(c,pad,154,W-2*pad);
 cols.forEach((a,i)=>{let y=top;const x=pad+i*(cw+gap);a.forEach(year=>{c.fillStyle='#a91f31';c.fillRect(x,y,cw,44);txt(year+'  ·  '+g[year].length,x+12,y+30,25,'#fff',800);y+=44;g[year].forEach((r,j)=>{c.fillStyle=j%2?'rgba(35,38,44,.61)':'rgba(22,24,29,.61)';c.fillRect(x,y,cw,row);drawNationalityFlag(c,r.nationalityCode||'BR',x+10,y+7,20,14);txt(r.fullName||r.name,x+38,y+20,18,'#fff',750,'left',cw-48);txt(preferredAlias(r)?'('+preferredAlias(r)+')':'',x+38,y+40,15,'#fff',600,'left',cw-48);txt('('+ageLabel(r)+' – D.N.: '+birthLabel(r)+')',x+38,y+60,15,'#c4cbd4',500,'left',cw-48);txt((r.position||'Posição a confirmar')+' · Venc.: '+fmt(r.end),x+38,y+82,15,r.status==='referência não verificada'?'#ffc876':'#c4cbd4',500,'left',cw-48);y+=row});y+=15})});
 const sw=(W-pad*2-2*gap)/3;specials.forEach(([title,rs],i)=>{const x=pad+i*(sw+gap);let y=lower;c.fillStyle='#a91f31';c.fillRect(x,y,sw,44);txt(title,x+10,y+29,18,'#fff',800,'left',sw-20);y+=44;rs.forEach((r,j)=>{c.fillStyle=j%2?'rgba(35,38,44,.83)':'rgba(22,24,29,.83)';c.fillRect(x,y,sw,124);drawNationalityFlag(c,r.nationalityCode||'BR',x+10,y+7,20,14);txt(r.fullName||r.name,x+38,y+21,19,'#fff',750,'left',sw-48);txt(preferredAlias(r)?'('+preferredAlias(r)+')':'',x+38,y+42,16,'#fff',600,'left',sw-48);txt('('+ageLabel(r)+' – D.N.: '+birthLabel(r)+')',x+38,y+64,16,'#c4cbd4',500,'left',sw-48);txt((r.position||'Posição a confirmar')+' · Venc.: '+fmt(r.end),x+38,y+86,16,'#c4cbd4',500,'left',sw-48);txt(r.proposedEnd?'Previsão: '+fmt(r.proposedEnd)+' · '+r.changeStatus:r.destination||r.status,x+10,y+108,15,'#ffc876',500,'left',sw-20);y+=124})});
 stamp(pad,H-76);txt('Referências: BIRA/FERJ, GE, Vasco, ESPN, Transfermarkt e fontes secundárias.',W-pad,H-67,17,'#b7bec8',500,'right');txt('Consulte as evidências e divergências na aba CONTRATOS.',W-pad,H-40,17,'#b7bec8',500,'right');}
@@ -98,6 +99,37 @@ function scopeActions(kind,year=''){
 function scopeRows(kind,year){
  return kind==='foreign'?data.rows.filter(isForeign):data.rows.filter(r=>(r.end?.slice(0,4)||'Sem data')===year);
 }
+
+function foreignMetrics(){
+ const active=data.rows.filter(r=>isForeign(r)&&r.end&&r.end>FOREIGNER_CUTOFF&&!r.exitAfter2026);
+ const projected=active.filter(r=>!r.projectedOut2027);
+ return [
+  [active.length,'Vínculos com prazo em 2027 ou depois','#ffffff','#24272d'],
+  [projected.length,'Estrangeiros projetados no elenco para 2027','#ffffff','#24272d'],
+  [active.filter(r=>r.returnFromLoan2027).length,'Retornos de empréstimo ao Vasco','#68d391','#1d2b23'],
+  [8,'Limite CBF por súmula em 2027','#8fd3ff','#1c2933'],
+  [Math.max(0,projected.length-8),'Acima do limite por jogo na projeção','#ff7180','#2c1d22']
+ ];
+}
+function paintForeignMetrics(c,x,y,width){
+ c.textAlign='left';c.fillStyle='#ffffff';c.font='750 25px system-ui,sans-serif';
+ c.fillText('Estrangeiros com vínculo para 2027',x,y+25);
+ const gap=12,w=(width-4*gap)/5,top=y+40,h=100;
+ foreignMetrics().forEach(([value,label,color,bg],i)=>{
+  const left=x+i*(w+gap);
+  c.fillStyle=bg;c.beginPath();c.roundRect(left,top,w,h,10);c.fill();
+  c.strokeStyle=color;c.globalAlpha=.45;c.stroke();c.globalAlpha=1;
+  c.font='800 30px system-ui,sans-serif';c.fillStyle=color;c.fillText(String(value),left+12,top+33);
+  c.font='500 15px system-ui,sans-serif';c.fillStyle='#c4cbd4';
+  let line='',yy=top+56;
+  for(const word of label.split(' ')){
+   if(line&&c.measureText(line+' '+word).width>w-24){c.fillText(line,left+12,yy);yy+=18;line='';}
+   line=line?line+' '+word:word;
+  }
+  if(line)c.fillText(line,left+12,yy);
+ });
+}
+
 function scopeImage(kind,year,scale){
  const rows=scopeRows(kind,year);
  if(!rows.length)throw Error('Nenhum contrato neste grupo.');
@@ -139,7 +171,8 @@ function scopeImage(kind,year,scale){
   if(col<cols-1&&heights[col]>0&&heights[col]+h>target&& !b.header){col++;}
   columns[col].push(b);heights[col]+=h;
  }
- const H=148+Math.max(...heights)+42;
+ const startY=kind==='foreign'?308:148;
+ const H=startY+Math.max(...heights)+42;
  if(W*scale>8192||H*scale>8192||W*H*scale*scale>32000000)throw Error('Imagem grande demais para este dispositivo.');
  const canvas=document.createElement('canvas');canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
  const c=canvas.getContext('2d');if(!c)throw Error('Canvas indisponível.');c.scale(scale,scale);
@@ -150,8 +183,9 @@ function scopeImage(kind,year,scale){
  txt(rows.length+' contrato(s) · Base consultada: '+fmt(data.checked),P,92,23,'#b7bec8');
  txt('D.N. = nascimento · Venc. = vencimento do vínculo · Idades em '+fmt(ageDay()),P,123,18,'#ffc876');
  cross(c,W-P-24,53,40,'#d32940','#ffffff');
+ if(kind==='foreign')paintForeignMetrics(c,P,145,W-2*P);
  columns.forEach((items,i)=>{
-  const x=P+i*(cw+G);let y=148;
+  const x=P+i*(cw+G);let y=startY;
   for(const b of items){
    if(b.header){
     box(x,y,cw,44,9,'#a91f31');txt(b.header,x+12,y+30,23,'#fff',800);
