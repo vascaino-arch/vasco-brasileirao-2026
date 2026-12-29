@@ -1098,6 +1098,11 @@
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/26/vasco-fecha-venda-de-nuno-moreira-para-clube-mexicano.ghtml",
       "date": "2026-12-26",
       "status": "Acordo noticiado; assinaturas e trâmites burocráticos ainda pendentes, sem baixa registral verificada."
+    },
+    "netvascoBid2912": {
+      "label": "Netvasco — relato de registros no BID",
+      "url": "https://www.netvasco.com.br/nv/399053/vasco-registra-no-bid-os-contratos-de-erik-joao-vitor-e-lucas-serra-do-sub-20-e-de-euder",
+      "checked": "2026-12-29"
     }
   },
   "rows": [
@@ -1470,9 +1475,10 @@
         "vascoRenovacoes1112",
         "netvascoRenovacoes1112",
         "geRenovacoes1112",
-        "bira"
+        "bira",
+        "netvascoBid2912"
       ],
-      "note": "Renovação até dezembro de 2028 anunciada pelo Vasco em 11/12/2026. O BIRA consultado em 17/12/2026 ainda exibia o vínculo anterior, até 31/03/2027; o registro do novo prazo não foi localizado.",
+      "note": "Renovação até dezembro de 2028 anunciada pelo Vasco em 11/12/2026. O BIRA consultado em 17/12/2026 ainda exibia o vínculo anterior, até 31/03/2027; o registro do novo prazo não foi localizado. Em 29/12, Netvasco noticiou registro no BID em 28/12, com término em 31/12/2028; confirmação direta na CBF pendente.",
       "positionSources": [
         "vs26"
       ],
@@ -2111,9 +2117,10 @@
         "vascoBaseLucas1812",
         "image",
         "ml20",
-        "bira"
+        "bira",
+        "netvascoBid2912"
       ],
-      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19, 22 e 23/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado. Consulta direta ao BIRA/FERJ em 28/12/2026: registro exibido até 28/01/2028. BID não conferido, consulta exige verificação por imagem.",
+      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19, 22 e 23/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado. Consulta direta ao BIRA/FERJ em 28/12/2026: registro exibido até 28/01/2028. BID não conferido, consulta exige verificação por imagem. Em 29/12, Netvasco noticiou registro no BID em 28/12, sem informar o término do vínculo; confirmação direta na CBF pendente.",
       "positionSources": [
         "ml20"
       ],
@@ -5360,6 +5367,10 @@
     {
       "date": "2026-12-28",
       "note": "Consulta direta ao BIRA/FERJ do Vasco para Jair, Nuno Moreira, Claudio Spinelli e Lucas de Andrade Serra. Prazos preservados. BID não consultado por exigência de verificação por imagem."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Netvasco noticiou registros de Euder e Lucas de Andrade no BID; mantidos dados registrais anteriores até consulta direta."
     }
   ],
   "ageChecked": "2026-12-06"
