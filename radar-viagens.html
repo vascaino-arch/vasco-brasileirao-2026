@@ -530,6 +530,27 @@
     .text-accent { color: var(--accent); }
 
     /* Table & Watermark */
+    .table-top-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      height: 14px;
+      margin-bottom: 6px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      scrollbar-color: rgba(255, 255, 255, 0.32) transparent;
+      scrollbar-width: thin;
+      display: none;
+    }
+    .table-top-scroll::-webkit-scrollbar { height: 10px; }
+    .table-top-scroll::-webkit-scrollbar-track { background: transparent; }
+    .table-top-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+    }
+    .table-top-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.45); }
+    .table-top-scroll-inner { height: 1px; }
     .table-wrap {
       position: relative;
       width: 100%;
@@ -1182,7 +1203,10 @@
           <span class="text-muted">As datas-base ainda podem mudar. As buscas usam ida na véspera do primeiro dia possível e volta após o último, salvo datas escolhidas por você.</span>
         </div>
         <!-- Sortable Table -->
-        <div class="table-wrap">
+        <div id="radar-top-scroll" class="table-top-scroll" aria-label="Rolagem horizontal superior da tabela">
+          <div id="radar-top-scroll-inner" class="table-top-scroll-inner"></div>
+        </div>
+        <div id="radar-table-wrap" class="table-wrap">
           <div id="table-watermark" aria-hidden="true"></div>
           <table class="radar-table">
             <thead>
@@ -2166,6 +2190,41 @@
           render();
         });
       });
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(syncTopScrollWidth);
+    }
+
+    const topScrollEl = document.getElementById('radar-top-scroll');
+    const topScrollInnerEl = document.getElementById('radar-top-scroll-inner');
+    const tableWrapEl = document.getElementById('radar-table-wrap');
+    let syncingTopScroll = false;
+
+    function syncTopScrollWidth() {
+      if (!topScrollEl || !topScrollInnerEl || !tableWrapEl) return;
+      const hasOverflow = tableWrapEl.scrollWidth > tableWrapEl.clientWidth + 1;
+      topScrollEl.style.display = hasOverflow ? 'block' : 'none';
+      if (hasOverflow) {
+        topScrollInnerEl.style.width = tableWrapEl.scrollWidth + 'px';
+        topScrollEl.scrollLeft = tableWrapEl.scrollLeft;
+      }
+    }
+
+    if (topScrollEl && tableWrapEl) {
+      topScrollEl.addEventListener('scroll', () => {
+        if (syncingTopScroll) return;
+        syncingTopScroll = true;
+        tableWrapEl.scrollLeft = topScrollEl.scrollLeft;
+        syncingTopScroll = false;
+      });
+      tableWrapEl.addEventListener('scroll', () => {
+        if (syncingTopScroll) return;
+        syncingTopScroll = true;
+        topScrollEl.scrollLeft = tableWrapEl.scrollLeft;
+        syncingTopScroll = false;
+      });
+      window.addEventListener('resize', syncTopScrollWidth);
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(syncTopScrollWidth).observe(tableWrapEl);
+      }
     }
 
     document.querySelectorAll('.pill-btn').forEach(btn => {
