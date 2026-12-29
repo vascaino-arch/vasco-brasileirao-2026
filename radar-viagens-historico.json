@@ -527,9 +527,9 @@
                          {
                              "id":  "vilanova",
                              "team":  "Vila Nova",
-                             "city":  "Goiânia/GO",
+                             "city":  "Goiânia/GO · Brasília/DF",
                              "polo":  null,
-                             "stadium":  "OBA / Serra Dourada",
+                             "stadium":  "OBA / Serra Dourada / Mané Garrincha",
                              "airKm":  1704,
                              "primaryIata":  "GYN",
                              "matchDate":  null,
@@ -540,7 +540,7 @@
                              "hotelEco":  160,
                              "hotelMid":  340,
                              "groundCostRT":  60,
-                             "visitorTip":  "Confirme qual estádio receberá o jogo (OBA ou Serra Dourada). Bons hotéis executivos no Setor Marista/Oeste com custo baixo e deslocamento rápido de app.",
+                             "visitorTip":  "Altíssima chance de jogo no Mané Garrincha (Brasília/DF): voo direto BEL→BSB (~2h35) e hotéis no Setor Hoteleiro Norte/Sul bem perto do estádio. Se ficar em Goiânia (OBA/Serra Dourada), bons hotéis no Setor Marista/Oeste.",
                              "lastSeenLivePrice":  759,
                              "quotesBySource":  {
                                                     "google":  {
@@ -978,9 +978,9 @@
                          {
                              "id":  "novorizontino",
                              "team":  "Novorizontino",
-                             "city":  "Novo Horizonte/SP",
+                             "city":  "Novo Horizonte/SP · São Paulo/SP",
                              "polo":  "Polo Int. SP",
-                             "stadium":  "Jorjão",
+                             "stadium":  "Jorjão / Pacaembu",
                              "airKm":  2235,
                              "primaryIata":  "SJP",
                              "matchDate":  null,
@@ -991,7 +991,7 @@
                              "hotelEco":  160,
                              "hotelMid":  300,
                              "groundCostRT":  380,
-                             "visitorTip":  "Poucas opções de hotel em Novo Horizonte — reserve cedo ou baseie-se em SJP/Catanduva planejando o retorno rodoviário após o jogo.",
+                             "visitorTip":  "Confira se o mando será levado ao Pacaembu (São Paulo/SP — voo direto até GRU/CGH e ampla rede hoteleira em Higienópolis/Consolação/Paulista). Se for no Jorjão, reserve cedo em Novo Horizonte ou baseie-se em SJP/Catanduva.",
                              "lastSeenLivePrice":  1403,
                              "quotesBySource":  {
                                                     "google":  {
