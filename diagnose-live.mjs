@@ -1,6 +1,6 @@
 import {lookup} from 'node:dns/promises';
 import {readFileSync,writeFileSync} from 'node:fs';
-const worker='https://vascaino1898-live.juanpatrickmagalhaesazevedo.workers.dev';
+const worker='https://vascaino1898-live.vascaino1898.workers.dev';
 const pages='https://vascaino-arch.github.io/vasco-brasileirao-2026';
 const raw='https://raw.githubusercontent.com/vascaino-arch/vasco-brasileirao-2026/main';
 const year=2026;
