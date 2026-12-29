@@ -75,7 +75,7 @@ async function fetchSerpApiQuote(origin, destination, dateOut, dateIn) {
   candidates.sort((a, b) => a.price - b.price);
   const best = candidates[0];
   const carrier = best.flights?.[0]?.airline || 'Google Flights';
-  const flightsUrl = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Voos de ${origin} para ${destination} saindo ${dateOut} voltando ${dateIn}`)}`;
+  const flightsUrl = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${destination} from ${origin} on ${dateOut} through ${dateIn}`)}&hl=pt-BR&gl=BR&curr=BRL`;
   return {
     providerKey: 'google',
     sourceName: 'Google Flights (SerpApi)',
@@ -129,7 +129,7 @@ async function fetchAmadeusQuote(origin, destination, dateOut, dateIn) {
     .sort((a, b) => a.total - b.total);
   if (offers.length === 0) return null;
   const best = offers[0];
-  const flightsUrl = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Voos de ${origin} para ${destination} saindo ${dateOut} voltando ${dateIn}`)}`;
+  const flightsUrl = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${destination} from ${origin} on ${dateOut} through ${dateIn}`)}&hl=pt-BR&gl=BR&curr=BRL`;
   return {
     providerKey: 'amadeus',
     sourceName: `Amadeus (${AMADEUS_ENV})`,
@@ -166,34 +166,59 @@ async function main() {
     const iata = dest.primaryIata;
     console.log(`Consultando ${dest.team} (${origin}->${iata}, ${dateOut} a ${dateIn})...`);
 
-    let quote = null;
-    try {
-      if (useSerpApi) quote = await fetchSerpApiQuote(origin, iata, dateOut, dateIn);
-      else if (useAmadeus) quote = await fetchAmadeusQuote(origin, iata, dateOut, dateIn);
-    } catch (err) {
-      console.warn(`Falha ao consultar ${dest.team} (${iata}): ${err.message}`);
-      continue;
+    const collected = [];
+    if (useSerpApi) {
+      try {
+        const q = await fetchSerpApiQuote(origin, iata, dateOut, dateIn);
+        if (q) collected.push(q);
+      } catch (err) {
+        console.warn(`Falha SerpApi ${dest.team} (${iata}): ${err.message}`);
+      }
+    }
+    if (useAmadeus) {
+      try {
+        const q = await fetchAmadeusQuote(origin, iata, dateOut, dateIn);
+        if (q) collected.push(q);
+      } catch (err) {
+        console.warn(`Falha Amadeus ${dest.team} (${iata}): ${err.message}`);
+      }
     }
 
-    if (!quote) {
+    if (collected.length === 0) {
       console.log(`Sem tarifas retornadas para ${dest.team} (${iata}).`);
       continue;
     }
 
     dest.quotesBySource = dest.quotesBySource && typeof dest.quotesBySource === 'object' ? dest.quotesBySource : {};
-    const prev = dest.quotesBySource[quote.providerKey];
-    const changed = !prev || prev.price !== quote.price || prev.dateOut !== dateOut || prev.dateIn !== dateIn;
+    for (const quote of collected) {
+      const prev = dest.quotesBySource[quote.providerKey];
+      const changed = !prev || prev.price !== quote.price || prev.dateOut !== dateOut || prev.dateIn !== dateIn;
 
-    dest.quotesBySource[quote.providerKey] = {
-      source: quote.sourceName,
-      price: quote.price,
-      currency: 'BRL',
-      carrier: quote.carrier,
-      dateOut,
-      dateIn,
-      checkedAt,
-      url: quote.url,
-    };
+      dest.quotesBySource[quote.providerKey] = {
+        source: quote.sourceName,
+        price: quote.price,
+        currency: 'BRL',
+        carrier: quote.carrier,
+        dateOut,
+        dateIn,
+        checkedAt,
+        url: quote.url,
+      };
+
+      if (changed) {
+        dest.history = Array.isArray(dest.history) ? dest.history : [];
+        dest.history.push({
+          checkedAt,
+          provider: quote.providerKey,
+          price: quote.price,
+          carrier: quote.carrier,
+          dateOut,
+          dateIn,
+        });
+        updatedCount += 1;
+      }
+      console.log(`OK ${dest.team} (${iata}): R$ ${quote.price} (${quote.sourceName}, ${quote.carrier})`);
+    }
 
     const allPrices = Object.values(dest.quotesBySource)
       .map((q) => Number(q?.price))
@@ -201,20 +226,6 @@ async function main() {
     if (allPrices.length > 0) {
       dest.lastSeenLivePrice = Math.min(...allPrices);
     }
-
-    if (changed) {
-      dest.history = Array.isArray(dest.history) ? dest.history : [];
-      dest.history.push({
-        checkedAt,
-        provider: quote.providerKey,
-        price: quote.price,
-        carrier: quote.carrier,
-        dateOut,
-        dateIn,
-      });
-      updatedCount += 1;
-    }
-    console.log(`OK ${dest.team} (${iata}): R$ ${quote.price} (${quote.sourceName}, ${quote.carrier})`);
   }
 
   if (updatedCount > 0) {

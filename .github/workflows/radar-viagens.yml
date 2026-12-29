@@ -9,7 +9,7 @@ on:
       max_destinations:
         description: 'Quantos próximos jogos consultar nesta execução (1 a 19)'
         required: false
-        default: '1'
+        default: '4'
 
 permissions:
   contents: write

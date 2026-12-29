@@ -1216,7 +1216,7 @@
 
         <div class="radar-foot">
           <span>Clique nos títulos para ordenar · Clique numa linha para faixa Google Flights, comparador por fonte, hotel, dicas do visitante e anotações.</span>
-          <span class="mono">19 jogos fora · offline no PWA · salvo no navegador</span>
+          <span class="mono">19 jogos fora · funciona offline (PWA) · preferências salvas no navegador</span>
         </div>
       </div>
     </section>
@@ -1410,7 +1410,7 @@
       return item.airport.split(/[ /]/)[0].trim();
     }
 
-    const PROVIDER_ORDER = ['google', 'kayak', 'skyscanner', 'expedia', 'momondo', 'gol', 'latam', 'azul', 'voopter', 'zupper', 'maxmilhas', 'melhores', 'skiplagged'];
+    const PROVIDER_ORDER = ['google', 'amadeus', 'kayak', 'skyscanner', 'expedia', 'momondo', 'gol', 'latam', 'azul', 'voopter', 'zupper', 'maxmilhas', 'melhores', 'skiplagged'];
     const PROVIDER_META = {
       skyscanner: { name: 'Skyscanner', type: 'Metabusca', dateSupport: true,
         url: (i,o,b) => o&&b ? 'https://www.skyscanner.com.br/transporte/passagens-aereas/bel/'+i.toLowerCase()+'/'+o.slice(2).replace(/-/g,'')+'/'+b.slice(2).replace(/-/g,'')+'/?adultsv2=1&cabinclass=economy&currency=BRL&rtn=1' : 'https://www.skyscanner.com.br/' },
@@ -1423,11 +1423,17 @@
         type: 'Metabusca',
         dateSupport: true,
         url: (i, dOut, dIn) => {
-          let q = `Voos de BEL para ${i}`;
-          if (dOut) q += ` saindo ${dOut}`;
-          if (dIn) q += ` voltando ${dIn}`;
-          return `https://www.google.com/travel/flights?q=${encodeURIComponent(q+' ida e volta, 1 adulto, econômica')}&hl=pt-BR&curr=BRL`;
+          let q = `Flights to ${i} from BEL`;
+          if (dOut) q += ` on ${dOut}`;
+          if (dIn) q += ` through ${dIn}`;
+          return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&curr=BRL`;
         }
+      },
+      amadeus: {
+        name: 'Amadeus',
+        type: 'API / GDS',
+        dateSupport: true,
+        url: (i, dOut, dIn) => PROVIDER_META.google.url(i, dOut, dIn)
       },
       skiplagged: {
         name: 'Skiplagged',
@@ -1462,6 +1468,7 @@
 
     const PROVIDER_NAME_TO_KEY = {
       'google': 'google',
+      'amadeus': 'amadeus',
       'skyscanner': 'skyscanner', 'expedia':'expedia', 'momondo':'momondo',
       'google flights': 'google',
       'skiplagged': 'skiplagged',
@@ -1619,7 +1626,16 @@
               const p = Number(val.price);
               if (Number.isFinite(p) && p > 0) {
                 const rawTs = typeof val.ts === 'string' ? val.ts : (typeof val.checkedAt === 'string' ? formatTimestampIsoPTBR(val.checkedAt) : checkedLabel);
-                clean[pk] = { price: Math.round(p), ts: rawTs || 'Histórico' };
+                clean[pk] = {
+                  price: Math.round(p),
+                  ts: rawTs || 'Histórico',
+                  checkedAt: typeof val.checkedAt === 'string' ? val.checkedAt : null,
+                  dateOut: typeof val.dateOut === 'string' ? val.dateOut : null,
+                  dateIn: typeof val.dateIn === 'string' ? val.dateIn : null,
+                  carrier: typeof val.carrier === 'string' ? val.carrier : null,
+                  source: typeof val.source === 'string' ? val.source : null,
+                  url: typeof val.url === 'string' && /^https:\/\//i.test(val.url) ? val.url : null
+                };
               }
             }
           }
@@ -1668,6 +1684,12 @@
         &&v.domestic===true&&v.airportChange===false&&v.selfTransfer===false
         &&!!arrive&&!!match&&arrive>=trip.out&&arrive<match;
     }
+    function normalizeFareUrl(rawUrl, providerKey, item) {
+      if (typeof rawUrl === 'string' && /^https:\/\//i.test(rawUrl) && !rawUrl.includes('?q=Voos%20de%20')) {
+        return rawUrl;
+      }
+      return getProviderUrl(providerKey || 'google', getPrimaryIata(item), item);
+    }
     function getEffectiveFare(item) {
       const trip=flightDates(item), entries=[], manual=[];
       for(const [key,q] of Object.entries(getUserQuotes(item.id))){
@@ -1677,7 +1699,13 @@
       }
       for(const v of (item.observations||[])){
         if(v.price>0&&practicalRadarFare(v,item,trip)){
-          entries.push({price:v.price,sourceKey:v.providerKey||'google',sourceName:v.carrier?v.carrier+' · '+v.source:v.source,ts:formatTimestampIsoPTBR(v.checkedAt),isRemote:true,url:v.url,totalMinutes:v.durationOutMin+v.durationInMin,totalStops:v.stopsOut+v.stopsIn});
+          entries.push({price:v.price,sourceKey:v.providerKey||'google',sourceName:v.carrier?v.carrier+' · '+v.source:v.source,ts:formatTimestampIsoPTBR(v.checkedAt),isRemote:true,url:normalizeFareUrl(v.url,v.providerKey||'google',item),totalMinutes:v.durationOutMin+v.durationInMin,totalStops:v.stopsOut+v.stopsIn});
+        }
+      }
+      for(const [key,q] of Object.entries(item.remoteQuotes||{})){
+        if(q&&q.price>0&&(!trip.personal||(q.dateOut===trip.out&&q.dateIn===trip.back))&&(!q.dateOut||!trip.out||(q.dateOut===trip.out&&q.dateIn===trip.back))){
+          const srcLabel=(q.carrier?q.carrier+' · ':'')+(q.source||(PROVIDER_META[key]&&PROVIDER_META[key].name)||key);
+          entries.push({price:q.price,sourceKey:key,sourceName:srcLabel,ts:q.ts,isRemote:true,url:normalizeFareUrl(q.url,key,item),totalMinutes:9999,totalStops:9});
         }
       }
       entries.sort((a,b)=>a.price-b.price||a.totalMinutes-b.totalMinutes||a.totalStops-b.totalStops);
@@ -1811,15 +1839,17 @@
       const dateTag=trip.out?' · '+formatIsoDatePTBR(trip.out)+' → '+formatIsoDatePTBR(trip.back):'';
 
       const hotelQ = encodeURIComponent(item.hotelCity);
-      const gHotelsUrl = `https://www.google.com/travel/hotels?q=${hotelQ}${state.dateOut ? '&checkin=' + state.dateOut : ''}${state.dateIn ? '&checkout=' + state.dateIn : ''}`;
-      const bookingUrl = `https://www.booking.com/searchresults.pt-br.html?ss=${hotelQ}${state.dateOut ? '&checkin=' + state.dateOut : ''}${state.dateIn ? '&checkout=' + state.dateIn : ''}`;
+      const hIn = trip.out || state.dateOut;
+      const hOut = trip.back || state.dateIn;
+      const gHotelsUrl = `https://www.google.com/travel/hotels?q=${hotelQ}${hIn ? '&checkin=' + hIn : ''}${hOut ? '&checkout=' + hOut : ''}`;
+      const bookingUrl = `https://www.booking.com/searchresults.pt-br.html?ss=${hotelQ}${hIn ? '&checkin=' + hIn : ''}${hOut ? '&checkout=' + hOut : ''}`;
 
       const rowsHtml = PROVIDER_ORDER.map(key => {
         const meta = PROVIDER_META[key];
         const q = qs[key];
         const inputQuote=localQs[key];
         const url = getProviderUrl(key, iata, item);
-        const isWinner = eff.isLive && !eff.isRemote && eff.sourceKey === key;
+        const isWinner = eff.isLive && eff.sourceKey === key;
         let statusHtml = '<span class="text-muted">—</span>';
         if (q && q.price > 0) {
           const t = computeTier(item, q.price);
