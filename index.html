@@ -769,10 +769,10 @@ function transferWindowState(now=new Date()){
  const fmt=d=>d.split('-').reverse().join('/');
  const range=w=>'De '+fmt(w[0])+' até '+fmt(w[1]);
  const current=windows.find(w=>w[0]<=today&&today<=w[1]);
- if(current){const days=delta(current[1],today)+1;return {open:true,title:'Janela de transferências aberta',period:range(current),count:days===1?'Resta 1 dia · último dia':'Restam '+days+' dias',days};}
+ if(current){const days=delta(current[1],today)+1;return {open:true,title:'🇧🇷 Janela de transferências Brasileira aberta',period:range(current),count:days===1?'Resta 1 dia · último dia':'Restam '+days+' dias',days};}
  const next=windows.find(w=>w[0]>today);
- if(next){const days=delta(next[0],today);return {open:false,title:'Janela de transferências fechada',period:'Próxima janela: '+range(next).replace(/^De /,'de '),count:days===1?'Próxima janela abre em 1 dia':'Próxima janela abre em '+days+' dias',days};}
- return {open:false,title:'Janela de transferências fechada',period:'Janelas de registro de 2027 encerradas.',count:'Próxima janela: aguardando calendário oficial.',days:null};
+ if(next){const days=delta(next[0],today);return {open:false,title:'🇧🇷 Janela de transferências Brasileira fechada',period:'Próxima janela: '+range(next).replace(/^De /,'de '),count:days===1?'Próxima janela abre em 1 dia':'Próxima janela abre em '+days+' dias',days};}
+ return {open:false,title:'🇧🇷 Janela de transferências Brasileira fechada',period:'Janelas de registro de 2027 encerradas.',count:'Próxima janela: aguardando calendário oficial.',days:null};
 }
 /* TRANSFER_WINDOW_2027_END */
 function renderTransferWindow(){
