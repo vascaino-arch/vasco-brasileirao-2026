@@ -640,6 +640,17 @@ table tr:is(.vasco,.ranking-vasco,.portal-vasco-row).z4>td:first-child{border-le
 <div class="calendar-brand calendar-brand--bottom" aria-hidden="true"><span class="calendar-brand__cross">✠</span><span>VASCAÍNO 1898</span><span class="calendar-brand__caption">· CENTRAL DE ESTATÍSTICAS</span></div>
 <p class="calendar-source">Material visual de acompanhamento baseado no calendário divulgado pela CBF em 09/10/2026. As datas são referências-base e podem receber detalhamento ou ajustes nas tabelas oficiais. No celular, deslize a imagem horizontalmente para ler os detalhes.</p>
 </section><section id="transferWindow2027" class="transfer-window" hidden aria-labelledby="transferWindowTitle" data-state="closed"><div class="transfer-window__body"><span class="transfer-window__dot" aria-hidden="true"></span><div><h2 id="transferWindowTitle"></h2><p id="transferWindowPeriod"></p></div></div><strong id="transferWindowCountdown" aria-live="polite"></strong><small>Janelas de registro de atletas · calendário-base CBF 2027</small></section>
+<section id="internationalWindows2027" class="panel international-windows" hidden aria-labelledby="internationalWindowsTitle">
+ <div class="eyebrow">Mercado da bola · 2027</div>
+ <div class="iw-heading"><div><h2 id="internationalWindowsTitle">Janelas internacionais de transferências</h2><p>Futebol masculino · contagem diária em horário de Brasília</p></div><span class="tag" id="iwUpdated"></span></div>
+ <div class="iw-legend"><span><i class="iw-dot upcoming"></i> A abrir</span><span><i class="iw-dot open"></i> Aberta</span><span><i class="iw-dot ended"></i> Encerrada</span></div>
+ <div id="iwGrid" class="iw-grid"></div>
+ <p class="sub">Os dias restantes incluem o dia atual durante a janela. Datas de registro sujeitas a alterações pelas federações. EUA 2027 conforme levantamento indireto do FIFA TMS (Relai). Consulte a federação para horários e exceções.</p>
+ <details class="sub"><summary>Fontes das janelas</summary><p id="iwSources"></p></details>
+</section>
+<style>
+.international-windows[hidden]{display:none!important}.international-windows{margin:12px 0 18px}.iw-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.iw-heading h2{margin:5px 0}.iw-heading p{font-size:13px}.iw-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 0 14px}.iw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.iw-dot.upcoming{background:#ffc876}.iw-dot.open{background:#70dca4}.iw-dot.ended{background:#858b96}.iw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}.iw-card{background:#1b1d21;border:1px solid #303238;border-left:3px solid var(--iw-color);border-radius:10px;padding:13px 14px;min-width:0}.iw-card[data-state="upcoming"]{--iw-color:#ffc876}.iw-card[data-state="open"]{--iw-color:#70dca4}.iw-card[data-state="ended"]{--iw-color:#858b96}.iw-country{font-size:17px;font-weight:750;color:#fff}.iw-period{font-size:12px;color:var(--muted);margin:4px 0 9px}.iw-count{font-size:17px;color:var(--iw-color);font-weight:750}.iw-track{height:4px;border-radius:5px;background:#353840;overflow:hidden;margin-top:10px}.iw-track span{display:block;background:var(--iw-color);height:100%}.international-windows details{margin-top:8px}.international-windows summary{cursor:pointer}.international-windows a{margin-right:10px}
+</style>
 <section id="rankingTabelaBasica2027" class="panel ranking-basic-2027" hidden aria-labelledby="rankingBasicTitle">
  <div class="eyebrow">Temporada 2027 · análise da tabela básica</div>
  <h2 id="rankingBasicTitle">Ranking Tabela Básica CBF</h2>
@@ -2308,4 +2319,49 @@ let calendarNoticeTimer;
 function scheduleCalendarNotices(){clearTimeout(calendarNoticeTimer);refreshCalendarNotices();calendarNoticeTimer=setTimeout(scheduleCalendarNotices,60000-Date.now()%60000+25);}
 scheduleCalendarNotices();document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleCalendarNotices();});
 setInterval(refreshPortalDates,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPortalDates();});
-</script><script defer src="./analytics-config.js"></script><script defer src="./analytics-client.js"></script></body></html>
+</script><script defer src="./analytics-config.js"></script><script defer src="./analytics-client.js"></script><script>
+(function(){
+ const rows=[
+ ['🇮🇹','Itália','ITA','2026-12-28','2027-02-01'],
+ ['<svg width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="white"/><path d="M11 0v15M0 7.5h22" stroke="#ce1124" stroke-width="3"/></svg>','Inglaterra','ENG','2027-01-01','2027-02-01'],
+ ['🇩🇪','Alemanha','GER','2027-01-01','2027-02-01'],
+ ['🇫🇷','França','FRA','2027-01-01','2027-02-01'],
+ ['🇹🇷','Turquia','TUR','2027-01-01','2027-02-05'],
+ ['🇲🇽','México','MEX','2027-01-01','2027-02-09'],
+ ['🇪🇸','Espanha','ESP','2027-01-02','2027-02-01'],
+ ['🇸🇦','Arábia Saudita','KSA','2027-01-03','2027-01-31'],
+ ['🇧🇷','Brasil','BRA','2027-01-04','2027-03-02'],
+ ['🇶🇦','Catar','QAT','2027-01-04','2027-02-02'],
+ ['🇵🇹','Portugal','POR','2027-01-04','2027-02-06'],
+ ['🇦🇪','Emirados Árabes Unidos','UAE','2027-01-06','2027-02-08'],
+ ['🇷🇺','Rússia','RUS','2027-01-22','2027-02-18'],
+ ['🇺🇦','Ucrânia','UKR','2027-01-26','2027-03-12'],
+ ['🇺🇸','Estados Unidos','USA','2027-01-29','2027-03-25'],
+ ['🇯🇵','Japão','JPN','2027-02-01','2027-03-03']
+ ];
+ const el=document.getElementById('internationalWindows2027'), grid=document.getElementById('iwGrid');
+ if(!el||!grid)return;
+ const day=d=>Date.parse(d+'T00:00:00Z')/86400000;
+ const fmt=d=>d.split('-').reverse().join('/');
+ function update(){
+  const notice=document.getElementById('transferWindow2027');
+  el.hidden=!notice||notice.hidden;
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+  const today=parts.year+'-'+parts.month+'-'+parts.day, t=day(today);
+  if(grid.dataset.date===today)return;
+  grid.dataset.date=today;
+  document.getElementById('iwUpdated').textContent='Atualizado em '+fmt(today);
+  grid.innerHTML=rows.map(([flag,name,code,a,b])=>{
+   const start=day(a),end=day(b),state=t<start?'upcoming':t>end?'ended':'open';
+   const n=state==='upcoming'?start-t:state==='open'?end-t+1:0;
+   const label=state==='upcoming'?'Abre em '+n+(n===1?' dia':' dias'):state==='ended'?'Encerrada':n===1?'Último dia':'Restam '+n+' dias';
+   const progress=state==='upcoming'?0:state==='ended'?100:Math.round((t-start+1)/(end-start+1)*100);
+   const period=code==='BRA'?fmt(a)+' a '+fmt(b)+' · 1ª janela':fmt(a)+' a '+fmt(b)+(code==='USA'?' *':'');
+   return '<article class="iw-card" data-state="'+state+'"><div class="iw-country">'+flag+' '+name+'</div><div class="iw-period">'+period+'</div><div class="iw-count">'+label+'</div><div class="iw-track" aria-hidden="true"><span style="width:'+progress+'%"></span></div></article>';
+  }).join('');
+ }
+ document.getElementById('iwSources').innerHTML=rows.filter(r=>r[2]!=='USA'&&r[2]!=='BRA').map(r=>'<a target="_blank" rel="noopener" href="https://inside.fifa.com/en/associations/'+r[2]+'/snapshot">'+r[1]+'</a>').join(' ')+' <a target="_blank" rel="noopener" href="https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027">CBF</a> <a target="_blank" rel="noopener" href="https://www.relai.football/tools/transfer-windows/usa">Relai · EUA</a>';
+ update();setInterval(update,30000);document.addEventListener('visibilitychange',update);
+})();
+</script>
+</body></html>
