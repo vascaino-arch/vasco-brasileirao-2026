@@ -2420,7 +2420,11 @@ setInterval(refreshPortalDates,30000);document.addEventListener('visibilitychang
    const x=48+(i%2)*500,y=230+Math.floor(i/2)*139,state=card.dataset.state,col=colors[state]||'#858b96';
    rounded(c,x,y,484,127,13,'#17191d','#303238');rounded(c,x,y+12,4,103,2,col);
    const name=card.querySelector('.iw-country').textContent.trim();
-   text(name,x+18,y+29,21,'#f8f8f9',750);
+   if(card.querySelector('.iw-country svg')){
+    c.fillStyle='#ffffff';c.fillRect(x+18,y+13,25,17);
+    c.fillStyle='#ce1124';c.fillRect(x+28,y+13,5,17);c.fillRect(x+18,y+19,25,5);
+    text(name,x+51,y+29,21,'#f8f8f9',750);
+   }else text(name,x+18,y+29,21,'#f8f8f9',750);
    text(card.querySelector('.iw-period').textContent,x+18,y+52,15,'#acb1ba');
    text(card.querySelector('.iw-count').textContent,x+18,y+78,20,col,750);
    const lines=card.querySelectorAll('.iw-period');if(lines[1])text(lines[1].textContent,x+18,y+100,14,'#acb1ba');
