@@ -1103,6 +1103,27 @@
       "label": "Netvasco — relato de registros no BID",
       "url": "https://www.netvasco.com.br/nv/399053/vasco-registra-no-bid-os-contratos-de-erik-joao-vitor-e-lucas-serra-do-sub-20-e-de-euder",
       "checked": "2026-12-29"
+    },
+    "carlosOficial0201": {
+      "label": "Vasco — anúncio em rede oficial, reproduzido por A Bola",
+      "url": "https://www.abola.pt/noticias/mercado-oficial-ex-benfica-e-o-primeiro-reforco-de-pedro-emanuel-2027010216460814611",
+      "status": "Anúncio reproduzido com prazo até dezembro de 2029."
+    },
+    "carlosCorrecao0201": {
+      "label": "NETVASCO / Venê Casagrande — correção do prazo pelo Vasco",
+      "url": "https://www.netvasco.com.br/nv/399272/contrato-de-carlos-vinicius-com-o-vasco-vai-ate-dezembro-de-2029"
+    },
+    "geCarlos0201": {
+      "label": "ge — chegada e anúncio de Carlos Vinícius, 02/01/2027",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2027/01/02/carlos-vinicius-desembarca-no-rio-de-janeiro-para-se-apresentar-ao-vasco.ghtml"
+    },
+    "geMosquera0201": {
+      "label": "ge — chegada de Mosquera e prazo até 2030, 02/01/2027",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2027/01/02/mosquera-chega-ao-rio-de-janeiro-para-se-apresentar-ao-vasco.ghtml"
+    },
+    "geAssinados2512": {
+      "label": "ge — contratos assinados, 25/12/2026",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/25/presente-de-natal-com-nova-saf-vasco-foca-em-organizar-casa-antes-contratacoes-de-altas-cifras.ghtml"
     }
   },
   "rows": [
@@ -4638,6 +4659,53 @@
         "contractNumber": "2952327",
         "cbfId": "765474"
       }
+    },
+    {
+      "name": "Carlos Vinícius",
+      "position": "Centroavante",
+      "type": "contratação definitiva sem taxa de transferência",
+      "end": "2029-12-31",
+      "status": "anunciado pelo Vasco",
+      "sources": [
+        "carlosOficial0201",
+        "carlosCorrecao0201",
+        "geCarlos0201",
+        "carlos"
+      ],
+      "note": "Vasco anunciou o vínculo até dezembro de 2029. A primeira versão da notícia indicava 2028; o clube corrigiu a informação, segundo Venê Casagrande. Dia 31 convencionado para fim de dezembro. Registro BIRA/BID não verificado nesta atualização.",
+      "birthDate": "1995-03-25",
+      "ageSources": [
+        "dobCarlosVincius"
+      ],
+      "ageChecked": "2026-12-05",
+      "fullName": "Carlos Vinícius Alves Morais",
+      "aliases": [
+        "Carlos Vinícius"
+      ],
+      "nameSources": [
+        "nameCarlosVincius"
+      ],
+      "preferredAlias": "Carlos Vinícius",
+      "nationalityCode": "BR",
+      "nationality": "Brasil",
+      "changeStatus": "contratação anunciada oficialmente"
+    },
+    {
+      "name": "Henry Mosquera",
+      "position": "Ponta",
+      "type": "contratação definitiva",
+      "end": "2030-12-31",
+      "status": "contratação efetuada segundo o ge; registro não verificado",
+      "sources": [
+        "geMosquera0201",
+        "geAssinados2512",
+        "geMosquera1612",
+        "uolMosquera1612"
+      ],
+      "note": "O ge informou em 02/01/2027 a chegada para exames e assinatura, com contrato até o fim de 2030. O ge já noticiava contrato assinado em 25/12. Compra do Red Bull Bragantino por € 4,5 milhões segundo o ge. Dia 31 convencionado para fim de dezembro. Anúncio oficial e registro BIRA/BID não verificados nesta atualização.",
+      "nationalityCode": "CO",
+      "nationality": "Colômbia",
+      "changeStatus": "contratação efetuada segundo o ge"
     }
   ],
   "returns": [
@@ -5104,34 +5172,6 @@
   ],
   "movements": [
     {
-      "name": "Carlos Vinícius",
-      "position": "Centroavante",
-      "type": "pré-contrato",
-      "end": null,
-      "status": "pré-contrato noticiado; vínculo oficial/registral a confirmar",
-      "sources": [
-        "carlos",
-        "ge",
-        "geMarket1912"
-      ],
-      "note": "O GE informou pré-contrato para chegada em 2027 e, em 19/12/2026, passou a incluir o jogador entre cinco contratações definitivas. Não foi localizado anúncio oficial nem registro BIRA/BID nesta consulta; duração permanece a verificar.",
-      "birthDate": "1995-03-25",
-      "ageSources": [
-        "dobCarlosVincius"
-      ],
-      "ageChecked": "2026-12-05",
-      "fullName": "Carlos Vinícius Alves Morais",
-      "aliases": [
-        "Carlos Vinícius"
-      ],
-      "nameSources": [
-        "nameCarlosVincius"
-      ],
-      "preferredAlias": "Carlos Vinícius",
-      "nationalityCode": "BR",
-      "nationality": "Brasil"
-    },
-    {
       "name": "Cuiabano",
       "position": "Lateral-esquerdo",
       "type": "empréstimo recebido",
@@ -5187,21 +5227,6 @@
       "preferredAlias": "Walace Falcão",
       "nationalityCode": "BR",
       "nationality": "Brasil"
-    },
-    {
-      "name": "Henry Mosquera",
-      "position": "Ponta",
-      "type": "contratação acertada segundo a imprensa",
-      "end": null,
-      "status": "assinatura e prazo a confirmar",
-      "sources": [
-        "geMosquera1612",
-        "uolMosquera1612",
-        "geMarket1912"
-      ],
-      "note": "GE e UOL noticiaram acordo com o Bragantino, inicialmente com assinatura pendente. Em 19/12/2026, o GE incluiu Mosquera entre cinco contratações definitivas; ainda não foi localizado anúncio oficial nem registro BIRA/BID. Há divergência de duração: GE informa quatro anos, até o fim de 2030; UOL informa três anos. Vencimento não fixado até confirmação.",
-      "nationalityCode": "CO",
-      "nationality": "Colômbia"
     },
     {
       "name": "Lucas Rodrigues",
@@ -5375,6 +5400,10 @@
     {
       "date": "2027-01-02",
       "note": "BIRA/FERJ consultado diretamente: Lucas de Andrade Serra, registro profissional gerado em 28/12/2026, contrato 2955763, início 15/12/2026 e término 31/12/2030. Prazo anterior preservado no histórico. BID/CBF não conferido diretamente."
+    },
+    {
+      "date": "2027-01-02",
+      "note": "Carlos Vinícius incluído até dezembro de 2029 após correção do anúncio; Henry Mosquera incluído até dezembro de 2030 segundo o ge, com ressalva sobre exames, assinatura e registro. Sem duplicação."
     }
   ],
   "ageChecked": "2026-12-06"
