@@ -10,7 +10,8 @@ grep -qF 'Retornos de empréstimo ao Vasco' /tmp/contracts-public.html
 grep -qF 'Retorno de empréstimo para 2027' /tmp/contracts-public.html
 grep -qF 'Benjamín Garré' /tmp/contracts-public.html
 grep -qF 'Sforza' /tmp/contracts-public.html
-grep -qF '<strong>12</strong>' /tmp/contracts-public.html
+foreign_count=$(node -e 'const d=require("./public/contratos-2027.json"); console.log(d.rows.filter(r=>r.nationalityCode && r.nationalityCode!=="BR" && r.end>"2026-12-31" && !r.exitAfter2026).length)')
+grep -qF "<strong>${foreign_count}</strong>" /tmp/contracts-public.html
 grep -qF 'Estrangeiros com vínculo para 2027' /tmp/contracts-public.html
 grep -qF '<details class="panel sources-panel">' /tmp/contracts-public.html
 grep -qF 'class="sources-toggle"' /tmp/contracts-public.html
