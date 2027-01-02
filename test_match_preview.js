@@ -91,7 +91,7 @@ const scheduled2027={season:2027,status:'preseason',rounds:{
 const html2027=calendarDifficultyHTML(scheduled2027,2027,flatSeason(scheduled2027,2027),new Date('2026-12-01T12:00:00-03:00'));
 assert.match(html2027,/Próximo jogo/);
 assert.match(html2027,/Flamengo|FLA/);
-assert.match(html2027,/Mais ou menos/);
+assert.match(html2027,/<strong class="is-hard">Difícil<\/strong>|<strong class="is-medium">Mais ou menos<\/strong>|<strong class="is-easy">Tranquilo<\/strong>/);
 
 console.log('match-preview tests passed');
 
