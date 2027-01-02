@@ -1,6 +1,16 @@
 (() => {
   const config = window.vascainoAnalytics;
   if (!config?.endpoint || !window.isSecureContext) return;
+  // Abertura anônima: conta o carregamento da página sem identificador, cookie ou localização.
+  if (!navigator.webdriver) {
+    fetch(new URL("/hit", config.endpoint), {
+      method: "POST",
+      body: "1",
+      credentials: "omit",
+      cache: "no-store",
+      keepalive: true,
+    }).catch(() => {});
+  }
   const settings = "vascaino-metricas-v1";
   const browserKey = settings + "-navegador";
   const sessionKey = settings + "-sessao";
@@ -20,7 +30,7 @@
   toggle.textContent = "Privacidade e estatísticas";
   const details = document.createElement("div");
   const notice = document.createElement("p");
-  notice.textContent = "Com seu aceite, o Vascaíno 1898 usa um identificador aleatório neste navegador para medir acessos, sessões e presença. " +
+  notice.textContent = "Sem aceite, o portal conta apenas a abertura da página, sem identificador, cookie ou localização. Com seu aceite, o Vascaíno 1898 usa um identificador aleatório neste navegador para medir acessos, sessões e presença. " +
     (config.approximateLocation ? "O Cloudflare estima a cidade e o estado pela conexão. O painel guarda apenas o prefixo do IP e a localização aproximada. " : "") +
     "Os registros de audiência são mantidos por até 30 dias, além da rotina horária de limpeza. No plano gratuito, cópias de recuperação do Cloudflare podem conservar esses registros por mais sete dias. O total agrupado é mantido. " +
     "Alertas opcionais por Telegram informam apenas o horário de início da sessão. Você pode retirar o aceite aqui.";

@@ -18,7 +18,8 @@ Cada nova sessão elegível gera uma tentativa de envio com data e hora. A tenta
 
 ## Métricas e privacidade
 
-- Aberturas contabilizam carregamentos das páginas do portal que enviaram um evento com aceite. A navegação pelas abas internas da mesma página usa a abertura existente.
+- Aberturas anônimas (`/hit`) contam todo carregamento de página do portal, por dia de Brasília, sem aceite: nenhum identificador, cookie, IP ou localização é gravado, e navegadores automatizados (`navigator.webdriver`) não contam. Aplique `migrations/0002_aberturas_anonimas.sql` antes de publicar o Worker.
+- Aberturas com aceite contabilizam carregamentos das páginas do portal que enviaram um evento com aceite. A navegação pelas abas internas da mesma página usa a abertura existente.
 - Únicos estimam perfis de navegador com evento nos últimos 30 dias. Perfis, aparelhos e janelas privadas podem gerar identificadores diferentes. Presença conta perfis vistos há até dois minutos, com pulsos em abas visíveis a cada minuto.
 - Uma sessão é retomada no mesmo navegador após navegação e renovada após 30 minutos sem pulso. O identificador aleatório fica no armazenamento local do navegador. O aceite expira em 30 dias. Recusar interrompe os pulsos e remove os identificadores locais. A presença anterior expira naturalmente.
 - Quando ativada, a localização usa os metadados de rede do Cloudflare. VPNs e redes móveis podem alterar a região estimada. O banco recebe somente o prefixo IPv4 /24 ou IPv6 /48. O IP integral não é persistido pela aplicação. O Telegram recebe somente o horário.

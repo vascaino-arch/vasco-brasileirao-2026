@@ -93,14 +93,24 @@ async function collect(request, env, ctx, cors) {
 
 async function stats(env) {
   const now = Date.now();
-  const [totals, active, unique, recent] = await env.DB.batch([
+  const today = saoPauloDay(now);
+  const since = saoPauloDay(now - RETENTION);
+  const [totals, active, unique, recent, opens] = await env.DB.batch([
     env.DB.prepare("SELECT views, alert_failures FROM totals WHERE id = 1"),
     env.DB.prepare("SELECT COUNT(DISTINCT browser) AS count FROM visits WHERE seen >= ?").bind(now - ACTIVE),
     env.DB.prepare("SELECT COUNT(DISTINCT browser) AS count FROM visits WHERE seen >= ?").bind(now - RETENTION),
     env.DB.prepare("SELECT started, city, region, network FROM sessions WHERE started >= ? ORDER BY started DESC LIMIT 30")
       .bind(now - RETENTION),
+    env.DB.prepare(`SELECT
+      COALESCE(SUM(CASE WHEN day = ? THEN opens END), 0) AS today,
+      COALESCE(SUM(CASE WHEN day > ? THEN opens END), 0) AS month,
+      COALESCE(SUM(opens), 0) AS total
+      FROM daily_opens`).bind(today, since),
   ]);
   return {
+    opensToday: opens.results[0].today,
+    opens30: opens.results[0].month,
+    opensTotal: opens.results[0].total,
     views: totals.results[0].views,
     alertFailures: totals.results[0].alert_failures,
     alertsEnabled: env.ALERTS_ENABLED === "true" && Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID),
@@ -108,6 +118,18 @@ async function stats(env) {
     unique: unique.results[0].count,
     recent: recent.results,
   };
+}
+
+// Brasil sem horário de verão desde 2019: dia civil de Brasília = UTC-3.
+function saoPauloDay(time) {
+  return new Date(time - 3 * 60 * MINUTE).toISOString().slice(0, 10);
+}
+
+// Abertura anônima: nenhum identificador, cookie, IP ou localização é gravado.
+async function countOpen(env, cors) {
+  await env.DB.prepare(`INSERT INTO daily_opens (day, opens) VALUES (?, 1)
+    ON CONFLICT(day) DO UPDATE SET opens = opens + 1`).bind(saoPauloDay(Date.now())).run();
+  return new Response(null, { status: 204, headers: cors });
 }
 
 export default {
@@ -120,6 +142,17 @@ export default {
         return Response.json(await stats(env), { headers: privateHeaders });
       } catch {
         return new Response(null, { status: 503, headers: privateHeaders });
+      }
+    }
+    if (path === "/hit" && request.method === "POST" && request.headers.get("Origin") === env.PORTAL_ORIGIN) {
+      const cors = { ...privateHeaders, "Access-Control-Allow-Origin": env.PORTAL_ORIGIN, Vary: "Origin" };
+      try {
+        const key = "hit:" + (maskIp(request.headers.get("CF-Connecting-IP")) || "unknown");
+        const { success } = await env.EVENT_LIMIT.limit({ key });
+        if (!success) return new Response(null, { status: 429, headers: cors });
+        return await countOpen(env, cors);
+      } catch {
+        return new Response(null, { status: 503, headers: cors });
       }
     }
     if (path === "/event" && request.method === "POST" && request.headers.get("Origin") === env.PORTAL_ORIGIN) {

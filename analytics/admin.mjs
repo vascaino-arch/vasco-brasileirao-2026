@@ -27,11 +27,14 @@ export function adminPage(headers) {
 <section id="dashboard" hidden aria-label="Métricas de audiência">
 <button id="logout" type="button">Sair</button>
 <dl>
-<div><dt>Aberturas de página</dt><dd id="views"></dd></div>
+<div><dt>Aberturas hoje</dt><dd id="opensToday"></dd></div>
+<div><dt>Aberturas em 30 dias</dt><dd id="opens30"></dd></div>
+<div><dt>Aberturas no total</dt><dd id="opensTotal"></dd></div>
+<div><dt>Aberturas com aceite</dt><dd id="views"></dd></div>
 <div><dt>Navegadores estimados em 30 dias</dt><dd id="unique"></dd></div>
 <div><dt>Navegadores ativos nos últimos 2 min</dt><dd id="active"></dd></div>
 </dl>
-<p>Os números incluem quem aceitou a medição. Um mesmo dispositivo pode aparecer em mais de um navegador.</p>
+<p>As aberturas de hoje, de 30 dias e do total contam todo carregamento de página, sem identificar ninguém (dia de Brasília). Os demais números incluem só quem aceitou a medição. Um mesmo dispositivo pode aparecer em mais de um navegador.</p>
 <p id="alerts"></p>
 <h2>Sessões recentes</h2>
 <div class="table-wrap"><table>
@@ -51,7 +54,7 @@ function signOut() {
   el("login").hidden = false;
   el("dashboard").hidden = true;
   el("recent").replaceChildren();
-  for (const id of ["views", "unique", "active", "alerts", "status"]) el(id).textContent = "";
+  for (const id of ["opensToday", "opens30", "opensTotal", "views", "unique", "active", "alerts", "status"]) el(id).textContent = "";
 }
 async function refresh() {
   if (!token || pending || document.hidden) return;
@@ -70,7 +73,7 @@ async function refresh() {
     if (!result.ok) throw Error();
     const data = await result.json();
     if (controller.signal.aborted) return;
-    for (const id of ["views", "unique", "active"]) el(id).textContent = data[id].toLocaleString("pt-BR");
+    for (const id of ["opensToday", "opens30", "opensTotal", "views", "unique", "active"]) el(id).textContent = data[id].toLocaleString("pt-BR");
     el("alerts").textContent = (data.alertsEnabled ? "Alertas Telegram ativados" : "Alertas Telegram desativados") +
       " · Falhas de envio registradas: " + data.alertFailures.toLocaleString("pt-BR");
     el("recent").replaceChildren(...data.recent.map(session => {
