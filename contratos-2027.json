@@ -1124,6 +1124,16 @@
     "geAssinados2512": {
       "label": "ge — contratos assinados, 25/12/2026",
       "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/25/presente-de-natal-com-nova-saf-vasco-foca-em-organizar-casa-antes-contratacoes-de-altas-cifras.ghtml"
+    },
+    "carlosIdentidade": {
+      "label": "Grêmio — nome completo e nascimento",
+      "url": "https://gremio.net/noticias/detalhes/29131/",
+      "status": "Nome completo e data de nascimento publicados pelo clube."
+    },
+    "henryIdentidade": {
+      "label": "CBF — Henry David Mosquera Sanchez",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/802129",
+      "status": "Nome completo no título da ficha e nascimento em 15/11/2001."
     }
   },
   "rows": [
@@ -4675,15 +4685,15 @@
       "note": "Vasco anunciou o vínculo até dezembro de 2029. A primeira versão da notícia indicava 2028; o clube corrigiu a informação, segundo Venê Casagrande. Dia 31 convencionado para fim de dezembro. Registro BIRA/BID não verificado nesta atualização.",
       "birthDate": "1995-03-25",
       "ageSources": [
-        "dobCarlosVincius"
+        "carlosIdentidade"
       ],
-      "ageChecked": "2026-12-05",
+      "ageChecked": "2027-01-02",
       "fullName": "Carlos Vinícius Alves Morais",
       "aliases": [
         "Carlos Vinícius"
       ],
       "nameSources": [
-        "nameCarlosVincius"
+        "carlosIdentidade"
       ],
       "preferredAlias": "Carlos Vinícius",
       "nationalityCode": "BR",
@@ -4705,7 +4715,21 @@
       "note": "O ge informou em 02/01/2027 a chegada para exames e assinatura, com contrato até o fim de 2030. O ge já noticiava contrato assinado em 25/12. Compra do Red Bull Bragantino por € 4,5 milhões segundo o ge. Dia 31 convencionado para fim de dezembro. Anúncio oficial e registro BIRA/BID não verificados nesta atualização.",
       "nationalityCode": "CO",
       "nationality": "Colômbia",
-      "changeStatus": "contratação efetuada segundo o ge"
+      "changeStatus": "contratação efetuada segundo o ge",
+      "fullName": "Henry David Mosquera Sanchez",
+      "birthDate": "2001-11-15",
+      "ageSources": [
+        "henryIdentidade"
+      ],
+      "nameSources": [
+        "henryIdentidade"
+      ],
+      "ageChecked": "2027-01-02",
+      "aliases": [
+        "Henry Mosquera",
+        "Henry David Mosquera Sanchez"
+      ],
+      "preferredAlias": "Henry Mosquera"
     }
   ],
   "returns": [
@@ -5404,6 +5428,10 @@
     {
       "date": "2027-01-02",
       "note": "Carlos Vinícius incluído até dezembro de 2029 após correção do anúncio; Henry Mosquera incluído até dezembro de 2030 segundo o ge, com ressalva sobre exames, assinatura e registro. Sem duplicação."
+    },
+    {
+      "date": "2027-01-02",
+      "note": "Nomes completos e datas de nascimento conferidos nas fichas do Grêmio e da CBF. Carlos Vinícius Alves Morais, 25/03/1995; Henry David Mosquera Sanchez, 15/11/2001."
     }
   ],
   "ageChecked": "2026-12-06"
