@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2027,
-  "checked": "2026-12-28",
+  "checked": "2027-01-02",
   "coverage": "90 registros de contrato (82 da relação-base + Loide Augusto, Juan Sforza, Lyncon, Yuri Domingues, Allan Santos, Rodrigo Júnior, Ray Breno e Kaio Ernani, vínculos complementares identificados em fontes públicas). A projeção do elenco para 2027 exclui Nuno (venda acertada, pendente assinatura) e Spinelli (empréstimo encaminhado, pendente formalização), mas ambos permanecem no número de vínculos até confirmação registral. O contador de estrangeiros para 2027 inclui Garré e Sforza como retornos de empréstimo ao Vasco, até eventual saída formal.",
   "sources": {
     "bira": {
@@ -2111,8 +2111,8 @@
       "name": "Lucas de Andrade",
       "position": "Goleiro",
       "end": "2030-12-31",
-      "type": "renovação anunciada oficialmente; registro a confirmar",
-      "status": "renovação confirmada pelo clube",
+      "type": "renovação anunciada pelo Vasco e registrada no BIRA",
+      "status": "prazo confirmado no BIRA",
       "sources": [
         "vascoBaseLucas1812",
         "image",
@@ -2120,7 +2120,7 @@
         "bira",
         "netvascoBid2912"
       ],
-      "note": "O Vasco Base anunciou a renovação em 18/12/2026 até dezembro de 2030, sem informar o dia exato. O painel exibe 31/12/2030 por convenção. Nas consultas ao BIRA/FERJ em 18, 19, 22 e 23/12/2026, ainda constava o prazo anterior de 28/01/2028; o novo registro não foi localizado. Consulta direta ao BIRA/FERJ em 28/12/2026: registro exibido até 28/01/2028. BID não conferido, consulta exige verificação por imagem. Em 29/12, Netvasco noticiou registro no BID em 28/12, sem informar o término do vínculo; confirmação direta na CBF pendente.",
+      "note": "O Vasco Base anunciou em 18/12/2026 a renovação até dezembro de 2030, sem dia exato. O painel adotou 31/12/2030 por convenção. Consulta direta ao BIRA/FERJ em 02/01/2027 confirmou registro profissional até 31/12/2030, início em 15/12/2026, protocolo e geração em 28/12/2026, contrato 2955763, FERJ 235268P. O ato substitui o prazo anterior de 28/01/2028 exibido nas consultas anteriores. O BID/CBF não foi confirmado diretamente.",
       "positionSources": [
         "ml20"
       ],
@@ -2142,11 +2142,11 @@
       "nationalityCode": "BR",
       "nationality": "Brasil",
       "bira": {
-        "checked": "2026-12-28",
-        "registeredEnd": "2028-01-28",
-        "recordGenerated": "2025-09-02",
-        "recordType": "Termo Aditivo",
-        "agreesWithPanel": false
+        "checked": "2027-01-02",
+        "registeredEnd": "2030-12-31",
+        "recordGenerated": "2026-12-28",
+        "recordType": "Registro",
+        "agreesWithPanel": true
       },
       "changeStatus": "renovação anunciada oficialmente"
     },
@@ -5371,6 +5371,10 @@
     {
       "date": "2026-12-29",
       "note": "Netvasco noticiou registros de Euder e Lucas de Andrade no BID; mantidos dados registrais anteriores até consulta direta."
+    },
+    {
+      "date": "2027-01-02",
+      "note": "BIRA/FERJ consultado diretamente: Lucas de Andrade Serra, registro profissional gerado em 28/12/2026, contrato 2955763, início 15/12/2026 e término 31/12/2030. Prazo anterior preservado no histórico. BID/CBF não conferido diretamente."
     }
   ],
   "ageChecked": "2026-12-06"
